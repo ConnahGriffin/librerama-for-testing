@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/music.ogg-8f9e099357ea119e8c2a818b11b84203.oggstr"
+
+[deps]
+
+source_file="res://nanogames/carnival_shootout/assets/music.ogg"
+dest_files=[ "res://.import/music.ogg-8f9e099357ea119e8c2a818b11b84203.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

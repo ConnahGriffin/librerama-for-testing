@@ -1,0 +1,251 @@
+###############################################################################
+# Librerama                                                                   #
+# Copyright (C) 2020 Michael Alexsander                                       #
+#-----------------------------------------------------------------------------#
+# This file is part of Librerama.                                             #
+#                                                                             #
+# Librerama is free software: you can redistribute it and/or modify           #
+# it under the terms of the GNU General Public License as published by        #
+# the Free Software Foundation, either version 3 of the License, or           #
+# (at your option) any later version.                                         #
+#                                                                             #
+# Librerama is distributed in the hope that it will be useful,                #
+# but WITHOUT ANY WARRANTY; without even the implied warranty of              #
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the               #
+# GNU General Public License for more details.                                #
+#                                                                             #
+# You should have received a copy of the GNU General Public License           #
+# along with Librerama.  If not, see <http://www.gnu.org/licenses/>.          #
+###############################################################################
+
+extends TabDialog
+
+
+const DONATE_LINK = "https://liberapay.com/Yeldham/donate"
+const FREE_SOFTWARE_LINK = "https://www.gnu.org/philosophy/free-sw.html"
+
+const GODOT_SOURCE_LINK = "https://github.com/godotengine/godot"
+const FREETYPE_LICENSE_LINK = "https://git.savannah.gnu.org/cgit/" +\
+		"freetype/freetype2.git/tree/docs/FTL.TXT"
+const FREETYPE_SOURCE_LINK =\
+		"https://git.savannah.gnu.org/cgit/freetype/freetype2.git/"
+const NOTO_SOURCE_LINK = "https://github.com/googlefonts/noto-fonts"
+
+const FONT_BOLD = preload("res://fonts/font_bold.tres")
+const FONT_ITALIC = preload("res://fonts/font_italic.tres")
+
+
+var _about: RichTextLabel
+var _donate: RichTextLabel
+var _thirdparty: RichTextLabel
+
+
+func _ready() -> void:
+	### Tab Creation ###
+
+	_about = RichTextLabel.new()
+	_about.bbcode_enabled = true
+	_about.add_font_override("bold_font", FONT_BOLD)
+	_about.add_font_override("italics_font", FONT_ITALIC)
+	# translation-extract:"About"
+	add_tab("About", _about)
+	# warning-ignore:return_value_discarded
+	_about.connect("meta_clicked", self, "_on_rich_text_label_meta_clicked")
+
+	_donate = RichTextLabel.new()
+	_donate.bbcode_enabled = true
+	_donate.add_font_override("italics_font", FONT_ITALIC)
+	# translation-extract:"Donate"
+	add_tab("Donate", _donate)
+	# warning-ignore:return_value_discarded
+	_donate.connect("meta_clicked", self, "_on_rich_text_label_meta_clicked")
+
+	_thirdparty = RichTextLabel.new()
+	_thirdparty.bbcode_enabled = true
+	_thirdparty.add_font_override("bold_font", FONT_BOLD)
+	# translation-extract:"Third-party"
+	add_tab("Third-party", _thirdparty)
+	# warning-ignore:return_value_discarded
+	_thirdparty.connect(
+			"meta_clicked", self, "_on_rich_text_label_meta_clicked")
+
+
+	_update_texts()
+
+
+func _notification(what: int) -> void:
+	# Check if an tab is ready first, as this can trigger before it.
+	if what == NOTIFICATION_TRANSLATION_CHANGED and _about != null:
+		_update_texts()
+
+
+func _update_texts() -> void:
+	### About ###
+
+	_about.clear()
+
+	_about.push_align(RichTextLabel.ALIGN_CENTER)
+
+	_about.push_bold()
+	_about.add_text("Librerama")
+	_about.pop()
+	_about.add_text(" v" + GameManager.VERSION)
+	_about.newline()
+
+	_about.add_text("Copyright © 2020 Michael Alexsander")
+	_about.newline()
+
+	_about.newline()
+
+	_about.push_italics()
+	# translation-extract:"
+	#A free/libre fast-paced arcade collection of mini-games."
+	_about.add_text(tr(
+			"A free/libre fast-paced arcade collection of mini-games."))
+	_about.pop()
+	_about.newline()
+
+	_about.pop()
+	_about.newline()
+
+	# translation-extract:"This program is [url=%s]free software[/url]:
+	# you can redistribute it and/or modify it under the terms of
+	# the [url=%s]GNU General Public License[/url] as published by
+	# the Free Software Foundation, either version 3 of the License,
+	# or (at your option) any later version."
+
+	# warning-ignore:return_value_discarded
+	_about.append_bbcode(tr("This program is [url=%s]free software[/url]: " +
+			"you can redistribute it and/or modify it under the terms of " +
+			"the [url=%s]GNU General Public License[/url] as published by " +
+			"the Free Software Foundation, either version 3 of the License, " +
+			"or (at your option) any later version.") % [
+					FREE_SOFTWARE_LINK, Nanogame.get_license_link(
+							Nanogame.Licenses.GPL_3_LATER)])
+	_about.newline()
+
+	_about.newline()
+
+	# translation-extract:"
+	#The source code and assets can be found in its [url=%s]
+	#repository[/url]."
+
+	# warning-ignore:return_value_discarded
+	_about.append_bbcode(tr(
+			"The source code and assets can be found in its [url=%s]" +
+			"repository[/url].") % GameManager.REPOSITORY_LINK)
+
+
+	### Donate ###
+
+	_donate.clear()
+
+	# translation-extract:"Librerama is not just free as in
+	# [i]freedom[/i], but also free as in [i]free of charge[/i],
+	# so donations are very much welcomed!"
+
+	# warning-ignore:return_value_discarded
+	_donate.append_bbcode(tr("Librerama is not just free as in " +
+			"[i]freedom[/i], but also free as in [i]free of charge[/i], " +
+			"so donations are very much welcomed!"))
+	_donate.newline()
+
+	_donate.newline()
+
+	# translation-extract:"
+	#You can donate to me via [url=%s]Liberapay[/url]. The money
+	# will be used to help me put more work not just into this game,
+	# but also my general work in free/libre gaming."
+
+	# warning-ignore:return_value_discarded
+	_donate.append_bbcode(tr(
+			"You can donate to me via [url=%s]Liberapay[/url]. The money " +
+			"will be used to help me put more work not just into this game, " +
+			"but also my general work in free/libre gaming.") % DONATE_LINK)
+
+
+	### Third-party ###
+
+	_thirdparty.clear()
+
+	var engine_version: Dictionary = Engine.get_version_info()
+	# warning-ignore:return_value_discarded
+	_thirdparty.parse_bbcode(
+			"• [b]Godot Engine[/b] v" + engine_version["string"])
+	_thirdparty.newline()
+
+	_thirdparty.push_indent(2)
+
+	# translation-extract:"By"
+	_thirdparty.add_text(tr("By") +
+			" Juan Linietsky, Ariel Manzur, and Godot contributors")
+	_thirdparty.newline()
+	_thirdparty.push_meta(Nanogame.get_license_link(Nanogame.Licenses.MIT))
+	_thirdparty.add_text(Nanogame.get_license_name(Nanogame.Licenses.MIT))
+	_thirdparty.pop()
+	_thirdparty.newline()
+	_thirdparty.push_meta(GODOT_SOURCE_LINK)
+	# translation-extract:"Source"
+	_thirdparty.add_text(tr("Source"))
+	_thirdparty.pop()
+	_thirdparty.newline()
+
+	_thirdparty.pop()
+	_thirdparty.newline()
+
+	# warning-ignore:return_value_discarded
+	_thirdparty.append_bbcode("• [b]FreeType[/b]")
+	_thirdparty.newline()
+
+	_thirdparty.push_indent(2)
+
+	# translation-extract:"By"
+	_thirdparty.add_text(tr("By") + " FreeType Project")
+	_thirdparty.newline()
+	_thirdparty.push_meta(FREETYPE_LICENSE_LINK)
+	_thirdparty.add_text("FTL")
+	_thirdparty.pop()
+	_thirdparty.newline()
+	_thirdparty.push_meta(FREETYPE_SOURCE_LINK)
+	# translation-extract:"Source"
+	_thirdparty.add_text(tr("Source"))
+	_thirdparty.pop()
+	_thirdparty.newline()
+
+	_thirdparty.pop()
+	_thirdparty.newline()
+
+	# warning-ignore:return_value_discarded
+	_thirdparty.append_bbcode("• [b]Noto Fonts[/b]")
+	_thirdparty.newline()
+
+	_thirdparty.push_indent(2)
+
+	# translation-extract:"By"
+	_thirdparty.add_text(tr("By") + " Google")
+	_thirdparty.newline()
+	_thirdparty.push_meta(Nanogame.get_license_link(Nanogame.Licenses.OFL))
+	_thirdparty.add_text(Nanogame.get_license_name(Nanogame.Licenses.OFL))
+	_thirdparty.pop()
+	_thirdparty.newline()
+	_thirdparty.push_meta(NOTO_SOURCE_LINK)
+	# translation-extract:"Source"
+	_thirdparty.add_text(tr("Source"))
+	_thirdparty.pop()
+	_thirdparty.newline()
+
+	_thirdparty.pop()
+	_thirdparty.newline()
+
+	# translation-extract:"
+	#For the licenses of the third-party
+	# components used by the nanogames themselves, check their
+	# respective \"About\" information."
+	_thirdparty.add_text(tr("For the licenses of the third-party " +\
+			"components used by the nanogames themselves, check their " +\
+			"respective \"About\" information."))
+
+
+func _on_rich_text_label_meta_clicked(meta: String) -> void:
+	# warning-ignore:return_value_discarded
+	OS.shell_open(meta)

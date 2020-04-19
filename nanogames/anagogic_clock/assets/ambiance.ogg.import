@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/ambiance.ogg-fb86e82c630e21f09bacc0a56d88bc08.oggstr"
+
+[deps]
+
+source_file="res://nanogames/anagogic_clock/assets/ambiance.ogg"
+dest_files=[ "res://.import/ambiance.ogg-fb86e82c630e21f09bacc0a56d88bc08.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

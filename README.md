@@ -1,0 +1,81 @@
+# Librerama: A free/libre fast-paced arcade collection of mini-games
+
+## Overview
+
+**Librerama** is an arcade compilation of small, fast-paced games, with the
+overall objective being to play a series of mini-games (here referred as
+"nanogames") which progressively increase in speed and difficulty.
+
+While the game itself comes with its own collection of nanogames, custom ones
+can also be played.
+
+**This game is a work-in-progress!** Which means that a lot of things are
+missing, and what is present can change at any moment.
+
+## Documentation
+
+Information on how to make custom nanogames (including design tips) and how to
+help with translating the game to other languages can be found in the
+repository's internal wiki.
+
+## Donations
+
+Librerama is not just free as in *freedom*, but also free as in
+*free of charge*, so monetary contributions are very much welcomed!
+
+Donations can be made to me via
+[Liberapay](https://liberapay.com/Yeldham/donate). The money will be used to
+help me put more work not just into this game, but also my general work in
+free/libre gaming.
+
+
+## Screenshots
+
+![The arcade main menu.](export/screenshots/arcade_menu.png)
+
+![The nanogame "Punchbag Wallop".](export/screenshots/punchbag_wallop.png)
+
+![The nanogame "Carnival Shootout".](export/screenshots/carnival_shootout.png)
+
+![The nanogame "Neo Highway".](export/screenshots/neo_highway.png)
+
+![The nanogame "Input Flow".](export/screenshots/input_flow.png)
+
+![The nanogame "Anagogic Clock".](export/screenshots/anagogic_clock.png)
+
+![The nanogame "Void Avoider".](export/screenshots/void_avoider.png)
+
+
+## Licenses
+
+### Source code
+
+This program is
+[free software](https://www.gnu.org/philosophy/free-sw.it.html): you can
+redistribute it and/or modify it under the terms of the
+[GNU General Public License](https://www.gnu.org/licenses/gpl-3.0.html) as
+published by the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+### Assets
+
+All assets (those being files of images or sounds) are under the
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license, unless
+otherwise specified.
+
+### Third-party
+
+Librerama is developed using the [Godot Engine](https://godotengine.org), under
+the [MIT](https://creativecommons.org/licenses/by-sa/4.0/) license.
+
+Godot Engine, and therefore Librerama itself makes use of
+[FreeType](https://freetype.org) for font rendering, under the
+[FTL](https://git.savannah.gnu.org/cgit/freetype/freetype2.git/tree/docs/FTL.TXT)
+license.
+
+Librerama also uses Google's Noto family of fonts, all under the
+[OFL-1.1](https://opensource.org/licenses/OFL-1.1) license.
+
+For the licenses of the third-party components used by the nanogames themselves
+(all under [free culture](https://freedomdefined.org/Definition) licenses),
+check their individual "nanogame.json" files.

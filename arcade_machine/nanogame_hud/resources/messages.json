@@ -1,0 +1,37 @@
+{
+    "start": [
+        "Better get ready!",
+        "Buckle up!",
+        "Here we go!",
+        "Let's begin!",
+        "Showtime!"
+    ],
+    "win": [
+        "Don't get cocky!",
+        "Keep it up!",
+        "Nailed it!",
+        "Nice one!",
+        "Now we're talking!",
+        "Piece of cake!"
+    ],
+    "winHarder": [
+        "Alright, time to really test those skills!",
+        "Good job, but how about this!",
+        "Fine, let's crank it up a notch!"
+    ],
+    "lose": [
+        "Could have gone better...",
+        "Close, but no cigar...",
+        "I'm sure nobody saw that...",
+        "Not your finest moment...",
+        "That gotta sting...",
+        "Too bad...",
+        "Welp, that sucks..."
+    ],
+    "stop": [
+        "Good hustle!",
+        "Thanks for playing!",
+        "That's a wrap!",
+        "That's all, folks!"
+    ]
+}

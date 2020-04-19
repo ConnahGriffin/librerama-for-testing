@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.yeldham.Librerama</id>
+  <metadata_license>CC-BY-SA-4.0</metadata_license>
+  <name>Librerama</name>
+  <summary>A free/libre fast-paced arcade collection of mini-games</summary>
+  <summary xml:lang="pt_BR">Uma livre coleção de mini jogos de ritmo acelerado</summary>
+  <icon type="stock">librerama</icon>
+  <description>
+    <p>
+      Librerama is an arcade compilation of small fast-paced games, with the overall
+      objective being to play a series of mini-games which progressively increase in
+      speed and difficulty.
+    </p>
+    <p xml:lang="pt_BR">
+      Librerama é uma compilação de pequenos jogos de ritmo acelerados, com o
+      objetivo no geral sendo jogar uma série de mini jogos os quais progressivamente
+      aumentam em velocidade e dificuldade.
+    </p>
+  </description>
+  <categories>
+    <category>Game</category>
+    <category>ArcadeGame</category>
+  ​</categories>
+  <url type="bugtracker">https://codeberg.org/Yeldham/librerama/issues</url>
+  <url type="donation">https://liberapay.com/Yeldham</url>
+  <launchable type="desktop-id">io.yeldham.Librerama.desktop</launchable>
+  <releases>
+    <release version="0.1.0" date="2020-04-19">
+      <description>
+        <p>First initial release.</p>
+        <p xml:lang="pt_BR">Primeira versão inicial.</p>
+      </description>
+    </release>
+  </releases>
+  <project_license>GPL-3.0-or-later</project_license>
+  <developer_name>Michael Alexsander</developer_name>
+  <screenshots>
+    <screenshot type="default" width="1024" height="600">
+      <image type="source">https://codeberg.org/Yeldham/librerama/export/screenshots/arcade_menu.png</image>
+      <caption>The arcade main menu.</caption>
+      <caption xml:lang="pt_BR">O menu principal do fliperama.</caption>
+    </screenshot>
+    <screenshot type="default" width="1024" height="600">
+      <image type="source">https://codeberg.org/Yeldham/librerama/export/screenshots/punchbag_wallop.png</image>
+      <caption>The nanogame "Punchbag Wallop".</caption>
+      <caption xml:lang="pt_BR">O nanojogo "Saco de Pancadaria".</caption>
+    </screenshot>
+    <screenshot type="default" width="1024" height="600">
+      <image type="source">https://codeberg.org/Yeldham/librerama/export/screenshots/carnival_shootout.png</image>
+      <caption>The nanogame "Carnival Shootout".</caption>
+      <caption xml:lang="pt_BR">O nanojogo "Tiro ao Alvo no Festival".</caption>
+    </screenshot>
+    <screenshot type="default" width="1024" height="600">
+      <image type="source">https://codeberg.org/Yeldham/librerama/export/screenshots/neo_highway.png</image>
+      <caption>The nanogame "Neo Highway".</caption>
+      <caption xml:lang="pt_BR">O nanojogo "Neo Rodovia".</caption>
+    </screenshot>
+    <screenshot type="default" width="1024" height="600">
+      <image type="source">https://codeberg.org/Yeldham/librerama/export/screenshots/input_flow.png</image>
+      <caption>The nanogame "Input Flow".</caption>
+      <caption xml:lang="pt_BR">O nanojogo "Fluxo de Controle".</caption>
+    </screenshot>
+    <screenshot type="default" width="1024" height="600">
+      <image type="source">https://codeberg.org/Yeldham/librerama/export/screenshots/anagogic_clock.png</image>
+      <caption>The nanogame "Anagogic Clock".</caption>
+      <caption xml:lang="pt_BR">O nanojogo "Relógio Anagógico".</caption>
+    </screenshot>
+    <screenshot type="default" width="1024" height="600">
+      <image type="source">https://codeberg.org/Yeldham/librerama/export/screenshots/void_avoider.png</image>
+      <caption>The nanogame "Void Avoider".</caption>
+      <caption xml:lang="pt_BR">O nanojogo "Desvio no Vazio".</caption>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1">
+    <content_attribute id="money-purchasing">mild</content_attribute>
+  </content_rating>
+</component>

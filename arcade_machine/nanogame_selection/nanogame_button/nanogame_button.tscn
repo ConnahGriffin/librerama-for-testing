@@ -1,0 +1,145 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd" type="Script" id=1]
+[ext_resource path="res://arcade_machine/nanogame_selection/nanogame_button/assets/about.svg" type="Texture" id=2]
+[ext_resource path="res://fonts/font_bold.tres" type="DynamicFont" id=3]
+
+[node name="NanogameButton" type="Button"]
+margin_right = 365.0
+margin_bottom = 168.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+toggle_mode = true
+script = ExtResource( 1 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Contents" type="HBoxContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 8.0
+margin_top = 8.0
+margin_right = -8.0
+margin_bottom = -8.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Icon" type="TextureRect" parent="Contents"]
+margin_right = 128.0
+margin_bottom = 152.0
+rect_min_size = Vector2( 128, 0 )
+size_flags_horizontal = 0
+stretch_mode = 4
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Information" type="HBoxContainer" parent="Contents"]
+margin_left = 132.0
+margin_right = 349.0
+margin_bottom = 152.0
+size_flags_horizontal = 3
+
+[node name="Main" type="VBoxContainer" parent="Contents/Information"]
+margin_right = 137.0
+margin_bottom = 152.0
+size_flags_horizontal = 3
+
+[node name="Name" type="HBoxContainer" parent="Contents/Information/Main"]
+margin_right = 137.0
+margin_bottom = 45.0
+custom_constants/separation = 0
+
+[node name="Label" type="Label" parent="Contents/Information/Main/Name"]
+margin_right = 137.0
+margin_bottom = 45.0
+size_flags_horizontal = 3
+custom_fonts/font = ExtResource( 3 )
+clip_text = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Ellipsis" type="Label" parent="Contents/Information/Main/Name"]
+visible = false
+margin_left = 125.0
+margin_right = 137.0
+margin_bottom = 45.0
+text = "..."
+
+[node name="Kickoff" type="HBoxContainer" parent="Contents/Information/Main"]
+margin_top = 49.0
+margin_right = 137.0
+margin_bottom = 63.0
+custom_constants/separation = 0
+
+[node name="Label" type="Label" parent="Contents/Information/Main/Kickoff"]
+margin_right = 137.0
+margin_bottom = 14.0
+size_flags_horizontal = 3
+clip_text = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Ellipsis" type="Label" parent="Contents/Information/Main/Kickoff"]
+visible = false
+margin_left = 125.0
+margin_right = 137.0
+margin_bottom = 14.0
+text = "..."
+
+[node name="Author" type="HBoxContainer" parent="Contents/Information/Main"]
+margin_top = 67.0
+margin_right = 137.0
+margin_bottom = 81.0
+custom_constants/separation = 0
+
+[node name="Label" type="Label" parent="Contents/Information/Main/Author"]
+margin_right = 137.0
+margin_bottom = 14.0
+size_flags_horizontal = 3
+clip_text = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Ellipsis" type="Label" parent="Contents/Information/Main/Author"]
+visible = false
+margin_left = 125.0
+margin_right = 137.0
+margin_bottom = 14.0
+text = "..."
+
+[node name="Extra" type="VBoxContainer" parent="Contents/Information"]
+margin_left = 141.0
+margin_right = 217.0
+margin_bottom = 152.0
+
+[node name="AboutNanogame" type="Button" parent="Contents/Information/Extra"]
+margin_right = 76.0
+margin_bottom = 70.0
+rect_min_size = Vector2( 32, 32 )
+hint_tooltip = "Show more information about the nanogame."
+size_flags_horizontal = 8
+icon = ExtResource( 2 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Type" type="HBoxContainer" parent="Contents/Information/Extra"]
+margin_top = 152.0
+margin_right = 76.0
+margin_bottom = 152.0
+size_flags_vertical = 10
+
+[node name="Input" type="TextureRect" parent="Contents/Information/Extra/Type"]
+stretch_mode = 4
+
+[node name="Timer" type="TextureRect" parent="Contents/Information/Extra/Type"]
+margin_left = 4.0
+margin_right = 4.0
+stretch_mode = 4
+[connection signal="pressed" from="Contents/Information/Extra/AboutNanogame" to="." method="emit_signal" binds= [ "about_nanogame_pressed" ]]

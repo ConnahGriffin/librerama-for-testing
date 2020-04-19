@@ -1,0 +1,236 @@
+###############################################################################
+# Librerama                                                                   #
+# Copyright (C) 2020 Michael Alexsander                                       #
+#-----------------------------------------------------------------------------#
+# This file is part of Librerama.                                             #
+#                                                                             #
+# Librerama is free software: you can redistribute it and/or modify           #
+# it under the terms of the GNU General Public License as published by        #
+# the Free Software Foundation, either version 3 of the License, or           #
+# (at your option) any later version.                                         #
+#                                                                             #
+# Librerama is distributed in the hope that it will be useful,                #
+# but WITHOUT ANY WARRANTY; without even the implied warranty of              #
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the               #
+# GNU General Public License for more details.                                #
+#                                                                             #
+# You should have received a copy of the GNU General Public License           #
+# along with Librerama.  If not, see <http://www.gnu.org/licenses/>.          #
+###############################################################################
+
+extends TabDialog
+
+
+var _nanogame: Nanogame
+
+var _about: RichTextLabel
+var _thirdparty: RichTextLabel
+
+
+func _ready() -> void:
+	### Information ###
+
+	_about = RichTextLabel.new()
+	_about.bbcode_enabled = true
+
+	# translation-extract:"About"
+	add_tab("About", _about)
+
+	# warning-ignore:return_value_discarded
+	_about.connect("meta_clicked", self, "_on_rich_text_label_meta_clicked")
+
+
+	### Third-party ###
+
+	_thirdparty = RichTextLabel.new()
+	_thirdparty.bbcode_enabled = true
+
+	# translation-extract:"Third-party"
+	add_tab("Third-party", _thirdparty)
+
+	# warning-ignore:return_value_discarded
+	_thirdparty.connect(
+			"meta_clicked", self, "_on_rich_text_label_meta_clicked")
+
+
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_POPUP_HIDE:
+			_nanogame = null
+
+			reset()
+		NOTIFICATION_TRANSLATION_CHANGED:
+			if _nanogame != null:
+				popup_nanogame(_nanogame)
+
+
+func popup_nanogame(nanogame: Nanogame) -> void:
+	if not nanogame.has_data():
+		push_error("Can't show information about a nanogame without data.")
+
+		return
+
+	_nanogame = nanogame
+
+	### About ##
+
+	_about.scroll_to_line(0)
+	_about.clear()
+
+	_about.push_align(RichTextLabel.ALIGN_CENTER)
+
+	_about.push_bold()
+	# translation-extract:"[No Name]"
+	_about.add_text(tr(nanogame.get_name(true)
+			if not nanogame.get_name(true).empty() else "[No Name]"))
+	_about.pop()
+	_about.newline()
+
+	# translation-extract:"[No Kickoff]"
+	_about.add_text("\"" + tr(nanogame.get_kickoff(true)) + "\""
+			if not nanogame.get_kickoff(true).empty() else tr("[No Kickoff]"))
+	_about.newline()
+
+	# translation-extract:"By"
+	# translation-extract:"[No Author]"
+	_about.add_text(tr("By") + " " + nanogame.get_author()
+			if not nanogame.get_author().empty() else tr("[No Author]"))
+	_about.newline()
+
+	if not nanogame.get_source().empty():
+		_about.push_meta(nanogame.get_source())
+		# translation-extract:"Source"
+		_about.add_text(tr("Source"))
+		_about.pop()
+	else :
+		# translation-extract:"[No Source]"
+		_about.add_text(tr("[No Source]"))
+
+	_about.pop()
+	_about.newline()
+
+	_about.newline()
+
+	# translation-extract:"[No Description]"
+	_about.add_text(tr(nanogame.get_description(true)
+			if not nanogame.get_description(true).empty()
+			else "[No Description]"))
+	_about.newline()
+
+	_about.newline()
+
+	_about.push_bold()
+	# translation-extract:"Input:"
+	_about.add_text(tr("Input:") + " ")
+	_about.pop()
+	_about.add_text(tr(nanogame.get_input_name(nanogame.get_input())))
+	_about.newline()
+
+	_about.push_bold()
+	# translation-extract:"Timer:"
+	_about.add_text(tr("Timer:") + " ")
+	_about.pop()
+	_about.add_text(tr(nanogame.get_timer_name(nanogame.get_timer())))
+	_about.newline()
+
+	_about.push_bold()
+	# translation-extract:"Tags:"
+	_about.add_text(tr("Tags:") + " ")
+	_about.pop()
+	if not nanogame.get_tags().empty():
+		_about.add_text(tr(nanogame.get_tags(true)).replace(",", ", "))
+	else:
+		# translation-extract:"[None]"
+		_about.add_text(tr("[None]"))
+	_about.newline()
+
+	_about.push_bold()
+	# translation-extract:"Code License:"
+	_about.add_text(tr("Code License:") + " ")
+	_about.pop()
+	if not nanogame.get_license_link(nanogame.get_license_code()).empty():
+		_about.push_meta(
+				nanogame.get_license_link(nanogame.get_license_code()))
+		_about.add_text(
+				nanogame.get_license_name(nanogame.get_license_code()))
+		_about.pop()
+	else:
+		# translation-extract:"[Not Specified]"
+		_about.add_text(tr("[Not Specified]"))
+	_about.newline()
+
+	_about.push_bold()
+	# translation-extract:"Assets License:"
+	_about.add_text(tr("Assets License:") + " ")
+	_about.pop()
+	if not nanogame.get_license_link(nanogame.get_license_assets()).empty():
+		_about.push_meta(
+				nanogame.get_license_link(nanogame.get_license_assets()))
+		_about.add_text(
+				nanogame.get_license_name(nanogame.get_license_assets()))
+		_about.pop()
+	else:
+		# translation-extract:"[Not Specified]"
+		_about.add_text(tr("[Not Specified]"))
+
+
+	### Third-party ###
+
+	_thirdparty.scroll_to_line(0)
+	_thirdparty.clear()
+
+	var index_max: int
+	var index_current: = 0
+	if not nanogame.get_thirdparty().empty():
+		index_max = nanogame.get_thirdparty().size() - 1
+		for i in nanogame.get_thirdparty():
+			_thirdparty.push_bold()
+			_thirdparty.add_text("• " +
+					(i["name"] if not i["name"].empty() else tr("[No Name]")))
+			_thirdparty.pop()
+			_thirdparty.newline()
+
+			_thirdparty.push_indent(2)
+
+			# translation-extract:"By"
+			# translation-extract:"[No Author]"
+			_thirdparty.add_text(tr("By") + " " + i["author"]
+					if not i["author"].empty() else tr("[No Author]"))
+			_thirdparty.newline()
+
+			if not nanogame.get_license_link(i["license"]).empty():
+				_thirdparty.push_meta(nanogame.get_license_link(i["license"]))
+				_thirdparty.add_text(nanogame.get_license_name(i["license"]))
+				_thirdparty.pop()
+			else:
+				_thirdparty.add_text(nanogame.get_license_name(i["license"]))
+			_thirdparty.newline()
+
+			if not i["source"].empty():
+				_thirdparty.push_meta(i["source"])
+				# translation-extract:"Source"
+				_thirdparty.add_text(tr("Source"))
+				_thirdparty.pop()
+			else:
+				# translation-extract:"[No Source]"
+				_thirdparty.add_text(tr("[No Source]"))
+
+			_thirdparty.pop()
+
+			if index_current < index_max:
+				_thirdparty.newline()
+				_thirdparty.newline()
+
+				index_current += 1
+	else:
+		_thirdparty.push_align(RichTextLabel.ALIGN_CENTER)
+		# translation-extract:"No third-parties used."
+		_thirdparty.add_text(tr("No third-parties used."))
+		_thirdparty.pop()
+
+	popup_centered()
+
+
+func _on_rich_text_label_meta_clicked(meta: String) -> void:
+	# warning-ignore:return_value_discarded
+	OS.shell_open(meta)

@@ -1,0 +1,1067 @@
+[gd_scene load_steps=30 format=2]
+
+[ext_resource path="res://arcade_machine/nanogame_hud/assets/status_speed.svg" type="Texture" id=1]
+[ext_resource path="res://arcade_machine/nanogame_hud/assets/gate_noise.wav" type="AudioStream" id=2]
+[ext_resource path="res://arcade_machine/nanogame_hud/nanogame_hud.gd" type="Script" id=3]
+[ext_resource path="res://fonts/font_bold.tres" type="DynamicFont" id=4]
+[ext_resource path="res://arcade_machine/nanogame_hud/assets/status_difficulty.svg" type="Texture" id=5]
+[ext_resource path="res://arcade_machine/nanogame_hud/assets/status_energy.svg" type="Texture" id=6]
+[ext_resource path="res://arcade_machine/nanogame_hud/assets/pause.svg" type="Texture" id=7]
+[ext_resource path="res://arcade_machine/nanogame_hud/assets/touch/action.svg" type="Texture" id=8]
+[ext_resource path="res://arcade_machine/nanogame_hud/assets/touch/up.svg" type="Texture" id=9]
+[ext_resource path="res://arcade_machine/nanogame_hud/assets/touch/down.svg" type="Texture" id=10]
+[ext_resource path="res://arcade_machine/nanogame_hud/assets/touch/right.svg" type="Texture" id=11]
+[ext_resource path="res://arcade_machine/nanogame_hud/assets/touch/left.svg" type="Texture" id=12]
+[ext_resource path="res://arcade_machine/nanogame_hud/resources/touch_up.tres" type="Theme" id=13]
+[ext_resource path="res://arcade_machine/nanogame_hud/resources/touch_action.tres" type="Theme" id=14]
+[ext_resource path="res://arcade_machine/nanogame_hud/resources/touch_down.tres" type="Theme" id=15]
+[ext_resource path="res://arcade_machine/nanogame_hud/resources/touch_left.tres" type="Theme" id=16]
+[ext_resource path="res://arcade_machine/nanogame_hud/resources/touch_right.tres" type="Theme" id=17]
+[ext_resource path="res://shaders/texture_scroll.shader" type="Shader" id=20]
+[ext_resource path="res://arcade_machine/nanogame_hud/assets/gate.svg" type="Texture" id=24]
+
+[sub_resource type="ShaderMaterial" id=1]
+shader = ExtResource( 20 )
+shader_param/direction_speed = Vector2( 0, 0.5 )
+shader_param/offset_x = 0.0
+shader_param/offset_y = 0.0
+
+[sub_resource type="ShaderMaterial" id=2]
+shader = ExtResource( 20 )
+shader_param/direction_speed = Vector2( 0, 0.5 )
+shader_param/offset_x = 0.0
+shader_param/offset_y = 0.405
+
+[sub_resource type="Animation" id=3]
+length = 0.2
+tracks/0/type = "value"
+tracks/0/path = NodePath("GateTop:rect_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0.2 ),
+"transitions": PoolRealArray( 1 ),
+"update": 3,
+"values": [ Vector2( 0, 0 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("GateBottom:rect_position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0.2 ),
+"transitions": PoolRealArray( 1 ),
+"update": 3,
+"values": [ Vector2( 0, 360 ) ]
+}
+tracks/2/type = "method"
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0.2 ),
+"transitions": PoolRealArray( 1 ),
+"values": [ {
+"args": [ "gates_changed" ],
+"method": "emit_signal"
+} ]
+}
+tracks/3/type = "method"
+tracks/3/path = NodePath("GateNoise")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"values": [ {
+"args": [ 0.0 ],
+"method": "play"
+} ]
+}
+
+[sub_resource type="Animation" id=4]
+length = 0.1
+tracks/0/type = "value"
+tracks/0/path = NodePath("KickoffScreen:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0.1 ),
+"transitions": PoolRealArray( 1 ),
+"update": 3,
+"values": [ 0.0 ]
+}
+
+[sub_resource type="Animation" id=5]
+length = 2.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("GateTop/Icon:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0.1, 1.9, 2 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 3,
+"values": [ 1.0, 1.0, 0.0 ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("GateBottom/VBoxContainer/State:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0.1, 1.9, 2 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 3,
+"values": [ 1.0, 1.0, 0.0 ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("GateBottom/VBoxContainer/Message:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0.1, 1.9, 2 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 3,
+"values": [ 1.0, 1.0, 0.0 ]
+}
+tracks/3/type = "method"
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"values": [ {
+"args": [  ],
+"method": "_update_status"
+} ]
+}
+tracks/4/type = "method"
+tracks/4/path = NodePath("Music")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"values": [ {
+"args": [ 0.0 ],
+"method": "play"
+} ]
+}
+
+[sub_resource type="Animation" id=6]
+length = 2.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("KickoffScreen:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ 1.0 ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("GateTop/Icon:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0.1, 1.9, 2 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 3,
+"values": [ 1.0, 1.0, 0.0 ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("GateBottom/VBoxContainer/State:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0.1, 1.9, 2 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 3,
+"values": [ 1.0, 1.0, 0.0 ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("GateBottom/VBoxContainer/Message:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0.1, 1.9, 2 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 3,
+"values": [ 1.0, 1.0, 0.0 ]
+}
+tracks/4/type = "method"
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"values": [ {
+"args": [  ],
+"method": "_prepare_nanogame_start"
+} ]
+}
+
+[sub_resource type="Animation" id=7]
+length = 2.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("GateTop/Icon:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0.1, 1.9, 2 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 3,
+"values": [ 1.0, 1.0, 0.0 ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("GateBottom/VBoxContainer/State:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0.1, 1.9, 2 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 3,
+"values": [ 1.0, 1.0, 0.0 ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("GateBottom/VBoxContainer/Message:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0.1, 1.9, 2 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 3,
+"values": [ 1.0, 1.0, 0.0 ]
+}
+tracks/3/type = "method"
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"values": [ {
+"args": [  ],
+"method": "_update_status"
+} ]
+}
+tracks/4/type = "method"
+tracks/4/path = NodePath("Music")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"values": [ {
+"args": [ 0.0 ],
+"method": "play"
+} ]
+}
+
+[sub_resource type="Animation" id=8]
+length = 0.2
+tracks/0/type = "value"
+tracks/0/path = NodePath("GateTop:rect_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0.2 ),
+"transitions": PoolRealArray( 1 ),
+"update": 3,
+"values": [ Vector2( 0, -360 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("GateBottom:rect_position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0.2 ),
+"transitions": PoolRealArray( 1 ),
+"update": 3,
+"values": [ Vector2( 0, 720 ) ]
+}
+tracks/2/type = "method"
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"values": [ {
+"args": [ "gates_changed" ],
+"method": "emit_signal"
+} ]
+}
+tracks/3/type = "method"
+tracks/3/path = NodePath("GateNoise")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"values": [ {
+"args": [ 0.0 ],
+"method": "play"
+} ]
+}
+
+[sub_resource type="Animation" id=9]
+length = 2.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Timer:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ true ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Pause:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ true ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("GateTop/Icon:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0.1, 1.9, 2 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 3,
+"values": [ 1.0, 1.0, 0.0 ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("GateBottom/VBoxContainer/State:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0.1, 1.9, 2 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 3,
+"values": [ 1.0, 1.0, 0.0 ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("GateBottom/VBoxContainer/Message:modulate:a")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0.1, 1.9, 2 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 3,
+"values": [ 1.0, 1.0, 0.0 ]
+}
+tracks/5/type = "audio"
+tracks/5/path = NodePath("Music")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/keys = {
+"clips": [  ],
+"times": PoolRealArray(  )
+}
+
+[sub_resource type="Animation" id=10]
+length = 2.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Timer:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ false ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Pause:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ false ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("TouchNavigation:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ false ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("TouchAction:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ false ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("GateTop:rect_position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 0, 0 ) ]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath("GateTop/Icon:modulate:a")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/keys = {
+"times": PoolRealArray( 0.1, 1.9, 2 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 3,
+"values": [ 1.0, 1.0, 0.0 ]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath("GateBottom:rect_position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 0, 360 ) ]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath("GateBottom/VBoxContainer/State:modulate:a")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/keys = {
+"times": PoolRealArray( 0.1, 1.9, 2 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 3,
+"values": [ 1.0, 1.0, 0.0 ]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath("GateBottom/VBoxContainer/Message:modulate:a")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/keys = {
+"times": PoolRealArray( 0.1, 1.9, 2 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 3,
+"values": [ 1.0, 1.0, 0.0 ]
+}
+tracks/9/type = "method"
+tracks/9/path = NodePath(".")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"values": [ {
+"args": [  ],
+"method": "_prepare_player_stop"
+} ]
+}
+
+[node name="NanogameHUD" type="Control"]
+pause_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource( 3 )
+__meta__ = {
+"_edit_lock_": true
+}
+
+[node name="KickoffScreen" type="ColorRect" parent="."]
+modulate = Color( 1, 1, 1, 0 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color( 0.2, 0.184314, 0.184314, 0.607843 )
+__meta__ = {
+"_edit_group_": true,
+"_edit_lock_": true,
+"_edit_use_anchors_": false
+}
+
+[node name="VBoxContainer" type="VBoxContainer" parent="KickoffScreen"]
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+margin_top = -9.0
+margin_bottom = 9.0
+grow_vertical = 2
+mouse_filter = 2
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Input" type="TextureRect" parent="KickoffScreen/VBoxContainer"]
+margin_right = 960.0
+mouse_filter = 2
+stretch_mode = 4
+
+[node name="Kickoff" type="Label" parent="KickoffScreen/VBoxContainer"]
+margin_top = 4.0
+margin_right = 960.0
+margin_bottom = 18.0
+align = 1
+valign = 1
+clip_text = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Timer" type="PanelContainer" parent="."]
+visible = false
+margin_left = 16.0
+margin_top = 16.0
+margin_right = 34.0
+margin_bottom = 44.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Timer"]
+margin_left = 7.0
+margin_top = 7.0
+margin_right = 11.0
+margin_bottom = 21.0
+
+[node name="Type" type="TextureRect" parent="Timer/HBoxContainer"]
+margin_bottom = 14.0
+
+[node name="Time" type="Label" parent="Timer/HBoxContainer"]
+margin_left = 4.0
+margin_right = 4.0
+margin_bottom = 14.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Pause" type="Button" parent="."]
+visible = false
+anchor_left = 1.0
+anchor_right = 1.0
+margin_left = -28.0
+margin_top = 16.0
+margin_right = -16.0
+margin_bottom = 36.0
+grow_horizontal = 0
+hint_tooltip = "Pause the nanogame."
+focus_mode = 0
+enabled_focus_mode = 0
+icon = ExtResource( 7 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="TouchNavigation" type="GridContainer" parent="."]
+visible = false
+anchor_top = 1.0
+anchor_bottom = 1.0
+margin_left = 128.0
+margin_top = -81.2537
+margin_right = 82.8403
+margin_bottom = -16.0
+grow_vertical = 0
+columns = 3
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Space" type="Control" parent="TouchNavigation"]
+margin_right = 80.0
+margin_bottom = 84.0
+
+[node name="Up" type="Button" parent="TouchNavigation"]
+margin_left = 84.0
+margin_right = 164.0
+margin_bottom = 84.0
+focus_mode = 0
+theme = ExtResource( 13 )
+enabled_focus_mode = 0
+icon = ExtResource( 9 )
+
+[node name="Space2" type="Control" parent="TouchNavigation"]
+margin_left = 168.0
+margin_right = 248.0
+margin_bottom = 84.0
+
+[node name="Left" type="Button" parent="TouchNavigation"]
+margin_top = 88.0
+margin_right = 80.0
+margin_bottom = 172.0
+focus_mode = 0
+theme = ExtResource( 16 )
+enabled_focus_mode = 0
+icon = ExtResource( 12 )
+
+[node name="Space3" type="Control" parent="TouchNavigation"]
+margin_left = 84.0
+margin_top = 88.0
+margin_right = 164.0
+margin_bottom = 172.0
+
+[node name="Right" type="Button" parent="TouchNavigation"]
+margin_left = 168.0
+margin_top = 88.0
+margin_right = 248.0
+margin_bottom = 172.0
+focus_mode = 0
+theme = ExtResource( 17 )
+enabled_focus_mode = 0
+icon = ExtResource( 11 )
+
+[node name="Space4" type="Control" parent="TouchNavigation"]
+margin_top = 176.0
+margin_right = 80.0
+margin_bottom = 260.0
+
+[node name="Down" type="Button" parent="TouchNavigation"]
+margin_left = 84.0
+margin_top = 176.0
+margin_right = 164.0
+margin_bottom = 260.0
+focus_mode = 0
+theme = ExtResource( 15 )
+enabled_focus_mode = 0
+icon = ExtResource( 10 )
+
+[node name="TouchAction" type="Button" parent="."]
+visible = false
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = -49.0
+margin_top = -61.0
+margin_right = -128.0
+margin_bottom = -80.0
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 0
+theme = ExtResource( 14 )
+enabled_focus_mode = 0
+icon = ExtResource( 8 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="GateTop" type="TextureRect" parent="."]
+material = SubResource( 1 )
+anchor_right = 1.0
+margin_top = -360.0
+texture = ExtResource( 24 )
+stretch_mode = 2
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Status" type="HBoxContainer" parent="GateTop"]
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -225.0
+margin_top = 16.0
+margin_right = 225.0
+margin_bottom = 80.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="DifficultyIcon" type="TextureRect" parent="GateTop/Status"]
+margin_right = 64.0
+margin_bottom = 64.0
+hint_tooltip = "Difficulty"
+texture = ExtResource( 5 )
+
+[node name="Difficulty" type="Label" parent="GateTop/Status"]
+margin_left = 68.0
+margin_right = 147.0
+margin_bottom = 64.0
+size_flags_horizontal = 3
+size_flags_vertical = 1
+valign = 1
+
+[node name="SpeedIcon" type="TextureRect" parent="GateTop/Status"]
+margin_left = 151.0
+margin_right = 215.0
+margin_bottom = 64.0
+hint_tooltip = "Speed"
+texture = ExtResource( 1 )
+
+[node name="Speed" type="Label" parent="GateTop/Status"]
+margin_left = 219.0
+margin_right = 298.0
+margin_bottom = 64.0
+size_flags_horizontal = 3
+size_flags_vertical = 1
+valign = 1
+
+[node name="EnergyIcon" type="TextureRect" parent="GateTop/Status"]
+margin_left = 302.0
+margin_right = 366.0
+margin_bottom = 64.0
+hint_tooltip = "Energy"
+texture = ExtResource( 6 )
+
+[node name="Energy" type="Label" parent="GateTop/Status"]
+margin_left = 370.0
+margin_right = 450.0
+margin_bottom = 64.0
+size_flags_horizontal = 3
+size_flags_vertical = 1
+valign = 1
+
+[node name="Icon" type="TextureRect" parent="GateTop"]
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+margin_left = -64.0
+margin_top = -136.0
+margin_right = 64.0
+margin_bottom = -8.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="GateBottom" type="TextureRect" parent="."]
+material = SubResource( 2 )
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_bottom = 360.0
+texture = ExtResource( 24 )
+stretch_mode = 2
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GateBottom"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_top = 8.0
+margin_right = -6.10352e-05
+margin_bottom = -16.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="State" type="Label" parent="GateBottom/VBoxContainer"]
+margin_right = 959.0
+margin_bottom = 45.0
+custom_fonts/font = ExtResource( 4 )
+align = 1
+clip_text = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Message" type="Label" parent="GateBottom/VBoxContainer"]
+margin_top = 49.0
+margin_right = 959.0
+margin_bottom = 63.0
+align = 1
+clip_text = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Space" type="Control" parent="GateBottom/VBoxContainer"]
+margin_top = 67.0
+margin_right = 959.0
+margin_bottom = 269.0
+size_flags_vertical = 3
+
+[node name="ScoreLabel" type="Label" parent="GateBottom/VBoxContainer"]
+margin_top = 273.0
+margin_right = 959.0
+margin_bottom = 318.0
+custom_fonts/font = ExtResource( 4 )
+text = "Score"
+align = 1
+clip_text = true
+
+[node name="ScoreValue" type="Label" parent="GateBottom/VBoxContainer"]
+margin_top = 322.0
+margin_right = 959.0
+margin_bottom = 336.0
+align = 1
+clip_text = true
+
+[node name="PauseScreen" type="ColorRect" parent="."]
+pause_mode = 2
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color( 0.0627451, 0.0627451, 0.0627451, 1 )
+__meta__ = {
+"_edit_group_": true,
+"_edit_lock_": true,
+"_edit_use_anchors_": false
+}
+
+[node name="Status" type="HBoxContainer" parent="PauseScreen"]
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -225.0
+margin_top = 16.0
+margin_right = 225.0
+margin_bottom = 80.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="DifficultyIcon" type="TextureRect" parent="PauseScreen/Status"]
+margin_right = 64.0
+margin_bottom = 64.0
+hint_tooltip = "Difficulty"
+texture = ExtResource( 5 )
+
+[node name="Difficulty" type="Label" parent="PauseScreen/Status"]
+margin_left = 68.0
+margin_right = 147.0
+margin_bottom = 64.0
+size_flags_horizontal = 3
+size_flags_vertical = 1
+valign = 1
+
+[node name="SpeedIcon" type="TextureRect" parent="PauseScreen/Status"]
+margin_left = 151.0
+margin_right = 215.0
+margin_bottom = 64.0
+hint_tooltip = "Speed"
+texture = ExtResource( 1 )
+
+[node name="Speed" type="Label" parent="PauseScreen/Status"]
+margin_left = 219.0
+margin_right = 298.0
+margin_bottom = 64.0
+size_flags_horizontal = 3
+size_flags_vertical = 1
+valign = 1
+
+[node name="EnergyIcon" type="TextureRect" parent="PauseScreen/Status"]
+margin_left = 302.0
+margin_right = 366.0
+margin_bottom = 64.0
+hint_tooltip = "Energy"
+texture = ExtResource( 6 )
+
+[node name="Energy" type="Label" parent="PauseScreen/Status"]
+margin_left = 370.0
+margin_right = 450.0
+margin_bottom = 64.0
+size_flags_horizontal = 3
+size_flags_vertical = 1
+valign = 1
+
+[node name="Menu" type="VBoxContainer" parent="PauseScreen"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+margin_left = -125.0
+margin_right = 125.0
+grow_horizontal = 2
+grow_vertical = 2
+rect_min_size = Vector2( 250, 0 )
+alignment = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Label" type="Label" parent="PauseScreen/Menu"]
+margin_top = 282.0
+margin_right = 250.0
+margin_bottom = 327.0
+custom_fonts/font = ExtResource( 4 )
+text = "Paused"
+align = 1
+clip_text = true
+
+[node name="Continue" type="Button" parent="PauseScreen/Menu"]
+margin_top = 331.0
+margin_right = 250.0
+margin_bottom = 351.0
+text = "Continue"
+clip_text = true
+expand_icon = true
+
+[node name="Settings" type="Button" parent="PauseScreen/Menu"]
+margin_top = 355.0
+margin_right = 250.0
+margin_bottom = 375.0
+text = "Settings"
+
+[node name="Control" type="Control" parent="PauseScreen/Menu"]
+margin_top = 379.0
+margin_right = 250.0
+margin_bottom = 413.0
+rect_min_size = Vector2( 0, 34 )
+
+[node name="Stop" type="Button" parent="PauseScreen/Menu"]
+margin_top = 417.0
+margin_right = 250.0
+margin_bottom = 437.0
+text = "Stop"
+clip_text = true
+expand_icon = true
+
+[node name="Score" type="VBoxContainer" parent="PauseScreen"]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_top = -82.0
+margin_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Label" type="Label" parent="PauseScreen/Score"]
+margin_right = 960.0
+margin_bottom = 45.0
+custom_fonts/font = ExtResource( 4 )
+text = "Score"
+align = 1
+clip_text = true
+
+[node name="Value" type="Label" parent="PauseScreen/Score"]
+margin_top = 49.0
+margin_right = 960.0
+margin_bottom = 63.0
+grow_horizontal = 2
+grow_vertical = 0
+align = 1
+clip_text = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+bus = "Music"
+
+[node name="GateNoise" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 2 )
+bus = "Effects"
+
+[node name="Tween" type="Tween" parent="."]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+anims/close_gates = SubResource( 3 )
+anims/hide_kickoff = SubResource( 4 )
+anims/nanogame_lost = SubResource( 5 )
+anims/nanogame_start = SubResource( 6 )
+anims/nanogame_won = SubResource( 7 )
+anims/open_gates = SubResource( 8 )
+anims/player_start = SubResource( 9 )
+anims/player_stop = SubResource( 10 )
+[connection signal="pressed" from="Pause" to="." method="_on_pause_changed" binds= [ true ]]
+[connection signal="button_down" from="TouchNavigation/Up" to="." method="_on_touch_button_changed" binds= [ "nanogame_up", true ]]
+[connection signal="button_up" from="TouchNavigation/Up" to="." method="_on_touch_button_changed" binds= [ "nanogame_up", false ]]
+[connection signal="button_down" from="TouchNavigation/Left" to="." method="_on_touch_button_changed" binds= [ "nanogame_left", true ]]
+[connection signal="button_up" from="TouchNavigation/Left" to="." method="_on_touch_button_changed" binds= [ "nanogame_left", false ]]
+[connection signal="button_down" from="TouchNavigation/Right" to="." method="_on_touch_button_changed" binds= [ "nanogame_right", true ]]
+[connection signal="button_up" from="TouchNavigation/Right" to="." method="_on_touch_button_changed" binds= [ "nanogame_right", false ]]
+[connection signal="button_down" from="TouchNavigation/Down" to="." method="_on_touch_button_changed" binds= [ "nanogame_down", true ]]
+[connection signal="button_up" from="TouchNavigation/Down" to="." method="_on_touch_button_changed" binds= [ "nanogame_down", false ]]
+[connection signal="button_down" from="TouchAction" to="." method="_on_touch_button_changed" binds= [ "nanogame_action", true ]]
+[connection signal="button_up" from="TouchAction" to="." method="_on_touch_button_changed" binds= [ "nanogame_action", false ]]
+[connection signal="pressed" from="PauseScreen/Menu/Continue" to="." method="_on_pause_changed" binds= [ false ]]
+[connection signal="pressed" from="PauseScreen/Menu/Settings" to="." method="emit_signal" binds= [ "settings_requested" ]]
+[connection signal="pressed" from="PauseScreen/Menu/Stop" to="." method="_on_Stop_pressed"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_AnimationPlayer_animation_finished"]

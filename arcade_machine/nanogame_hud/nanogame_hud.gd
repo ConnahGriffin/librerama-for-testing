@@ -1,0 +1,543 @@
+###############################################################################
+# Librerama                                                                   #
+# Copyright (C) 2020 Michael Alexsander                                       #
+#-----------------------------------------------------------------------------#
+# This file is part of Librerama.                                             #
+#                                                                             #
+# Librerama is free software: you can redistribute it and/or modify           #
+# it under the terms of the GNU General Public License as published by        #
+# the Free Software Foundation, either version 3 of the License, or           #
+# (at your option) any later version.                                         #
+#                                                                             #
+# Librerama is distributed in the hope that it will be useful,                #
+# but WITHOUT ANY WARRANTY; without even the implied warranty of              #
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the               #
+# GNU General Public License for more details.                                #
+#                                                                             #
+# You should have received a copy of the GNU General Public License           #
+# along with Librerama.  If not, see <http://www.gnu.org/licenses/>.          #
+###############################################################################
+
+extends Control
+
+
+# Emitted by a signal from the "Settings" button.
+# warning-ignore:unused_signal
+signal settings_requested
+
+signal stop_requested
+
+# Emitted from the gates animations.
+# warning-ignore:unused_signal
+signal gates_changed
+
+signal animation_finished
+
+const STATUS_TWEEN_TRANSITION = 0.25
+
+var _difficulty := 0
+var _speed := 0
+var _energy := 0
+var _score := 0
+
+var _messages := {}
+
+var _nanogame: Nanogame
+
+
+func _ready() -> void:
+	var file := File.new()
+	# warning-ignore:return_value_discarded
+	file.open("res://arcade_machine/nanogame_hud/resources/messages.json",
+			File.READ)
+	_messages = parse_json(file.get_as_text())
+	file.close()
+
+
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_PAUSED:
+			($PauseScreen as ColorRect).show()
+		NOTIFICATION_UNPAUSED:
+			($PauseScreen as ColorRect).hide()
+		NOTIFICATION_THEME_CHANGED:
+			var continue_button := $PauseScreen/Menu/Continue as Button
+			continue_button.add_stylebox_override("normal",
+					get_stylebox("normal", "ButtonPositive"))
+			continue_button.add_stylebox_override("hover",
+					get_stylebox("hover", "ButtonPositive"))
+			continue_button.add_stylebox_override("pressed",
+					get_stylebox("pressed", "ButtonPositive"))
+
+			var stop := $PauseScreen/Menu/Stop as Button
+			stop.add_stylebox_override(
+					"normal", get_stylebox("normal", "ButtonNegative"))
+			stop.add_stylebox_override(
+					"hover", get_stylebox("hover", "ButtonNegative"))
+			stop.add_stylebox_override(
+					"pressed", get_stylebox("pressed", "ButtonNegative"))
+
+
+func animate_player_start() -> void:
+	_set_speed_label(NanogamePlayer.SPEED_MIN)
+	_set_difficulty_label(NanogamePlayer.DIFFICULTY_MIN)
+	_set_energy_label(NanogamePlayer.ENERGY_MAX)
+	_set_score_label(0)
+
+	($GateTop/Status/EnergyIcon as TextureRect).self_modulate =\
+			ColorN("gold")
+
+	($GateTop/Icon as TextureRect).texture = preload("assets/starting.svg")
+
+	# translation-extract:"Starting"
+	($GateBottom/VBoxContainer/State as Label).text = "Starting"
+	($GateBottom/VBoxContainer/Message as Label).text =\
+			_messages["start"][randi() % _messages["start"].size()]
+
+	($AnimationPlayer as AnimationPlayer).play("close_gates")
+	($AnimationPlayer as AnimationPlayer).queue("player_start")
+
+
+func animate_nanogame_start(nanogame: Nanogame) -> void:
+	_nanogame = nanogame
+
+	($AnimationPlayer as AnimationPlayer).queue("nanogame_start")
+	($AnimationPlayer as AnimationPlayer).queue("open_gates")
+
+
+func animate_nanogame_won(next_nanogame: Nanogame, is_harder:=false) -> void:
+	($GateTop/Icon as TextureRect).texture =\
+			preload("res://arcade_machine/nanogame_hud/assets/victory.svg")
+
+	# translation-extract:"Victory"
+	($GateBottom/VBoxContainer/State as Label).text = "Victory"
+	if not is_harder:
+		($GateBottom/VBoxContainer/Message as Label).text =\
+				_messages["win"][randi() % _messages["win"].size()]
+
+		# TODO: Uncomment when the music files are added.
+		match _difficulty:
+			1:
+				pass
+				#($Music as AudioStreamPlayer).stream =\
+				#		preload("assets/nanogame_won_1.ogg")
+			2:
+				pass
+				#($Music as AudioStreamPlayer).stream =\
+				#		preload("assets/nanogame_won_2.ogg")
+			3:
+				pass
+				#($Music as AudioStreamPlayer).stream =\
+				#		preload("assets/nanogame_won_3.ogg")
+	else:
+		($GateBottom/VBoxContainer/Message as Label).text =\
+				_messages["winHarder"][randi() % _messages["winHarder"].size()]
+
+		# TODO: Uncomment when the music files are added.
+		match _difficulty:
+			1:
+				pass
+				#($Music as AudioStreamPlayer).stream =\
+				#		preload("assets/difficulty_increased_1.ogg")
+			2:
+				pass
+				#($Music as AudioStreamPlayer).stream =\
+				#		preload("assets/difficulty_increased_2.ogg")
+
+	($AnimationPlayer as AnimationPlayer).play("close_gates")
+	($AnimationPlayer as AnimationPlayer).queue("nanogame_won")
+
+	animate_nanogame_start(next_nanogame)
+
+
+func animate_nanogame_lost(next_nanogame: Nanogame) -> void:
+	($GateTop/Icon as TextureRect).texture = preload("assets/failure.svg")
+
+	# translation-extract:"Failure"
+	($GateBottom/VBoxContainer/State as Label).text = "Failure"
+	($GateBottom/VBoxContainer/Message as Label).text =\
+			_messages["lose"][randi() % _messages["lose"].size()]
+
+	# TODO: Uncomment when the music files are added.
+	match _difficulty:
+		1:
+			pass
+			#($Music as AudioStreamPlayer).stream =\
+			#		preload("assets/nanogame_lost_1.ogg")
+		2:
+			pass
+			#($Music as AudioStreamPlayer).stream =\
+			#		preload("assets/nanogame_lost_2.ogg")
+		3:
+			pass
+			#($Music as AudioStreamPlayer).stream =\
+			#		preload("assets/nanogame_lost_3.ogg")
+
+	($AnimationPlayer as AnimationPlayer).play("close_gates")
+	($AnimationPlayer as AnimationPlayer).queue("nanogame_lost")
+
+	if next_nanogame != null:
+		animate_nanogame_start(next_nanogame)
+	else:
+		($AnimationPlayer as AnimationPlayer).queue("player_stop")
+		($AnimationPlayer as AnimationPlayer).queue("open_gates")
+
+
+func hide_kickoff() -> void:
+	($AnimationPlayer as AnimationPlayer).play("hide_kickoff")
+
+
+func force_clear() -> void:
+	_nanogame = null
+
+	($KickoffScreen as ColorRect).modulate.a = 0
+
+	($Timer as PanelContainer).hide()
+	($Pause as Button).hide()
+
+	($TouchNavigation as GridContainer).hide()
+	($TouchAction as Button).hide()
+
+
+func set_time(time: float) -> void:
+	($Timer/HBoxContainer/Time as Label).text = "%1.1f" % time
+
+
+func set_difficulty(value: int) -> void:
+	_difficulty = value
+	($PauseScreen/Status/Difficulty as Label).text = str(value)
+
+
+func set_speed(value: int) -> void:
+	_speed = value
+	($PauseScreen/Status/Speed as Label).text = str(value)
+
+
+func set_energy(value: int) -> void:
+	_energy = value
+	($PauseScreen/Status/Energy as Label).text = str(value)
+
+
+func set_score(value: int) -> void:
+	_score = value
+	($PauseScreen/Score/Value as Label).text = "%09d" % value
+
+
+func _update_status() -> void:
+	var tween := $Tween as Tween
+
+	### Difficulty ###
+
+	var difficulty_old := int(($GateTop/Status/Difficulty as Label).text)
+	if _difficulty != difficulty_old:
+		var tween_speed: float = min(1,
+				STATUS_TWEEN_TRANSITION * abs(difficulty_old - _difficulty))
+
+		# warning-ignore:return_value_discarded
+		tween.interpolate_method(self, "_set_difficulty_label", difficulty_old,
+				_difficulty, tween_speed)
+
+		var difficulty_icon := $GateTop/Status/DifficultyIcon as TextureRect
+		# warning-ignore:return_value_discarded
+		tween.interpolate_property(difficulty_icon, "self_modulate",
+				difficulty_icon.self_modulate, ColorN("dodgerblue"),
+				STATUS_TWEEN_TRANSITION)
+		# warning-ignore:return_value_discarded
+		tween.interpolate_property(difficulty_icon, "self_modulate",
+				ColorN("dodgerblue"), ColorN("white")
+				if _difficulty < NanogamePlayer.DIFFICULTY_MAX
+				else ColorN("gold"), STATUS_TWEEN_TRANSITION,
+				Tween.TRANS_LINEAR, Tween.EASE_IN_OUT, tween_speed)
+
+
+	### Speed ###
+
+	var speed_old := int(($GateTop/Status/Speed as Label).text)
+	if _speed != speed_old:
+		var tween_speed: float =\
+				min(1, STATUS_TWEEN_TRANSITION * abs(speed_old - _speed))
+		# warning-ignore:return_value_discarded
+		tween.interpolate_method(self, "_set_speed_label", speed_old, _speed,
+				tween_speed)
+
+		var speed_icon := $GateTop/Status/SpeedIcon as TextureRect
+		# warning-ignore:return_value_discarded
+		tween.interpolate_property(speed_icon, "self_modulate",
+				speed_icon.self_modulate, ColorN("dodgerblue"),
+				STATUS_TWEEN_TRANSITION)
+		# warning-ignore:return_value_discarded
+		tween.interpolate_property(speed_icon, "self_modulate",
+				ColorN("dodgerblue"),
+				ColorN("white") if _speed < NanogamePlayer.SPEED_MAX
+				else ColorN("gold"), STATUS_TWEEN_TRANSITION,
+				Tween.TRANS_LINEAR, Tween.EASE_IN_OUT, tween_speed)
+
+		var is_speed_max: bool = _speed == NanogamePlayer.SPEED_MAX
+		# Visually notify that the difficulty can increase if speed is at max
+		# but the difficulty isn't, or remove it if it just increased.
+		if  _difficulty < NanogamePlayer.DIFFICULTY_MAX and\
+				is_speed_max or speed_old == NanogamePlayer.SPEED_MAX:
+			var difficulty_icon :=\
+					$GateTop/Status/DifficultyIcon as TextureRect
+			# warning-ignore:return_value_discarded
+			tween.interpolate_property(difficulty_icon, "self_modulate",
+					ColorN("white") if is_speed_max else ColorN("purple"),
+					ColorN("purple") if is_speed_max else ColorN("white"),
+					STATUS_TWEEN_TRANSITION, Tween.TRANS_LINEAR,
+					Tween.EASE_IN_OUT)
+
+
+	### Energy ###
+
+	var energy_old := int(($GateTop/Status/Energy as Label).text)
+	if _energy != energy_old:
+		var tween_speed: float =\
+				min(1, STATUS_TWEEN_TRANSITION * abs(energy_old - _energy))
+		# warning-ignore:return_value_discarded
+		tween.interpolate_method(self, "_set_energy_label", energy_old,
+				_energy, tween_speed)
+
+		var color_start: Color
+		if _energy > energy_old:
+			color_start = ColorN("limegreen")
+		else:
+			color_start = ColorN("crimson")
+
+		var energy_icon := $GateTop/Status/EnergyIcon as TextureRect
+		# warning-ignore:return_value_discarded
+		tween.interpolate_property(energy_icon, "self_modulate",
+				energy_icon.self_modulate, color_start,
+				STATUS_TWEEN_TRANSITION)
+
+		var color_end: Color
+		if _energy <= NanogamePlayer.ENERGY_LOSS:
+			color_end = ColorN("darkred")
+		elif _energy == NanogamePlayer.ENERGY_MAX:
+			color_end = ColorN("gold")
+		else:
+			color_end = ColorN("white")
+		# warning-ignore:return_value_discarded
+		tween.interpolate_property(energy_icon, "self_modulate", color_start,
+				color_end, STATUS_TWEEN_TRANSITION, Tween.TRANS_LINEAR,
+				Tween.EASE_IN_OUT, tween_speed)
+
+
+	### Score ###
+
+	var score_old := int(($GateBottom/VBoxContainer/ScoreValue as Label).text)
+	if _score != score_old:
+		# warning-ignore:return_value_discarded
+		tween.interpolate_method(self, "_set_score_label", score_old, _score,
+				1)
+
+
+	# warning-ignore:return_value_discarded
+	tween.start()
+
+
+func _prepare_nanogame_start() -> void:
+	### Main Information ###
+
+	var nanogame_icon: StreamTexture = _nanogame.get_icon()
+	($GateTop/Icon as TextureRect).texture =\
+			nanogame_icon if nanogame_icon != null\
+			else preload("res://arcade_machine/assets/unknown.svg")
+	# translation-extract:"Up Next:"
+	($GateBottom/VBoxContainer/State as Label).text = "Up Next:"
+	# translation-extract:"[No Name]"
+	($GateBottom/VBoxContainer/Message as Label).text = _nanogame.get_name()\
+			if not _nanogame.get_name().empty() else "[No Name]"
+
+
+	### Touch Buttons and Input Icon ###
+
+	($TouchNavigation as GridContainer).hide()
+	($TouchAction as Button).hide()
+
+	var input_icon: StreamTexture
+	match _nanogame.get_input():
+		Nanogame.Inputs.NAVIGATION:
+			if ProjectSettings.get_setting(
+					"game_settings/force_touch_controls") or\
+					(OS.has_touchscreen_ui_hint() and
+							Input.get_connected_joypads().empty()):
+				($TouchNavigation as GridContainer).show()
+
+			match _nanogame.get_input_modifier():
+				Nanogame.InputModifiers.NONE:
+					($TouchNavigation/Up as Button).self_modulate.a = 1
+					($TouchNavigation/Left as Button).self_modulate.a = 1
+					($TouchNavigation/Right as Button).self_modulate.a = 1
+					($TouchNavigation/Down as Button).self_modulate.a = 1
+				Nanogame.InputModifiers.HORIZONTAL:
+					($TouchNavigation/Up as Button).self_modulate.a = 0
+					($TouchNavigation/Left as Button).self_modulate.a = 1
+					($TouchNavigation/Right as Button).self_modulate.a = 1
+					($TouchNavigation/Down as Button).self_modulate.a = 0
+				Nanogame.InputModifiers.VERTICAL:
+					($TouchNavigation/Up as Button).self_modulate.a = 1
+					($TouchNavigation/Left as Button).self_modulate.a = 0
+					($TouchNavigation/Right as Button).self_modulate.a = 0
+					($TouchNavigation/Down as Button).self_modulate.a = 1
+
+			input_icon = preload("assets/inputs/navigation.svg")
+		Nanogame.Inputs.ACTION:
+			if ProjectSettings.get_setting(
+					"game_settings/force_touch_controls") or\
+					(OS.has_touchscreen_ui_hint() and
+							Input.get_connected_joypads().empty()):
+				($TouchAction as Button).show()
+
+			input_icon = preload("assets/inputs/action.svg")
+		Nanogame.Inputs.NAVIGATION_ACTION:
+			if ProjectSettings.get_setting(
+					"game_settings/force_touch_controls") or\
+					(OS.has_touchscreen_ui_hint() and
+							Input.get_connected_joypads().empty()):
+				($TouchNavigation as GridContainer).show()
+				($TouchAction as Button).show()
+
+			match _nanogame.get_input_modifier():
+				Nanogame.InputModifiers.NONE:
+					($TouchNavigation/Up as Button).self_modulate.a = 1
+					($TouchNavigation/Left as Button).self_modulate.a = 1
+					($TouchNavigation/Right as Button).self_modulate.a = 1
+					($TouchNavigation/Down as Button).self_modulate.a = 1
+				Nanogame.InputModifiers.HORIZONTAL:
+					($TouchNavigation/Up as Button).self_modulate.a = 0
+					($TouchNavigation/Left as Button).self_modulate.a = 1
+					($TouchNavigation/Right as Button).self_modulate.a = 1
+					($TouchNavigation/Down as Button).self_modulate.a = 0
+				Nanogame.InputModifiers.VERTICAL:
+					($TouchNavigation/Up as Button).self_modulate.a = 1
+					($TouchNavigation/Left as Button).self_modulate.a = 0
+					($TouchNavigation/Right as Button).self_modulate.a = 0
+					($TouchNavigation/Down as Button).self_modulate.a = 1
+
+			input_icon = preload("assets/inputs/navigation_action.svg")
+		Nanogame.Inputs.SCREEN:
+			if OS.has_touchscreen_ui_hint():
+				input_icon = preload("assets/inputs/screen_touch.svg")
+			else:
+				input_icon = preload("assets/inputs/screen_mouse.svg")
+
+	($KickoffScreen/VBoxContainer/Input as TextureRect).texture = input_icon
+
+
+	# translation-extract:"[No Kickoff]"
+	($KickoffScreen/VBoxContainer/Kickoff as Label).text =\
+			_nanogame.get_kickoff() if not _nanogame.get_kickoff().empty()\
+			else "[No Kickoff]"
+
+	### Timer Icon ###
+
+	var timer_icon: StreamTexture
+	match _nanogame.get_timer():
+		Nanogame.Timers.OBJECTIVE:
+			timer_icon =\
+					preload("res://arcade_machine/assets/timer_objective.svg")
+		Nanogame.Timers.SURVIVAL:
+			timer_icon =\
+					preload("res://arcade_machine/assets/timer_survival.svg")
+
+	($Timer/HBoxContainer/Type as TextureRect).texture = timer_icon
+	# translation-extract:"Timer:"
+	($Timer/HBoxContainer/Type as TextureRect).hint_tooltip =\
+			tr("Timer:") + " " + Nanogame.get_timer_name(_nanogame.get_timer())
+
+
+	### Music ###
+
+	# TODO: Uncomment when the music files are added.
+	match _difficulty:
+		1:
+			pass
+			#($Music as AudioStreamPlayer).stream =\
+			#		preload("assets/nanogame_start_1.ogg")
+		2:
+			pass
+			#($Music as AudioStreamPlayer).stream =\
+			#		preload("assets/nanogame_start_2.ogg")
+		3:
+			pass
+			#($Music as AudioStreamPlayer).stream =\
+			#		preload("assets/nanogame_start_3.ogg")
+	($Music as AudioStreamPlayer).play()
+
+
+func _prepare_player_stop() -> void:
+	_nanogame = null
+
+	($GateTop/Icon as TextureRect).texture = preload("assets/stopping.svg")
+
+	# translation-extract:"Game Over"
+	($GateBottom/VBoxContainer/State as Label).text = "Game Over"
+	($GateBottom/VBoxContainer/Message as Label).text =\
+			_messages["stop"][randi() % _messages["stop"].size()]
+
+	# TODO: Uncomment when the music files are added.
+	match _difficulty:
+		1:
+			pass
+			#($Music as AudioStreamPlayer).stream =\
+			#		preload("assets/player_stop_1.ogg")
+		2:
+			pass
+			#($Music as AudioStreamPlayer).stream =\
+			#		preload("assets/player_stop_2.ogg")
+		3:
+			pass
+			#($Music as AudioStreamPlayer).stream =\
+			#		preload("assets/player_stop_3.ogg")
+	($Music as AudioStreamPlayer).play()
+
+
+func _set_speed_label(value: int) -> void:
+	($GateTop/Status/Speed as Label).text = str(value)
+
+
+func _set_difficulty_label(value: int) -> void:
+	($GateTop/Status/Difficulty as Label).text = str(value)
+
+
+func _set_energy_label(value: int) -> void:
+	($GateTop/Status/Energy as Label).text = str(value)
+
+
+func _set_score_label(value: int) -> void:
+	($GateBottom/VBoxContainer/ScoreValue as Label).text = "%09d" % value
+
+
+func _on_pause_changed(is_paused: bool) -> void:
+	get_tree().paused = is_paused
+
+
+func _on_touch_button_changed(action_name: String, is_pressed: bool) -> void:
+	match _nanogame.get_input_modifier():
+		Nanogame.InputModifiers.HORIZONTAL:
+			if action_name == "nanogame_up" or action_name == "nanogame_down":
+				return
+		Nanogame.InputModifiers.VERTICAL:
+			if action_name == "nanogame_left" or\
+					action_name == "nanogame_right":
+				return
+
+	var event := InputEventAction.new()
+	event.action = action_name
+	event.pressed = is_pressed
+	Input.parse_input_event(event)
+
+
+func _on_Stop_pressed() -> void:
+	get_tree().paused = false
+
+	($KickoffScreen as ColorRect).modulate.a = 0
+
+	($AnimationPlayer as AnimationPlayer).play("player_stop")
+	($AnimationPlayer as AnimationPlayer).queue("open_gates")
+
+	emit_signal("stop_requested")
+
+
+func _on_AnimationPlayer_animation_finished(_anim_name: String) -> void:
+	emit_signal("animation_finished")
