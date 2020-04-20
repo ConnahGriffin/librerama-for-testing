@@ -60,7 +60,6 @@ search_in_file_extensions=PoolStringArray( "gd", "shader", "json" )
 [filesystem]
 
 import/open_asset_import/use_fbx=false
-import/open_asset_import/use_mmd=false
 
 [game_settings]
 
