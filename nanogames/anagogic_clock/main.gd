@@ -37,6 +37,8 @@ onready var _hour := $Hour as Area2D
 
 
 func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
+	_difficulty = difficulty
+
 	_hour_time_goal = randi() % 12
 	while true:
 		var hour_time: int = randi() % 12
@@ -103,8 +105,6 @@ func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 					float(_minute_time_goal % 10)
 
 			minute_2.show()
-
-	_difficulty = difficulty
 
 
 func _on_hand_released() -> void:
