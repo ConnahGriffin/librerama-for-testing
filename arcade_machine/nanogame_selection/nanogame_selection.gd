@@ -360,7 +360,7 @@ func _set_empty_message_visibility(
 			empty_message.text = tr("No nanogames available.")
 			if ArcadeManager.community_mode:
 				# translation-extract:"\nPlace them in the \"%s\" directory,
-				# \nthen restart the game."
+				#\nthen restart the game."
 				empty_message.text +=\
 						tr("\nPlace them in the \"%s\" directory," +
 						"\nthen restart the game.") % ArcadeManager.\

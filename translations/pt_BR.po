@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Librerama\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2020-04-19 02:55-0300\n"
+"PO-Revision-Date: 2020-04-23 02:20-0300\n"
 "Last-Translator: Michael Alexsander <michaelalexsander@protonmail.com>\n"
 "Language-Team: <michaelalexsander@protonmail.com>\n"
 "Language: pt_BR\n"
@@ -337,11 +337,11 @@ msgstr "Não há nanojogos disponíveis."
 #: ../arcade_machine/nanogame_selection/nanogame_selection.gd:362
 msgid ""
 "\n"
-"Place them in the \"%s\" directory, \n"
+"Place them in the \"%s\" directory,\n"
 "then restart the game."
 msgstr ""
 "\n"
-"Coloque-os na pasta \"%s\", \n"
+"Coloque-os na pasta \"%s\",\n"
 "e então reinicie o jogo."
 
 #: ../arcade_machine/nanogame_selection/nanogame_selection.tscn:48
@@ -565,11 +565,11 @@ msgid "Cancel"
 msgstr "Cancelar"
 
 #: ../dialogs/simple_dialog/simple_dialog.tscn:59
-#: ../dialogs/simple_dialog/simple_dialog.gd:58
+#: ../dialogs/simple_dialog/simple_dialog.gd:61
 msgid "OK"
 msgstr "OK"
 
-#: ../dialogs/simple_dialog/simple_dialog.gd:57
+#: ../dialogs/simple_dialog/simple_dialog.gd:60
 #: ../dialogs/tab_dialog/tab_dialog.tscn:39
 msgid "Close"
 msgstr "Fechar"
