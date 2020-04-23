@@ -115,7 +115,7 @@ func _notification(what: int) -> void:
 			if _nanogame_translation != null:
 				TranslationServer.remove_translation(_nanogame_translation)
 
-			_nanogame_translation = _nanogame_scene.get_current_translation()
+			_nanogame_translation = _nanogame_current.get_current_translation()
 			if _nanogame_translation != null:
 				TranslationServer.add_translation(_nanogame_translation)
 
