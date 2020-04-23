@@ -90,6 +90,9 @@ tracks/0/keys = {
 input_pickable = false
 monitorable = false
 script = ExtResource( 1 )
+__meta__ = {
+"_edit_group_": true
+}
 
 [node name="Trail" type="Particles2D" parent="."]
 emitting = false

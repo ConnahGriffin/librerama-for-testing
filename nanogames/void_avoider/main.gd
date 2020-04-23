@@ -25,9 +25,8 @@ extends Node2D
 # warning-ignore:unused_signal
 signal ended(has_won)
 
-const SmallHole: PackedScene =\
-		preload("black_holes/small_hole/small_hole.tscn")
-const BigHole: PackedScene = preload("black_holes/big_hole/big_hole.tscn")
+const SmallHole = preload("black_holes/small_hole/small_hole.tscn")
+const BigHole = preload("black_holes/big_hole/big_hole.tscn")
 
 const BIG_HOLE_INTERVAL = 2
 

@@ -107,6 +107,9 @@ tracks/2/keys = {
 input_pickable = false
 monitoring = false
 script = ExtResource( 1 )
+__meta__ = {
+"_edit_group_": true
+}
 
 [node name="Aura" type="Sprite" parent="."]
 self_modulate = Color( 1, 0.8, 0, 0 )

@@ -104,6 +104,9 @@ tracks/2/keys = {
 [node name="SmallHole" type="Area2D"]
 z_index = -5
 script = ExtResource( 3 )
+__meta__ = {
+"_edit_group_": true
+}
 
 [node name="Aura" type="Sprite" parent="."]
 self_modulate = Color( 1, 0.164706, 0.164706, 0 )
