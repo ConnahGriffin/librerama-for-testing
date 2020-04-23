@@ -339,10 +339,26 @@ func get_timer() -> int:
 
 
 func get_tags(is_translated:=false) -> String:
-	if not is_official() and is_translated and\
-			get_current_translation() != null:
-		var translation: String = get_current_translation().get_message(_tags)
+	if is_translated:
+		var tags: Array = _tags.split(",")
+		var translation := ""
+		if is_official():
+			for i in tags.size():
+				tags[i] = tr(tags[i])
+			tags.sort()
+
+			translation = str(tags)
+		elif get_current_translation() != null:
+			for i in tags.size():
+				tags[i] = get_current_translation().get_message(tags[i])
+			tags.sort()
+
+			translation = str(tags)
+
 		if not translation.empty():
+			translation.erase(0, 1)
+			translation.erase(translation.length() - 1, 1)
+
 			return translation
 
 	return _tags

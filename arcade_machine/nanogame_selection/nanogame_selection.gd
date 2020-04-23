@@ -182,7 +182,9 @@ func _update_nanogame_available_buttons() -> void:
 					var name_lower: String = nanogame.get_name(true).to_lower()
 					var kickoff_lower: String =\
 							nanogame.get_kickoff(true).to_lower()
-					var tags_lower: String = nanogame.get_tags(true).to_lower()
+					var tags_lower: String = nanogame.get_tags(
+							ArcadeManager.community_mode or TranslationServer.\
+							get_locale() != "en_US").to_lower()
 					var author_lower: String = nanogame.get_author().to_lower()
 
 					for j in filter_list:

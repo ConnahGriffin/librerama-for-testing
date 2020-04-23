@@ -164,7 +164,8 @@ func _on_Randomize_pressed() -> void:
 		if not filter_list.empty():
 			var name_lower: String = i.get_name(true).to_lower()
 			var kickoff_lower: String = i.get_kickoff(true).to_lower()
-			var tags_lower: String = i.get_tags(true).to_lower()
+			var tags_lower: String = i.get_tags(ArcadeManager.community_mode or
+					TranslationServer.get_locale() != "en_US").to_lower()
 			var author_lower: String = i.get_author().to_lower()
 
 			for j in filter_list:
