@@ -454,12 +454,12 @@ static func get_license_name(license: int) -> String:
 			return "GPLv2 or Later"
 		Licenses.GPL_3_ONLY:
 			return "GPLv3 Only"
+		Licenses.GPL_3_LATER:
+			return "GPLv3 or Later"
 		Licenses.LGPL_2_1_ONLY:
 			return "LGPLv2.1 Only"
 		Licenses.LGPL_2_1_LATER:
 			return "LGPLv2.1 or Later"
-		Licenses.GPL_3_LATER:
-			return "GPLv3 or Later"
 		Licenses.LGPL_3_ONLY:
 			return "LGPLv3 Only"
 		Licenses.LGPL_3_LATER:
