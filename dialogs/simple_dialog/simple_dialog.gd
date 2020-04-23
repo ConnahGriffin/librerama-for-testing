@@ -40,6 +40,9 @@ func _notification(what: int) -> void:
 		NOTIFICATION_POPUP_HIDE:
 			if not _was_game_dimmed:
 				GameManager.dim = false
+		NOTIFICATION_TRANSLATION_CHANGED:
+			($VBoxContainer/RichTextLabel as RichTextLabel).bbcode_text =\
+					tr(bbcode_text)
 
 
 func set_bbcode_text(text: String) -> void:
