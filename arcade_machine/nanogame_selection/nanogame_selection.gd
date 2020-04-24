@@ -137,167 +137,13 @@ func get_nanogames_selected() -> Array:
 
 
 func _update_nanogame_available_buttons() -> void:
-	var nanogames_available := $HBoxContainer/NanogameSelector/VBoxContainer/\
-			Panel/NanogamesAvailable as GridContainer
-	for i in nanogames_available.get_children():
+	for i in ($HBoxContainer/NanogameSelector/VBoxContainer/\
+			Panel/NanogamesAvailable as GridContainer).get_children():
 		i.queue_free()
 
-	var nanogames: Array = ArcadeManager.get_owned_official_nanogames()\
-			if not ArcadeManager.community_mode else\
-			ArcadeManager.get_community_nanogames()
-
-	### Nanogame Filtering ###
-
-	var has_nanogames := not nanogames.empty()
-	if has_nanogames:
-		var filter_list: PoolStringArray =\
-				($HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Filter\
-						as LineEdit).text.to_lower().split(",", false)
-		var inputs: PopupMenu =\
-				($HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Inputs\
-						as MenuButton).get_popup()
-		var timers: PopupMenu =\
-				($HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Timers\
-						as MenuButton).get_popup()
-
-		var are_inputs_all_checked := true
-		for i in inputs.get_item_count():
-			if not inputs.is_item_checked(i):
-				are_inputs_all_checked = false
-
-		var are_timers_all_checked := true
-		for i in timers.get_item_count():
-			if not timers.is_item_checked(i):
-				are_timers_all_checked = false
-
-		if not filter_list.empty() or not are_inputs_all_checked or\
-				not are_timers_all_checked:
-			var nanogame_index := 0
-			while true:
-				var nanogame: Nanogame = nanogames[nanogame_index]
-				var match_count := 0
-				var is_full_match_obligatory := false
-
-				if not filter_list.empty():
-					var name_lower: String = nanogame.get_name(true).to_lower()
-					var kickoff_lower: String =\
-							nanogame.get_kickoff(true).to_lower()
-					var tags_lower: String = nanogame.get_tags(
-							ArcadeManager.community_mode or TranslationServer.\
-							get_locale() != "en_US").to_lower()
-					var author_lower: String = nanogame.get_author().to_lower()
-
-					for j in filter_list:
-						var is_filter_negative: bool = j.begins_with("-")
-						var is_filter_obligatory: bool = j.begins_with("*")
-						if is_filter_negative or is_filter_obligatory:
-							j.erase(0, 1)
-
-						if name_lower.find(j) != -1 or\
-								kickoff_lower.find(j) != -1 or\
-								tags_lower.find(j) != -1 or\
-								(ArcadeManager.community_mode and\
-										author_lower.find(j) != -1):
-							if is_filter_negative:
-								match_count = 0
-
-								break
-
-							match_count += 1
-						elif is_filter_obligatory:
-							is_full_match_obligatory = true
-
-							break
-
-				if ((is_full_match_obligatory and
-						match_count == filter_list.size()) or
-						(not is_full_match_obligatory and
-								(filter_list.empty() or match_count > 0))) and\
-						inputs.is_item_checked(nanogame.get_input()) and\
-						timers.is_item_checked(nanogame.get_timer()):
-					nanogame_index += 1
-				else:
-					nanogames.remove(nanogame_index)
-
-				if nanogame_index > nanogames.size() - 1:
-					break
-
-
-	var page_quantity: int = nanogames_available.columns * 2
-	var page_max := int(ceil(nanogames.size() / float(page_quantity)))
-	if _page_current == -1 or _page_current > page_max - 1:
-		_page_current = page_max
-		if page_max > 0:
-			_page_current -= 1
-
-	($HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/First\
-			as Button).disabled = _page_current == 0
-	($HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/Previous\
-			as Button).disabled = _page_current == 0
-	($HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/Next\
-			as Button).disabled = _page_current >= page_max - 1
-	($HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/Last\
-			as Button).disabled = _page_current >= page_max - 1
-
-	($HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/Status\
-			as Label).text =\
-			str(_page_current + 1 if page_max > 0 else _page_current) +\
-			" / " + str(page_max)
-
-	if nanogames.empty():
-		_set_empty_message_visibility(true, has_nanogames)
-
-		return
-
-	_set_empty_message_visibility(false)
-
-	# Wait for queued button deletion.
-	yield(get_tree(), "idle_frame")
-
-	### Button Creation ###
-
-	var nanogame_index: int = _page_current * page_quantity
-	var nanogame_index_max :=\
-			int(min(nanogames.size(), (_page_current + 1) * page_quantity)) - 1
-	while true:
-		var new_button := NanogameButton.instance() as Button
-		var nanogame: Nanogame = nanogames[nanogame_index]
-		new_button.nanogame = nanogame
-
-		if not ArcadeManager.community_mode:
-			new_button.author_visible = false
-
-		if nanogame.has_meta("highlight"):
-			new_button.highlight = true
-
-		if _nanogames_selected.has(nanogame):
-			new_button.pressed = true
-		elif _nanogames_selected.size() ==\
-				min(_start_quantity, nanogames.size()):
-			new_button.disabled = true
-
-		nanogames_available.add_child(new_button)
-
-		# warning-ignore:return_value_discarded
-		new_button.connect("pressed", self,
-				"_on_nanogame_available_button_pressed", [new_button])
-		# warning-ignore:return_value_discarded
-		new_button.connect("about_nanogame_pressed",
-				($AboutNanogameDialog as PopupDialog), "popup_nanogame",
-				[nanogame])
-
-		if nanogame_index == nanogame_index_max:
-			break
-
-		nanogame_index += 1
-
-
-	# Add spacers to keep the buttons aligned in the grid.
-	while nanogames_available.get_child_count() <= nanogames_available.columns:
-		var space := Control.new()
-		space.size_flags_horizontal = SIZE_EXPAND_FILL
-		space.size_flags_vertical = SIZE_EXPAND_FILL
-		nanogames_available.add_child(space)
+	# Use a timer instead of yielding, so it can be reset. This avoid errors
+	# when typing too fast on the filter bar, mainly on Android.
+	($NanogameButtonDeletion as Timer).start()
 
 
 func _update_column_quantity() -> void:
@@ -497,3 +343,158 @@ func _on_Last_pressed() -> void:
 	_page_current = -1
 
 	_update_nanogame_available_buttons()
+
+
+func _on_NanogameButtonDeletion_timeout() -> void:
+	var nanogames: Array = ArcadeManager.get_owned_official_nanogames()\
+			if not ArcadeManager.community_mode else\
+			ArcadeManager.get_community_nanogames()
+
+	### Nanogame Filtering ###
+
+	var has_nanogames := not nanogames.empty()
+	if has_nanogames:
+		var filter_list: PoolStringArray =\
+				($HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Filter\
+						as LineEdit).text.to_lower().split(",", false)
+		var inputs: PopupMenu =\
+				($HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Inputs\
+						as MenuButton).get_popup()
+		var timers: PopupMenu =\
+				($HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Timers\
+						as MenuButton).get_popup()
+
+		var are_inputs_all_checked := true
+		for i in inputs.get_item_count():
+			if not inputs.is_item_checked(i):
+				are_inputs_all_checked = false
+
+		var are_timers_all_checked := true
+		for i in timers.get_item_count():
+			if not timers.is_item_checked(i):
+				are_timers_all_checked = false
+
+		if not filter_list.empty() or not are_inputs_all_checked or\
+				not are_timers_all_checked:
+			var nanogame_index := 0
+			while true:
+				var nanogame: Nanogame = nanogames[nanogame_index]
+				var match_count := 0
+				var is_full_match_obligatory := false
+
+				if not filter_list.empty():
+					var name_lower: String = nanogame.get_name(true).to_lower()
+					var kickoff_lower: String =\
+							nanogame.get_kickoff(true).to_lower()
+					var tags_lower: String = nanogame.get_tags(
+							ArcadeManager.community_mode or TranslationServer.\
+							get_locale() != "en_US").to_lower()
+					var author_lower: String = nanogame.get_author().to_lower()
+
+					for j in filter_list:
+						var is_filter_negative: bool = j.begins_with("-")
+						var is_filter_obligatory: bool = j.begins_with("*")
+						if is_filter_negative or is_filter_obligatory:
+							j.erase(0, 1)
+
+						if name_lower.find(j) != -1 or\
+								kickoff_lower.find(j) != -1 or\
+								tags_lower.find(j) != -1 or\
+								(ArcadeManager.community_mode and\
+										author_lower.find(j) != -1):
+							if is_filter_negative:
+								match_count = 0
+
+								break
+
+							match_count += 1
+						elif is_filter_obligatory:
+							is_full_match_obligatory = true
+
+							break
+
+				if ((is_full_match_obligatory and
+						match_count == filter_list.size()) or
+						(not is_full_match_obligatory and
+								(filter_list.empty() or match_count > 0))) and\
+						inputs.is_item_checked(nanogame.get_input()) and\
+						timers.is_item_checked(nanogame.get_timer()):
+					nanogame_index += 1
+				else:
+					nanogames.remove(nanogame_index)
+
+				if nanogame_index > nanogames.size() - 1:
+					break
+
+
+	var nanogames_available := $HBoxContainer/NanogameSelector/VBoxContainer/\
+			Panel/NanogamesAvailable as GridContainer
+	var page_quantity: int = nanogames_available.columns * 2
+	var page_max := int(ceil(nanogames.size() / float(page_quantity)))
+	if _page_current == -1 or _page_current > page_max - 1:
+		_page_current = page_max
+		if page_max > 0:
+			_page_current -= 1
+
+	($HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/First\
+			as Button).disabled = _page_current == 0
+	($HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/Previous\
+			as Button).disabled = _page_current == 0
+	($HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/Next\
+			as Button).disabled = _page_current >= page_max - 1
+	($HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/Last\
+			as Button).disabled = _page_current >= page_max - 1
+
+	($HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/Status\
+			as Label).text =\
+			str(_page_current + 1 if page_max > 0 else _page_current) +\
+			" / " + str(page_max)
+
+	if nanogames.empty():
+		_set_empty_message_visibility(true, has_nanogames)
+
+		return
+
+	_set_empty_message_visibility(false)
+
+	var nanogame_index: int = _page_current * page_quantity
+	var nanogame_index_max :=\
+			int(min(nanogames.size(), (_page_current + 1) * page_quantity)) - 1
+	while true:
+		var new_button := NanogameButton.instance() as Button
+		var nanogame: Nanogame = nanogames[nanogame_index]
+		new_button.nanogame = nanogame
+
+		if not ArcadeManager.community_mode:
+			new_button.author_visible = false
+
+		if nanogame.has_meta("highlight"):
+			new_button.highlight = true
+
+		if _nanogames_selected.has(nanogame):
+			new_button.pressed = true
+		elif _nanogames_selected.size() ==\
+				min(_start_quantity, nanogames.size()):
+			new_button.disabled = true
+
+		nanogames_available.add_child(new_button)
+
+		# warning-ignore:return_value_discarded
+		new_button.connect("pressed", self,
+				"_on_nanogame_available_button_pressed", [new_button])
+		# warning-ignore:return_value_discarded
+		new_button.connect("about_nanogame_pressed",
+				($AboutNanogameDialog as PopupDialog), "popup_nanogame",
+				[nanogame])
+
+		if nanogame_index == nanogame_index_max:
+			break
+
+		nanogame_index += 1
+
+	# Add spacers to keep the buttons aligned in the grid.
+	while nanogames_available.get_child_count() <= nanogames_available.columns:
+		var space := Control.new()
+		space.size_flags_horizontal = SIZE_EXPAND_FILL
+		space.size_flags_vertical = SIZE_EXPAND_FILL
+		nanogames_available.add_child(space)

@@ -168,9 +168,14 @@ __meta__ = {
 
 [node name="AboutNanogameDialog" parent="." instance=ExtResource( 2 )]
 script = ExtResource( 4 )
+
+[node name="NanogameButtonDeletion" type="Timer" parent="."]
+wait_time = 0.01
+one_shot = true
 [connection signal="text_changed" from="HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Filter" to="." method="_on_Filter_text_changed"]
 [connection signal="resized" from="HBoxContainer/NanogameSelector/VBoxContainer/Panel/NanogamesAvailable" to="." method="_update_column_quantity"]
 [connection signal="pressed" from="HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/First" to="." method="_on_First_pressed"]
 [connection signal="pressed" from="HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/Previous" to="." method="_on_Previous_pressed"]
 [connection signal="pressed" from="HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/Next" to="." method="_on_Next_pressed"]
 [connection signal="pressed" from="HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/Last" to="." method="_on_Last_pressed"]
+[connection signal="timeout" from="NanogameButtonDeletion" to="." method="_on_NanogameButtonDeletion_timeout"]
