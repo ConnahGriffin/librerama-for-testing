@@ -92,40 +92,38 @@ func _ready() -> void:
 
 			return
 
-	# warning-ignore:return_value_discarded
-	directory.open(COMMUNITY_NANOGAMES_PATH_USER)
-	# warning-ignore:return_value_discarded
-	directory.list_dir_begin(true, true)
-	file_name = directory.get_next()
-	while not file_name.empty():
-		if not ProjectSettings.load_resource_pack(
-				COMMUNITY_NANOGAMES_PATH_USER.plus_file(file_name), false):
-			push_error("Unable to load resource package \"" + file_name +
-					"\".")
-		else:
-			print("Resource pack (nanogame) loaded: " + file_name)
-
-		file_name = directory.get_next()
-
-	directory.list_dir_end()
-
-	# warning-ignore:return_value_discarded
-	directory.open(COMMUNITY_NANOGAMES_PATH_RES)
-	# warning-ignore:return_value_discarded
-	directory.list_dir_begin(true, true)
-	file_name = directory.get_next()
-	while not file_name.empty():
-		nanogame = Nanogame.new()
+	if directory.open(COMMUNITY_NANOGAMES_PATH_USER) == OK:
 		# warning-ignore:return_value_discarded
-		if nanogame.load_data(
-				COMMUNITY_NANOGAMES_PATH_RES.plus_file(file_name)) == OK:
-			_nanogames_community.append(nanogame)
-
+		directory.list_dir_begin(true, true)
 		file_name = directory.get_next()
+		while not file_name.empty():
+			if not ProjectSettings.load_resource_pack(
+					COMMUNITY_NANOGAMES_PATH_USER.plus_file(file_name), false):
+				push_error("Unable to load resource package \"" + file_name +
+						"\".")
+			else:
+				print("Resource pack (nanogame) loaded: " + file_name)
 
-	directory.list_dir_end()
+			file_name = directory.get_next()
 
-	_sort_community_nanogames()
+		directory.list_dir_end()
+
+		if directory.open(COMMUNITY_NANOGAMES_PATH_RES) == OK:
+			# warning-ignore:return_value_discarded
+			directory.list_dir_begin(true, true)
+			file_name = directory.get_next()
+			while not file_name.empty():
+				nanogame = Nanogame.new()
+				# warning-ignore:return_value_discarded
+				if nanogame.load_data(COMMUNITY_NANOGAMES_PATH_RES.plus_file(
+						file_name)) == OK:
+					_nanogames_community.append(nanogame)
+
+				file_name = directory.get_next()
+
+			directory.list_dir_end()
+
+			_sort_community_nanogames()
 
 
 	### Load Save ###
