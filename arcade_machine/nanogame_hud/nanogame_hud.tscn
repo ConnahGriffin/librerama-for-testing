@@ -608,7 +608,7 @@ __meta__ = {
 visible = false
 margin_left = 16.0
 margin_top = 16.0
-margin_right = 34.0
+margin_right = 38.0
 margin_bottom = 44.0
 __meta__ = {
 "_edit_use_anchors_": false
@@ -617,7 +617,7 @@ __meta__ = {
 [node name="HBoxContainer" type="HBoxContainer" parent="Timer"]
 margin_left = 7.0
 margin_top = 7.0
-margin_right = 11.0
+margin_right = 15.0
 margin_bottom = 21.0
 
 [node name="Type" type="TextureRect" parent="Timer/HBoxContainer"]
@@ -630,6 +630,11 @@ margin_bottom = 14.0
 __meta__ = {
 "_edit_use_anchors_": false
 }
+
+[node name="Margin" type="Control" parent="Timer/HBoxContainer"]
+margin_left = 8.0
+margin_right = 8.0
+margin_bottom = 14.0
 
 [node name="Pause" type="Button" parent="."]
 visible = false
