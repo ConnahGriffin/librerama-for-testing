@@ -125,10 +125,21 @@ func _on_hand_released() -> void:
 		var minute_time := int(_minute.global_rotation_degrees)
 		if minute_time < 0:
 			minute_time += 360
-		minute_time /= MINUTE_LOOSE_CONVERSION if _difficulty == 2\
-				else MINUTE_PRECISE_CONVERSION
 
-		if minute_time != _minute_time_goal:
+		var is_minute_correct := false
+		match _difficulty:
+			2:
+				# warning-ignore:integer_division
+				is_minute_correct = minute_time / MINUTE_LOOSE_CONVERSION ==\
+						_minute_time_goal
+			3:
+				# Give the player a minute of margin error.
+				minute_time /= MINUTE_PRECISE_CONVERSION
+				is_minute_correct = minute_time == _minute_time_goal or\
+						minute_time - 1 == _minute_time_goal or\
+						minute_time + 1 == _minute_time_goal
+
+		if not is_minute_correct:
 			_hour.input_pickable = true
 			_minute.input_pickable = true
 
