@@ -30,51 +30,30 @@ signal animation_match_finished
 var _action := ""
 
 
-func show_input(index: int) -> void:
-	var input_index: int = randi() % 5
-	match input_index:
+func show_input() -> void:
+	match randi() % 5:
 		0:
 			_action = "nanogame_up"
-			texture = load("res://nanogames/input_flow/input/assets/inputs/" +
+			texture = load("res://nanogames/input_flow/input/assets/" +
 					"direction_vertical.svg")
 		1:
 			_action = "nanogame_down"
-			texture = load("res://nanogames/input_flow/input/assets/inputs/" +
+			texture = load("res://nanogames/input_flow/input/assets/" +
 					"direction_vertical.svg")
 			flip_v = true
 		2:
 			_action = "nanogame_left"
-			texture = load("res://nanogames/input_flow/input/assets/inputs/" +
+			texture = load("res://nanogames/input_flow/input/assets/" +
 					"direction_horizontal.svg")
 		3:
 			_action = "nanogame_right"
-			texture = load("res://nanogames/input_flow/input/assets/inputs/" +
+			texture = load("res://nanogames/input_flow/input/assets/" +
 					"direction_horizontal.svg")
 			flip_h = true
 		4:
 			_action = "nanogame_action"
-			texture = load("res://nanogames/input_flow/input/assets/inputs/" +
+			texture = load("res://nanogames/input_flow/input/assets/" +
 					"action.svg")
-
-	match index:
-		0:
-			($Number as TextureRect).texture = load(
-					"res://nanogames/input_flow/input/assets/numbers/one.svg")
-		1:
-			($Number as TextureRect).texture = load(
-					"res://nanogames/input_flow/input/assets/numbers/two.svg")
-		2:
-			($Number as TextureRect).texture = load("res://nanogames/" +
-					"input_flow/input/assets/numbers/three.svg")
-		3:
-			($Number as TextureRect).texture = load(
-					"res://nanogames/input_flow/input/assets/numbers/four.svg")
-		4:
-			($Number as TextureRect).texture = load(
-					"res://nanogames/input_flow/input/assets/numbers/five.svg")
-		5:
-			($Number as TextureRect).texture = load(
-					"res://nanogames/input_flow/input/assets/numbers/six.svg")
 
 	($Beat as AudioStreamPlayer2D).play()
 
@@ -92,11 +71,3 @@ func try_input(event: InputEvent) -> bool:
 	($AnimationPlayer as AnimationPlayer).play("match")
 
 	return true
-
-
-func hide_number() -> void:
-	($AnimationPlayer as AnimationPlayer).play("hide_number")
-
-
-func flash_number() -> void:
-	($AnimationPlayer as AnimationPlayer).play("flash_number")

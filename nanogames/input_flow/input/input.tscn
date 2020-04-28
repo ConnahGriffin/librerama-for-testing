@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=2]
+[gd_scene load_steps=8 format=2]
 
 [ext_resource path="res://nanogames/input_flow/input/input.gd" type="Script" id=1]
 [ext_resource path="res://nanogames/input_flow/input/assets/beat.wav" type="AudioStream" id=2]
@@ -34,36 +34,6 @@ tracks/1/keys = {
 "transitions": PoolRealArray( 1, 1 ),
 "update": 3,
 "values": [ Color( 1, 0, 0, 1 ), Color( 1, 1, 1, 0 ) ]
-}
-
-[sub_resource type="Animation" id=3]
-length = 0.3
-tracks/0/type = "value"
-tracks/0/path = NodePath("Number:self_modulate:a")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/keys = {
-"times": PoolRealArray( 0, 0.15, 0.3 ),
-"transitions": PoolRealArray( 1, 1, 1 ),
-"update": 0,
-"values": [ 0.0, 1.0, 0.0 ]
-}
-
-[sub_resource type="Animation" id=4]
-length = 0.1
-tracks/0/type = "value"
-tracks/0/path = NodePath("Number:self_modulate:a")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/keys = {
-"times": PoolRealArray( 0.1 ),
-"transitions": PoolRealArray( 1 ),
-"update": 3,
-"values": [ 0.0 ]
 }
 
 [sub_resource type="Animation" id=5]
@@ -165,18 +135,8 @@ modulate = Color( 1, 1, 1, 0 )
 material = SubResource( 1 )
 rect_min_size = Vector2( 256, 256 )
 rect_pivot_offset = Vector2( 128, 128 )
-size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource( 1 )
-__meta__ = {
-"_edit_use_anchors_": false
-}
-
-[node name="Number" type="TextureRect" parent="."]
-margin_left = 192.0
-margin_top = 192.0
-margin_right = 320.0
-margin_bottom = 320.0
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -188,7 +148,5 @@ bus = "Effects"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 anims/fail = SubResource( 2 )
-anims/flash_number = SubResource( 3 )
-anims/hide_number = SubResource( 4 )
 anims/match = SubResource( 5 )
 anims/show = SubResource( 6 )

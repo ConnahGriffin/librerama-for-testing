@@ -27,8 +27,6 @@ const PARTICLE_QUANTITY_DIVISOR = 100
 
 var inputs := []
 
-var _difficulty := 0
-
 
 func _ready() -> void:
 	set_process_unhandled_input(false)
@@ -76,39 +74,36 @@ func _unhandled_input(event: InputEvent) -> void:
 
 			return
 
-		if _difficulty < 3:
-			for i in inputs:
-				i.flash_number()
-
 		($AnimationPlayer as AnimationPlayer).play("match_input")
 
 
 func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
-	_difficulty = difficulty
+	inputs = ($Inputs/Top as HBoxContainer).get_children() +\
+			($Inputs/Bottom as HBoxContainer).get_children()
 
-	inputs = ($Inputs as GridContainer).get_children()
+	match difficulty:
+		1:
+			inputs.remove(5)
+			inputs.remove(2)
+		2, 3:
+			inputs[2].replace_by_instance()
 
-	if difficulty == 1:
-		inputs.resize(4)
-	else:
-		($Inputs as GridContainer).columns = 3
+			if difficulty == 3:
+				inputs[5].replace_by_instance()
 
-		inputs[4].replace_by_instance()
-		inputs[5].replace_by_instance()
+			inputs = ($Inputs/Top as HBoxContainer).get_children() +\
+					($Inputs/Bottom as HBoxContainer).get_children()
 
-		inputs = ($Inputs as GridContainer).get_children()
+			if difficulty < 3:
+				inputs.remove(5)
 
 	inputs.shuffle()
 
 
 func nanogame_start() -> void:
-	var index := -1
 	var animation_player := $AnimationPlayer as AnimationPlayer
 	for i in inputs:
-		if _difficulty < 3:
-			index += 1
-
-		i.show_input(index)
+		i.show_input()
 
 		# Make sure that the animation is stopped, as there could still be some
 		# frames left.
@@ -117,10 +112,6 @@ func nanogame_start() -> void:
 		animation_player.play("show_input")
 
 		yield(i, "animation_show_finished")
-
-	if _difficulty < 3:
-		for i in inputs:
-			i.hide_number()
 
 	set_process_unhandled_input(true)
 

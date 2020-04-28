@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/six.svg-3e40c80bcb9bc2c78ec111d6e54ed297.stex"
+path="res://.import/direction_horizontal.svg-88ac31d75e354ed264fe6d015f3780d5.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://nanogames/input_flow/input/assets/numbers/six.svg"
-dest_files=[ "res://.import/six.svg-3e40c80bcb9bc2c78ec111d6e54ed297.stex" ]
+source_file="res://nanogames/input_flow/input/assets/direction_horizontal.svg"
+dest_files=[ "res://.import/direction_horizontal.svg-88ac31d75e354ed264fe6d015f3780d5.stex" ]
 
 [params]
 

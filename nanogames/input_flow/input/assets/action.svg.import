@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/direction_vertical.svg-9f52936158b6c64bcafa4426bbcf2687.stex"
+path="res://.import/action.svg-a7e82214eb8dddaf5b0105754a4d5fe3.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://nanogames/input_flow/input/assets/inputs/direction_vertical.svg"
-dest_files=[ "res://.import/direction_vertical.svg-9f52936158b6c64bcafa4426bbcf2687.stex" ]
+source_file="res://nanogames/input_flow/input/assets/action.svg"
+dest_files=[ "res://.import/action.svg-a7e82214eb8dddaf5b0105754a4d5fe3.stex" ]
 
 [params]
 
