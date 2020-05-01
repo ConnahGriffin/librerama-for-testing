@@ -77,8 +77,8 @@ func _spawn_black_hole() -> void:
 	var spawn_position := Vector2()
 	var viewport_size: Vector2 = get_viewport_rect().size
 	var spaceship := $Spaceship as Area2D
-	var no_spawn_radius: float =\
-			black_hole.get_hitbox_radius() + spaceship.get_hitbox_radius() * 2
+	var no_spawn_radius: float = (black_hole.get_hitbox_radius() +
+			spaceship.get_hitbox_radius()) * 2
 	while true:
 		# Choose a random location for it to spawn.
 		spawn_position.x = randi() % int(viewport_size.x)
