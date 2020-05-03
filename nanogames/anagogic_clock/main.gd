@@ -68,7 +68,8 @@ func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 
 		_minute = ($Minute as Area2D)
 
-		# Reconnect signals, as 'InstancePlaceholder's don't store connections.
+		# Connect signals in-script, as 'InstancePlaceholder's don't store
+		# connections for later.
 		# warning-ignore:return_value_discarded
 		_minute.connect("released", self, "_on_hand_released")
 		# warning-ignore:return_value_discarded
