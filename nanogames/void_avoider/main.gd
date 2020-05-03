@@ -106,7 +106,7 @@ func _update_play_area() -> void:
 	($Spaceship as Area2D).set_movement_area(display_area)
 
 	($BlackHoleSpawn as Timer).wait_time =\
-			NanogamePlayer.VIEW_HEIGHT / display_area.size.x
+			NanogamePlayer.VIEW_SIZE.y / display_area.size.x
 	match _difficulty:
 		1:
 			($BlackHoleSpawn as Timer).wait_time *= 2

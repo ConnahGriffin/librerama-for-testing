@@ -49,7 +49,7 @@ const ENERGY_MAX = 16
 const ENERGY_MIN = 0
 const ENERGY_LOSS = 4
 
-const VIEW_HEIGHT = 720
+const VIEW_SIZE = Vector2(960, 720)
 
 const AUDIO_SCALE_DIVISOR = 1.75
 
@@ -542,9 +542,8 @@ func _on_resize() -> void:
 
 	_nanogame_viewport.set_size(get_viewport().size)
 	if rect_size.y > 0:
-		_nanogame_viewport.set_size_override(true,
-				Vector2(rect_size.x * (VIEW_HEIGHT / rect_size.y),
-				VIEW_HEIGHT))
+		_nanogame_viewport.set_size_override(true, Vector2(rect_size.x *
+				(VIEW_SIZE.y / rect_size.y), VIEW_SIZE.y))
 
 
 func _on_Kickoff_timeout() -> void:
