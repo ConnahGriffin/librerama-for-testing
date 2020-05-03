@@ -28,14 +28,14 @@
   <releases>
     <release version="0.1.1" date="2020-04-24">
       <description>
-        <h3>Fixed</h3>
+        <em>Fixed</em>
         <ul>
           <li>Fix bug in nanogame selection screen when typing too fast in the filter bar. This error is very easy to encounter on Android.</li>
           <li>Fix error when changing the language while playing a nanogame.</li>
           <li>Fix some areas not updating their texts when changing the language.</li>
           <li>Fix incorrect source link in "Anagogic Clock" nanogame.</li>
         </ul>
-        <h3 xml:lang="pt_BR">Corrigido</h3>
+        <em xml:lang="pt_BR">Corrigido</em>
         <ul xml:lang="pt_BR">
           <li xml:lang="pt_BR">Corrigir um erro na tela de seleção de nanojogos quando se digita rápido demais na barra de filtragem. Este erro é bem fácil de encontrar no Android.</li>
           <li xml:lang="pt_BR">Corrigir um erro quando se muda a linguagem enquanto jogando um nanojogo.</li>
