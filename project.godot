@@ -158,4 +158,3 @@ file_logging/max_log_files=5
 quality/driver/fallback_to_gles2=true
 vram_compression/import_etc=true
 quality/filters/msaa=2
-environment/default_environment="res://default_env.tres"
