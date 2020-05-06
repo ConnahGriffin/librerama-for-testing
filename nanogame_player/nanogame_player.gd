@@ -51,7 +51,7 @@ const ENERGY_LOSS = 4
 
 const VIEW_SIZE = Vector2(960, 720)
 
-const AUDIO_SCALE_DIVISOR = 1.75
+const AUDIO_SCALE_DIVISOR = 1.7
 
 var difficulty: int = DIFFICULTY_MIN setget set_difficulty
 var speed: int = SPEED_MIN setget set_speed
