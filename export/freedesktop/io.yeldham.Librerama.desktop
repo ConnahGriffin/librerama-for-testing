@@ -9,3 +9,4 @@ Exec=librerama
 Icon=librerama
 Terminal=false
 Categories=Game;ArcadeGame;
+PrefersNonDefaultGPU=true
