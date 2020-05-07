@@ -144,8 +144,8 @@ menu_back={
 
 [locale]
 
-locale_filter=[ 1, [ "en", "pt_BR" ] ]
-translations=PoolStringArray( "res://translations/pt_BR.po" )
+locale_filter=[ 1, [ "de", "en", "pt_BR" ] ]
+translations=PoolStringArray( "res://translations/pt_BR.po", "res://translations/de.po" )
 
 [logging]
 
