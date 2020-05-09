@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Librerama\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2020-04-23 02:20-0300\n"
+"PO-Revision-Date: 2020-05-09 14:08-0300\n"
 "Last-Translator: Michael Alexsander <michaelalexsander@protonmail.com>\n"
 "Language-Team: <michaelalexsander@protonmail.com>\n"
 "Language: pt_BR\n"
@@ -29,7 +29,7 @@ msgid "Statistics"
 msgstr "Estatísticas"
 
 #: ../arcade_machine/arcade_machine.tscn:149
-#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:987
+#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:992
 msgid "Settings"
 msgstr "Configuração"
 
@@ -151,39 +151,39 @@ msgstr ""
 "então o bug deverá ser reportado para o(s) seu(s) criador(es). Cheque as "
 "\"Sobre\" informações do nanojogo."
 
-#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:643
+#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:648
 msgid "Pause the nanogame."
 msgstr "Pausar o nanojogo."
 
-#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:767
-#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:911
+#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:772
+#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:916
 msgid "Difficulty"
 msgstr "Dificuldade"
 
-#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:782
-#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:926
+#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:787
+#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:931
 msgid "Speed"
 msgstr "Velocidade"
 
-#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:797
-#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:941
+#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:802
+#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:946
 msgid "Energy"
 msgstr "Energia"
 
-#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:874
-#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:1019
+#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:879
+#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:1024
 msgid "Score"
 msgstr "Pontuação"
 
-#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:971
+#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:976
 msgid "Paused"
 msgstr "Pausado"
 
-#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:979
+#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:984
 msgid "Continue"
 msgstr "Continuar"
 
-#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:999
+#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:1004
 msgid "Stop"
 msgstr "Parar"
 
@@ -204,21 +204,22 @@ msgid "Up Next:"
 msgstr "A Seguir:"
 
 #: ../arcade_machine/nanogame_hud/nanogame_hud.gd:347
-#: ../arcade_machine/nanogame_selection/nanogame_selection.gd:395
+#: ../arcade_machine/nanogame_selection/nanogame_selection.gd:243
 #: ../arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:62
+#: ../arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:137
 #: ../dialogs/about_nanogame_dialog.gd:83
+#: ../dialogs/about_nanogame_dialog.gd:177
 msgid "[No Name]"
 msgstr "[Sem Nome]"
 
 #: ../arcade_machine/nanogame_hud/nanogame_hud.gd:427
-#: ../arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:66
-#: ../dialogs/about_nanogame_dialog.gd:89
+#: ../arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:67
+#: ../arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:146
+#: ../dialogs/about_nanogame_dialog.gd:90
 msgid "[No Kickoff]"
 msgstr "[Sem Pontapé]"
 
 #: ../arcade_machine/nanogame_hud/nanogame_hud.gd:444
-#: ../arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:115
-#: ../dialogs/about_nanogame_dialog.gd:130
 msgid "Timer:"
 msgstr "Cronômetro:"
 
@@ -326,15 +327,15 @@ msgstr "Acaba aqui!"
 msgid "That's all, folks!"
 msgstr "Isso é tudo, pessoal!"
 
-#: ../arcade_machine/nanogame_selection/nanogame_selection.gd:356
+#: ../arcade_machine/nanogame_selection/nanogame_selection.gd:204
 msgid "No nanogames found."
 msgstr "Nenhum nanojogo encontrado."
 
-#: ../arcade_machine/nanogame_selection/nanogame_selection.gd:359
+#: ../arcade_machine/nanogame_selection/nanogame_selection.gd:207
 msgid "No nanogames available."
 msgstr "Não há nanojogos disponíveis."
 
-#: ../arcade_machine/nanogame_selection/nanogame_selection.gd:362
+#: ../arcade_machine/nanogame_selection/nanogame_selection.gd:210
 msgid ""
 "\n"
 "Place them in the \"%s\" directory,\n"
@@ -359,23 +360,33 @@ msgstr "Controles"
 msgid "Timers"
 msgstr "Cronômetros"
 
-#: ../arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:70
-#: ../dialogs/about_nanogame_dialog.gd:94
-#: ../dialogs/about_nanogame_dialog.gd:195 ../dialogs/about_dialog.gd:179
-#: ../dialogs/about_dialog.gd:202 ../dialogs/about_dialog.gd:224
-msgid "By"
-msgstr "Por"
+#: ../arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:66
+#: ../dialogs/about_nanogame_dialog.gd:89
+msgid "\"%s\""
+msgstr "\"%s\""
 
 #: ../arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:71
+#: ../arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:154
 #: ../dialogs/about_nanogame_dialog.gd:95
-#: ../dialogs/about_nanogame_dialog.gd:196
+#: ../dialogs/about_nanogame_dialog.gd:185 ../dialogs/about_dialog.gd:181
+#: ../dialogs/about_dialog.gd:207 ../dialogs/about_dialog.gd:232
+msgid "By %s"
+msgstr "Por %s"
+
+#: ../arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:72
+#: ../arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:155
+#: ../dialogs/about_nanogame_dialog.gd:96
+#: ../dialogs/about_nanogame_dialog.gd:186
 msgid "[No Author]"
 msgstr "[Sem Autor]"
 
-#: ../arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:96
-#: ../dialogs/about_nanogame_dialog.gd:123
-msgid "Input:"
-msgstr "Controle:"
+#: ../arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:97
+msgid "Input: %s"
+msgstr "Controle: %s"
+
+#: ../arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:116
+msgid "Timer: %s"
+msgstr "Cronômetro: %s"
 
 #: ../arcade_machine/nanogame_selection/nanogame_button/nanogame_button.tscn:125
 msgid "Show more information about the nanogame."
@@ -419,43 +430,51 @@ msgstr "Melhor Seq. de Vitórias:"
 msgid "Third-party"
 msgstr "Terceiros"
 
-#: ../dialogs/about_nanogame_dialog.gd:102
-#: ../dialogs/about_nanogame_dialog.gd:211 ../dialogs/about_dialog.gd:188
-#: ../dialogs/about_dialog.gd:210 ../dialogs/about_dialog.gd:232
+#: ../dialogs/about_nanogame_dialog.gd:103
+#: ../dialogs/about_nanogame_dialog.gd:201 ../dialogs/about_dialog.gd:190
+#: ../dialogs/about_dialog.gd:215 ../dialogs/about_dialog.gd:240
 msgid "Source"
 msgstr "Fonte"
 
-#: ../dialogs/about_nanogame_dialog.gd:106
-#: ../dialogs/about_nanogame_dialog.gd:215
+#: ../dialogs/about_nanogame_dialog.gd:107
+#: ../dialogs/about_nanogame_dialog.gd:205
 msgid "[No Source]"
 msgstr "[Sem Fonte]"
 
-#: ../dialogs/about_nanogame_dialog.gd:114
+#: ../dialogs/about_nanogame_dialog.gd:115
 msgid "[No Description]"
 msgstr "[Sem Descrição]"
 
-#: ../dialogs/about_nanogame_dialog.gd:137
-msgid "Tags:"
-msgstr "Etiquetas:"
+#: ../dialogs/about_nanogame_dialog.gd:123
+msgid "[b]Input:[/b] %s"
+msgstr "[b]Controle:[/b] %s"
 
-#: ../dialogs/about_nanogame_dialog.gd:143
+#: ../dialogs/about_nanogame_dialog.gd:129
+msgid "[b]Timer:[/b] %s"
+msgstr "[b]Cronômetro:[/b] %s"
+
+#: ../dialogs/about_nanogame_dialog.gd:135
+msgid "[b]Tags:[/b] %s"
+msgstr "[b]Etiquetas:[/b] %s"
+
+#: ../dialogs/about_nanogame_dialog.gd:136
 msgid "[None]"
 msgstr "[Nenhum]"
 
-#: ../dialogs/about_nanogame_dialog.gd:148
-msgid "Code License:"
-msgstr "Licença do Código:"
+#: ../dialogs/about_nanogame_dialog.gd:144
+msgid "[b]Code License:[/b] %s"
+msgstr "[b]Licença do Código:[/b] %s"
 
-#: ../dialogs/about_nanogame_dialog.gd:158
-#: ../dialogs/about_nanogame_dialog.gd:173
-msgid "[Not Specified]"
-msgstr "[Não Especificado]"
+#: ../dialogs/about_nanogame_dialog.gd:154
+msgid "[b]Assets License:[/b] %s"
+msgstr "[b]Licença da Mídia:[/b] %s"
 
-#: ../dialogs/about_nanogame_dialog.gd:163
-msgid "Assets License:"
-msgstr "Licença de Assets:"
+#: ../dialogs/about_nanogame_dialog.gd:176 ../dialogs/about_dialog.gd:173
+#: ../dialogs/about_dialog.gd:199 ../dialogs/about_dialog.gd:223
+msgid "• %s"
+msgstr "• %s"
 
-#: ../dialogs/about_nanogame_dialog.gd:227
+#: ../dialogs/about_nanogame_dialog.gd:217
 msgid "No third-parties used."
 msgstr "Sem uso de terceiros."
 
@@ -552,7 +571,7 @@ msgstr ""
 "para me ajudar a colocar mais trabalho não somente neste jogo, mas também "
 "meu trabalho geral em jogos livres."
 
-#: ../dialogs/about_dialog.gd:240
+#: ../dialogs/about_dialog.gd:248
 msgid ""
 "For the licenses of the third-party components used by the nanogames "
 "themselves, check their respective \"About\" information."
@@ -574,39 +593,43 @@ msgstr "OK"
 msgid "Close"
 msgstr "Fechar"
 
-#: ../nanogame_player/nanogame.gd:406
+#: ../nanogame_player/nanogame.gd:356
+msgid "%s, %s"
+msgstr "%s, %s"
+
+#: ../nanogame_player/nanogame.gd:424
 msgid "Navigation"
 msgstr "Navegação"
 
-#: ../nanogame_player/nanogame.gd:409
+#: ../nanogame_player/nanogame.gd:427
 msgid "Action"
 msgstr "Ação"
 
-#: ../nanogame_player/nanogame.gd:412
+#: ../nanogame_player/nanogame.gd:430
 msgid "Navigation and Action"
 msgstr "Navegação e Ação"
 
-#: ../nanogame_player/nanogame.gd:415
+#: ../nanogame_player/nanogame.gd:433
 msgid "Screen"
 msgstr "Tela"
 
-#: ../nanogame_player/nanogame.gd:424
+#: ../nanogame_player/nanogame.gd:442
 msgid "Objective"
 msgstr "Objetivo"
 
-#: ../nanogame_player/nanogame.gd:427
+#: ../nanogame_player/nanogame.gd:445
 msgid "Survival"
 msgstr "Sobrevivência"
 
-#: ../nanogame_player/nanogame.gd:436
+#: ../nanogame_player/nanogame.gd:454
 msgid "Unknown"
 msgstr "Desconhecido"
 
-#: ../nanogame_player/nanogame.gd:486
+#: ../nanogame_player/nanogame.gd:504
 msgid "Public Domain"
 msgstr "Domínio Público"
 
-#: ../nanogame_player/nanogame.gd:490
+#: ../nanogame_player/nanogame.gd:508
 msgid "Non-Free"
 msgstr "Não-Livre"
 
