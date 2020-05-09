@@ -63,14 +63,15 @@ func set_nanogame(new_nanogame: Nanogame) -> void:
 	($Contents/Information/Main/Name/Label as Label).text =\
 			new_nanogame.get_name(true)\
 			if not new_nanogame.get_name(true).empty() else "[No Name]"
+	# translation-extract:"\"%s\""
 	# translation-extract:"[No Kickoff]"
 	($Contents/Information/Main/Kickoff/Label as Label).text =\
-			"\"" + tr(new_nanogame.get_kickoff(true)) + "\""\
+			tr("\"%s\"") % tr(new_nanogame.get_kickoff(true))\
 			if not new_nanogame.get_kickoff(true).empty() else "[No Kickoff]"
-	# translation-extract:"By"
+	# translation-extract:"By %s"
 	# translation-extract:"[No Author]"
 	($Contents/Information/Main/Author/Label as Label).text =\
-			(tr("By") + " " + new_nanogame.get_author())\
+			(tr("By %s") % new_nanogame.get_author())\
 			if not new_nanogame.get_author().empty() else "[No Author]"
 
 	_update_label_ellipsis()
@@ -93,10 +94,10 @@ func set_nanogame(new_nanogame: Nanogame) -> void:
 
 	($Contents/Information/Extra/Type/Input as TextureRect).texture =\
 			input_icon
-	# translation-extract:"Input:"
+	# translation-extract:"Input: %s"
 	($Contents/Information/Extra/Type/Input as TextureRect).hint_tooltip =\
-			tr("Input:") + " " + tr(
-					new_nanogame.get_input_name(new_nanogame.get_input()))
+			tr("Input: %s") %\
+					tr(new_nanogame.get_input_name(new_nanogame.get_input()))
 
 
 	### Timer Icons ###
@@ -112,10 +113,10 @@ func set_nanogame(new_nanogame: Nanogame) -> void:
 
 	($Contents/Information/Extra/Type/Timer as TextureRect).texture =\
 			timer_icon
-	# translation-extract:"Timer:"
+	# translation-extract:"Timer: %s"
 	($Contents/Information/Extra/Type/Timer as TextureRect).hint_tooltip =\
-			tr("Timer:") + " " + tr(
-					new_nanogame.get_timer_name(new_nanogame.get_timer()))
+			tr("Timer: %s") %\
+					tr(new_nanogame.get_timer_name(new_nanogame.get_timer()))
 
 
 func set_author_visible(is_visible: bool) -> void:
@@ -133,6 +134,7 @@ func _update_label_ellipsis() -> void:
 	var font: Font = get_font("font")
 
 	var name_ellipsis := $Contents/Information/Main/Name/Ellipsis as Label
+	# translation-extract:"[No Name]"
 	name_ellipsis.visible = font.get_string_size((tr(nanogame.get_name(true)))\
 					if not nanogame.get_name(true).empty() else
 					tr("[No Name]")).x >\
@@ -141,6 +143,7 @@ func _update_label_ellipsis() -> void:
 
 	var kickoff_ellipsis :=\
 			$Contents/Information/Main/Kickoff/Ellipsis as Label
+	# translation-extract:"[No Kickoff]"
 	kickoff_ellipsis.visible = font.get_string_size((tr(nanogame.get_kickoff(
 					true))) if not nanogame.get_kickoff(true).empty() else\
 					tr("[No Kickoff]")).x >\
@@ -148,7 +151,9 @@ func _update_label_ellipsis() -> void:
 			(kickoff_ellipsis.rect_size.x if kickoff_ellipsis.visible else 0.0)
 
 	var author_ellipsis := $Contents/Information/Main/Author/Ellipsis as Label
-	author_ellipsis.visible = font.get_string_size(tr("By") + " " +\
+	# translation-extract:"By %s"
+	# translation-extract:"[No Author]"
+	author_ellipsis.visible = font.get_string_size(tr("By %s") %\
 					nanogame.get_author() if not nanogame.get_author().empty()\
 					else tr("[No Author]")).x >\
 			($Contents/Information/Main/Author/Label as Label).rect_size.x +\

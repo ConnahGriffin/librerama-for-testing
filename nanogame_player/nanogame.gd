@@ -353,7 +353,9 @@ func get_tags(is_translated:=false) -> String:
 				tags[i] = get_current_translation().get_message(tags[i])
 			tags.sort()
 
-			translation = str(tags)
+			# translation-extract:"%s, %s"
+			translation =\
+					str(tags).replace(", ", tr("%s, %s").replace("%s", ""))
 
 		if not translation.empty():
 			translation.erase(0, 1)

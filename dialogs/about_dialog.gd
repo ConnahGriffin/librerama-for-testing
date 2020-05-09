@@ -168,17 +168,19 @@ func _update_texts() -> void:
 
 	_thirdparty.clear()
 
+	_thirdparty.push_bold()
 	var engine_version: Dictionary = Engine.get_version_info()
-	# warning-ignore:return_value_discarded
-	_thirdparty.parse_bbcode(
-			"• [b]Godot Engine[/b] v" + engine_version["string"])
+	# translation-extract:"• %s"
+	_thirdparty.add_text(tr("• %s") % "Godot Engine")
+	_thirdparty.pop()
+	_thirdparty.add_text(" v" + engine_version["string"])
 	_thirdparty.newline()
 
 	_thirdparty.push_indent(2)
 
-	# translation-extract:"By"
-	_thirdparty.add_text(tr("By") +
-			" Juan Linietsky, Ariel Manzur, and Godot contributors")
+	# translation-extract:"By %s"
+	_thirdparty.add_text(tr("By %s") %
+			"Juan Linietsky, Ariel Manzur, and Godot contributors")
 	_thirdparty.newline()
 	_thirdparty.push_meta(Nanogame.get_license_link(Nanogame.Licenses.MIT))
 	_thirdparty.add_text(Nanogame.get_license_name(Nanogame.Licenses.MIT))
@@ -193,14 +195,17 @@ func _update_texts() -> void:
 	_thirdparty.pop()
 	_thirdparty.newline()
 
+	_thirdparty.push_bold()
+	# translation-extract:"• %s"
 	# warning-ignore:return_value_discarded
-	_thirdparty.append_bbcode("• [b]FreeType[/b]")
+	_thirdparty.append_bbcode(tr("• %s") % "FreeType")
+	_thirdparty.pop()
 	_thirdparty.newline()
 
 	_thirdparty.push_indent(2)
 
-	# translation-extract:"By"
-	_thirdparty.add_text(tr("By") + " FreeType Project")
+	# translation-extract:"By %s"
+	_thirdparty.add_text(tr("By %s") % "FreeType Project")
 	_thirdparty.newline()
 	_thirdparty.push_meta(FREETYPE_LICENSE_LINK)
 	_thirdparty.add_text("FTL")
@@ -215,14 +220,17 @@ func _update_texts() -> void:
 	_thirdparty.pop()
 	_thirdparty.newline()
 
+	# translation-extract:"• %s"
 	# warning-ignore:return_value_discarded
-	_thirdparty.append_bbcode("• [b]Noto Fonts[/b]")
+	_thirdparty.push_bold()
+	_thirdparty.append_bbcode(tr("• %s") % "Noto Fonts")
+	_thirdparty.pop()
 	_thirdparty.newline()
 
 	_thirdparty.push_indent(2)
 
-	# translation-extract:"By"
-	_thirdparty.add_text(tr("By") + " Google")
+	# translation-extract:"By %s"
+	_thirdparty.add_text(tr("By %s") % "Google")
 	_thirdparty.newline()
 	_thirdparty.push_meta(Nanogame.get_license_link(Nanogame.Licenses.OFL))
 	_thirdparty.add_text(Nanogame.get_license_name(Nanogame.Licenses.OFL))

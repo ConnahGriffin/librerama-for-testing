@@ -86,14 +86,15 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 	_about.pop()
 	_about.newline()
 
+	# translation-extract:"\"%s\""
 	# translation-extract:"[No Kickoff]"
-	_about.add_text("\"" + tr(nanogame.get_kickoff(true)) + "\""
+	_about.add_text(tr("\"%s\"") % tr(nanogame.get_kickoff(true))
 			if not nanogame.get_kickoff(true).empty() else tr("[No Kickoff]"))
 	_about.newline()
 
-	# translation-extract:"By"
+	# translation-extract:"By %s"
 	# translation-extract:"[No Author]"
-	_about.add_text(tr("By") + " " + nanogame.get_author()
+	_about.add_text(tr("By %s") % nanogame.get_author()
 			if not nanogame.get_author().empty() else tr("[No Author]"))
 	_about.newline()
 
@@ -119,60 +120,46 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 
 	_about.newline()
 
-	_about.push_bold()
-	# translation-extract:"Input:"
-	_about.add_text(tr("Input:") + " ")
-	_about.pop()
-	_about.add_text(tr(nanogame.get_input_name(nanogame.get_input())))
+	# translation-extract:"[b]Input:[/b] %s"
+	# warning-ignore:return_value_discarded
+	_about.append_bbcode(tr("[b]Input:[/b] %s") %
+			tr(nanogame.get_input_name(nanogame.get_input())))
 	_about.newline()
 
-	_about.push_bold()
-	# translation-extract:"Timer:"
-	_about.add_text(tr("Timer:") + " ")
-	_about.pop()
-	_about.add_text(tr(nanogame.get_timer_name(nanogame.get_timer())))
+	# translation-extract:"[b]Timer:[/b] %s"
+	# warning-ignore:return_value_discarded
+	_about.append_bbcode(tr("[b]Timer:[/b] %s") %
+			tr(nanogame.get_timer_name(nanogame.get_timer())))
 	_about.newline()
 
-	_about.push_bold()
-	# translation-extract:"Tags:"
-	_about.add_text(tr("Tags:") + " ")
-	_about.pop()
-	if not nanogame.get_tags().empty():
-		_about.add_text(nanogame.get_tags(ArcadeManager.community_mode or
-				TranslationServer.get_locale() != "en_US"))
-	else:
-		# translation-extract:"[None]"
-		_about.add_text(tr("[None]"))
+	# translation-extract:"[b]Tags:[/b] %s"
+	# translation-extract:"[None]"
+	# warning-ignore:return_value_discarded
+	_about.append_bbcode(tr("[b]Tags:[/b] %s") %
+			(nanogame.get_tags(ArcadeManager.community_mode or
+					TranslationServer.get_locale() != "en_US")
+			if not nanogame.get_tags().empty() else tr("[None]")))
 	_about.newline()
 
-	_about.push_bold()
-	# translation-extract:"Code License:"
-	_about.add_text(tr("Code License:") + " ")
-	_about.pop()
-	if not nanogame.get_license_link(nanogame.get_license_code()).empty():
-		_about.push_meta(
-				nanogame.get_license_link(nanogame.get_license_code()))
-		_about.add_text(
-				nanogame.get_license_name(nanogame.get_license_code()))
-		_about.pop()
-	else:
-		# translation-extract:"[Not Specified]"
-		_about.add_text(tr("[Not Specified]"))
+	# translation-extract:"[b]Code License:[/b] %s"
+	# warning-ignore:return_value_discarded
+	_about.append_bbcode(tr("[b]Code License:[/b] %s") % ("[url=%s]%s[/url]" %
+			[nanogame.get_license_link(nanogame.get_license_code()),
+					nanogame.get_license_name(nanogame.get_license_code())]
+			if not nanogame.get_license_link(
+					nanogame.get_license_code()).empty() else
+			nanogame.get_license_name(nanogame.get_license_code())))
 	_about.newline()
 
-	_about.push_bold()
-	# translation-extract:"Assets License:"
-	_about.add_text(tr("Assets License:") + " ")
-	_about.pop()
-	if not nanogame.get_license_link(nanogame.get_license_assets()).empty():
-		_about.push_meta(
-				nanogame.get_license_link(nanogame.get_license_assets()))
-		_about.add_text(
-				nanogame.get_license_name(nanogame.get_license_assets()))
-		_about.pop()
-	else:
-		# translation-extract:"[Not Specified]"
-		_about.add_text(tr("[Not Specified]"))
+	# translation-extract:"[b]Assets License:[/b] %s"
+	# warning-ignore:return_value_discarded
+	_about.append_bbcode(
+			tr("[b]Assets License:[/b] %s") % ("[url=%s]%s[/url]" %
+			[nanogame.get_license_link(nanogame.get_license_assets()),
+					nanogame.get_license_name(nanogame.get_license_assets())]
+			if not nanogame.get_license_link(
+					nanogame.get_license_assets()).empty() else
+			nanogame.get_license_name(nanogame.get_license_assets())))
 
 
 	### Third-party ###
@@ -186,16 +173,18 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 		index_max = nanogame.get_thirdparty().size() - 1
 		for i in nanogame.get_thirdparty():
 			_thirdparty.push_bold()
-			_thirdparty.add_text("• " +
-					(i["name"] if not i["name"].empty() else tr("[No Name]")))
+			# translation-extract:"• %s"
+			# translation-extract:"[No Name]"
+			_thirdparty.add_text(tr("• %s") %
+					i["name"] if not i["name"].empty() else tr("[No Name]"))
 			_thirdparty.pop()
 			_thirdparty.newline()
 
 			_thirdparty.push_indent(2)
 
-			# translation-extract:"By"
+			# translation-extract:"By %s"
 			# translation-extract:"[No Author]"
-			_thirdparty.add_text(tr("By") + " " + i["author"]
+			_thirdparty.add_text(tr("By %s") % i["author"]
 					if not i["author"].empty() else tr("[No Author]"))
 			_thirdparty.newline()
 
