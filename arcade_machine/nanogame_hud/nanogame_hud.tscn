@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=2]
+[gd_scene load_steps=29 format=2]
 
 [ext_resource path="res://arcade_machine/nanogame_hud/assets/status_speed.svg" type="Texture" id=1]
 [ext_resource path="res://arcade_machine/nanogame_hud/assets/gate_noise.wav" type="AudioStream" id=2]
@@ -7,17 +7,16 @@
 [ext_resource path="res://arcade_machine/nanogame_hud/assets/status_difficulty.svg" type="Texture" id=5]
 [ext_resource path="res://arcade_machine/nanogame_hud/assets/status_energy.svg" type="Texture" id=6]
 [ext_resource path="res://arcade_machine/nanogame_hud/assets/pause.svg" type="Texture" id=7]
-[ext_resource path="res://arcade_machine/nanogame_hud/assets/touch/action.svg" type="Texture" id=8]
-[ext_resource path="res://arcade_machine/nanogame_hud/assets/touch/up.svg" type="Texture" id=9]
-[ext_resource path="res://arcade_machine/nanogame_hud/assets/touch/down.svg" type="Texture" id=10]
-[ext_resource path="res://arcade_machine/nanogame_hud/assets/touch/right.svg" type="Texture" id=11]
-[ext_resource path="res://arcade_machine/nanogame_hud/assets/touch/left.svg" type="Texture" id=12]
-[ext_resource path="res://arcade_machine/nanogame_hud/resources/touch_up.tres" type="Theme" id=13]
-[ext_resource path="res://arcade_machine/nanogame_hud/resources/touch_action.tres" type="Theme" id=14]
-[ext_resource path="res://arcade_machine/nanogame_hud/resources/touch_down.tres" type="Theme" id=15]
-[ext_resource path="res://arcade_machine/nanogame_hud/resources/touch_left.tres" type="Theme" id=16]
-[ext_resource path="res://arcade_machine/nanogame_hud/resources/touch_right.tres" type="Theme" id=17]
+[ext_resource path="res://arcade_machine/nanogame_hud/assets/touch_buttons/up_normal.svg" type="Texture" id=8]
+[ext_resource path="res://arcade_machine/nanogame_hud/assets/touch_buttons/up_pressed.svg" type="Texture" id=9]
+[ext_resource path="res://arcade_machine/nanogame_hud/assets/touch_buttons/right_normal.svg" type="Texture" id=11]
+[ext_resource path="res://arcade_machine/nanogame_hud/assets/touch_buttons/down_normal.svg" type="Texture" id=12]
+[ext_resource path="res://arcade_machine/nanogame_hud/assets/touch_buttons/left_pressed.svg" type="Texture" id=14]
+[ext_resource path="res://arcade_machine/nanogame_hud/assets/touch_buttons/action_pressed.svg" type="Texture" id=18]
+[ext_resource path="res://arcade_machine/nanogame_hud/assets/touch_buttons/action_normal.svg" type="Texture" id=19]
 [ext_resource path="res://shaders/texture_scroll.shader" type="Shader" id=20]
+[ext_resource path="res://arcade_machine/nanogame_hud/assets/touch_buttons/left_normal.svg" type="Texture" id=21]
+[ext_resource path="res://arcade_machine/nanogame_hud/assets/touch_buttons/down_pressed.svg" type="Texture" id=22]
 [ext_resource path="res://arcade_machine/nanogame_hud/assets/gate.svg" type="Texture" id=24]
 
 [sub_resource type="ShaderMaterial" id=1]
@@ -653,97 +652,71 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="TouchNavigation" type="GridContainer" parent="."]
+[node name="TouchNavigation" type="Control" parent="."]
 visible = false
-anchor_top = 1.0
 anchor_bottom = 1.0
-margin_left = 128.0
-margin_top = -81.2537
-margin_right = 82.8403
-margin_bottom = -16.0
-grow_vertical = 0
-columns = 3
+margin_left = 112.0
+margin_top = 413.0
+margin_right = 152.0
+margin_bottom = -267.0
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="Space" type="Control" parent="TouchNavigation"]
-margin_right = 80.0
-margin_bottom = 84.0
+[node name="Up" type="TouchScreenButton" parent="TouchNavigation"]
+self_modulate = Color( 1, 1, 1, 0.490196 )
+position = Vector2( 92, 0 )
+normal = ExtResource( 8 )
+pressed = ExtResource( 9 )
+passby_press = true
+action = "nanogame_up"
 
-[node name="Up" type="Button" parent="TouchNavigation"]
-margin_left = 84.0
-margin_right = 164.0
-margin_bottom = 84.0
-focus_mode = 0
-theme = ExtResource( 13 )
-enabled_focus_mode = 0
-icon = ExtResource( 9 )
+[node name="Left" type="TouchScreenButton" parent="TouchNavigation"]
+self_modulate = Color( 1, 1, 1, 0.490196 )
+position = Vector2( 0, 92 )
+normal = ExtResource( 21 )
+pressed = ExtResource( 14 )
+passby_press = true
+action = "nanogame_left"
 
-[node name="Space2" type="Control" parent="TouchNavigation"]
-margin_left = 168.0
-margin_right = 248.0
-margin_bottom = 84.0
+[node name="Right" type="TouchScreenButton" parent="TouchNavigation"]
+self_modulate = Color( 1, 1, 1, 0.490196 )
+position = Vector2( 184, 92 )
+normal = ExtResource( 11 )
+passby_press = true
+action = "nanogame_right"
 
-[node name="Left" type="Button" parent="TouchNavigation"]
-margin_top = 88.0
-margin_right = 80.0
-margin_bottom = 172.0
-focus_mode = 0
-theme = ExtResource( 16 )
-enabled_focus_mode = 0
-icon = ExtResource( 12 )
+[node name="Down" type="TouchScreenButton" parent="TouchNavigation"]
+self_modulate = Color( 1, 1, 1, 0.490196 )
+position = Vector2( 92, 184 )
+normal = ExtResource( 12 )
+pressed = ExtResource( 22 )
+passby_press = true
+action = "nanogame_down"
 
-[node name="Space3" type="Control" parent="TouchNavigation"]
-margin_left = 84.0
-margin_top = 88.0
-margin_right = 164.0
-margin_bottom = 172.0
-
-[node name="Right" type="Button" parent="TouchNavigation"]
-margin_left = 168.0
-margin_top = 88.0
-margin_right = 248.0
-margin_bottom = 172.0
-focus_mode = 0
-theme = ExtResource( 17 )
-enabled_focus_mode = 0
-icon = ExtResource( 11 )
-
-[node name="Space4" type="Control" parent="TouchNavigation"]
-margin_top = 176.0
-margin_right = 80.0
-margin_bottom = 260.0
-
-[node name="Down" type="Button" parent="TouchNavigation"]
-margin_left = 84.0
-margin_top = 176.0
-margin_right = 164.0
-margin_bottom = 260.0
-focus_mode = 0
-theme = ExtResource( 15 )
-enabled_focus_mode = 0
-icon = ExtResource( 10 )
-
-[node name="TouchAction" type="Button" parent="."]
+[node name="TouchAction" type="Control" parent="."]
 visible = false
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_left = -49.0
-margin_top = -61.0
-margin_right = -128.0
-margin_bottom = -80.0
+margin_left = -291.0
+margin_top = -246.0
+margin_right = -251.0
+margin_bottom = -206.0
 grow_horizontal = 0
 grow_vertical = 0
-focus_mode = 0
-theme = ExtResource( 14 )
-enabled_focus_mode = 0
-icon = ExtResource( 8 )
 __meta__ = {
+"_edit_group_": true,
 "_edit_use_anchors_": false
 }
+
+[node name="Action" type="TouchScreenButton" parent="TouchAction"]
+self_modulate = Color( 1, 1, 1, 0.490196 )
+normal = ExtResource( 19 )
+pressed = ExtResource( 18 )
+passby_press = true
+action = "nanogame_action"
 
 [node name="GateTop" type="TextureRect" parent="."]
 material = SubResource( 1 )
@@ -1056,16 +1029,6 @@ anims/open_gates = SubResource( 8 )
 anims/player_start = SubResource( 9 )
 anims/player_stop = SubResource( 10 )
 [connection signal="pressed" from="Pause" to="." method="_on_pause_changed" binds= [ true ]]
-[connection signal="button_down" from="TouchNavigation/Up" to="." method="_on_touch_button_changed" binds= [ "nanogame_up", true ]]
-[connection signal="button_up" from="TouchNavigation/Up" to="." method="_on_touch_button_changed" binds= [ "nanogame_up", false ]]
-[connection signal="button_down" from="TouchNavigation/Left" to="." method="_on_touch_button_changed" binds= [ "nanogame_left", true ]]
-[connection signal="button_up" from="TouchNavigation/Left" to="." method="_on_touch_button_changed" binds= [ "nanogame_left", false ]]
-[connection signal="button_down" from="TouchNavigation/Right" to="." method="_on_touch_button_changed" binds= [ "nanogame_right", true ]]
-[connection signal="button_up" from="TouchNavigation/Right" to="." method="_on_touch_button_changed" binds= [ "nanogame_right", false ]]
-[connection signal="button_down" from="TouchNavigation/Down" to="." method="_on_touch_button_changed" binds= [ "nanogame_down", true ]]
-[connection signal="button_up" from="TouchNavigation/Down" to="." method="_on_touch_button_changed" binds= [ "nanogame_down", false ]]
-[connection signal="button_down" from="TouchAction" to="." method="_on_touch_button_changed" binds= [ "nanogame_action", true ]]
-[connection signal="button_up" from="TouchAction" to="." method="_on_touch_button_changed" binds= [ "nanogame_action", false ]]
 [connection signal="pressed" from="PauseScreen/Menu/Continue" to="." method="_on_pause_changed" binds= [ false ]]
 [connection signal="pressed" from="PauseScreen/Menu/Settings" to="." method="emit_signal" binds= [ "settings_requested" ]]
 [connection signal="pressed" from="PauseScreen/Menu/Stop" to="." method="_on_Stop_pressed"]

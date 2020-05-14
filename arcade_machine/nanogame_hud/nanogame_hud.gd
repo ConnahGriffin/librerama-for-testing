@@ -48,8 +48,7 @@ var _nanogame: Nanogame
 func _ready() -> void:
 	var file := File.new()
 	# warning-ignore:return_value_discarded
-	file.open("res://arcade_machine/nanogame_hud/resources/messages.json",
-			File.READ)
+	file.open("res://arcade_machine/nanogame_hud/messages.json", File.READ)
 	_messages = parse_json(file.get_as_text())
 	file.close()
 
@@ -195,8 +194,8 @@ func force_clear() -> void:
 	($Timer as PanelContainer).hide()
 	($Pause as Button).hide()
 
-	($TouchNavigation as GridContainer).hide()
-	($TouchAction as Button).hide()
+	($TouchNavigation as Control).hide()
+	($TouchAction as Control).hide()
 
 
 func set_time(time: float) -> void:
@@ -351,8 +350,8 @@ func _prepare_nanogame_start() -> void:
 
 	### Touch Buttons and Input Icon ###
 
-	($TouchNavigation as GridContainer).hide()
-	($TouchAction as Button).hide()
+	($TouchNavigation as Control).hide()
+	($TouchAction as Control).hide()
 
 	var input_icon: StreamTexture
 	match _nanogame.get_input():
@@ -361,24 +360,24 @@ func _prepare_nanogame_start() -> void:
 					"game_settings/force_touch_controls") or\
 					(OS.has_touchscreen_ui_hint() and
 							Input.get_connected_joypads().empty()):
-				($TouchNavigation as GridContainer).show()
+				($TouchNavigation as Control).show()
 
 			match _nanogame.get_input_modifier():
 				Nanogame.InputModifiers.NONE:
-					($TouchNavigation/Up as Button).self_modulate.a = 1
-					($TouchNavigation/Left as Button).self_modulate.a = 1
-					($TouchNavigation/Right as Button).self_modulate.a = 1
-					($TouchNavigation/Down as Button).self_modulate.a = 1
+					($TouchNavigation/Up as TouchScreenButton).show()
+					($TouchNavigation/Left as TouchScreenButton).show()
+					($TouchNavigation/Right as TouchScreenButton).show()
+					($TouchNavigation/Down as TouchScreenButton).show()
 				Nanogame.InputModifiers.HORIZONTAL:
-					($TouchNavigation/Up as Button).self_modulate.a = 0
-					($TouchNavigation/Left as Button).self_modulate.a = 1
-					($TouchNavigation/Right as Button).self_modulate.a = 1
-					($TouchNavigation/Down as Button).self_modulate.a = 0
+					($TouchNavigation/Up as TouchScreenButton).hide()
+					($TouchNavigation/Left as TouchScreenButton).show()
+					($TouchNavigation/Right as TouchScreenButton).show()
+					($TouchNavigation/Down as TouchScreenButton).hide()
 				Nanogame.InputModifiers.VERTICAL:
-					($TouchNavigation/Up as Button).self_modulate.a = 1
-					($TouchNavigation/Left as Button).self_modulate.a = 0
-					($TouchNavigation/Right as Button).self_modulate.a = 0
-					($TouchNavigation/Down as Button).self_modulate.a = 1
+					($TouchNavigation/Up as TouchScreenButton).show()
+					($TouchNavigation/Left as TouchScreenButton).hide()
+					($TouchNavigation/Right as TouchScreenButton).hide()
+					($TouchNavigation/Down as TouchScreenButton).show()
 
 			input_icon = preload("assets/inputs/navigation.svg")
 		Nanogame.Inputs.ACTION:
@@ -386,7 +385,7 @@ func _prepare_nanogame_start() -> void:
 					"game_settings/force_touch_controls") or\
 					(OS.has_touchscreen_ui_hint() and
 							Input.get_connected_joypads().empty()):
-				($TouchAction as Button).show()
+				($TouchAction as Control).show()
 
 			input_icon = preload("assets/inputs/action.svg")
 		Nanogame.Inputs.NAVIGATION_ACTION:
@@ -394,25 +393,25 @@ func _prepare_nanogame_start() -> void:
 					"game_settings/force_touch_controls") or\
 					(OS.has_touchscreen_ui_hint() and
 							Input.get_connected_joypads().empty()):
-				($TouchNavigation as GridContainer).show()
-				($TouchAction as Button).show()
+				($TouchNavigation as Control).show()
+				($TouchAction as Control).show()
 
 			match _nanogame.get_input_modifier():
 				Nanogame.InputModifiers.NONE:
-					($TouchNavigation/Up as Button).self_modulate.a = 1
-					($TouchNavigation/Left as Button).self_modulate.a = 1
-					($TouchNavigation/Right as Button).self_modulate.a = 1
-					($TouchNavigation/Down as Button).self_modulate.a = 1
+					($TouchNavigation/Up as TouchScreenButton).show()
+					($TouchNavigation/Left as TouchScreenButton).show()
+					($TouchNavigation/Right as TouchScreenButton).show()
+					($TouchNavigation/Down as TouchScreenButton).show()
 				Nanogame.InputModifiers.HORIZONTAL:
-					($TouchNavigation/Up as Button).self_modulate.a = 0
-					($TouchNavigation/Left as Button).self_modulate.a = 1
-					($TouchNavigation/Right as Button).self_modulate.a = 1
-					($TouchNavigation/Down as Button).self_modulate.a = 0
+					($TouchNavigation/Up as TouchScreenButton).hide()
+					($TouchNavigation/Left as TouchScreenButton).show()
+					($TouchNavigation/Right as TouchScreenButton).show()
+					($TouchNavigation/Down as TouchScreenButton).hide()
 				Nanogame.InputModifiers.VERTICAL:
-					($TouchNavigation/Up as Button).self_modulate.a = 1
-					($TouchNavigation/Left as Button).self_modulate.a = 0
-					($TouchNavigation/Right as Button).self_modulate.a = 0
-					($TouchNavigation/Down as Button).self_modulate.a = 1
+					($TouchNavigation/Up as TouchScreenButton).show()
+					($TouchNavigation/Left as TouchScreenButton).hide()
+					($TouchNavigation/Right as TouchScreenButton).hide()
+					($TouchNavigation/Down as TouchScreenButton).show()
 
 			input_icon = preload("assets/inputs/navigation_action.svg")
 		Nanogame.Inputs.SCREEN:
@@ -510,22 +509,6 @@ func _set_score_label(value: int) -> void:
 
 func _on_pause_changed(is_paused: bool) -> void:
 	get_tree().paused = is_paused
-
-
-func _on_touch_button_changed(action_name: String, is_pressed: bool) -> void:
-	match _nanogame.get_input_modifier():
-		Nanogame.InputModifiers.HORIZONTAL:
-			if action_name == "nanogame_up" or action_name == "nanogame_down":
-				return
-		Nanogame.InputModifiers.VERTICAL:
-			if action_name == "nanogame_left" or\
-					action_name == "nanogame_right":
-				return
-
-	var event := InputEventAction.new()
-	event.action = action_name
-	event.pressed = is_pressed
-	Input.parse_input_event(event)
 
 
 func _on_Stop_pressed() -> void:
