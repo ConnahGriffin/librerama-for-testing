@@ -286,7 +286,9 @@ bbcode_text = "[center][b]ATTENTION![/b][/center]
 
 Community nanogames are not sandboxed, so a misconfigured nanogame can crash the whole game, and a maliciously programmed one can do bad things to your device.
 
-Make sure that the community nanogames you play come from a trusted source."
+Make sure that the community nanogames you play come from a trusted source.
+
+Tickets will also not be awarded when playing them."
 
 [node name="NanogameError" parent="." instance=ExtResource( 12 )]
 
