@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/music.ogg-a85be190a64d31c4a4a026f7c94973bb.oggstr"
+
+[deps]
+
+source_file="res://nanogames/rope_hop/assets/music.ogg"
+dest_files=[ "res://.import/music.ogg-a85be190a64d31c4a4a026f7c94973bb.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

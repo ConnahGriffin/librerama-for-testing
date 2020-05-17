@@ -1,0 +1,84 @@
+###############################################################################
+# Librerama                                                                   #
+# Copyright (C) 2020 Michael Alexsander                                       #
+#-----------------------------------------------------------------------------#
+# This file is part of Librerama.                                             #
+#                                                                             #
+# Librerama is free software: you can redistribute it and/or modify           #
+# it under the terms of the GNU General Public License as published by        #
+# the Free Software Foundation, either version 3 of the License, or           #
+# (at your option) any later version.                                         #
+#                                                                             #
+# Librerama is distributed in the hope that it will be useful,                #
+# but WITHOUT ANY WARRANTY; without even the implied warranty of              #
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the               #
+# GNU General Public License for more details.                                #
+#                                                                             #
+# You should have received a copy of the GNU General Public License           #
+# along with Librerama.  If not, see <http://www.gnu.org/licenses/>.          #
+###############################################################################
+
+extends Area2D
+
+
+signal hit
+
+const SPEED = 600
+
+var _direction := 0
+
+onready var _collision_width_half: int =\
+		($CollisionShape2D as CollisionShape2D).shape.extents.x
+
+onready var _sprite_offset_x: int =\
+		($CollisionShape2D/Sprite as Sprite).offset.x
+
+
+func _ready() -> void:
+	set_process(false)
+
+	# warning-ignore:return_value_discarded
+	connect("area_entered", self, "_on_area_entered")
+
+
+func _unhandled_input(_event: InputEvent) -> void:
+	_direction = 0
+
+	# Use 'Input' instead of the received event so multiple actions can be
+	# detected at once. Not directly placed in '_process()' as to not capture
+	# inputs when it shouldn't.
+	if Input.is_action_pressed("nanogame_left"):
+		_direction -= 1
+
+		($CollisionShape2D/Sprite as Sprite).flip_h = true
+	if Input.is_action_pressed("nanogame_right"):
+		_direction += 1
+
+		($CollisionShape2D/Sprite as Sprite).flip_h = false
+	if not is_processing() and Input.is_action_just_pressed("nanogame_action"):
+		($AnimationPlayer as AnimationPlayer).play("jump")
+		($AnimationPlayer as AnimationPlayer).queue("idle")
+
+	if _direction != 0:
+		($CollisionShape2D/Sprite as Sprite).offset.x =\
+				abs(_sprite_offset_x) * _direction
+
+	_direction *= SPEED
+
+
+func _process(delta: float) -> void:
+	position.x += _direction * delta
+	position.x = clamp(position.x, _collision_width_half,
+			NanogamePlayer.VIEW_SIZE.x - _collision_width_half)
+
+
+func disable_hitbox() -> void:
+	($CollisionShape2D as CollisionShape2D).disabled = true
+
+
+func _on_area_entered(_area: Area2D) -> void:
+	set_process(false)
+
+	($AnimationPlayer as AnimationPlayer).play("fall")
+
+	emit_signal("hit")
