@@ -2,7 +2,7 @@
     "name": "Void Avoider",
     "kickoff": "AVOID!",
     "description": "Space, the final frontier, and apparently filled with black holes that have no regard to the laws of physics. Make sure the spaceship stays out of their way!",
-    "author": "Librerama Staff",
+    "author": "Librerama",
     "input": "NAVIGATION",
     "inputModifier": "NONE",
     "timer": "SURVIVAL",

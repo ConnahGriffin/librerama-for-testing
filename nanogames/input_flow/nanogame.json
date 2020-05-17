@@ -2,7 +2,7 @@
     "name": "Input Flow",
     "kickoff": "REPEAT!",
     "description": "Try to not get too distracted by the beat and pay attention to match the flow of inputs that appear in the screen.",
-    "author": "Librerama Staff",
+    "author": "Librerama",
     "input": "NAVIGATION_ACTION",
     "inputModifier": "NONE",
     "timer": "OBJECTIVE",
