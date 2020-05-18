@@ -6,7 +6,7 @@
     "input": "NAVIGATION_ACTION",
     "inputModifier": "HORIZONTAL",
     "timer": "SURVIVAL",
-    "tags": "Jump Rope,Hip Hop",
+    "tags": "Hip Hop,Jump Rope",
     "licenseCode": "GPL_3_LATER",
     "licenseAssets": "CC_BY_SA_4",
     "source": "https://codeberg.org/Yeldham/librerama/src/master/nanogames/rope_hop",
