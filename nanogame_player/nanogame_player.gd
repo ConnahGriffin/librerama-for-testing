@@ -206,6 +206,10 @@ func stop() -> void:
 		if _yield != null and _yield.is_valid():
 			_yield.resume()
 
+		# Avoid crashing in case the nanogame has something that triggers the
+		# signal when offscreen (e.g. 'VisibilityNotifier2D/3D').
+		_nanogame_scene.disconnect("ended", self, "_end_nanogame")
+
 		_free_nanogame()
 
 	if reset_status_on_stop:
