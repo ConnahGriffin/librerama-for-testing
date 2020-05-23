@@ -208,7 +208,8 @@ func stop() -> void:
 
 		# Avoid crashing in case the nanogame has something that triggers the
 		# signal when offscreen (e.g. 'VisibilityNotifier2D/3D').
-		_nanogame_scene.disconnect("ended", self, "_end_nanogame")
+		if not _goal_timer.is_stopped():
+			_nanogame_scene.disconnect("ended", self, "_end_nanogame")
 
 		_free_nanogame()
 
