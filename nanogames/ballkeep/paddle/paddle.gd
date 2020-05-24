@@ -1,0 +1,80 @@
+###############################################################################
+# Librerama                                                                   #
+# Copyright (C) 2020 Michael Alexsander                                       #
+#-----------------------------------------------------------------------------#
+# This file is part of Librerama.                                             #
+#                                                                             #
+# Librerama is free software: you can redistribute it and/or modify           #
+# it under the terms of the GNU General Public License as published by        #
+# the Free Software Foundation, either version 3 of the License, or           #
+# (at your option) any later version.                                         #
+#                                                                             #
+# Librerama is distributed in the hope that it will be useful,                #
+# but WITHOUT ANY WARRANTY; without even the implied warranty of              #
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the               #
+# GNU General Public License for more details.                                #
+#                                                                             #
+# You should have received a copy of the GNU General Public License           #
+# along with Librerama.  If not, see <http://www.gnu.org/licenses/>.          #
+###############################################################################
+
+extends StaticBody2D
+
+
+const SPEED = 4
+
+var _direction := 0
+
+var _is_short := false
+var _is_top_disabled := false
+
+
+func _unhandled_input(_event: InputEvent) -> void:
+	_direction = 0
+
+	# Use 'Input' instead of the received event so multiple actions can be
+	# detected at once. Not directly placed in '_process()' as to not capture
+	# inputs when it shouldn't.
+	if Input.is_action_pressed("nanogame_left"):
+		_direction -= 1
+	if Input.is_action_pressed("nanogame_right"):
+		_direction += 1
+
+	_direction = _direction * SPEED
+
+
+func _process(delta: float) -> void:
+	rotation -= _direction * delta
+
+
+func enable_shorter_mode() -> void:
+	if _is_short:
+		return
+
+	_is_short = true
+
+	var polygons: Array = ($Bottom as CollisionPolygon2D).polygon
+	polygons.resize(8)
+	polygons.remove(4)
+	polygons.remove(3)
+	($Bottom as CollisionPolygon2D).polygon = polygons
+
+	($Bottom/Sprite as Sprite).frame = 1
+
+	polygons = ($Top as CollisionPolygon2D).polygon
+	polygons.resize(8)
+	polygons.remove(4)
+	polygons.remove(3)
+	($Top as CollisionPolygon2D).polygon = polygons
+
+	($Top/Sprite as Sprite).frame = 1
+
+
+func disable_top() -> void:
+	if _is_top_disabled:
+		return
+
+	_is_top_disabled = true
+
+	($Top as CollisionPolygon2D).disabled = true
+	($Top as CollisionPolygon2D).hide()

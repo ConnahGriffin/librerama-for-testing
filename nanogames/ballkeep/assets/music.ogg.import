@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/music.ogg-78fa9394b2e82557fb50c4b64344db97.oggstr"
+
+[deps]
+
+source_file="res://nanogames/ballkeep/assets/music.ogg"
+dest_files=[ "res://.import/music.ogg-78fa9394b2e82557fb50c4b64344db97.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0
