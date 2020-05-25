@@ -220,6 +220,8 @@ func _set_tickets_label(quantity: int) -> void:
 
 
 func _on_NanogamePlayer_stopped() -> void:
+	_nanogame_player.clear_nanogames()
+
 	if ArcadeManager.has_highlighted_owned_nanogames():
 		($SubmenuContext/Submenus/NanogameSelection as Control).\
 				clear_selected_highlight()
