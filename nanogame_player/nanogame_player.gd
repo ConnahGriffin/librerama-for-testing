@@ -197,6 +197,12 @@ func stop() -> void:
 	if _nanogame_current != null:
 		set_process_unhandled_input(false)
 
+		# Avoid crashing in case the nanogame has something that triggers the
+		# signal when offscreen (e.g. 'VisibilityNotifier2D/3D').
+		if is_instance_valid(_nanogame_scene) and\
+				_nanogame_scene.is_connected("ended", self, "_end_nanogame"):
+			_nanogame_scene.disconnect("ended", self, "_end_nanogame")
+
 		_goal_timer.stop()
 
 		($Kickoff as Timer).stop()
@@ -205,11 +211,6 @@ func stop() -> void:
 
 		if _yield != null and _yield.is_valid():
 			_yield.resume()
-
-		# Avoid crashing in case the nanogame has something that triggers the
-		# signal when offscreen (e.g. 'VisibilityNotifier2D/3D').
-		if not _goal_timer.is_stopped():
-			_nanogame_scene.disconnect("ended", self, "_end_nanogame")
 
 		_free_nanogame()
 
@@ -426,14 +427,14 @@ func _free_nanogame() -> void:
 
 func _end_nanogame(has_won: bool) -> void:
 	if has_won and not _goal_timer.is_stopped() and\
-			_nanogame_current.get_timer() == Nanogame.Timers.SURVIVAL:
+			_nanogame_timer == Nanogame.Timers.SURVIVAL:
 		return
 
 	set_process_unhandled_input(false)
 
 	_nanogame_scene.disconnect("ended", self, "_end_nanogame")
 
-	match _nanogame_current.get_timer():
+	match _nanogame_timer:
 		Nanogame.Timers.OBJECTIVE:
 			if has_won:
 				($Victory as Timer).start()
