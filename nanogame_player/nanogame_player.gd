@@ -251,6 +251,10 @@ func add_nanogames(nanogames: Array) -> void:
 			continue
 
 		if _nanogames.has(i) or nanogames_valid.has(i):
+			push_warning("Nanogame \"" + i.get_name() + "\" is already " +
+					"present in the nanogame player or in the given list. " +
+					"Skipped.")
+
 			continue
 
 		nanogames_valid.append(i)
