@@ -222,6 +222,26 @@ func _set_tickets_label(quantity: int) -> void:
 func _on_NanogamePlayer_stopped() -> void:
 	_nanogame_player.clear_nanogames()
 
+	var nanogame_hud := $NanogameHUD as Control
+	if not _was_player_error:
+		yield(nanogame_hud, "gates_changed")
+	($Background as TextureRect).show()
+	($MainMenu as VBoxContainer).show()
+	($Tickets as HBoxContainer).show()
+	($CommunityMode as CheckButton).show()
+
+	($Music as AudioStreamPlayer).play()
+
+	if _was_player_error:
+		_was_player_error = false
+
+		nanogame_hud.force_clear()
+
+	if nanogame_hud.practice_mode:
+		nanogame_hud.practice_mode = false
+
+		return
+
 	if ArcadeManager.has_highlighted_owned_nanogames():
 		($SubmenuContext/Submenus/NanogameSelection as Control).\
 				clear_selected_highlight()
@@ -252,22 +272,7 @@ func _on_NanogamePlayer_stopped() -> void:
 
 	_score = 0
 
-	var nanogame_hud := $NanogameHUD as Control
 	nanogame_hud.set_energy(NanogamePlayer.ENERGY_MIN)
-
-	if not _was_player_error:
-		yield(nanogame_hud, "gates_changed")
-	($Background as TextureRect).show()
-	($MainMenu as VBoxContainer).show()
-	($Tickets as HBoxContainer).show()
-	($CommunityMode as CheckButton).show()
-
-	($Music as AudioStreamPlayer).play()
-
-	if _was_player_error:
-		_was_player_error = false
-
-		nanogame_hud.force_clear()
 
 	if ArcadeManager.community_mode:
 		return
@@ -300,21 +305,24 @@ func _on_NanogamePlayer_stopped() -> void:
 func _on_NanogamePlayer_nanogame_won() -> void:
 	_was_nanogame_won = true
 
-	ArcadeManager.add_nanogame_win()
+	if not ($NanogameHUD as Control).practice_mode:
+		ArcadeManager.add_nanogame_win()
 
 
 func _on_NanogamePlayer_nanogame_lost() -> void:
 	_was_nanogame_won = false
 
-	ArcadeManager.add_nanogame_loss()
+	if not ($NanogameHUD as Control).practice_mode:
+		ArcadeManager.add_nanogame_loss()
 
 
 func _on_NanogamePlayer_next_nanogame_yielded() -> void:
 	var nanogame_hud := $NanogameHUD as Control
 	nanogame_hud.set_difficulty(_nanogame_player.difficulty)
 	nanogame_hud.set_speed(_nanogame_player.speed)
-	nanogame_hud.set_energy(_nanogame_player.energy)
-	nanogame_hud.set_score(_score)
+	if not nanogame_hud.practice_mode:
+		nanogame_hud.set_energy(_nanogame_player.energy)
+		nanogame_hud.set_score(_score)
 
 	yield(nanogame_hud, "gates_changed")
 	# Check if still playing, in case the player is stopped before the gates
@@ -326,20 +334,20 @@ func _on_NanogamePlayer_next_nanogame_yielded() -> void:
 
 
 func _on_NanogamePlayer_free_nanogame_yielded() -> void:
+	var nanogame_hud := $NanogameHUD as Control
 	if _was_nanogame_won:
-		_score += SCORE_BASE * _nanogame_player.difficulty *\
-				_nanogame_player.speed
+		if not nanogame_hud.practice_mode:
+			_score += SCORE_BASE * _nanogame_player.difficulty *\
+					_nanogame_player.speed
 
-		($NanogameHUD as Control).animate_nanogame_won(
-				_nanogame_player.get_next_nanogame(),
+		nanogame_hud.animate_nanogame_won(_nanogame_player.get_next_nanogame(),
 				_nanogame_player.speed == NanogamePlayer.SPEED_MAX)
 	else:
-		($NanogameHUD as Control).animate_nanogame_lost(
-				_nanogame_player.get_next_nanogame()
+		nanogame_hud.animate_nanogame_lost(_nanogame_player.get_next_nanogame()
 				if _nanogame_player.energy - NanogamePlayer.ENERGY_LOSS > 0
 				else null)
 
-	yield($NanogameHUD as Control, "gates_changed")
+	yield(nanogame_hud, "gates_changed")
 	# Check if still playing, in case the player is stopped before the gates
 	# actually change.
 	if _nanogame_player.is_playing():
@@ -376,6 +384,10 @@ func _on_NanogamePlayer_error_occured() -> void:
 	_nanogame_error.popup_centered()
 
 
+func _on_Exit_pressed() -> void:
+	get_tree().quit()
+
+
 func _on_Start_pressed() -> void:
 	_is_player_starting = true
 
@@ -402,8 +414,30 @@ func _on_Start_pressed() -> void:
 			_nanogame_player.get_current_nanogame())
 
 
-func _on_Exit_pressed() -> void:
-	get_tree().quit()
+func _on_NanogameSelection_practice_mode_started(nanogame: Nanogame) -> void:
+	_is_player_starting = true
+
+	var nanogame_hud := $NanogameHUD as Control
+	nanogame_hud.practice_mode = true
+	nanogame_hud.animate_player_start()
+
+	yield(nanogame_hud, "gates_changed")
+
+	_is_player_starting = false
+	_hide_submenu(true)
+	_is_player_starting = true
+
+	($Background as TextureRect).hide()
+	($Music as AudioStreamPlayer).stop()
+
+	yield(nanogame_hud, "animation_finished")
+	_nanogame_player.energy_lock = true
+	_nanogame_player.add_nanogames([nanogame])
+	_nanogame_player.start()
+
+	_is_player_starting = false
+
+	nanogame_hud.animate_nanogame_start(nanogame)
 
 
 func _on_CommunityMode_toggled(is_enabled: bool) -> void:

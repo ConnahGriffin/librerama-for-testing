@@ -21,14 +21,18 @@
 extends TabDialog
 
 
+signal practice_mode_started(nanogame)
+
 var _nanogame: Nanogame
 
 var _about: RichTextLabel
 var _thirdparty: RichTextLabel
 
+var _practice_button: Button
+
 
 func _ready() -> void:
-	### Information ###
+	### About ###
 
 	_about = RichTextLabel.new()
 	_about.bbcode_enabled = true
@@ -39,6 +43,36 @@ func _ready() -> void:
 	# warning-ignore:return_value_discarded
 	_about.connect("meta_clicked", self, "_on_rich_text_label_meta_clicked")
 
+
+	### Practice Mode ###
+
+	var practice_container := VBoxContainer.new()
+	practice_container.add_constant_override("separation", 8)
+
+	var practice_label := Label.new()
+	# translation-extract:"The practice mode lets your sharpen your skills
+	# on a particular nanogame, without needing to worry about
+	# energy points. Be aware that tickets will not be given, and
+	# statistics will not be updated."
+	practice_label.text = "The practice mode lets your sharpen your skills " +\
+			"on a particular nanogame, without needing to worry about " +\
+			"energy points. Be aware that tickets will not be given, and " +\
+			"statistics will not be updated."
+	practice_label.autowrap = true
+	practice_container.add_child(practice_label)
+
+	_practice_button = Button.new()
+	# translation-extract:"Start Practice Mode"
+	_practice_button.text = "Start Practice Mode"
+	_practice_button.rect_min_size.x = 250
+	_practice_button.size_flags_horizontal = SIZE_SHRINK_CENTER
+	practice_container.add_child(_practice_button)
+
+	# translation-extract:"Practice Mode"
+	add_tab("Practice Mode", practice_container)
+
+	# warning-ignore:return_value_discarded
+	_practice_button.connect("pressed", self, "_on_practice_button_pressed")
 
 	### Third-party ###
 
@@ -62,6 +96,16 @@ func _notification(what: int) -> void:
 		NOTIFICATION_TRANSLATION_CHANGED:
 			if _nanogame != null:
 				popup_nanogame(_nanogame)
+		NOTIFICATION_THEME_CHANGED:
+			if _practice_button == null:
+				yield(self, "ready")
+
+			_practice_button.add_stylebox_override(
+					"normal", get_stylebox("normal", "ButtonPositive"))
+			_practice_button.add_stylebox_override(
+					"hover", get_stylebox("hover", "ButtonPositive"))
+			_practice_button.add_stylebox_override(
+					"pressed", get_stylebox("pressed", "ButtonPositive"))
 
 
 func popup_nanogame(nanogame: Nanogame) -> void:
@@ -224,3 +268,10 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 func _on_rich_text_label_meta_clicked(meta: String) -> void:
 	# warning-ignore:return_value_discarded
 	OS.shell_open(meta)
+
+
+func _on_practice_button_pressed() -> void:
+	emit_signal("practice_mode_started", _nanogame)
+
+	# Hide later, to avoid nulling the last reference of the nanogame.
+	hide()

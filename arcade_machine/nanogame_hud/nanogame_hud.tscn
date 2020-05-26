@@ -729,57 +729,56 @@ __meta__ = {
 }
 
 [node name="Status" type="HBoxContainer" parent="GateTop"]
-anchor_left = 0.5
-anchor_right = 0.5
-margin_left = -225.0
+anchor_right = 1.0
 margin_top = 16.0
-margin_right = 225.0
 margin_bottom = 80.0
+alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="DifficultyIcon" type="TextureRect" parent="GateTop/Status"]
-margin_right = 64.0
+margin_left = 254.0
+margin_right = 318.0
 margin_bottom = 64.0
 hint_tooltip = "Difficulty"
 texture = ExtResource( 5 )
 
 [node name="Difficulty" type="Label" parent="GateTop/Status"]
-margin_left = 68.0
-margin_right = 147.0
+margin_left = 322.0
+margin_right = 402.0
 margin_bottom = 64.0
-size_flags_horizontal = 3
+rect_min_size = Vector2( 80, 0 )
 size_flags_vertical = 1
 valign = 1
 
 [node name="SpeedIcon" type="TextureRect" parent="GateTop/Status"]
-margin_left = 151.0
-margin_right = 215.0
+margin_left = 406.0
+margin_right = 470.0
 margin_bottom = 64.0
 hint_tooltip = "Speed"
 texture = ExtResource( 1 )
 
 [node name="Speed" type="Label" parent="GateTop/Status"]
-margin_left = 219.0
-margin_right = 298.0
+margin_left = 474.0
+margin_right = 554.0
 margin_bottom = 64.0
-size_flags_horizontal = 3
+rect_min_size = Vector2( 80, 0 )
 size_flags_vertical = 1
 valign = 1
 
 [node name="EnergyIcon" type="TextureRect" parent="GateTop/Status"]
-margin_left = 302.0
-margin_right = 366.0
+margin_left = 558.0
+margin_right = 622.0
 margin_bottom = 64.0
 hint_tooltip = "Energy"
 texture = ExtResource( 6 )
 
 [node name="Energy" type="Label" parent="GateTop/Status"]
-margin_left = 370.0
-margin_right = 450.0
+margin_left = 626.0
+margin_right = 706.0
 margin_bottom = 64.0
-size_flags_horizontal = 3
+rect_min_size = Vector2( 80, 0 )
 size_flags_vertical = 1
 valign = 1
 
@@ -873,57 +872,56 @@ __meta__ = {
 }
 
 [node name="Status" type="HBoxContainer" parent="PauseScreen"]
-anchor_left = 0.5
-anchor_right = 0.5
-margin_left = -225.0
+anchor_right = 1.0
 margin_top = 16.0
-margin_right = 225.0
 margin_bottom = 80.0
+alignment = 1
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="DifficultyIcon" type="TextureRect" parent="PauseScreen/Status"]
-margin_right = 64.0
+margin_left = 254.0
+margin_right = 318.0
 margin_bottom = 64.0
 hint_tooltip = "Difficulty"
 texture = ExtResource( 5 )
 
 [node name="Difficulty" type="Label" parent="PauseScreen/Status"]
-margin_left = 68.0
-margin_right = 147.0
+margin_left = 322.0
+margin_right = 402.0
 margin_bottom = 64.0
-size_flags_horizontal = 3
+rect_min_size = Vector2( 80, 0 )
 size_flags_vertical = 1
 valign = 1
 
 [node name="SpeedIcon" type="TextureRect" parent="PauseScreen/Status"]
-margin_left = 151.0
-margin_right = 215.0
+margin_left = 406.0
+margin_right = 470.0
 margin_bottom = 64.0
 hint_tooltip = "Speed"
 texture = ExtResource( 1 )
 
 [node name="Speed" type="Label" parent="PauseScreen/Status"]
-margin_left = 219.0
-margin_right = 298.0
+margin_left = 474.0
+margin_right = 554.0
 margin_bottom = 64.0
-size_flags_horizontal = 3
+rect_min_size = Vector2( 80, 0 )
 size_flags_vertical = 1
 valign = 1
 
 [node name="EnergyIcon" type="TextureRect" parent="PauseScreen/Status"]
-margin_left = 302.0
-margin_right = 366.0
+margin_left = 558.0
+margin_right = 622.0
 margin_bottom = 64.0
 hint_tooltip = "Energy"
 texture = ExtResource( 6 )
 
 [node name="Energy" type="Label" parent="PauseScreen/Status"]
-margin_left = 370.0
-margin_right = 450.0
+margin_left = 626.0
+margin_right = 706.0
 margin_bottom = 64.0
-size_flags_horizontal = 3
+rect_min_size = Vector2( 80, 0 )
 size_flags_vertical = 1
 valign = 1
 

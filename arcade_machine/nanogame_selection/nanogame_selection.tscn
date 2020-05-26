@@ -178,4 +178,5 @@ one_shot = true
 [connection signal="pressed" from="HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/Previous" to="." method="_on_Previous_pressed"]
 [connection signal="pressed" from="HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/Next" to="." method="_on_Next_pressed"]
 [connection signal="pressed" from="HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/Last" to="." method="_on_Last_pressed"]
+[connection signal="practice_mode_started" from="AboutNanogameDialog" to="." method="_on_AboutNanogameDialog_practice_mode_started"]
 [connection signal="timeout" from="NanogameButtonDeletion" to="." method="_on_NanogameButtonDeletion_timeout"]

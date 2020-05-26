@@ -35,6 +35,8 @@ signal animation_finished
 
 const STATUS_TWEEN_TRANSITION = 0.25
 
+var practice_mode := false setget set_practice_mode
+
 var _difficulty := 0
 var _speed := 0
 var _energy := 0
@@ -198,6 +200,19 @@ func force_clear() -> void:
 	($TouchAction as Control).hide()
 
 
+func set_practice_mode(is_enabled: bool) -> void:
+	practice_mode = is_enabled
+
+	($GateTop/Status/EnergyIcon as TextureRect).visible = not is_enabled
+	($GateTop/Status/Energy as Label).visible = not is_enabled
+	($GateBottom/VBoxContainer/ScoreLabel as Label).visible = not is_enabled
+	($GateBottom/VBoxContainer/ScoreValue as Label).visible = not is_enabled
+
+	($PauseScreen/Status/EnergyIcon as TextureRect).visible = not is_enabled
+	($PauseScreen/Status/Energy as Label).visible = not is_enabled
+	($PauseScreen/Score as VBoxContainer).visible = not is_enabled
+
+
 func set_time(time: float) -> void:
 	($Timer/HBoxContainer/Time as Label).text = "%1.1f" % time
 
@@ -285,49 +300,50 @@ func _update_status() -> void:
 					STATUS_TWEEN_TRANSITION, Tween.TRANS_LINEAR,
 					Tween.EASE_IN_OUT)
 
+	if not practice_mode:
+		### Energy ###
 
-	### Energy ###
+		var energy_old := int(($GateTop/Status/Energy as Label).text)
+		if _energy != energy_old:
+			var tween_speed: float =\
+					min(1, STATUS_TWEEN_TRANSITION * abs(energy_old - _energy))
+			# warning-ignore:return_value_discarded
+			tween.interpolate_method(self, "_set_energy_label", energy_old,
+					_energy, tween_speed)
 
-	var energy_old := int(($GateTop/Status/Energy as Label).text)
-	if _energy != energy_old:
-		var tween_speed: float =\
-				min(1, STATUS_TWEEN_TRANSITION * abs(energy_old - _energy))
-		# warning-ignore:return_value_discarded
-		tween.interpolate_method(self, "_set_energy_label", energy_old,
-				_energy, tween_speed)
+			var color_start: Color
+			if _energy > energy_old:
+				color_start = ColorN("limegreen")
+			else:
+				color_start = ColorN("crimson")
 
-		var color_start: Color
-		if _energy > energy_old:
-			color_start = ColorN("limegreen")
-		else:
-			color_start = ColorN("crimson")
+			var energy_icon := $GateTop/Status/EnergyIcon as TextureRect
+			# warning-ignore:return_value_discarded
+			tween.interpolate_property(energy_icon, "self_modulate",
+					energy_icon.self_modulate, color_start,
+					STATUS_TWEEN_TRANSITION)
 
-		var energy_icon := $GateTop/Status/EnergyIcon as TextureRect
-		# warning-ignore:return_value_discarded
-		tween.interpolate_property(energy_icon, "self_modulate",
-				energy_icon.self_modulate, color_start,
-				STATUS_TWEEN_TRANSITION)
-
-		var color_end: Color
-		if _energy <= NanogamePlayer.ENERGY_LOSS:
-			color_end = ColorN("darkred")
-		elif _energy == NanogamePlayer.ENERGY_MAX:
-			color_end = ColorN("gold")
-		else:
-			color_end = ColorN("white")
-		# warning-ignore:return_value_discarded
-		tween.interpolate_property(energy_icon, "self_modulate", color_start,
-				color_end, STATUS_TWEEN_TRANSITION, Tween.TRANS_LINEAR,
-				Tween.EASE_IN_OUT, tween_speed)
+			var color_end: Color
+			if _energy <= NanogamePlayer.ENERGY_LOSS:
+				color_end = ColorN("darkred")
+			elif _energy == NanogamePlayer.ENERGY_MAX:
+				color_end = ColorN("gold")
+			else:
+				color_end = ColorN("white")
+			# warning-ignore:return_value_discarded
+			tween.interpolate_property(energy_icon, "self_modulate",
+					color_start, color_end, STATUS_TWEEN_TRANSITION,
+					Tween.TRANS_LINEAR, Tween.EASE_IN_OUT, tween_speed)
 
 
-	### Score ###
+		### Score ###
 
-	var score_old := int(($GateBottom/VBoxContainer/ScoreValue as Label).text)
-	if _score != score_old:
-		# warning-ignore:return_value_discarded
-		tween.interpolate_method(self, "_set_score_label", score_old, _score,
-				1)
+		var score_old :=\
+				int(($GateBottom/VBoxContainer/ScoreValue as Label).text)
+		if _score != score_old:
+			# warning-ignore:return_value_discarded
+			tween.interpolate_method(
+					self, "_set_score_label", score_old, _score, 1)
 
 
 	# warning-ignore:return_value_discarded

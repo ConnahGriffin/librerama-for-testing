@@ -23,6 +23,8 @@ extends Control
 
 signal start_status_changed(is_disabled)
 
+signal practice_mode_started(nanogame)
+
 const NANOGAME_BUTTON_WIDTH = 480
 
 const NanogameButton = preload("nanogame_button/nanogame_button.tscn")
@@ -343,6 +345,10 @@ func _on_Last_pressed() -> void:
 	_page_current = -1
 
 	_update_nanogame_available_buttons()
+
+
+func _on_AboutNanogameDialog_practice_mode_started(nanogame: Nanogame) -> void:
+	emit_signal("practice_mode_started", nanogame)
 
 
 func _on_NanogameButtonDeletion_timeout() -> void:
