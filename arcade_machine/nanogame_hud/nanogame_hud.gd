@@ -85,6 +85,10 @@ func animate_player_start() -> void:
 	_set_energy_label(NanogamePlayer.ENERGY_MAX)
 	_set_score_label(0)
 
+	($GateTop/Status/DifficultyIcon as TextureRect).self_modulate =\
+			ColorN("white")
+	($GateTop/Status/SpeedIcon as TextureRect).self_modulate =\
+			ColorN("white")
 	($GateTop/Status/EnergyIcon as TextureRect).self_modulate =\
 			ColorN("gold")
 
