@@ -77,10 +77,20 @@ func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 		# warning-ignore:return_value_discarded
 		_hour.connect("grabbed", _minute, "set_pickable", [false])
 
-		_minute_time_goal = randi() % (6 if difficulty == 2 else 60)
+		var minute_time_max: int =  6 if difficulty == 2 else 60
+		_minute_time_goal = randi() % minute_time_max
 		while true:
 			var minute_time: int = randi() % 6
 			if minute_time != _minute_time_goal:
+				if difficulty == 3:
+					# Continue the loop if the goal value is equal to the
+					# margin errors.
+					if wrapi(minute_time, 0, minute_time_max) == wrapi(
+							_minute_time_goal - 1, 0, minute_time_max) or\
+							wrapi(minute_time, 0, minute_time_max) == wrapi(
+									_minute_time_goal + 1, 0, minute_time_max):
+						continue
+
 				_minute.rotation_degrees = minute_time *\
 						(MINUTE_LOOSE_CONVERSION if difficulty == 2
 						else MINUTE_PRECISE_CONVERSION)
