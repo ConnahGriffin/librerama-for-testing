@@ -6,6 +6,34 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to
 [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Add nanogames:
+  - Ballkeep
+  - Rope Hop
+- Add practice mode. Sharpen your skills on a specific nanogame without
+worrying about energy points.
+- Add german translation (thanks to Wuzzy).
+
+### Changed
+
+- Revamp touch buttons. Adding pass-through functionality, and lightly changed
+appearance.
+- Nanogames:
+  - Anagogic Clock: Allow for an margin error of 1 minute on the last
+  difficulty.
+  - Input Flow: Remove number system, and make difficulty 2 have 5 inputs.
+  - Void Avoid: Make the no-spawn area of black holes slightly bigger.
+
+### Fixed
+
+- Fix previously played nanogames never actually being cleared.
+- Fix crash for nanogames that fire the 'ended' signal when something vanishes.
+- Fix audio speed not quite matching the game speed.
+- Fix difficulty and speed icon colors not being reset.
+
 ## [0.1.1] - 2020-04-24
 
 ### Fixed
@@ -16,4 +44,5 @@ This error is very easy to encounter on Android.
 - Fix some areas not updating their texts when changing the language.
 - Fix incorrect source link in "Anagogic Clock" nanogame.
 
+[Unreleased]: https://codeberg.org/Yeldham/librerama/compare/v0.1.1...master
 [0.1.1]: https://codeberg.org/Yeldham/librerama/compare/v0.1.0...v0.1.1
