@@ -223,6 +223,9 @@ func _on_NanogamePlayer_stopped() -> void:
 	_nanogame_player.clear_nanogames()
 
 	var nanogame_hud := $NanogameHUD as Control
+	if not _was_nanogame_won:
+		nanogame_hud.set_energy(NanogamePlayer.ENERGY_MIN)
+
 	if not _was_player_error:
 		yield(nanogame_hud, "gates_changed")
 	($Background as TextureRect).show()
@@ -271,8 +274,6 @@ func _on_NanogamePlayer_stopped() -> void:
 				self, "_update_statistics_styleboxes", [true], CONNECT_ONESHOT)
 
 	_score = 0
-
-	nanogame_hud.set_energy(NanogamePlayer.ENERGY_MIN)
 
 	if ArcadeManager.community_mode:
 		return
