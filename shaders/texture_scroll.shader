@@ -26,5 +26,5 @@ uniform float offset_x : hint_range(0, 1) = 0;
 uniform float offset_y : hint_range(0, 1) = 0;
 
 void vertex() {
-	UV += TIME * direction_speed + vec2(offset_x, offset_y);
+	UV -= TIME * direction_speed - vec2(offset_x, offset_y);
 }

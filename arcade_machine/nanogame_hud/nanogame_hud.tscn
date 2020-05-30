@@ -21,13 +21,13 @@
 
 [sub_resource type="ShaderMaterial" id=1]
 shader = ExtResource( 20 )
-shader_param/direction_speed = Vector2( 0, 0.5 )
+shader_param/direction_speed = Vector2( 0, -0.5 )
 shader_param/offset_x = 0.0
 shader_param/offset_y = 0.0
 
 [sub_resource type="ShaderMaterial" id=2]
 shader = ExtResource( 20 )
-shader_param/direction_speed = Vector2( 0, 0.5 )
+shader_param/direction_speed = Vector2( 0, -0.5 )
 shader_param/offset_x = 0.0
 shader_param/offset_y = 0.405
 

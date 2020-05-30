@@ -18,7 +18,7 @@ b = Vector2( 0, 50 )
 
 [sub_resource type="ShaderMaterial" id=2]
 shader = ExtResource( 7 )
-shader_param/direction_speed = Vector2( 1, 0 )
+shader_param/direction_speed = Vector2( -1, 0 )
 shader_param/offset_x = 0.0
 shader_param/offset_y = 0.0
 
