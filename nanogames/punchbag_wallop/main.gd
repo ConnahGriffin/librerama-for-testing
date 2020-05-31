@@ -30,13 +30,13 @@ func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 	match difficulty:
 		1:
 			_punching_bag = load("res://nanogames/punchbag_wallop/" +\
-					"punching_bags/bag_1/bag_1.tscn").instance()
+					"punching_bags/bag_1/bag_1.tscn").instance() as Node2D
 		2:
 			_punching_bag = load("res://nanogames/punchbag_wallop/" +\
-					"punching_bags/bag_2/bag_2.tscn").instance()
+					"punching_bags/bag_2/bag_2.tscn").instance() as Node2D
 		3:
 			_punching_bag = load("res://nanogames/punchbag_wallop/" +\
-					"punching_bags/bag_3/bag_3.tscn").instance()
+					"punching_bags/bag_3/bag_3.tscn").instance() as Node2D
 
 	($BagPosition as Position2D).add_child(_punching_bag)
 

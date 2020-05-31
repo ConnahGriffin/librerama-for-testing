@@ -61,14 +61,14 @@ func nanogame_start() -> void:
 func _spawn_black_hole() -> void:
 	var black_hole: Area2D
 	if _interval_current < BIG_HOLE_INTERVAL:
-		black_hole = SmallHole.instance()
+		black_hole = SmallHole.instance() as Area2D
 		# Make the 'SmallHole's always be above 'BigHole's for visibility.
 		black_hole.z_index = 1
 
 		if _difficulty == 3:
 			_interval_current += 1
 	else:
-		black_hole = BigHole.instance()
+		black_hole = BigHole.instance() as Area2D
 
 		_interval_current = 0
 
