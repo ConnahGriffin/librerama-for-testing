@@ -294,7 +294,7 @@ func _update_status() -> void:
 		# Visually notify that the difficulty can increase if speed is at max
 		# but the difficulty isn't, or remove it if it just increased.
 		if  _difficulty < NanogamePlayer.DIFFICULTY_MAX and\
-				is_speed_max or speed_old == NanogamePlayer.SPEED_MAX:
+				(is_speed_max or speed_old == NanogamePlayer.SPEED_MAX):
 			var difficulty_icon :=\
 					$GateTop/Status/DifficultyIcon as TextureRect
 			# warning-ignore:return_value_discarded
