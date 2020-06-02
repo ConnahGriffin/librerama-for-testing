@@ -25,6 +25,8 @@ appearance.
   - Anagogic Clock: Allow for an margin error of 1 minute on the last
   difficulty.
   - Input Flow: Remove number system, and make difficulty 2 have 5 inputs.
+  - Punchbag Wallop: At difficulty 3, make the bag need 5 punches instead of 4
+  to be destroyed.
   - Void Avoid: Make the no-spawn area of black holes slightly bigger.
 
 ### Fixed
