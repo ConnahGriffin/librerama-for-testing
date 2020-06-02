@@ -434,6 +434,11 @@ func _end_nanogame(has_won: bool) -> void:
 			_nanogame_timer == Nanogame.Timers.SURVIVAL:
 		return
 
+	# Return if there's no connection, as there are some cases where this
+	# method can be called multiple times in the same frame.
+	if not _nanogame_scene.is_connected("ended", self, "_end_nanogame"):
+		return
+
 	set_process_unhandled_input(false)
 
 	_nanogame_scene.disconnect("ended", self, "_end_nanogame")
