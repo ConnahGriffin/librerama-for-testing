@@ -34,7 +34,7 @@ appearance.
 - Fix previously played nanogames never actually being cleared.
 - Fix crash for nanogames that fire the 'ended' signal when something vanishes.
 - Fix audio speed not quite matching the game speed.
-- Fix difficulty and speed icon colors not being reset.
+- Fix difficulty and speed icon bugs related to their colors.
 
 ## [0.1.1] - 2020-04-24
 
