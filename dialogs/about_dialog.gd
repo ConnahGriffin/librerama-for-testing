@@ -34,16 +34,14 @@ const NOTO_SOURCE_LINK = "https://github.com/googlefonts/noto-fonts"
 const FONT_BOLD = preload("res://fonts/font_bold.tres")
 const FONT_ITALIC = preload("res://fonts/font_italic.tres")
 
-
-var _about: RichTextLabel
-var _donate: RichTextLabel
-var _thirdparty: RichTextLabel
+var _about := RichTextLabel.new()
+var _donate := RichTextLabel.new()
+var _thirdparty := RichTextLabel.new()
 
 
 func _ready() -> void:
 	### Tab Creation ###
 
-	_about = RichTextLabel.new()
 	_about.bbcode_enabled = true
 	_about.add_font_override("bold_font", FONT_BOLD)
 	_about.add_font_override("italics_font", FONT_ITALIC)
@@ -52,7 +50,6 @@ func _ready() -> void:
 	# warning-ignore:return_value_discarded
 	_about.connect("meta_clicked", self, "_on_rich_text_label_meta_clicked")
 
-	_donate = RichTextLabel.new()
 	_donate.bbcode_enabled = true
 	_donate.add_font_override("italics_font", FONT_ITALIC)
 	# translation-extract:"Donate"
@@ -60,7 +57,6 @@ func _ready() -> void:
 	# warning-ignore:return_value_discarded
 	_donate.connect("meta_clicked", self, "_on_rich_text_label_meta_clicked")
 
-	_thirdparty = RichTextLabel.new()
 	_thirdparty.bbcode_enabled = true
 	_thirdparty.add_font_override("bold_font", FONT_BOLD)
 	# translation-extract:"Third-party"

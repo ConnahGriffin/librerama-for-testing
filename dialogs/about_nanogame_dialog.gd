@@ -25,8 +25,8 @@ signal practice_mode_started(nanogame)
 
 var _nanogame: Nanogame
 
-var _about: RichTextLabel
-var _thirdparty: RichTextLabel
+var _about := RichTextLabel.new()
+var _thirdparty := RichTextLabel.new()
 
 var _practice_button: Button
 
@@ -34,7 +34,6 @@ var _practice_button: Button
 func _ready() -> void:
 	### About ###
 
-	_about = RichTextLabel.new()
 	_about.bbcode_enabled = true
 
 	# translation-extract:"About"
@@ -74,9 +73,9 @@ func _ready() -> void:
 	# warning-ignore:return_value_discarded
 	_practice_button.connect("pressed", self, "_on_practice_button_pressed")
 
+
 	### Third-party ###
 
-	_thirdparty = RichTextLabel.new()
 	_thirdparty.bbcode_enabled = true
 
 	# translation-extract:"Third-party"
