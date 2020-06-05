@@ -78,14 +78,16 @@ func _change_to_target_texture(is_back:=false) -> void:
 
 func _on_Hitbox_input_event(
 		_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if event is InputEventMouseButton and event.pressed and\
-			event.button_index == BUTTON_LEFT:
-		($Base/Hitbox/CollisionShape2D as CollisionShape2D).disabled = true
+	if not event is InputEventMouseButton or not event.is_pressed() or\
+			event.button_mask != BUTTON_LEFT:
+		return
 
-		($Effects as AudioStreamPlayer2D).play()
+	($Base/Hitbox/CollisionShape2D as CollisionShape2D).disabled = true
 
-		($Hit as AnimationPlayer).play("hit_right"
-				if event.position.x - get_canvas_transform().origin.x >\
-						global_position.x else "hit_left")
+	($Effects as AudioStreamPlayer2D).play()
 
-		emit_signal("hit", _type)
+	($Hit as AnimationPlayer).play("hit_right"
+			if event.position.x - get_canvas_transform().origin.x >\
+					global_position.x else "hit_left")
+
+	emit_signal("hit", _type)
