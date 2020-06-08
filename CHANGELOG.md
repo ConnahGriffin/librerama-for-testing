@@ -13,6 +13,7 @@ and this project adheres to
 - Add nanogames:
   - Ballkeep
   - Rope Hop
+  - Thing Factory
 - Add practice mode. Sharpen your skills on a specific nanogame without
 worrying about energy points.
 - Add german translation (thanks to Wuzzy).
