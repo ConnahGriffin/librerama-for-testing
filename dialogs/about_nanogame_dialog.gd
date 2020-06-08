@@ -51,14 +51,15 @@ func _ready() -> void:
 	var practice_label := Label.new()
 	# translation-extract:"The practice mode lets your sharpen your skills
 	# on a particular nanogame, without needing to worry about
-	# energy points. Be aware that tickets will not be given, and
-	# statistics will not be updated."
+	# energy points.\n\nBe aware that tickets will not be given,
+	# and statistics will not be updated."
 	practice_label.text = "The practice mode lets your sharpen your skills " +\
 			"on a particular nanogame, without needing to worry about " +\
-			"energy points. Be aware that tickets will not be given, and " +\
-			"statistics will not be updated."
+			"energy points.\n\nBe aware that tickets will not be given, " +\
+			"and statistics will not be updated."
 	practice_label.autowrap = true
 	practice_container.add_child(practice_label)
+	practice_label.size_flags_vertical = SIZE_EXPAND_FILL
 
 	_practice_button = Button.new()
 	# translation-extract:"Start Practice Mode"
