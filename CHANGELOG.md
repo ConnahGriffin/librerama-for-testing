@@ -16,7 +16,7 @@ and this project adheres to
   - Thing Factory
 - Add practice mode. Sharpen your skills on a specific nanogame without
 worrying about energy points.
-- Add german translation (thanks to Wuzzy).
+- Add German translation (thanks to Wuzzy).
 
 ### Changed
 
