@@ -29,6 +29,7 @@ appearance.
   - Punchbag Wallop: At difficulty 3, make the bag need 5 punches instead of 4
   to be destroyed.
   - Void Avoid: Make the no-spawn area of black holes slightly bigger.
+- Apply small cosmetic change to vertical scrollbar.
 
 ### Fixed
 
@@ -36,6 +37,8 @@ appearance.
 - Fix crash for nanogames that fire the 'ended' signal when something vanishes.
 - Fix audio speed not quite matching the game speed.
 - Fix difficulty and speed icon bugs related to their colors.
+- Fix text alignment in "Community Nanogames" toggle when changing from certain
+languages.
 
 ## [0.1.1] - 2020-04-24
 
