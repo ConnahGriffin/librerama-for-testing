@@ -55,11 +55,6 @@
   <developer_name>Michael Alexsander</developer_name>
   <screenshots>
     <screenshot type="default" width="1024" height="600">
-      <image type="source">https://codeberg.org/Yeldham/librerama/export/screenshots/arcade_menu.png</image>
-      <caption>The arcade main menu.</caption>
-      <caption xml:lang="pt_BR">O menu principal do fliperama.</caption>
-    </screenshot>
-    <screenshot type="default" width="1024" height="600">
       <image type="source">https://codeberg.org/Yeldham/librerama/export/screenshots/punchbag_wallop.png</image>
       <caption>The nanogame "Punchbag Wallop".</caption>
       <caption xml:lang="pt_BR">O nanojogo "Saco de Pancadaria".</caption>
@@ -70,14 +65,14 @@
       <caption xml:lang="pt_BR">O nanojogo "Tiro ao Alvo no Festival".</caption>
     </screenshot>
     <screenshot type="default" width="1024" height="600">
+        <image type="source">https://codeberg.org/Yeldham/librerama/export/screenshots/rope_hop.png</image>
+        <caption>The nanogame "Rope Hop".</caption>
+        <caption xml:lang="pt_BR">O nanojogo "Pulo Hop".</caption>
+    </screenshot>
+    <screenshot type="default" width="1024" height="600">
       <image type="source">https://codeberg.org/Yeldham/librerama/export/screenshots/neo_highway.png</image>
       <caption>The nanogame "Neo Highway".</caption>
       <caption xml:lang="pt_BR">O nanojogo "Neo Rodovia".</caption>
-    </screenshot>
-    <screenshot type="default" width="1024" height="600">
-      <image type="source">https://codeberg.org/Yeldham/librerama/export/screenshots/input_flow.png</image>
-      <caption>The nanogame "Input Flow".</caption>
-      <caption xml:lang="pt_BR">O nanojogo "Fluxo de Controle".</caption>
     </screenshot>
     <screenshot type="default" width="1024" height="600">
       <image type="source">https://codeberg.org/Yeldham/librerama/export/screenshots/anagogic_clock.png</image>
