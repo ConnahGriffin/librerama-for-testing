@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Librerama\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2020-06-08 21:36-0300\n"
+"PO-Revision-Date: 2020-06-09 02:27-0300\n"
 "Last-Translator: Michael Alexsander <michaelalexsander@protonmail.com>\n"
 "Language-Team: <michaelalexsander@protonmail.com>\n"
 "Language: pt_BR\n"
@@ -363,6 +363,22 @@ msgstr "Controles"
 #: ../arcade_machine/random_nanogames/random_nanogames.tscn:92
 msgid "Timers"
 msgstr "Cronômetros"
+
+#: ../arcade_machine/nanogame_selection/nanogame_selection.tscn:110
+msgid "Go to first page."
+msgstr "Ir para a primeira página."
+
+#: ../arcade_machine/nanogame_selection/nanogame_selection.tscn:118
+msgid "Go to previous page."
+msgstr "Ir para a página anterior."
+
+#: ../arcade_machine/nanogame_selection/nanogame_selection.tscn:137
+msgid "Go to next page."
+msgstr "Ir para a próxima página."
+
+#: ../arcade_machine/nanogame_selection/nanogame_selection.tscn:145
+msgid "Go to last page."
+msgstr "Ir para a última página."
 
 #: ../arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:66
 #: ../dialogs/about_nanogame_dialog.gd:133
