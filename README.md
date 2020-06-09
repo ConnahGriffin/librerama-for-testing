@@ -1,3 +1,5 @@
+![The Librerama logo.](.codeberg/logo.png)
+
 # Librerama: A free/libre fast-paced arcade collection of mini-games
 
 ## Overview
@@ -28,23 +30,14 @@ Donations can be made to me via
 help me put more work not just into this game, but also my general work in
 free/libre gaming.
 
-
 ## Screenshots
 
-![The arcade main menu.](export/screenshots/arcade_menu.png)
-
-![The nanogame "Punchbag Wallop".](export/screenshots/punchbag_wallop.png)
-
-![The nanogame "Carnival Shootout".](export/screenshots/carnival_shootout.png)
-
-![The nanogame "Neo Highway".](export/screenshots/neo_highway.png)
-
-![The nanogame "Input Flow".](export/screenshots/input_flow.png)
-
-![The nanogame "Anagogic Clock".](export/screenshots/anagogic_clock.png)
-
-![The nanogame "Void Avoider".](export/screenshots/void_avoider.png)
-
+<img src="export/screenshots/punchbag_wallop.png" alt="The nanogame &quot;Punchbag Wallop&quot;." width="512" height="300">
+<img src="export/screenshots/carnival_shootout.png" alt="The nanogame &quot;Carnival Shootout&quot;." width="512" height="300">
+<img src="export/screenshots/neo_highway.png" alt="The nanogame &quot;Neo Highway&quot;." width="512" height="300">
+<img src="export/screenshots/input_flow.png" alt="The nanogame &quot;Input Flow&quot;." width="512" height="300">
+<img src="export/screenshots/anagogic_clock.png" alt="The nanogame &quot;Anagogic Clock&quot;." width="512" height="300">
+<img src="export/screenshots/void_avoider.png" alt="The nanogame &quot;Void Avoider&quot;." width="512" height="300">
 
 ## Licenses
 
