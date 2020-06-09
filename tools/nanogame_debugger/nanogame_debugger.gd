@@ -30,6 +30,8 @@ var _is_saving_blocked := false
 
 var _nanogame_path := ""
 
+var _is_auto_hiding := false
+
 onready var _nanogame_player := $NanogamePlayer as NanogamePlayer
 
 onready var _time := $TopBar/HBoxContainer/Time as Label
@@ -48,7 +50,7 @@ func _ready() -> void:
 			get_icon("folder", "FileDialog")
 	($BottomBar/HBoxContainer/ReloadNanogame as Button).icon =\
 			get_icon("reload", "FileDialog")
-	($BottomBar/HBoxContainer/ToggleReferences as Button).icon =\
+	($BottomBar/HBoxContainer/ToggleAutoHide as Button).icon =\
 			get_icon("toggle_hidden", "FileDialog")
 
 	_is_saving_blocked = true
@@ -281,11 +283,17 @@ func _load_session() -> void:
 			_nanogame_player.debug_code = value
 
 	# References.
-	if config.has_section_key("nanogame", "references"):
-		value = config.get_value("nanogame", "references", null)
+	if config.has_section_key("hud", "references"):
+		value = config.get_value("hud", "references", null)
 		if value != null and value is bool:
 			($BottomBar/HBoxContainer/ToggleReferences as Button).pressed =\
 					value
+
+	# Auto Hide.
+	if config.has_section_key("hud", "auto_hide"):
+		value = config.get_value("hud", "auto_hide", null)
+		if value != null and value is bool:
+			($BottomBar/HBoxContainer/ToggleAutoHide as Button).pressed = value
 
 
 func _save_session() -> void:
@@ -302,8 +310,10 @@ func _save_session() -> void:
 
 	config.set_value("nanogame", "nanogame_path", _nanogame_path)
 	config.set_value("nanogame", "code", _nanogame_player.debug_code)
-	config.set_value("nanogame", "references",\
+	config.set_value("hud", "references",\
 			($BottomBar/HBoxContainer/ToggleReferences as Button).pressed)
+	config.set_value("hud", "auto_hide",\
+			($BottomBar/HBoxContainer/ToggleAutoHide as Button).pressed)
 
 	var error_code: int = config.save(DEBUG_SESSION_PATH)
 	if error_code != OK:
@@ -328,6 +338,22 @@ func _on_NanogamePlayer_kickoff_started() -> void:
 				_nanogame_player.difficulty
 	if not _nanogame_player.speed_lock:
 		($TopBar/HBoxContainer/Speed as SpinBox).value = _nanogame_player.speed
+
+
+func _on_bar_mouse_entered() -> void:
+	if not _is_auto_hiding:
+		return
+
+	($TopBar as PanelContainer).modulate.a = 1
+	($BottomBar as PanelContainer).modulate.a = 1
+
+
+func _on_bar_mouse_exited() -> void:
+	if not _is_auto_hiding or not _nanogame_player.is_playing():
+		return
+
+	($TopBar as PanelContainer).modulate.a = 0
+	($BottomBar as PanelContainer).modulate.a = 0
 
 
 func _on_LockTimer_toggled(button_pressed: bool) -> void:
@@ -422,5 +448,11 @@ func _on_Code_value_changed(value: float) -> void:
 func _on_ToggleReferences_toggled(_button_pressed: bool) -> void:
 	if _nanogame_player.is_playing():
 		_update_references()
+
+	_save_session()
+
+
+func _on_ToggleAutoHide_toggled(button_pressed: bool) -> void:
+	_is_auto_hiding = button_pressed
 
 	_save_session()

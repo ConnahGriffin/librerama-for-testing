@@ -1,10 +1,11 @@
-[gd_scene load_steps=8 format=2]
+[gd_scene load_steps=9 format=2]
 
 [ext_resource path="res://tools/nanogame_debugger/assets/debug.svg" type="Texture" id=1]
 [ext_resource path="res://tools/nanogame_debugger/assets/lock.svg" type="Texture" id=2]
 [ext_resource path="res://tools/nanogame_debugger/nanogame_debugger.gd" type="Script" id=3]
 [ext_resource path="res://tools/nanogame_debugger/assets/pause.svg" type="Texture" id=4]
 [ext_resource path="res://tools/nanogame_debugger/assets/timer.svg" type="Texture" id=5]
+[ext_resource path="res://tools/nanogame_debugger/assets/references.svg" type="Texture" id=6]
 [ext_resource path="res://tools/nanogame_debugger/assets/start.svg" type="Texture" id=7]
 [ext_resource path="res://nanogame_player/nanogame_player.tscn" type="PackedScene" id=8]
 
@@ -193,6 +194,7 @@ margin_right = 72.0
 margin_bottom = 24.0
 hint_tooltip = "Lock the timer."
 focus_mode = 0
+mouse_filter = 1
 toggle_mode = true
 enabled_focus_mode = 0
 icon = ExtResource( 2 )
@@ -201,6 +203,7 @@ icon = ExtResource( 2 )
 margin_left = 76.0
 margin_right = 80.0
 margin_bottom = 24.0
+mouse_filter = 1
 
 [node name="Label" type="Label" parent="TopBar/HBoxContainer"]
 margin_left = 84.0
@@ -216,6 +219,7 @@ clip_text = true
 margin_left = 187.0
 margin_right = 261.0
 margin_bottom = 24.0
+mouse_filter = 1
 
 [node name="LockDifficulty" type="Button" parent="TopBar/HBoxContainer"]
 margin_left = 265.0
@@ -223,6 +227,7 @@ margin_right = 293.0
 margin_bottom = 24.0
 hint_tooltip = "Lock the difficulty."
 focus_mode = 0
+mouse_filter = 1
 toggle_mode = true
 enabled_focus_mode = 0
 icon = ExtResource( 2 )
@@ -231,6 +236,7 @@ icon = ExtResource( 2 )
 margin_left = 297.0
 margin_right = 301.0
 margin_bottom = 24.0
+mouse_filter = 1
 
 [node name="Label2" type="Label" parent="TopBar/HBoxContainer"]
 margin_left = 305.0
@@ -246,6 +252,7 @@ clip_text = true
 margin_left = 408.0
 margin_right = 482.0
 margin_bottom = 24.0
+mouse_filter = 1
 
 [node name="LockSpeed" type="Button" parent="TopBar/HBoxContainer"]
 margin_left = 486.0
@@ -253,6 +260,7 @@ margin_right = 514.0
 margin_bottom = 24.0
 hint_tooltip = "Lock the speed."
 focus_mode = 0
+mouse_filter = 1
 toggle_mode = true
 enabled_focus_mode = 0
 icon = ExtResource( 2 )
@@ -261,6 +269,7 @@ icon = ExtResource( 2 )
 margin_left = 518.0
 margin_right = 522.0
 margin_bottom = 24.0
+mouse_filter = 1
 
 [node name="Start" type="Button" parent="TopBar/HBoxContainer"]
 margin_left = 526.0
@@ -268,6 +277,7 @@ margin_right = 554.0
 margin_bottom = 24.0
 hint_tooltip = "Start/Stop the nanogame."
 focus_mode = 0
+mouse_filter = 1
 disabled = true
 enabled_focus_mode = 0
 icon = ExtResource( 7 )
@@ -278,6 +288,7 @@ margin_right = 586.0
 margin_bottom = 24.0
 hint_tooltip = "Pause the nanogame."
 focus_mode = 0
+mouse_filter = 1
 disabled = true
 toggle_mode = true
 enabled_focus_mode = 0
@@ -309,17 +320,13 @@ margin_right = 12.0
 margin_bottom = 24.0
 hint_tooltip = "Open a nanogame file to debug."
 focus_mode = 0
+mouse_filter = 1
 enabled_focus_mode = 0
 clip_text = true
 
-[node name="Space" type="Control" parent="BottomBar/HBoxContainer"]
-margin_left = 16.0
-margin_right = 16.0
-margin_bottom = 24.0
-
 [node name="CurrentNanogame" type="Label" parent="BottomBar/HBoxContainer"]
-margin_left = 20.0
-margin_right = 448.0
+margin_left = 16.0
+margin_right = 408.0
 margin_bottom = 24.0
 hint_tooltip = "Name of the nanogame currently loaded."
 mouse_filter = 1
@@ -330,31 +337,24 @@ valign = 1
 clip_text = true
 
 [node name="ReloadNanogame" type="Button" parent="BottomBar/HBoxContainer"]
-margin_left = 452.0
-margin_right = 464.0
+margin_left = 412.0
+margin_right = 424.0
 margin_bottom = 24.0
 hint_tooltip = "Reload the nanogame."
 focus_mode = 0
+mouse_filter = 1
 disabled = true
 enabled_focus_mode = 0
 
 [node name="VSeparator" type="VSeparator" parent="BottomBar/HBoxContainer"]
-margin_left = 468.0
-margin_right = 472.0
+margin_left = 428.0
+margin_right = 432.0
 margin_bottom = 24.0
-
-[node name="ToggleReferences" type="Button" parent="BottomBar/HBoxContainer"]
-margin_left = 476.0
-margin_right = 488.0
-margin_bottom = 24.0
-hint_tooltip = "Toggle the visual references of the arcade interface elements."
-focus_mode = 0
-toggle_mode = true
-enabled_focus_mode = 0
+mouse_filter = 1
 
 [node name="CodeIcon" type="TextureRect" parent="BottomBar/HBoxContainer"]
-margin_left = 492.0
-margin_right = 508.0
+margin_left = 436.0
+margin_right = 452.0
 margin_bottom = 24.0
 hint_tooltip = "Debugging code.
 It will be given to the nanogame, changing its behaviour depending on what
@@ -364,10 +364,39 @@ texture = ExtResource( 1 )
 stretch_mode = 4
 
 [node name="Code" type="SpinBox" parent="BottomBar/HBoxContainer"]
-margin_left = 512.0
+margin_left = 456.0
+margin_right = 530.0
+margin_bottom = 24.0
+mouse_filter = 1
+allow_greater = true
+
+[node name="VSeparator2" type="VSeparator" parent="BottomBar/HBoxContainer"]
+margin_left = 534.0
+margin_right = 538.0
+margin_bottom = 24.0
+mouse_filter = 1
+
+[node name="ToggleReferences" type="Button" parent="BottomBar/HBoxContainer"]
+margin_left = 542.0
+margin_right = 570.0
+margin_bottom = 24.0
+hint_tooltip = "Toggle the visual references of the arcade interface elements."
+focus_mode = 0
+mouse_filter = 1
+toggle_mode = true
+enabled_focus_mode = 0
+icon = ExtResource( 6 )
+
+[node name="ToggleAutoHide" type="Button" parent="BottomBar/HBoxContainer"]
+margin_left = 574.0
 margin_right = 586.0
 margin_bottom = 24.0
-allow_greater = true
+hint_tooltip = "Toggle the automatic hidding of the debugger interface when the mouse leaves
+it while a nanogame is being played."
+focus_mode = 0
+mouse_filter = 1
+toggle_mode = true
+enabled_focus_mode = 0
 
 [node name="OpenNanogame" type="FileDialog" parent="."]
 margin_right = 500.0
@@ -390,6 +419,8 @@ dialog_autowrap = true
 [connection signal="kickoff_started" from="NanogamePlayer" to="." method="_on_NanogamePlayer_kickoff_started"]
 [connection signal="stopped" from="NanogamePlayer" to="." method="_on_NanogamePlayer_stopped"]
 [connection signal="timer_stopped" from="NanogamePlayer" to="." method="set_process" binds= [ false ]]
+[connection signal="mouse_entered" from="TopBar" to="." method="_on_bar_mouse_entered"]
+[connection signal="mouse_exited" from="TopBar" to="." method="_on_bar_mouse_exited"]
 [connection signal="toggled" from="TopBar/HBoxContainer/LockTimer" to="." method="_on_LockTimer_toggled"]
 [connection signal="value_changed" from="TopBar/HBoxContainer/Difficulty" to="." method="_on_Difficulty_value_changed"]
 [connection signal="toggled" from="TopBar/HBoxContainer/LockDifficulty" to="." method="_on_LockDifficulty_toggled"]
@@ -397,8 +428,11 @@ dialog_autowrap = true
 [connection signal="toggled" from="TopBar/HBoxContainer/LockSpeed" to="." method="_on_LockSpeed_toggled"]
 [connection signal="pressed" from="TopBar/HBoxContainer/Start" to="." method="_on_Start_pressed"]
 [connection signal="toggled" from="TopBar/HBoxContainer/Pause" to="." method="_on_Pause_toggled"]
+[connection signal="mouse_entered" from="BottomBar" to="." method="_on_bar_mouse_entered"]
+[connection signal="mouse_exited" from="BottomBar" to="." method="_on_bar_mouse_exited"]
 [connection signal="pressed" from="BottomBar/HBoxContainer/OpenNanogameButton" to="OpenNanogame" method="popup_centered"]
 [connection signal="pressed" from="BottomBar/HBoxContainer/ReloadNanogame" to="." method="_on_ReloadNanogame_pressed"]
-[connection signal="toggled" from="BottomBar/HBoxContainer/ToggleReferences" to="." method="_on_ToggleReferences_toggled"]
 [connection signal="value_changed" from="BottomBar/HBoxContainer/Code" to="." method="_on_Code_value_changed"]
+[connection signal="toggled" from="BottomBar/HBoxContainer/ToggleReferences" to="." method="_on_ToggleReferences_toggled"]
+[connection signal="toggled" from="BottomBar/HBoxContainer/ToggleAutoHide" to="." method="_on_ToggleAutoHide_toggled"]
 [connection signal="file_selected" from="OpenNanogame" to="." method="_load_nanogame"]
