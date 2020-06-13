@@ -36,6 +36,8 @@ appearance.
 - Fix previously played nanogames never actually being cleared.
 - Fix crash for nanogames that fire the 'ended' signal when something vanishes.
 - Fix audio speed not quite matching the game speed.
+- Fix menu noise being played when pressing the shortcut while no sub-menus are
+open.
 - Fix difficulty and speed icon bugs related to their colors.
 - Fix text alignment in "Community Nanogames" toggle when changing from certain
 languages.

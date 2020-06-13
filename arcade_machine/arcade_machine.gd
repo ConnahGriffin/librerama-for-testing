@@ -171,7 +171,7 @@ func _show_submenu(index: int, title: String, is_showing_start: bool) -> void:
 
 
 func _hide_submenu(is_hiding_main_menu := false) -> void:
-	if _is_player_starting:
+	if _is_player_starting or not ($SubmenuContext as VBoxContainer).visible:
 		return
 
 	($SubmenuContext as VBoxContainer).hide()
