@@ -23,28 +23,28 @@ extends StaticBody2D
 
 const SPEED = 4
 
-var _direction := 0
+var _direction_speed := 0
 
 var _is_short := false
 var _is_top_disabled := false
 
 
 func _unhandled_input(_event: InputEvent) -> void:
-	_direction = 0
+	_direction_speed = 0
 
 	# Use 'Input' instead of the received event so multiple actions can be
 	# detected at once. Not directly placed in '_process()' as to not capture
 	# inputs when it shouldn't.
 	if Input.is_action_pressed("nanogame_left"):
-		_direction -= 1
+		_direction_speed -= 1
 	if Input.is_action_pressed("nanogame_right"):
-		_direction += 1
+		_direction_speed += 1
 
-	_direction = _direction * SPEED
+	_direction_speed *= SPEED
 
 
 func _process(delta: float) -> void:
-	rotation -= _direction * delta
+	rotation -= _direction_speed * delta
 
 
 func enable_shorter_mode() -> void:

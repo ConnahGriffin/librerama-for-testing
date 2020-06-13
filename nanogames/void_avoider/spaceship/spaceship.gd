@@ -25,7 +25,7 @@ signal hit
 
 const SPEED = 400
 
-var _direction := Vector2()
+var _direction_speed := Vector2()
 var _movement_area := Rect2()
 
 
@@ -35,27 +35,28 @@ func _ready() -> void:
 
 
 func _unhandled_input(_event: InputEvent) -> void:
-	_direction = Vector2()
+	_direction_speed = Vector2()
 
 	# Use 'Input' instead of the received event so multiple actions can be
 	# detected at once. Not directly placed in '_process()' as to not capture
 	# inputs when it shouldn't.
 	if Input.is_action_pressed("nanogame_left"):
-		_direction.x -= 1
+		_direction_speed.x -= 1
 	if Input.is_action_pressed("nanogame_right"):
-		_direction.x += 1
+		_direction_speed.x += 1
 	if Input.is_action_pressed("nanogame_up"):
-		_direction.y -= 1
+		_direction_speed.y -= 1
 	if Input.is_action_pressed("nanogame_down"):
-		_direction.y += 1
+		_direction_speed.y += 1
 
-	_direction = _direction.normalized() * SPEED
+	_direction_speed = _direction_speed.normalized() * SPEED
 
-	($Trail as Particles2D).emitting = _direction.x != 0 or _direction.y != 0
+	($Trail as Particles2D).emitting =\
+			_direction_speed.x != 0 or _direction_speed.y != 0
 
 
 func _process(delta: float) -> void:
-	position += _direction * delta
+	position += _direction_speed * delta
 	position.x = clamp(
 			position.x, _movement_area.position.x, _movement_area.end.x)
 	position.y = clamp(

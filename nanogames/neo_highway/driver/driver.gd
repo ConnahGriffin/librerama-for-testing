@@ -25,7 +25,7 @@ signal hit
 
 const SPEED = 800
 
-var _direction := 0
+var _direction_speed := 0
 # The 'x' axis being the top and the 'y' axis being the bottom.
 var _movement_line := Vector2()
 
@@ -36,21 +36,21 @@ func _ready() -> void:
 
 
 func _unhandled_input(_event: InputEvent) -> void:
-	_direction = 0
+	_direction_speed = 0
 
 	# Use 'Input' instead of the received event so multiple actions can be
 	# detected at once. Not directly placed in '_process()' as to not capture
 	# inputs when it shouldn't.
 	if Input.is_action_pressed("nanogame_up"):
-		_direction -= 1
+		_direction_speed -= 1
 	if Input.is_action_pressed("nanogame_down"):
-		_direction += 1
+		_direction_speed += 1
 
-	_direction = _direction * SPEED
+	_direction_speed *= SPEED
 
 
 func _process(delta: float) -> void:
-	position.y += _direction * delta
+	position.y += _direction_speed * delta
 	position.y = clamp(position.y, _movement_line.x, _movement_line.y)
 
 

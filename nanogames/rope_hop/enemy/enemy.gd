@@ -25,7 +25,7 @@ const SPEED = 200
 
 export var flipped := false
 
-var _direction := 0
+var _direction_speed := 0
 
 
 func _ready() -> void:
@@ -40,11 +40,11 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	position.x += _direction * delta
+	position.x += _direction_speed * delta
 
 
 func jump(direction: int) -> void:
-	_direction = int(clamp(direction, -1, 1)) * SPEED
+	_direction_speed = int(clamp(_direction_speed, -1, 1)) * SPEED
 
 	($AnimationPlayer as AnimationPlayer).play("jump")
 	($AnimationPlayer as AnimationPlayer).queue("idle")

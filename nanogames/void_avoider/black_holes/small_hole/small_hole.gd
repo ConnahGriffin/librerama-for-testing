@@ -23,7 +23,7 @@ extends Area2D
 
 const SPEED = 200
 
-var _direction := Vector2()
+var _direction_speed := Vector2()
 
 
 func _ready() -> void:
@@ -31,11 +31,11 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	position += _direction * delta
+	position += _direction_speed * delta
 
 
 func set_target_position(target_position: Vector2) -> void:
-	_direction = (target_position - position).normalized() * SPEED
+	_direction_speed = (target_position - position).normalized() * SPEED
 
 
 func get_hitbox_radius() -> float:

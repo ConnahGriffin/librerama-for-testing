@@ -25,7 +25,7 @@ signal hit
 
 const SPEED = 600
 
-var _direction := 0
+var _direction_speed := 0
 
 onready var _collision_width_half: int =\
 		($CollisionShape2D as CollisionShape2D).shape.extents.x
@@ -42,32 +42,32 @@ func _ready() -> void:
 
 
 func _unhandled_input(_event: InputEvent) -> void:
-	_direction = 0
+	_direction_speed = 0
 
 	# Use 'Input' instead of the received event so multiple actions can be
 	# detected at once. Not directly placed in '_process()' as to not capture
 	# inputs when it shouldn't.
 	if Input.is_action_pressed("nanogame_left"):
-		_direction -= 1
+		_direction_speed -= 1
 
 		($CollisionShape2D/Sprite as Sprite).flip_h = true
 	if Input.is_action_pressed("nanogame_right"):
-		_direction += 1
+		_direction_speed += 1
 
 		($CollisionShape2D/Sprite as Sprite).flip_h = false
 	if not is_processing() and Input.is_action_just_pressed("nanogame_action"):
 		($AnimationPlayer as AnimationPlayer).play("jump")
 		($AnimationPlayer as AnimationPlayer).queue("idle")
 
-	if _direction != 0:
+	if _direction_speed != 0:
 		($CollisionShape2D/Sprite as Sprite).offset.x =\
-				abs(_sprite_offset_x) * _direction
+				abs(_sprite_offset_x) * _direction_speed
 
-	_direction *= SPEED
+	_direction_speed *= SPEED
 
 
 func _process(delta: float) -> void:
-	position.x += _direction * delta
+	position.x += _direction_speed * delta
 	position.x = clamp(position.x, _collision_width_half,
 			NanogamePlayer.VIEW_SIZE.x - _collision_width_half)
 
