@@ -4,6 +4,7 @@
   <metadata_license>CC-BY-SA-4.0</metadata_license>
   <name>Librerama</name>
   <summary>A free/libre fast-paced arcade collection of mini-games</summary>
+  <summary xml:lang="de">Eine freie hektische Arkadesammlung von Minispielen</summary>
   <summary xml:lang="pt_BR">Uma livre coleção de mini jogos de ritmo acelerado</summary>
   <icon type="stock">librerama</icon>
   <description>
@@ -11,6 +12,11 @@
       Librerama is an arcade compilation of small fast-paced games, with the overall
       objective being to play a series of mini-games which progressively increase in
       speed and difficulty.
+    </p>
+    <p xml:lang="de">
+      Librerama ist eine Arkadesammlung aus kleinen schnellen Spielen, bei denen das
+      übergeordnete Ziel ist, eine Serie von Minispielen zu spielen, die nach und nach
+      hektischer und schwieriger werden.
     </p>
     <p xml:lang="pt_BR">
       Librerama é uma compilação de pequenos jogos de ritmo acelerados, com o
@@ -49,31 +55,37 @@
     <screenshot type="default" width="1024" height="600">
       <image type="source">https://codeberg.org/Yeldham/librerama/export/screenshots/punchbag_wallop.png</image>
       <caption>The nanogame "Punchbag Wallop".</caption>
+      <caption xml:lang="de">Das Nanospiel „Sandsackrüpel“.</caption>
       <caption xml:lang="pt_BR">O nanojogo "Saco de Pancadaria".</caption>
     </screenshot>
     <screenshot type="default" width="1024" height="600">
       <image type="source">https://codeberg.org/Yeldham/librerama/export/screenshots/carnival_shootout.png</image>
       <caption>The nanogame "Carnival Shootout".</caption>
+      <caption xml:lang="de">Das Nanospiel „Kirmes-Schießbude“.</caption>
       <caption xml:lang="pt_BR">O nanojogo "Tiro ao Alvo no Festival".</caption>
     </screenshot>
     <screenshot type="default" width="1024" height="600">
-        <image type="source">https://codeberg.org/Yeldham/librerama/export/screenshots/rope_hop.png</image>
-        <caption>The nanogame "Rope Hop".</caption>
-        <caption xml:lang="pt_BR">O nanojogo "Pulo Hop".</caption>
+      <image type="source">https://codeberg.org/Yeldham/librerama/export/screenshots/rope_hop.png</image>
+      <caption>The nanogame "Rope Hop".</caption>
+      <caption xml:lang="de">Das Nanospiel „Seilhüpfen“.</caption>
+      <caption xml:lang="pt_BR">O nanojogo "Pulo Hop".</caption>
     </screenshot>
     <screenshot type="default" width="1024" height="600">
       <image type="source">https://codeberg.org/Yeldham/librerama/export/screenshots/neo_highway.png</image>
       <caption>The nanogame "Neo Highway".</caption>
+      <caption xml:lang="de">Das Nanospiel „Neoautobahn“.</caption>
       <caption xml:lang="pt_BR">O nanojogo "Neo Rodovia".</caption>
     </screenshot>
     <screenshot type="default" width="1024" height="600">
       <image type="source">https://codeberg.org/Yeldham/librerama/export/screenshots/anagogic_clock.png</image>
       <caption>The nanogame "Anagogic Clock".</caption>
+      <caption xml:lang="de">Das Nanospiel „Anagoguhr“.</caption>
       <caption xml:lang="pt_BR">O nanojogo "Relógio Anagógico".</caption>
     </screenshot>
     <screenshot type="default" width="1024" height="600">
       <image type="source">https://codeberg.org/Yeldham/librerama/export/screenshots/void_avoider.png</image>
       <caption>The nanogame "Void Avoider".</caption>
+      <caption xml:lang="de">Das Nanospiel „Leerenausweicher“.</caption>
       <caption xml:lang="pt_BR">O nanojogo "Desvio no Vazio".</caption>
     </screenshot>
   </screenshots>

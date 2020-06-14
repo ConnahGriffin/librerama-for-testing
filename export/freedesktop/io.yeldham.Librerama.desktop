@@ -2,8 +2,10 @@
 Type=Application
 Name=Librerama
 GenericName=Mini-Game Collection
+GenericName[de]=Minispielsammlung
 GenericName[pt_BR]=Coleção de Mini Jogos
 Comment=A free/libre fast-paced arcade collection of mini-games
+Comment[de]=Eine freie hektische Arkadesammlung von Minispielen
 Comment[pt_BR]=Uma livre coleção de mini jogos de ritmo acelerado
 Exec=librerama
 Icon=librerama
