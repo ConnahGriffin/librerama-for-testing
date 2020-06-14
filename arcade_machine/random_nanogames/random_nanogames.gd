@@ -68,11 +68,12 @@ func _notification(what: int) -> void:
 			($HBoxContainer/NanogameRandomizer/VBoxContainer/HBoxContainer/\
 					Filter as LineEdit).grab_focus()
 
-		emit_signal("start_status_changed", _nanogames_selected.size() < min(
-				ArcadeManager.get_owned_official_nanogames().size()
-				if not ArcadeManager.community_mode
-				else ArcadeManager.get_community_nanogames().size(),
-				_start_quantity))
+		emit_signal("start_status_changed", _nanogames_selected.empty() or\
+				_nanogames_selected.size() < min(
+						ArcadeManager.get_owned_official_nanogames().size()
+						if not ArcadeManager.community_mode
+						else ArcadeManager.get_community_nanogames().size(),
+						_start_quantity))
 
 
 func set_start_quantity(value: int) -> void:
