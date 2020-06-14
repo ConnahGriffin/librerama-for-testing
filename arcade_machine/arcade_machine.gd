@@ -241,6 +241,8 @@ func _on_NanogamePlayer_stopped() -> void:
 		nanogame_hud.force_clear()
 
 	if nanogame_hud.practice_mode:
+		_nanogame_player.energy_lock = false
+
 		nanogame_hud.practice_mode = false
 
 		return
