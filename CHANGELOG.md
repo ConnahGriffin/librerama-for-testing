@@ -38,6 +38,7 @@ appearance.
 - Fix audio speed not quite matching the game speed.
 - Fix menu noise being played when pressing the shortcut while no sub-menus are
 open.
+- Fix item on "Inputs" list in the random selection screen being cutoff.
 - Fix difficulty and speed icon bugs related to their colors.
 - Fix text alignment in "Community Nanogames" toggle when changing from certain
 languages.

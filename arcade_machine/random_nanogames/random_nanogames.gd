@@ -39,7 +39,7 @@ func _ready() -> void:
 		check_box.text = Nanogame.get_input_name(i)
 		check_box.clip_text = true
 		check_box.pressed = true
-		check_box.rect_min_size.x = 380
+		check_box.rect_min_size.x = 400
 		check_box.size_flags_horizontal = SIZE_SHRINK_CENTER
 		inputs.add_child(check_box)
 
@@ -51,7 +51,7 @@ func _ready() -> void:
 		check_box.text = Nanogame.get_timer_name(i)
 		check_box.clip_text = true
 		check_box.pressed = true
-		check_box.rect_min_size.x = 380
+		check_box.rect_min_size.x = 400
 		check_box.size_flags_horizontal = SIZE_SHRINK_CENTER
 		timers.add_child(check_box)
 
