@@ -1,5 +1,8 @@
 ![The Librerama logo.](.codeberg/logo.png)
 
+*Libre* (from French, meaning **freedom**); *rama* (end half of *fliperama*,
+from Portuguese, meaning **arcade**).
+
 # Librerama: A free/libre fast-paced arcade collection of mini-games
 
 ## Overview
