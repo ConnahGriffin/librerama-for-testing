@@ -25,7 +25,7 @@ signal ended(has_won)
 
 const PARTICLE_QUANTITY_DIVISOR = 100
 
-var inputs := []
+var _inputs := []
 
 
 func _ready() -> void:
@@ -38,7 +38,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if inputs.empty() or not event.is_action_type() or\
+	if _inputs.empty() or not event.is_action_type() or\
 			(not event.is_action_pressed("nanogame_up") and
 					not event.is_action_pressed("nanogame_down") and
 					not event.is_action_pressed("nanogame_left") and
@@ -46,7 +46,7 @@ func _unhandled_input(event: InputEvent) -> void:
 					not event.is_action_pressed("nanogame_action")):
 		return
 
-	var input: TextureRect = inputs.pop_front()
+	var input: TextureRect = _inputs.pop_front()
 	if not input.try_input(event):
 		($ParticlesTop as Particles2D).emitting = false
 		($ParticlesBottom as Particles2D).emitting = false
@@ -57,7 +57,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 		emit_signal("ended", false)
 	else:
-		if inputs.empty():
+		if _inputs.empty():
 			($ParticlesTop as Particles2D).lifetime *= 2
 			($ParticlesTop as Particles2D).speed_scale *= 2
 
@@ -78,31 +78,31 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
-	inputs = ($Inputs/Top as HBoxContainer).get_children() +\
+	_inputs = ($Inputs/Top as HBoxContainer).get_children() +\
 			($Inputs/Bottom as HBoxContainer).get_children()
 
 	match difficulty:
 		1:
-			inputs.remove(5)
-			inputs.remove(2)
+			_inputs.remove(5)
+			_inputs.remove(2)
 		2, 3:
-			inputs[2].replace_by_instance()
+			_inputs[2].replace_by_instance()
 
 			if difficulty == 3:
-				inputs[5].replace_by_instance()
+				_inputs[5].replace_by_instance()
 
-			inputs = ($Inputs/Top as HBoxContainer).get_children() +\
+			_inputs = ($Inputs/Top as HBoxContainer).get_children() +\
 					($Inputs/Bottom as HBoxContainer).get_children()
 
 			if difficulty < 3:
-				inputs.remove(5)
+				_inputs.remove(5)
 
-	inputs.shuffle()
+	_inputs.shuffle()
 
 
 func nanogame_start() -> void:
 	var animation_player := $AnimationPlayer as AnimationPlayer
-	for i in inputs:
+	for i in _inputs:
 		i.show_input()
 
 		# Make sure that the animation is stopped, as there could still be some
