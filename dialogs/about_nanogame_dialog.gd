@@ -125,14 +125,14 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 
 	_about.push_bold()
 	# translation-extract:"[No Name]"
-	_about.add_text(tr(nanogame.get_name(true)
-			if not nanogame.get_name(true).empty() else "[No Name]"))
+	_about.add_text(nanogame.get_name(true)
+			if not nanogame.get_name(true).empty() else tr("[No Name]"))
 	_about.pop()
 	_about.newline()
 
 	# translation-extract:"\"%s\""
 	# translation-extract:"[No Kickoff]"
-	_about.add_text(tr("\"%s\"") % tr(nanogame.get_kickoff(true))
+	_about.add_text(tr("\"%s\"") % nanogame.get_kickoff(true)
 			if not nanogame.get_kickoff(true).empty() else tr("[No Kickoff]"))
 	_about.newline()
 
@@ -157,9 +157,9 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 	_about.newline()
 
 	# translation-extract:"[No Description]"
-	_about.add_text(tr(nanogame.get_description(true)
+	_about.add_text(nanogame.get_description(true)
 			if not nanogame.get_description(true).empty()
-			else "[No Description]"))
+			else tr("[No Description]"))
 	_about.newline()
 
 	_about.newline()

@@ -297,7 +297,7 @@ func get_name(is_translated:=false) -> String:
 		if not translation.empty():
 			return translation
 
-	return _name
+	return _name if not is_translated else tr(_name)
 
 
 func get_kickoff(is_translated:=false) -> String:
@@ -308,7 +308,7 @@ func get_kickoff(is_translated:=false) -> String:
 		if not translation.empty():
 			return translation
 
-	return _kickoff
+	return _kickoff if not is_translated else tr(_kickoff)
 
 
 func get_description(is_translated:=false) -> String:
@@ -319,7 +319,7 @@ func get_description(is_translated:=false) -> String:
 		if not translation.empty():
 			return translation
 
-	return _description
+	return _description if not is_translated else tr(_description)
 
 
 func get_author() -> String:
