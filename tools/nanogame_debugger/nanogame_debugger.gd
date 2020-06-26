@@ -132,7 +132,7 @@ func _load_nanogame(path: String) -> int:
 
 	($BottomBar/HBoxContainer/CurrentNanogame as Label).text =\
 			nanogame.get_name() if not nanogame.get_name().empty()\
-			else "[Nameless nanogame]"
+			else "[Nameless Nanogame]"
 
 	($BottomBar/HBoxContainer/ReloadNanogame as Button).disabled = false
 
