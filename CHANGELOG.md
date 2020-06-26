@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to
 [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.2.0] - 2020-06-26
 
 ### Added
 
@@ -29,12 +29,14 @@ appearance.
   - Punchbag Wallop: At difficulty 3, make the bag need 5 punches instead of 4
   to be destroyed.
   - Void Avoid: Make the no-spawn area of black holes slightly bigger.
+- Remove vertical borders in the arcade interface. Giving it a more clear look.
 - Apply small cosmetic change to vertical scrollbar.
 
 ### Fixed
 
 - Fix previously played nanogames never actually being cleared.
 - Fix crash for nanogames that fire the 'ended' signal when something vanishes.
+- Fix nanogame filtering not taking into account other languages.
 - Fix audio speed not quite matching the game speed.
 - Fix menu noise being played when pressing the shortcut while no sub-menus are
 open.
@@ -53,5 +55,5 @@ This error is very easy to encounter on Android.
 - Fix some areas not updating their texts when changing the language.
 - Fix incorrect source link in "Anagogic Clock" nanogame.
 
-[Unreleased]: https://codeberg.org/Yeldham/librerama/compare/v0.1.1...master
+[0.2.0]: https://codeberg.org/Yeldham/librerama/compare/v0.1.1...v0.2.0
 [0.1.1]: https://codeberg.org/Yeldham/librerama/compare/v0.1.0...v0.1.1
