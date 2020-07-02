@@ -26,7 +26,7 @@ const SPEED = 4
 var _direction_speed := 0
 
 var _is_short := false
-var _is_top_disabled := false
+var _is_bottom_disabled := false
 
 
 func _unhandled_input(_event: InputEvent) -> void:
@@ -44,7 +44,7 @@ func _unhandled_input(_event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
-	rotation -= _direction_speed * delta
+	rotation += _direction_speed * delta
 
 
 func enable_shorter_mode() -> void:
@@ -53,15 +53,7 @@ func enable_shorter_mode() -> void:
 
 	_is_short = true
 
-	var polygons: Array = ($Bottom as CollisionPolygon2D).polygon
-	polygons.resize(8)
-	polygons.remove(4)
-	polygons.remove(3)
-	($Bottom as CollisionPolygon2D).polygon = polygons
-
-	($Bottom/Sprite as Sprite).frame = 1
-
-	polygons = ($Top as CollisionPolygon2D).polygon
+	var polygons: Array = ($Top as CollisionPolygon2D).polygon
 	polygons.resize(8)
 	polygons.remove(4)
 	polygons.remove(3)
@@ -69,12 +61,23 @@ func enable_shorter_mode() -> void:
 
 	($Top/Sprite as Sprite).frame = 1
 
-
-func disable_top() -> void:
-	if _is_top_disabled:
+	if _is_bottom_disabled:
 		return
 
-	_is_top_disabled = true
+	polygons = ($Bottom as CollisionPolygon2D).polygon
+	polygons.resize(8)
+	polygons.remove(4)
+	polygons.remove(3)
+	($Bottom as CollisionPolygon2D).polygon = polygons
 
-	($Top as CollisionPolygon2D).disabled = true
-	($Top as CollisionPolygon2D).hide()
+	($Bottom/Sprite as Sprite).frame = 1
+
+
+func disable_bottom() -> void:
+	if _is_bottom_disabled:
+		return
+
+	_is_bottom_disabled = true
+
+	($Bottom as CollisionPolygon2D).disabled = true
+	($Bottom as CollisionPolygon2D).hide()

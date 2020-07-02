@@ -33,7 +33,7 @@ func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 		2:
 			($Paddle as StaticBody2D).enable_shorter_mode()
 		3:
-			($Paddle as StaticBody2D).disable_top()
+			($Paddle as StaticBody2D).disable_bottom()
 			($Paddle as StaticBody2D).enable_shorter_mode()
 
 
@@ -42,7 +42,7 @@ func nanogame_start() -> void:
 		1, 2:
 			($Ball as KinematicBody2D).direct_to(rand_range(0, TAU))
 		3:
-			($Ball as KinematicBody2D).direct_to(rand_range(-PI / 2, PI / 2))
+			($Ball as KinematicBody2D).direct_to(rand_range(PI / 2, PI * 1.5))
 
 
 func _on_Stay_body_exited(_body: Node) -> void:
