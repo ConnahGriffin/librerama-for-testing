@@ -394,8 +394,7 @@ func _next_nanogame() -> void:
 
 		return
 
-	if _nanogame_scene.connect(
-			"ended", self, "_end_nanogame", [], CONNECT_DEFERRED) != OK:
+	if not _nanogame_scene.has_signal("ended"):
 		push_error("The nanogame \"" + _nanogame_current.get_name() +
 				"\" at path \"" + _nanogame_current.get_directory_path() +
 				"\" lacks the 'ended' signal. " +
@@ -563,6 +562,9 @@ func _on_resize() -> void:
 
 func _on_Kickoff_timeout() -> void:
 	set_process_unhandled_input(true)
+
+	# warning-ignore:return_value_discarded
+	_nanogame_scene.connect("ended", self, "_end_nanogame")
 
 	if _nanogame_scene.has_method("nanogame_start"):
 		_nanogame_scene.nanogame_start()
