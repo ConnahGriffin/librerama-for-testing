@@ -62,6 +62,7 @@ func _ready() -> void:
 
 
 	_update_nanogame_available_buttons()
+	_update_nanogame_spots()
 
 	# warning-ignore:return_value_discarded
 	ArcadeManager.connect("community_mode_changed", self,
@@ -110,6 +111,8 @@ func set_start_quantity(value: int) -> void:
 		return
 
 	_start_quantity = value
+
+	_update_nanogame_spots()
 
 	if _nanogames_selected.empty():
 		return
@@ -165,6 +168,25 @@ func _update_column_quantity() -> void:
 
 	if nanogames_available.columns != columns_old:
 		_update_nanogame_available_buttons()
+
+
+func _update_nanogame_spots() -> void:
+	var nanogame_spots :=\
+			$HBoxContainer/NanogamesSelected/Panel/NanogameSpots as TextureRect
+	nanogame_spots.rect_position.y =\
+			_nanogames_selected.size() * nanogame_spots.texture.get_size().x
+
+	var height: float =\
+			(min(ArcadeManager.get_owned_official_nanogames().size()
+					if not ArcadeManager.community_mode else
+					ArcadeManager.get_community_nanogames().size(),
+					_start_quantity) - _nanogames_selected.size()) *\
+			nanogame_spots.texture.get_size().x
+	if height > 0:
+		nanogame_spots.show()
+		nanogame_spots.rect_size.y = height
+	else:
+		nanogame_spots.hide()
 
 
 func _update_start_ready_status() -> void:
@@ -274,6 +296,7 @@ func _on_nanogame_available_button_pressed(nanogame_button: Button) -> void:
 
 		_nanogames_selected.remove(nanogame_index)
 
+	_update_nanogame_spots()
 	_update_start_ready_status()
 
 
@@ -296,6 +319,7 @@ func _on_nanogame_selected_button_pressed(button: TextureButton) -> void:
 
 	button.queue_free()
 
+	_update_nanogame_spots()
 	_update_start_ready_status()
 
 
@@ -455,6 +479,8 @@ func _on_NanogameButtonDeletion_timeout() -> void:
 			as Label).text =\
 			str(_page_current + 1 if page_max > 0 else _page_current) +\
 			" / " + str(page_max)
+
+	_update_nanogame_spots()
 
 	if nanogames.empty():
 		_set_empty_message_visibility(true, has_nanogames)

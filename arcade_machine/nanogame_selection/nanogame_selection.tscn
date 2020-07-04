@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=2]
+[gd_scene load_steps=9 format=2]
 
 [ext_resource path="res://arcade_machine/nanogame_selection/nanogame_selection.gd" type="Script" id=1]
 [ext_resource path="res://dialogs/tab_dialog/tab_dialog.tscn" type="PackedScene" id=2]
@@ -7,6 +7,7 @@
 [ext_resource path="res://arcade_machine/nanogame_selection/assets/next_page.svg" type="Texture" id=5]
 [ext_resource path="res://arcade_machine/nanogame_selection/assets/first_page.svg" type="Texture" id=6]
 [ext_resource path="res://arcade_machine/nanogame_selection/assets/last_page.svg" type="Texture" id=7]
+[ext_resource path="res://arcade_machine/assets/spot.svg" type="Texture" id=8]
 
 [node name="NanogameSelection" type="Control"]
 anchor_right = 1.0
@@ -164,6 +165,16 @@ anchor_bottom = 1.0
 margin_left = 4.0
 margin_right = -4.0
 custom_constants/separation = 0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="NanogameSpots" type="TextureRect" parent="HBoxContainer/NanogamesSelected/Panel"]
+anchor_right = 1.0
+margin_left = 4.0
+margin_right = -4.0
+texture = ExtResource( 8 )
+stretch_mode = 2
 __meta__ = {
 "_edit_use_anchors_": false
 }

@@ -56,6 +56,8 @@ func _ready() -> void:
 		timers.add_child(check_box)
 
 
+	_update_nanogame_spots()
+
 	# warning-ignore:return_value_discarded
 	ArcadeManager.connect("community_mode_changed", self,
 			"_on_arcade_manager_community_mode_changed")
@@ -84,6 +86,8 @@ func set_start_quantity(value: int) -> void:
 
 	_start_quantity = value
 
+	_update_nanogame_spots()
+
 	if _nanogames_selected.empty():
 		return
 
@@ -104,6 +108,25 @@ func set_start_quantity(value: int) -> void:
 
 func get_nanogames_selected() -> Array:
 	return _nanogames_selected.duplicate()
+
+
+func _update_nanogame_spots() -> void:
+	var nanogame_spots :=\
+			$HBoxContainer/NanogamesSelected/Panel/NanogameSpots as TextureRect
+	nanogame_spots.rect_position.y =\
+			_nanogames_selected.size() * nanogame_spots.texture.get_size().x
+
+	var height: float =\
+			(min(ArcadeManager.get_owned_official_nanogames().size()
+					if not ArcadeManager.community_mode else
+					ArcadeManager.get_community_nanogames().size(),
+					_start_quantity) - _nanogames_selected.size()) *\
+			nanogame_spots.texture.get_size().x
+	if height > 0:
+		nanogame_spots.show()
+		nanogame_spots.rect_size.y = height
+	else:
+		nanogame_spots.hide()
 
 
 func _on_arcade_manager_community_mode_changed() -> void:
@@ -222,6 +245,8 @@ func _on_Randomize_pressed() -> void:
 		for i in nanogames_active_size - _nanogames_selected.size():
 			nanogames_active.get_child(i).queue_free()
 
+	_update_nanogame_spots()
+
 	if _nanogames_selected.size() < min(nanogames.size(), _start_quantity):
 		emit_signal("start_status_changed", true)
 
@@ -264,5 +289,7 @@ func _on_ArcadePopup_ok_pressed() -> void:
 
 		if _nanogames_selected.size() == start_quantity:
 			break
+
+	_update_nanogame_spots()
 
 	emit_signal("start_status_changed", false)
