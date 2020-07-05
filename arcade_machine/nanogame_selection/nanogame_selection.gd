@@ -218,30 +218,6 @@ func _update_start_ready_status() -> void:
 		emit_signal("start_status_changed", not _is_start_ready)
 
 
-func _set_empty_message_visibility(
-			is_visible: bool, has_nanogames:=false) -> void:
-	var empty_message := $HBoxContainer/NanogameSelector/VBoxContainer/\
-			Panel/EmptyMessage as Label
-	if is_visible:
-		if has_nanogames:
-			# translation-extract:"No nanogames found."
-			empty_message.text = "No nanogames found."
-		else:
-			# translation-extract:"No nanogames available."
-			empty_message.text = tr("No nanogames available.")
-			if ArcadeManager.community_mode:
-				# translation-extract:"\nPlace them in the \"%s\" directory,
-				#\nthen restart the game."
-				empty_message.text +=\
-						tr("\nPlace them in the \"%s\" directory," +
-						"\nthen restart the game.") % ArcadeManager.\
-						COMMUNITY_NANOGAMES_PATH_USER.get_base_dir().get_file()
-
-		empty_message.show()
-	else:
-		empty_message.hide()
-
-
 func _on_arcade_manager_community_mode_changed() -> void:
 	_nanogames_selected.clear()
 
@@ -481,12 +457,35 @@ func _on_NanogameButtonDeletion_timeout() -> void:
 
 	_update_nanogame_spots()
 
-	if nanogames.empty():
-		_set_empty_message_visibility(true, has_nanogames)
+	### Empty State ###
 
+	($HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Filter as LineEdit).\
+			editable = has_nanogames
+	($HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Inputs\
+			as MenuButton).disabled = not has_nanogames
+	($HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Timers\
+			as MenuButton).disabled = not has_nanogames
+
+	var empty_message := $HBoxContainer/NanogameSelector/VBoxContainer/Panel/\
+			EmptyMessage as Label
+	empty_message.visible = nanogames.empty()
+
+	if empty_message.visible:
+		if has_nanogames:
+			# translation-extract:"No nanogames found."
+			empty_message.text = "No nanogames found."
+		else:
+			# translation-extract:"No nanogames available."
+			empty_message.text = tr("No nanogames available.")
+			if ArcadeManager.community_mode:
+				# translation-extract:"\nPlace them in the \"%s\" directory,
+				#\nthen restart the game."
+				empty_message.text +=\
+						tr("\nPlace them in the \"%s\" directory," +
+						"\nthen restart the game.") % ArcadeManager.\
+						COMMUNITY_NANOGAMES_PATH_USER.get_base_dir().get_file()
 		return
 
-	_set_empty_message_visibility(false)
 
 	var nanogame_index: int = _page_current * page_quantity
 	var nanogame_index_max :=\

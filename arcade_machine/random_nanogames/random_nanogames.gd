@@ -56,6 +56,7 @@ func _ready() -> void:
 		timers.add_child(check_box)
 
 
+	_update_empty_state()
 	_update_nanogame_spots()
 
 	# warning-ignore:return_value_discarded
@@ -110,6 +111,35 @@ func get_nanogames_selected() -> Array:
 	return _nanogames_selected.duplicate()
 
 
+func _update_empty_state() -> void:
+	var has_nanogames: bool =\
+			not ArcadeManager.get_owned_official_nanogames().empty()\
+			if not ArcadeManager.community_mode else\
+			not ArcadeManager.get_community_nanogames().empty()
+
+	($HBoxContainer/NanogameRandomizer/VBoxContainer/HBoxContainer/Filter\
+			as LineEdit).editable = has_nanogames
+	($HBoxContainer/NanogameRandomizer/VBoxContainer/HBoxContainer/Randomize\
+			as Button).disabled = not has_nanogames
+	($HBoxContainer/NanogameRandomizer/VBoxContainer/Types as HBoxContainer).\
+			visible = has_nanogames
+
+	var empty_message := $HBoxContainer/NanogameRandomizer/VBoxContainer/\
+			EmptyMessage as Label
+	empty_message.visible = not has_nanogames
+
+	if not has_nanogames:
+		# translation-extract:"No nanogames available."
+		empty_message.text = tr("No nanogames available.")
+		if ArcadeManager.community_mode:
+			# translation-extract:"\nPlace them in the \"%s\" directory,
+			#\nthen restart the game."
+			empty_message.text +=\
+					tr("\nPlace them in the \"%s\" directory," +
+					"\nthen restart the game.") % ArcadeManager.\
+					COMMUNITY_NANOGAMES_PATH_USER.get_base_dir().get_file()
+
+
 func _update_nanogame_spots() -> void:
 	var nanogame_spots :=\
 			$HBoxContainer/NanogamesSelected/Panel/NanogameSpots as TextureRect
@@ -136,11 +166,7 @@ func _on_arcade_manager_community_mode_changed() -> void:
 			as VBoxContainer).get_children():
 		i.queue_free()
 
-	($HBoxContainer/NanogameRandomizer/VBoxContainer/HBoxContainer/Randomize\
-			as Button).disabled =\
-			ArcadeManager.get_owned_official_nanogames().empty()\
-			if not ArcadeManager.community_mode\
-			else ArcadeManager.get_community_nanogames().empty()
+	_update_empty_state()
 
 	if is_visible_in_tree():
 		emit_signal("start_status_changed", true)
