@@ -62,7 +62,6 @@ func _ready() -> void:
 
 
 	_update_nanogame_available_buttons()
-	_update_nanogame_spots()
 
 	# warning-ignore:return_value_discarded
 	ArcadeManager.connect("community_mode_changed", self,
