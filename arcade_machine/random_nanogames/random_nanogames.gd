@@ -167,6 +167,7 @@ func _on_arcade_manager_community_mode_changed() -> void:
 		i.queue_free()
 
 	_update_empty_state()
+	_update_nanogame_spots()
 
 	if is_visible_in_tree():
 		emit_signal("start_status_changed", true)
