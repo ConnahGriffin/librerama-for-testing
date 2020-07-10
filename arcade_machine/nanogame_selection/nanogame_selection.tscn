@@ -119,6 +119,7 @@ margin_left = 144.0
 margin_right = 284.0
 margin_bottom = 38.0
 hint_tooltip = "Go to previous page."
+focus_neighbour_right = NodePath("../Next")
 disabled = true
 icon = ExtResource( 3 )
 
@@ -138,6 +139,7 @@ margin_left = 538.0
 margin_right = 678.0
 margin_bottom = 38.0
 hint_tooltip = "Go to next page."
+focus_neighbour_left = NodePath("../Previous")
 disabled = true
 icon = ExtResource( 5 )
 
