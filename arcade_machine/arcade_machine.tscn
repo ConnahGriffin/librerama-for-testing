@@ -1,6 +1,6 @@
 [gd_scene load_steps=23 format=2]
 
-[ext_resource path="res://arcade_machine/resources/arcade_theme.tres" type="Theme" id=1]
+[ext_resource path="res://arcade_machine/resources/theme_arcade.tres" type="Theme" id=1]
 [ext_resource path="res://arcade_machine/arcade_machine.gd" type="Script" id=2]
 [ext_resource path="res://dialogs/settings_dialog.gd" type="Script" id=3]
 [ext_resource path="res://arcade_machine/nanogame_hud/nanogame_hud.tscn" type="PackedScene" id=4]
