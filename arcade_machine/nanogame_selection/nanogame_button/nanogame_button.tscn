@@ -7,6 +7,7 @@
 [node name="NanogameButton" type="Button"]
 margin_right = 365.0
 margin_bottom = 168.0
+focus_neighbour_right = NodePath("Contents/Information/Extra/AboutNanogame")
 size_flags_horizontal = 3
 size_flags_vertical = 3
 toggle_mode = true
@@ -123,6 +124,8 @@ margin_right = 76.0
 margin_bottom = 70.0
 rect_min_size = Vector2( 32, 32 )
 hint_tooltip = "Show more information about the nanogame."
+focus_neighbour_left = NodePath("../../../..")
+focus_neighbour_bottom = NodePath("../../../..")
 size_flags_horizontal = 8
 icon = ExtResource( 2 )
 __meta__ = {

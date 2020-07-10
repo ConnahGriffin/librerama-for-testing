@@ -22,17 +22,43 @@ class_name TabDialog
 extends PopupDialog
 
 
+signal tab_changed(tab)
+
+
 var _was_game_dimmed := false
+
+
+func _ready() -> void:
+	set_process_input(false)
 
 
 func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_POST_POPUP:
+			set_process_input(true)
+
 			_was_game_dimmed = GameManager.dim
 			GameManager.dim = true
 		NOTIFICATION_POPUP_HIDE:
+			set_process_input(false)
+
 			if not _was_game_dimmed:
 				GameManager.dim = false
+
+
+func _input(event: InputEvent) -> void:
+	var tab_direction := 0
+	if event.is_action_pressed("menu_tab_left"):
+		tab_direction -= 1
+	elif event.is_action_pressed("menu_tab_right"):
+		tab_direction += 1
+
+	if tab_direction == 0:
+		return
+
+	var tab_container := $VBoxContainer/TabContainer as TabContainer
+	tab_container.current_tab = int(clamp(tab_container.current_tab +
+			tab_direction, 0, tab_container.get_tab_count() - 1))
 
 
 func add_tab(tab_name: String, control: Control) -> void:
@@ -43,3 +69,11 @@ func add_tab(tab_name: String, control: Control) -> void:
 
 func reset() -> void:
 	($VBoxContainer/TabContainer as TabContainer).current_tab = 0
+
+
+func _on_TabContainer_tab_changed(tab: int) -> void:
+	print(1)
+	if ($VBoxContainer/Close as Button).is_inside_tree():
+		($VBoxContainer/Close as Button).grab_focus()
+
+	emit_signal("tab_changed", tab)

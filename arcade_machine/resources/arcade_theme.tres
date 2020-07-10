@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=51 format=2]
+[gd_resource type="Theme" load_steps=50 format=2]
 
 [ext_resource path="res://fonts/font_regular.tres" type="DynamicFont" id=1]
 [ext_resource path="res://fonts/font_bold.tres" type="DynamicFont" id=2]
@@ -22,8 +22,6 @@ bg_color = Color( 0.431373, 0.545098, 0.592157, 1 )
 border_width_bottom = 2
 border_color = Color( 0.278431, 0.337255, 0.360784, 1 )
 shadow_size = 2
-
-[sub_resource type="StyleBoxEmpty" id=2]
 
 [sub_resource type="StyleBoxFlat" id=3]
 content_margin_left = 8.0
@@ -202,8 +200,6 @@ content_margin_top = 16.0
 content_margin_bottom = 16.0
 bg_color = Color( 0.0627451, 0.0588235, 0.0588235, 0.490196 )
 
-[sub_resource type="StyleBoxEmpty" id=23]
-
 [sub_resource type="StyleBoxFlat" id=24]
 content_margin_left = 4.0
 content_margin_right = 4.0
@@ -267,6 +263,8 @@ border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
 border_color = Color( 0.0627451, 0.0588235, 0.0588235, 0.490196 )
+
+[sub_resource type="StyleBoxEmpty" id=23]
 
 [sub_resource type="StyleBoxFlat" id=31]
 content_margin_left = 8.0
@@ -351,7 +349,6 @@ content_margin_bottom = 4.0
 [resource]
 default_font = ExtResource( 1 )
 Button/styles/disabled = SubResource( 1 )
-Button/styles/focus = SubResource( 2 )
 Button/styles/hover = SubResource( 3 )
 Button/styles/normal = SubResource( 4 )
 Button/styles/pressed = SubResource( 5 )
@@ -385,7 +382,6 @@ HSlider/icons/grabber_highlight = SubResource( 20 )
 HSlider/styles/grabber_area = SubResource( 21 )
 HSlider/styles/slider = SubResource( 22 )
 LineEdit/icons/clear = ExtResource( 5 )
-LineEdit/styles/focus = SubResource( 23 )
 LineEdit/styles/normal = SubResource( 24 )
 LineEdit/styles/read_only = SubResource( 25 )
 OptionButton/icons/arrow = ExtResource( 11 )

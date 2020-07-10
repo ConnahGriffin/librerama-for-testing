@@ -21,6 +21,8 @@
 extends TabDialog
 
 
+var _language_button := OptionButton.new()
+
 var _volume_master_button := CheckButton.new()
 var _volume_music_button := CheckButton.new()
 var _volume_effects_button := CheckButton.new()
@@ -44,31 +46,30 @@ func _ready() -> void:
 	language_label.size_flags_vertical = SIZE_FILL
 	language_container.add_child(language_label)
 
-	var language_button := OptionButton.new()
-	language_button.clip_text = true
-	language_button.rect_min_size.x = 400
+	_language_button.clip_text = true
+	_language_button.rect_min_size.x = 400
 	# translation-extract:"System Default"
-	language_button.add_item("System Default")
-	language_button.add_separator()
+	_language_button.add_item("System Default")
+	_language_button.add_separator()
 
 	var is_locale_system_default := GameManager.is_locale_system_default()
 	var selected_id := 2 # Skip the "System Default" and the separator IDs.
 	for i in ProjectSettings.get_setting("locale/locale_filter")[1]:
-		language_button.add_item(TranslationServer.get_locale_name(i))
+		_language_button.add_item(TranslationServer.get_locale_name(i))
 
 		if is_locale_system_default:
 			continue
 
 		if i == TranslationServer.get_locale():
-			language_button.selected = selected_id
+			_language_button.selected = selected_id
 		else:
 			selected_id += 1
 	if is_locale_system_default:
-		language_button.selected = 0
+		_language_button.selected = 0
 
-	language_container.add_child(language_button)
+	language_container.add_child(_language_button)
 	# warning-ignore:return_value_discarded
-	language_button.connect(
+	_language_button.connect(
 			"item_selected", self, "_on_language_button_item_selected")
 
 	if not OS.has_feature("mobile"):
@@ -197,6 +198,10 @@ func _ready() -> void:
 	add_tab("Volume", volume)
 
 
+	# warning-ignore:return_value_discarded
+	connect("tab_changed", self, "_on_tab_changed")
+
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED:
 		_update_volume_buttons()
@@ -212,6 +217,14 @@ func _update_volume_buttons() -> void:
 	# translation-extract:"Effects:"
 	_volume_effects_button.text = tr("Effects:") + " " +\
 			str(int(db2linear(AudioServer.get_bus_volume_db(2)) * 100)) + "%"
+
+
+func _on_tab_changed(tab: int) -> void:
+	match tab:
+		0: # "General".
+			_language_button.grab_focus()
+		1: # "Volume".
+			_volume_master_button.grab_focus()
 
 
 func _on_language_button_item_selected(id: int) -> void:

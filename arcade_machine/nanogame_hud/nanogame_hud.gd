@@ -59,6 +59,8 @@ func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_PAUSED:
 			($PauseScreen as ColorRect).show()
+
+			($PauseScreen/Menu/Continue as Button).grab_focus()
 		NOTIFICATION_UNPAUSED:
 			($PauseScreen as ColorRect).hide()
 		NOTIFICATION_THEME_CHANGED:

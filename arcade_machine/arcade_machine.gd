@@ -27,6 +27,8 @@ const SCORE_BASE = 100
 
 const ISSUE_TRACKER_LINK = GameManager.REPOSITORY_LINK + "/issues"
 
+const STYLE_FOCUS = preload("res://arcade_machine/resources/style_focus.tres")
+
 var _was_nanogame_won := false
 
 var _time_left := 0.0
@@ -38,6 +40,8 @@ var _was_player_error := false
 
 var _is_player_starting := false
 
+var _button_focus_last: Control
+
 onready var _nanogame_player := $NanogamePlayer as NanogamePlayer
 
 
@@ -47,6 +51,8 @@ func _ready() -> void:
 	_notification(NOTIFICATION_THEME_CHANGED)
 
 	_set_tickets_label(ArcadeManager.tickets)
+
+	($MainMenu/HBoxContainer/Play/VBoxContainer/Choose as Button).grab_focus()
 
 	if ArcadeManager.community_mode:
 		($CommunityMode as CheckButton).pressed = true
@@ -67,6 +73,11 @@ func _ready() -> void:
 
 	# warning-ignore:return_value_discarded
 	GameManager.connect("dim_changed", $MenuNoise as AudioStreamPlayer, "play")
+
+	# warning-ignore:return_value_discarded
+	Input.connect(
+			"joy_connection_changed", self, "_on_Input_joy_connection_changed")
+	_on_Input_joy_connection_changed(0, false)
 
 	# TODO: Remove/move all of the below once the proper arcade is made.
 
@@ -155,10 +166,13 @@ func _process(_delta: float) -> void:
 
 
 func _show_submenu(index: int, title: String, is_showing_start: bool) -> void:
+	_button_focus_last = get_focus_owner()
+
 	($MainMenu as VBoxContainer).hide()
 	($Tickets as HBoxContainer).hide()
 	($CommunityMode as CheckButton).hide()
 
+	($SubmenuContext/TopBar/Back as Button).grab_focus()
 	($SubmenuContext/TopBar/Title as Label).text = title
 	($SubmenuContext/TopBar/Start as Button).self_modulate.a =\
 			float(is_showing_start)
@@ -178,12 +192,17 @@ func _hide_submenu(is_hiding_main_menu := false) -> void:
 
 	($SubmenuContext/TopBar/Start as Button).disabled = true
 
-	if not is_hiding_main_menu:
-		($MainMenu as VBoxContainer).show()
-		($Tickets as HBoxContainer).show()
-		($CommunityMode as CheckButton).show()
+	if is_hiding_main_menu:
+		return
 
-		($MenuNoise as AudioStreamPlayer).play()
+	($MainMenu as VBoxContainer).show()
+	($Tickets as HBoxContainer).show()
+	($CommunityMode as CheckButton).show()
+
+	if _button_focus_last != null:
+		_button_focus_last.grab_focus()
+
+	($MenuNoise as AudioStreamPlayer).play()
 
 
 func _update_choose_styleboxes() -> void:
@@ -232,6 +251,9 @@ func _on_NanogamePlayer_stopped() -> void:
 	($MainMenu as VBoxContainer).show()
 	($Tickets as HBoxContainer).show()
 	($CommunityMode as CheckButton).show()
+
+	if _button_focus_last != null:
+		_button_focus_last.grab_focus()
 
 	($Music as AudioStreamPlayer).play()
 
@@ -459,3 +481,15 @@ func _on_CommunityMode_toggled(is_enabled: bool) -> void:
 func _on_NanogameError_meta_clicked(meta: String) -> void:
 	# warning-ignore:return_value_discarded
 	OS.shell_open(meta)
+
+
+func _on_Input_joy_connection_changed(_device: int, _connected: bool) -> void:
+	if Input.get_connected_joypads().empty():
+		var style_empty := StyleBoxEmpty.new()
+		theme.set_stylebox("focus", "Button", style_empty)
+		theme.set_stylebox("focus", "LineEdit", style_empty)
+
+		return
+
+	theme.set_stylebox("focus", "Button", STYLE_FOCUS)
+	theme.set_stylebox("focus", "LineEdit", STYLE_FOCUS)

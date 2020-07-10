@@ -257,9 +257,17 @@ func _on_nanogame_available_button_pressed(nanogame_button: Button) -> void:
 		# warning-ignore:return_value_discarded
 		button.connect("button_down", button, "set_self_modulate",
 				[ColorN("dark_red")])
+
+		# warning-ignore:return_value_discarded
+		button.connect("focus_entered", button, "set_self_modulate",
+				[ColorN("red")])
 		# warning-ignore:return_value_discarded
 		button.connect("mouse_entered", button, "set_self_modulate",
 				[ColorN("red")])
+
+		# warning-ignore:return_value_discarded
+		button.connect("focus_exited", button, "set_self_modulate",
+				[ColorN("white")])
 		# warning-ignore:return_value_discarded
 		button.connect("mouse_exited", button, "set_self_modulate",
 				[ColorN("white")])
@@ -292,7 +300,25 @@ func _on_nanogame_selected_button_pressed(button: TextureButton) -> void:
 
 	_nanogames_selected.remove(nanogame_index)
 
+	var button_index: int = button.get_index()
+
 	button.queue_free()
+	yield(get_tree(), "idle_frame") # Wait for the button to be freed.
+
+	# If there are joypads connected, pass the focus to another button in the
+	# active list, or to the filter.
+	if Input.get_connected_joypads().empty() or\
+			($HBoxContainer/NanogamesSelected/Panel/NanogamesActive\
+					as VBoxContainer).get_child_count() == 0:
+		($HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Filter\
+				as LineEdit).grab_focus()
+	elif button_index < _nanogames_selected.size():
+		($HBoxContainer/NanogamesSelected/Panel/NanogamesActive\
+				as VBoxContainer).get_child(button_index).grab_focus()
+	else:
+		($HBoxContainer/NanogamesSelected/Panel/NanogamesActive\
+				as VBoxContainer).get_child(
+						_nanogames_selected.size() - 1).grab_focus()
 
 	_update_nanogame_spots()
 	_update_start_ready_status()

@@ -87,6 +87,10 @@ func _ready() -> void:
 			"meta_clicked", self, "_on_rich_text_label_meta_clicked")
 
 
+	# warning-ignore:return_value_discarded
+	connect("tab_changed", self, "_on_tab_changed")
+
+
 func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_POPUP_HIDE:
@@ -263,6 +267,11 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 		_thirdparty.pop()
 
 	popup_centered()
+
+
+func _on_tab_changed(tab: int) -> void:
+	if tab == 1: # "Practice Mode".
+		_practice_button.grab_focus()
 
 
 func _on_rich_text_label_meta_clicked(meta: String) -> void:
