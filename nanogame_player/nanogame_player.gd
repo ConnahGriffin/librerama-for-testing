@@ -95,10 +95,8 @@ func _ready() -> void:
 	_nanogame_viewport.shadow_atlas_size = get_tree().root.shadow_atlas_size
 
 	# warning-ignore:return_value_discarded
-	connect("resized", self, "_on_resize")
-	# warning-ignore:return_value_discarded
-	get_tree().connect("screen_resized", self, "_on_resize")
-	_on_resize()
+	get_tree().connect("screen_resized", self, "_on_SceneTree_screen_resized")
+	_on_SceneTree_screen_resized()
 
 
 func _notification(what: int) -> void:
@@ -548,18 +546,6 @@ func _yield_state() -> void:
 	yield()
 
 
-# Adjusts the nanogame viewport to have the same resolution as the game's
-# window, while making it obey the fixed height.
-func _on_resize() -> void:
-	if _nanogame_viewport == null:
-		return
-
-	_nanogame_viewport.set_size(get_viewport().size)
-	if rect_size.y > 0:
-		_nanogame_viewport.set_size_override(true, Vector2(rect_size.x *
-				(VIEW_SIZE.y / rect_size.y), VIEW_SIZE.y))
-
-
 func _on_Kickoff_timeout() -> void:
 	set_process_unhandled_input(true)
 
@@ -577,3 +563,15 @@ func _on_Kickoff_timeout() -> void:
 
 func _on_Goal_timeout() -> void:
 	_end_nanogame(_nanogame_timer == Nanogame.Timers.SURVIVAL)
+
+
+# Adjusts the nanogame viewport to have the same resolution as the game's
+# window, while making it obey the fixed height.
+func _on_SceneTree_screen_resized() -> void:
+	if _nanogame_viewport == null:
+		return
+
+	_nanogame_viewport.size = get_viewport().size
+	if rect_size.y > 0:
+		_nanogame_viewport.set_size_override(true, Vector2(rect_size.x *
+				(VIEW_SIZE.y / rect_size.y), VIEW_SIZE.y))
