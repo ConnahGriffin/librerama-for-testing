@@ -62,7 +62,7 @@ otherwise specified.
 ### Third-party
 
 Librerama is developed using the [Godot Engine](https://godotengine.org), under
-the [MIT](https://creativecommons.org/licenses/by-sa/4.0/) license.
+the [MIT](https://opensource.org/licenses/MIT) license.
 
 Godot Engine, and therefore Librerama itself makes use of
 [FreeType](https://freetype.org) for font rendering, under the
