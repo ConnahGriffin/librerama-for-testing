@@ -6,6 +6,30 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to
 [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Add visual reference to the number of nanogames needed to be selected to
+start playing.
+
+### Changed
+
+- Heavily improve the joypad experience when navigating the interface. With a
+visual indicator of the current UI element focused, better navigation from one
+element to another, and the possibility to change tabs which the shoulder
+buttons.
+- Nanogames:
+  - Ballkeep: Make paddle rotation be from the top one's perspective, and the
+  bottom paddle be the one to disappear in difficulty 3.
+
+### Fixed
+
+- Fix volume sliders looking unthemed when focused.
+- Nanogames:
+  - Anagogic Clock: Fix hands listening to any input other than the left mouse
+  button on the desktop.
+
 ## [0.2.0] - 2020-06-26
 
 ### Added
@@ -55,5 +79,6 @@ This error is very easy to encounter on Android.
 - Fix some areas not updating their texts when changing the language.
 - Fix incorrect source link in "Anagogic Clock" nanogame.
 
+[Unreleased]: https://codeberg.org/Yeldham/librerama/compare/v0.2.0...master
 [0.2.0]: https://codeberg.org/Yeldham/librerama/compare/v0.1.1...v0.2.0
 [0.1.1]: https://codeberg.org/Yeldham/librerama/compare/v0.1.0...v0.1.1
