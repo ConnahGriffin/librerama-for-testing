@@ -154,7 +154,7 @@ menu_tab_right={
 
 [locale]
 
-locale_filter=[ 1, [ "de", "en", "pt_BR" ] ]
+locale_filter=[ 0, [ "de", "en", "pt_BR" ] ]
 translations=PoolStringArray( "res://translations/pt_BR.po", "res://translations/de.po" )
 
 [logging]
