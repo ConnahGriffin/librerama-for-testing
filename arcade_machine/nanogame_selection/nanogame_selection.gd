@@ -305,20 +305,28 @@ func _on_nanogame_selected_button_pressed(button: TextureButton) -> void:
 	button.queue_free()
 	yield(get_tree(), "idle_frame") # Wait for the button to be freed.
 
-	# If there are joypads connected, pass the focus to another button in the
-	# active list, or to the filter.
-	if Input.get_connected_joypads().empty() or\
+	# Pass the focus to another UI element accordingly with the context.
+	if not Input.get_connected_joypads().empty() and\
+			not _nanogames_selected.empty():
+		if button_index < _nanogames_selected.size():
 			($HBoxContainer/NanogamesSelected/Panel/NanogamesActive\
-					as VBoxContainer).get_child_count() == 0:
-		($HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Filter\
-				as LineEdit).grab_focus()
-	elif button_index < _nanogames_selected.size():
-		($HBoxContainer/NanogamesSelected/Panel/NanogamesActive\
-				as VBoxContainer).get_child(button_index).grab_focus()
+					as VBoxContainer).get_child(button_index).grab_focus()
+		else:
+			($HBoxContainer/NanogamesSelected/Panel/NanogamesActive\
+					as VBoxContainer).get_child(
+							_nanogames_selected.size() - 1).grab_focus()
 	else:
-		($HBoxContainer/NanogamesSelected/Panel/NanogamesActive\
-				as VBoxContainer).get_child(
-						_nanogames_selected.size() - 1).grab_focus()
+		if ($HBoxContainer/NanogameSelector/VBoxContainer/Panel/\
+				NanogamesAvailable as GridContainer).get_child_count() > 0:
+			($HBoxContainer/NanogameSelector/VBoxContainer/Panel/\
+					NanogamesAvailable as GridContainer).\
+					get_child(0).grab_focus()
+		elif not OS.has_feature("mobile"):
+			($HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Filter\
+					as LineEdit).grab_focus()
+		else:
+			($HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Inputs\
+					as MenuButton).grab_focus()
 
 	_update_nanogame_spots()
 	_update_start_ready_status()
