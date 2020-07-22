@@ -1,11 +1,11 @@
 [gd_scene load_steps=7 format=2]
 
 [ext_resource path="res://nanogames/anagogic_clock/main.gd" type="Script" id=1]
+[ext_resource path="res://nanogames/anagogic_clock/assets/music.ogg" type="AudioStream" id=2]
 [ext_resource path="res://nanogames/anagogic_clock/hands/hour.tscn" type="PackedScene" id=3]
 [ext_resource path="res://nanogames/anagogic_clock/assets/clock.png" type="Texture" id=4]
 [ext_resource path="res://nanogames/anagogic_clock/assets/background.png" type="Texture" id=5]
 [ext_resource path="res://nanogames/anagogic_clock/assets/gong.wav" type="AudioStream" id=6]
-[ext_resource path="res://nanogames/anagogic_clock/assets/ambiance.ogg" type="AudioStream" id=7]
 
 [node name="Main" type="Node2D"]
 script = ExtResource( 1 )
@@ -61,12 +61,12 @@ region_rect = Rect2( 1200, 272, 31, 44 )
 position = Vector2( 480, 360 )
 current = true
 
-[node name="Ambiance" type="AudioStreamPlayer" parent="."]
-stream = ExtResource( 7 )
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 2 )
 autoplay = true
-bus = "Effects"
+bus = "Music"
 
-[node name="Bell" type="AudioStreamPlayer" parent="."]
+[node name="Victory" type="AudioStreamPlayer" parent="."]
 stream = ExtResource( 6 )
 bus = "Effects"
 

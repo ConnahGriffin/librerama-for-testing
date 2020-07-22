@@ -20,6 +20,7 @@ visual indicator of the current UI element focused, better navigation from one
 element to another, and the possibility to change tabs which the shoulder
 buttons.
 - Nanogames:
+  - Anagogic Clock: Change the ambiance sound effect to piano music.
   - Ballkeep: Make paddle rotation be from the top one's perspective, and the
   bottom paddle be the one to disappear in difficulty 3.
 

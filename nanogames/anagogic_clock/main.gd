@@ -160,7 +160,7 @@ func _on_hand_released() -> void:
 
 		_minute.energize()
 
-	($Bell as AudioStreamPlayer).play()
+	($Victory as AudioStreamPlayer).play()
 
 	_hour.input_pickable = false
 
