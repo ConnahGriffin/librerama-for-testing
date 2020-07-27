@@ -25,6 +25,8 @@ buttons.
   - Anagogic Clock: Change the ambiance sound effect to piano music.
   - Ballkeep: Make paddle rotation be from the top one's perspective, and the
   bottom paddle be the one to disappear in difficulty 3.
+- Make touch buttons in nanogame HUD update immediately on joypad
+(dis)connection and toggle of showing them by force.
 
 ### Fixed
 

@@ -54,6 +54,11 @@ func _ready() -> void:
 	_messages = parse_json(file.get_as_text())
 	file.close()
 
+	# warning-ignore:return_value_discarded
+	Input.connect(
+			"joy_connection_changed", self, "_on_Input_joy_connection_changed")
+	_on_Input_joy_connection_changed(0, false)
+
 
 func _notification(what: int) -> void:
 	match what:
@@ -62,6 +67,9 @@ func _notification(what: int) -> void:
 
 			($PauseScreen/Menu/Continue as Button).grab_focus()
 		NOTIFICATION_UNPAUSED:
+			# Check if touch buttons where set to be forcibly shown ot not.
+			_update_touch_buttons()
+
 			($PauseScreen as ColorRect).hide()
 		NOTIFICATION_THEME_CHANGED:
 			var continue_button := $PauseScreen/Menu/Continue as Button
@@ -356,6 +364,46 @@ func _update_status() -> void:
 	tween.start()
 
 
+func _update_touch_buttons() -> void:
+	($TouchNavigation as Control).hide()
+	($TouchAction as Control).hide()
+
+	if _nanogame == null or not ProjectSettings.get_setting(
+			"game_settings/force_touch_controls") and\
+			not (OS.has_touchscreen_ui_hint() and
+					Input.get_connected_joypads().empty()):
+		return
+
+	var nanogame_input: int = _nanogame.get_input()
+	match nanogame_input:
+		Nanogame.Inputs.NAVIGATION:
+			($TouchNavigation as Control).show()
+		Nanogame.Inputs.ACTION:
+			($TouchAction as Control).show()
+		Nanogame.Inputs.NAVIGATION_ACTION:
+			($TouchNavigation as Control).show()
+			($TouchAction as Control).show()
+
+	if nanogame_input == Nanogame.Inputs.NAVIGATION or\
+			nanogame_input == Nanogame.Inputs.NAVIGATION_ACTION:
+		match _nanogame.get_input_modifier():
+			Nanogame.InputModifiers.NONE:
+				($TouchNavigation/Up as TouchScreenButton).show()
+				($TouchNavigation/Left as TouchScreenButton).show()
+				($TouchNavigation/Right as TouchScreenButton).show()
+				($TouchNavigation/Down as TouchScreenButton).show()
+			Nanogame.InputModifiers.HORIZONTAL:
+				($TouchNavigation/Up as TouchScreenButton).hide()
+				($TouchNavigation/Left as TouchScreenButton).show()
+				($TouchNavigation/Right as TouchScreenButton).show()
+				($TouchNavigation/Down as TouchScreenButton).hide()
+			Nanogame.InputModifiers.VERTICAL:
+				($TouchNavigation/Up as TouchScreenButton).show()
+				($TouchNavigation/Left as TouchScreenButton).hide()
+				($TouchNavigation/Right as TouchScreenButton).hide()
+				($TouchNavigation/Down as TouchScreenButton).show()
+
+
 func _prepare_nanogame_start() -> void:
 	### Main Information ###
 
@@ -370,85 +418,30 @@ func _prepare_nanogame_start() -> void:
 			if not _nanogame.get_name().empty() else "[No Name]"
 
 
-	### Touch Buttons and Input Icon ###
+	### Touch Buttons and Kickoff ###
 
-	($TouchNavigation as Control).hide()
-	($TouchAction as Control).hide()
+	_update_touch_buttons()
 
 	var input_icon: StreamTexture
 	match _nanogame.get_input():
 		Nanogame.Inputs.NAVIGATION:
-			if ProjectSettings.get_setting(
-					"game_settings/force_touch_controls") or\
-					(OS.has_touchscreen_ui_hint() and
-							Input.get_connected_joypads().empty()):
-				($TouchNavigation as Control).show()
-
-			match _nanogame.get_input_modifier():
-				Nanogame.InputModifiers.NONE:
-					($TouchNavigation/Up as TouchScreenButton).show()
-					($TouchNavigation/Left as TouchScreenButton).show()
-					($TouchNavigation/Right as TouchScreenButton).show()
-					($TouchNavigation/Down as TouchScreenButton).show()
-				Nanogame.InputModifiers.HORIZONTAL:
-					($TouchNavigation/Up as TouchScreenButton).hide()
-					($TouchNavigation/Left as TouchScreenButton).show()
-					($TouchNavigation/Right as TouchScreenButton).show()
-					($TouchNavigation/Down as TouchScreenButton).hide()
-				Nanogame.InputModifiers.VERTICAL:
-					($TouchNavigation/Up as TouchScreenButton).show()
-					($TouchNavigation/Left as TouchScreenButton).hide()
-					($TouchNavigation/Right as TouchScreenButton).hide()
-					($TouchNavigation/Down as TouchScreenButton).show()
-
 			input_icon = preload("assets/inputs/navigation.svg")
 		Nanogame.Inputs.ACTION:
-			if ProjectSettings.get_setting(
-					"game_settings/force_touch_controls") or\
-					(OS.has_touchscreen_ui_hint() and
-							Input.get_connected_joypads().empty()):
-				($TouchAction as Control).show()
-
 			input_icon = preload("assets/inputs/action.svg")
 		Nanogame.Inputs.NAVIGATION_ACTION:
-			if ProjectSettings.get_setting(
-					"game_settings/force_touch_controls") or\
-					(OS.has_touchscreen_ui_hint() and
-							Input.get_connected_joypads().empty()):
-				($TouchNavigation as Control).show()
-				($TouchAction as Control).show()
-
-			match _nanogame.get_input_modifier():
-				Nanogame.InputModifiers.NONE:
-					($TouchNavigation/Up as TouchScreenButton).show()
-					($TouchNavigation/Left as TouchScreenButton).show()
-					($TouchNavigation/Right as TouchScreenButton).show()
-					($TouchNavigation/Down as TouchScreenButton).show()
-				Nanogame.InputModifiers.HORIZONTAL:
-					($TouchNavigation/Up as TouchScreenButton).hide()
-					($TouchNavigation/Left as TouchScreenButton).show()
-					($TouchNavigation/Right as TouchScreenButton).show()
-					($TouchNavigation/Down as TouchScreenButton).hide()
-				Nanogame.InputModifiers.VERTICAL:
-					($TouchNavigation/Up as TouchScreenButton).show()
-					($TouchNavigation/Left as TouchScreenButton).hide()
-					($TouchNavigation/Right as TouchScreenButton).hide()
-					($TouchNavigation/Down as TouchScreenButton).show()
-
 			input_icon = preload("assets/inputs/navigation_action.svg")
 		Nanogame.Inputs.SCREEN:
 			if OS.has_touchscreen_ui_hint():
 				input_icon = preload("assets/inputs/screen_touch.svg")
 			else:
 				input_icon = preload("assets/inputs/screen_mouse.svg")
-
 	($KickoffScreen/VBoxContainer/Input as TextureRect).texture = input_icon
-
 
 	# translation-extract:"[No Kickoff]"
 	($KickoffScreen/VBoxContainer/Kickoff as Label).text =\
 			_nanogame.get_kickoff() if not _nanogame.get_kickoff().empty()\
 			else "[No Kickoff]"
+
 
 	### Timer Icon ###
 
@@ -546,3 +539,7 @@ func _on_Stop_pressed() -> void:
 
 func _on_AnimationPlayer_animation_finished(_anim_name: String) -> void:
 	emit_signal("animation_finished")
+
+
+func _on_Input_joy_connection_changed(_device: int, _connected: bool) -> void:
+	_update_touch_buttons()
