@@ -1,0 +1,21 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/victory.wav-56746a32da5a6919b1f4123f8260a798.sample"
+
+[deps]
+
+source_file="res://nanogames/gem_enchantment/assets/victory.wav"
+dest_files=[ "res://.import/victory.wav-56746a32da5a6919b1f4123f8260a798.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop=false
+compress/mode=0

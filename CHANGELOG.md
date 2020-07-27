@@ -10,6 +10,8 @@ and this project adheres to
 
 ### Added
 
+- Nanogames:
+  - Gem Enchantment
 - Add visual reference to the number of nanogames needed to be selected to
 start playing.
 
