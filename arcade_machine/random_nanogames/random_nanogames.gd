@@ -142,8 +142,8 @@ func _update_empty_state() -> void:
 	empty_message.newline()
 
 	if ArcadeManager.community_mode:
-		# translation-extract:"Place them in the \"%s\" directory,
-		#\nthen restart the game."
+		# translation-extract:"Place them in the \"[url=%s]%s[/url]\"
+		# directory,\nthen restart the game."
 		# warning-ignore:return_value_discarded
 		empty_message.append_bbcode(tr(
 				"Place them in the \"[url=%s]%s[/url]\" directory," +
