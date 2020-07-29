@@ -356,6 +356,11 @@ func _on_Timers_index_pressed(index: int) -> void:
 	_update_nanogame_available_buttons()
 
 
+func _on_EmptyMessage_meta_clicked(meta) -> void:
+	# warning-ignore:return_value_discarded
+	OS.shell_open(meta)
+
+
 func _on_First_pressed() -> void:
 	_page_current = 0
 
@@ -501,23 +506,43 @@ func _on_NanogameButtonDeletion_timeout() -> void:
 			as MenuButton).disabled = not has_nanogames
 
 	var empty_message := $HBoxContainer/NanogameSelector/VBoxContainer/Panel/\
-			EmptyMessage as Label
+			EmptyMessage as RichTextLabel
 	empty_message.visible = nanogames.empty()
 
 	if empty_message.visible:
+		empty_message.rect_min_size.y = 0
+		# Re-center it manually, as it's not done automatically.
+		empty_message.set_anchors_and_margins_preset(PRESET_HCENTER_WIDE)
+
+		empty_message.clear()
+
+		empty_message.push_align(RichTextLabel.ALIGN_CENTER)
+
 		if has_nanogames:
 			# translation-extract:"No nanogames found."
-			empty_message.text = "No nanogames found."
+			empty_message.add_text("No nanogames found.")
 		else:
 			# translation-extract:"No nanogames available."
-			empty_message.text = tr("No nanogames available.")
+			empty_message.add_text(tr("No nanogames available."))
+			empty_message.newline()
+
 			if ArcadeManager.community_mode:
-				# translation-extract:"\nPlace them in the \"%s\" directory,
+				# translation-extract:"Place them in the \"%s\" directory,
 				#\nthen restart the game."
-				empty_message.text +=\
-						tr("\nPlace them in the \"%s\" directory," +
-						"\nthen restart the game.") % ArcadeManager.\
-						COMMUNITY_NANOGAMES_PATH_USER.get_base_dir().get_file()
+				# warning-ignore:return_value_discarded
+				empty_message.append_bbcode(tr(
+						"Place them in the \"[url=%s]%s[/url]\" directory," +
+						"\nthen restart the game.") % [
+								ProjectSettings.globalize_path(ArcadeManager.\
+										COMMUNITY_NANOGAMES_PATH_USER),
+								ArcadeManager.COMMUNITY_NANOGAMES_PATH_USER.\
+								get_base_dir().get_file()])
+
+		empty_message.pop()
+
+		empty_message.rect_min_size.y = get_font("font").get_height() *\
+				empty_message.text.split("\n").size() + 1
+
 		return
 
 

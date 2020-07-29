@@ -125,19 +125,38 @@ func _update_empty_state() -> void:
 			visible = has_nanogames
 
 	var empty_message := $HBoxContainer/NanogameRandomizer/VBoxContainer/\
-			EmptyMessage as Label
+			EmptyMessage as RichTextLabel
 	empty_message.visible = not has_nanogames
 
-	if not has_nanogames:
-		# translation-extract:"No nanogames available."
-		empty_message.text = tr("No nanogames available.")
-		if ArcadeManager.community_mode:
-			# translation-extract:"\nPlace them in the \"%s\" directory,
-			#\nthen restart the game."
-			empty_message.text +=\
-					tr("\nPlace them in the \"%s\" directory," +
-					"\nthen restart the game.") % ArcadeManager.\
-					COMMUNITY_NANOGAMES_PATH_USER.get_base_dir().get_file()
+	if has_nanogames:
+		return
+
+	empty_message.rect_min_size.y = 0
+
+	empty_message.clear()
+
+	empty_message.push_align(RichTextLabel.ALIGN_CENTER)
+
+	# translation-extract:"No nanogames available."
+	empty_message.add_text(tr("No nanogames available."))
+	empty_message.newline()
+
+	if ArcadeManager.community_mode:
+		# translation-extract:"Place them in the \"%s\" directory,
+		#\nthen restart the game."
+		# warning-ignore:return_value_discarded
+		empty_message.append_bbcode(tr(
+				"Place them in the \"[url=%s]%s[/url]\" directory," +
+				"\nthen restart the game.") % [
+						ProjectSettings.globalize_path(ArcadeManager.\
+								COMMUNITY_NANOGAMES_PATH_USER),
+						ArcadeManager.COMMUNITY_NANOGAMES_PATH_USER.\
+						get_base_dir().get_file()])
+
+	empty_message.pop()
+
+	empty_message.rect_min_size.y = get_font("font").get_height() *\
+			empty_message.text.split("\n").size() + 1
 
 
 func _update_nanogame_spots() -> void:
@@ -287,6 +306,11 @@ func _on_Randomize_pressed() -> void:
 		nanogames_active.visible = false
 
 		($ActiveReappear as Timer).start()
+
+
+func _on_EmptyMessage_meta_clicked(meta) -> void:
+	# warning-ignore:return_value_discarded
+	OS.shell_open(meta)
 
 
 func _on_ArcadePopup_ok_pressed() -> void:

@@ -14,6 +14,8 @@ and this project adheres to
   - Gem Enchantment
 - Add visual reference to the number of nanogames needed to be selected to
 start playing.
+- Make possible to access the "community_nanogames" directory via the
+choose/random screens.
 
 ### Changed
 
