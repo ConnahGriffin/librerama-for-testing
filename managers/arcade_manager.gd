@@ -441,7 +441,7 @@ func get_owned_official_nanogames() -> Array:
 
 func has_highlighted_owned_nanogames() -> bool:
 	return not _nanogames_official_owned.empty() and\
-			_nanogames_official_owned[0].has_meta("highlight")
+			_nanogames_official_owned.front().has_meta("highlight")
 
 
 

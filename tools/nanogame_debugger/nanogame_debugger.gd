@@ -153,11 +153,12 @@ func _update_references() -> void:
 	if not is_showing_references:
 		return
 
-	match _nanogame_player.get_nanogames()[0].get_input():
+	match _nanogame_player.get_nanogames().front().get_input():
 		Nanogame.Inputs.NAVIGATION:
 			($TouchNavigationReference as GridContainer).show()
 
-			match _nanogame_player.get_nanogames()[0].get_input_modifier():
+			match _nanogame_player.get_nanogames().front().\
+					get_input_modifier():
 				Nanogame.InputModifiers.NONE:
 					($TouchNavigationReference/Up as ColorRect).\
 							self_modulate.a = 1
@@ -190,7 +191,8 @@ func _update_references() -> void:
 		Nanogame.Inputs.NAVIGATION_ACTION:
 			($TouchNavigationReference as GridContainer).show()
 
-			match _nanogame_player.get_nanogames()[0].get_input_modifier():
+			match _nanogame_player.get_nanogames().front().\
+					get_input_modifier():
 				Nanogame.InputModifiers.NONE:
 					($TouchNavigationReference/Up as ColorRect).\
 							self_modulate.a = 1

@@ -348,7 +348,7 @@ func _format_translation_pot() -> void:
 
 			# Make the first string in "msgid" empty when there's multiple
 			# lines, or the single line goes past the guideline.
-			if strings.size() > 1 or strings[0].length() + 9 > 80:
+			if strings.size() > 1 or strings.front().length() + 9 > 80:
 				file.store_string("\"\"\n")
 
 			for k in strings:
