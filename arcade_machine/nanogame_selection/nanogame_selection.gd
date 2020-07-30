@@ -389,6 +389,8 @@ func _on_AboutNanogameDialog_practice_mode_started(nanogame: Nanogame) -> void:
 	emit_signal("practice_mode_started", nanogame)
 
 
+# The code that should've been inside '_update_nanogame_available_buttons()',
+# but for the sake of the Android workaround, needs to be put in a timer.
 func _on_NanogameButtonDeletion_timeout() -> void:
 	var nanogames: Array = ArcadeManager.get_owned_official_nanogames()\
 			if not ArcadeManager.community_mode else\
