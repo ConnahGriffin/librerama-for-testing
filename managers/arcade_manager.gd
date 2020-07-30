@@ -69,6 +69,9 @@ func _ready() -> void:
 	var nanogame: Nanogame
 	while not file_name.empty():
 		nanogame = Nanogame.new()
+		# Don't check if an official nanogame is valid, as it wastes time, and
+		# if happens to not be, it's better to just crash the game to make
+		# itself obvious.
 		# warning-ignore:return_value_discarded
 		nanogame.load_data(OFFICIAL_NANOGAMES_PATH.plus_file(file_name), true)
 		_nanogames_official.append(nanogame)
