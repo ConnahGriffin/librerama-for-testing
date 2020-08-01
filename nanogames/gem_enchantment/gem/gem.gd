@@ -51,6 +51,6 @@ func set_gem_color(color: Color) -> void:
 	($Gem as Sprite).self_modulate = color
 
 
-func play_sound(pitch := 1.0) -> void:
+func play_sound(pitch:=1.0) -> void:
 	($Noise as AudioStreamPlayer2D).pitch_scale = pitch
 	($Noise as AudioStreamPlayer2D).play()
