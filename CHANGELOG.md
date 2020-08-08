@@ -12,6 +12,7 @@ and this project adheres to
 
 - Nanogames:
   - Gem Enchantment
+  - Papercut
 - Add visual reference to the number of nanogames needed to be selected to
 start playing.
 - Make possible to access the "community_nanogames" directory via the

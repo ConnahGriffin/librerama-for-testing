@@ -1,0 +1,21 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/win.wav-7549e27cf60543bd1b44c4de6e5f27d0.sample"
+
+[deps]
+
+source_file="res://nanogames/papercut/assets/win.wav"
+dest_files=[ "res://.import/win.wav-7549e27cf60543bd1b44c4de6e5f27d0.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop=false
+compress/mode=0
