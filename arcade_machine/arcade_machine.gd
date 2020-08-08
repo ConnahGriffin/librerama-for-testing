@@ -366,7 +366,8 @@ func _on_NanogamePlayer_free_nanogame_yielded() -> void:
 					_nanogame_player.speed
 
 		nanogame_hud.animate_nanogame_won(_nanogame_player.get_next_nanogame(),
-				_nanogame_player.speed == NanogamePlayer.SPEED_MAX)
+				_nanogame_player.speed == NanogamePlayer.SPEED_MAX and\
+				_nanogame_player.difficulty != NanogamePlayer.DIFFICULTY_MAX)
 	else:
 		nanogame_hud.animate_nanogame_lost(_nanogame_player.get_next_nanogame()
 				if _nanogame_player.energy - NanogamePlayer.ENERGY_LOSS > 0

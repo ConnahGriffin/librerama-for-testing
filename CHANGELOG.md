@@ -37,6 +37,8 @@ buttons.
 - Nanogames:
   - Anagogic Clock: Fix hands listening to any input other than the left mouse
   button on the desktop.
+- Fix difficulty up message appearing on nanogame transition while it's already
+maxed.
 
 ## [0.2.0] - 2020-06-26
 
