@@ -141,7 +141,7 @@ func _update_empty_state() -> void:
 	empty_message.add_text(tr("No nanogames available."))
 	empty_message.newline()
 
-	if ArcadeManager.community_mode:
+	if ArcadeManager.community_mode and OS.has_feature("pc"):
 		# translation-extract:"Place them in the \"[url=%s]%s[/url]\"
 		# directory,\nthen restart the game."
 		# warning-ignore:return_value_discarded
