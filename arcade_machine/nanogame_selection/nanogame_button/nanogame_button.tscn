@@ -56,6 +56,7 @@ custom_constants/separation = 0
 [node name="Label" type="Label" parent="Contents/Information/Main/Name"]
 margin_right = 137.0
 margin_bottom = 45.0
+mouse_filter = 1
 size_flags_horizontal = 3
 custom_fonts/font = ExtResource( 3 )
 clip_text = true
@@ -79,6 +80,7 @@ custom_constants/separation = 0
 [node name="Label" type="Label" parent="Contents/Information/Main/Kickoff"]
 margin_right = 137.0
 margin_bottom = 14.0
+mouse_filter = 1
 size_flags_horizontal = 3
 clip_text = true
 __meta__ = {
@@ -101,6 +103,7 @@ custom_constants/separation = 0
 [node name="Label" type="Label" parent="Contents/Information/Main/Author"]
 margin_right = 137.0
 margin_bottom = 14.0
+mouse_filter = 1
 size_flags_horizontal = 3
 clip_text = true
 __meta__ = {

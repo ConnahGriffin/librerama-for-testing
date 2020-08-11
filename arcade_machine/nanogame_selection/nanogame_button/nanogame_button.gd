@@ -134,30 +134,35 @@ func _update_label_ellipsis() -> void:
 	var font: Font = get_font("font")
 
 	var name_ellipsis := $Contents/Information/Main/Name/Ellipsis as Label
+	var name_label := $Contents/Information/Main/Name/Label as Label
 	# translation-extract:"[No Name]"
 	name_ellipsis.visible = font.get_string_size((tr(nanogame.get_name(true)))\
-					if not nanogame.get_name(true).empty() else
-					tr("[No Name]")).x >\
-			($Contents/Information/Main/Name/Label as Label).rect_size.x +\
+			if not nanogame.get_name(true).empty() else tr("[No Name]")).x >\
+			name_label.rect_size.x +\
 			(name_ellipsis.rect_size.x if name_ellipsis.visible else 0.0)
+	name_label.hint_tooltip = name_label.text if name_ellipsis.visible else ""
 
 	var kickoff_ellipsis :=\
 			$Contents/Information/Main/Kickoff/Ellipsis as Label
+	var kickoff_label := $Contents/Information/Main/Kickoff/Label as Label
 	# translation-extract:"[No Kickoff]"
 	kickoff_ellipsis.visible = font.get_string_size((tr(nanogame.get_kickoff(
-					true))) if not nanogame.get_kickoff(true).empty() else\
-					tr("[No Kickoff]")).x >\
-			($Contents/Information/Main/Kickoff/Label as Label).rect_size.x +\
+			true))) if not nanogame.get_kickoff(true).empty() else\
+			tr("[No Kickoff]")).x > kickoff_label.rect_size.x +\
 			(kickoff_ellipsis.rect_size.x if kickoff_ellipsis.visible else 0.0)
+	kickoff_label.hint_tooltip =\
+			kickoff_label.text if kickoff_ellipsis.visible else ""
 
 	var author_ellipsis := $Contents/Information/Main/Author/Ellipsis as Label
+	var author_label := $Contents/Information/Main/Author/Label as Label
 	# translation-extract:"By %s"
 	# translation-extract:"[No Author]"
 	author_ellipsis.visible = font.get_string_size(tr("By %s") %\
-					nanogame.get_author() if not nanogame.get_author().empty()\
-					else tr("[No Author]")).x >\
-			($Contents/Information/Main/Author/Label as Label).rect_size.x +\
+			nanogame.get_author() if not nanogame.get_author().empty()\
+			else tr("[No Author]")).x > author_label.rect_size.x +\
 			(author_ellipsis.rect_size.x if author_ellipsis.visible else 0.0)
+	author_label.hint_tooltip =\
+			author_label.text if author_ellipsis.visible else ""
 
 
 func _update_styleboxes() -> void:
