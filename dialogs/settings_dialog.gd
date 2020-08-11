@@ -21,6 +21,12 @@
 extends TabDialog
 
 
+const _LANGUAGE_NAMES := {
+	de = "Deutsche",
+	en = "English",
+	pt_BR = "Português (Brasil)",
+}
+
 var _language_button := OptionButton.new()
 
 var _volume_master_button := CheckButton.new()
@@ -55,7 +61,7 @@ func _ready() -> void:
 	var is_locale_system_default := GameManager.is_locale_system_default()
 	var selected_id := 2 # Skip the "System Default" and the separator IDs.
 	for i in ProjectSettings.get_setting("locale/locale_filter")[1]:
-		_language_button.add_item(TranslationServer.get_locale_name(i))
+		_language_button.add_item(_LANGUAGE_NAMES[i])
 
 		if is_locale_system_default:
 			continue
