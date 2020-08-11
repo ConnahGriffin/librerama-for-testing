@@ -15,6 +15,7 @@ and this project adheres to
   - Papercut
 - Add visual reference to the number of nanogames needed to be selected to
 start playing.
+- Show tooltips to cutoff labels on nanogame buttons in the selection screen.
 - Make possible to access the "community_nanogames" directory via the
 choose/random screens.
 
@@ -30,6 +31,8 @@ buttons.
   bottom paddle be the one to disappear in difficulty 3.
 - Make touch buttons in nanogame HUD update immediately on joypad
 (dis)connection and toggle of showing them by force.
+- Make language names be shown in their respective languages in the settings
+dialog.
 
 ### Fixed
 
