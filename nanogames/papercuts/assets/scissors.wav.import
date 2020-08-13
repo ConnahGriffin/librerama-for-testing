@@ -2,12 +2,12 @@
 
 importer="wav"
 type="AudioStreamSample"
-path="res://.import/win.wav-7549e27cf60543bd1b44c4de6e5f27d0.sample"
+path="res://.import/scissors.wav-c67832cb8d04174d985c293e77e4b987.sample"
 
 [deps]
 
-source_file="res://nanogames/papercut/assets/win.wav"
-dest_files=[ "res://.import/win.wav-7549e27cf60543bd1b44c4de6e5f27d0.sample" ]
+source_file="res://nanogames/papercuts/assets/scissors.wav"
+dest_files=[ "res://.import/scissors.wav-c67832cb8d04174d985c293e77e4b987.sample" ]
 
 [params]
 

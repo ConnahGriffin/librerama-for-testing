@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/scissors.svg-3b01d7e2ecc12554565260863dce47e0.stex"
+path="res://.import/start.svg-7f616a9e17b01cf4d99379d960c899bd.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://nanogames/papercut/assets/scissors.svg"
-dest_files=[ "res://.import/scissors.svg-3b01d7e2ecc12554565260863dce47e0.stex" ]
+source_file="res://nanogames/papercuts/assets/start.svg"
+dest_files=[ "res://.import/start.svg-7f616a9e17b01cf4d99379d960c899bd.stex" ]
 
 [params]
 

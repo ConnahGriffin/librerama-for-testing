@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/valid_area.svg-7338f9794e00827e7e1ef4d6c7e1fd62.stex"
+path="res://.import/valid_area.svg-1af184610f09d6fa2ba4ea35f1c4c72a.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://nanogames/papercut/assets/valid_area.svg"
-dest_files=[ "res://.import/valid_area.svg-7338f9794e00827e7e1ef4d6c7e1fd62.stex" ]
+source_file="res://nanogames/papercuts/assets/valid_area.svg"
+dest_files=[ "res://.import/valid_area.svg-1af184610f09d6fa2ba4ea35f1c4c72a.stex" ]
 
 [params]
 

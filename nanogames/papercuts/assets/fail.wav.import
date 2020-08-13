@@ -2,12 +2,12 @@
 
 importer="wav"
 type="AudioStreamSample"
-path="res://.import/fail.wav-a0e80188110979ff16b4180278374500.sample"
+path="res://.import/fail.wav-4d29f92f54bf1e7c4ed4d9f8520aa0dd.sample"
 
 [deps]
 
-source_file="res://nanogames/papercut/assets/fail.wav"
-dest_files=[ "res://.import/fail.wav-a0e80188110979ff16b4180278374500.sample" ]
+source_file="res://nanogames/papercuts/assets/fail.wav"
+dest_files=[ "res://.import/fail.wav-4d29f92f54bf1e7c4ed4d9f8520aa0dd.sample" ]
 
 [params]
 

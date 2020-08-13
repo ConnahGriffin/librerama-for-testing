@@ -1,16 +1,17 @@
 [gd_scene load_steps=15 format=2]
 
-[ext_resource path="res://nanogames/papercut/main.gd" type="Script" id=1]
-[ext_resource path="res://nanogames/papercut/assets/scissors.svg" type="Texture" id=2]
-[ext_resource path="res://nanogames/papercut/assets/valid_area.svg" type="Texture" id=3]
-[ext_resource path="res://nanogames/papercut/assets/paper.png" type="Texture" id=4]
-[ext_resource path="res://nanogames/papercut/assets/start.svg" type="Texture" id=5]
-[ext_resource path="res://nanogames/papercut/assets/cut.png" type="Texture" id=6]
-[ext_resource path="res://nanogames/papercut/assets/scissors.wav" type="AudioStream" id=7]
-[ext_resource path="res://nanogames/papercut/assets/music.ogg" type="AudioStream" id=8]
-[ext_resource path="res://nanogames/papercut/assets/decoration_1.png" type="Texture" id=9]
-[ext_resource path="res://nanogames/papercut/assets/decoration_2.png" type="Texture" id=10]
-[ext_resource path="res://nanogames/papercut/assets/win.wav" type="AudioStream" id=11]
+[ext_resource path="res://nanogames/papercuts/main.gd" type="Script" id=1]
+[ext_resource path="res://nanogames/papercuts/assets/scissors.svg" type="Texture" id=2]
+[ext_resource path="res://nanogames/papercuts/assets/valid_area.svg" type="Texture" id=3]
+[ext_resource path="res://nanogames/papercuts/assets/paper.png" type="Texture" id=4]
+[ext_resource path="res://nanogames/papercuts/assets/start.svg" type="Texture" id=5]
+[ext_resource path="res://nanogames/papercuts/assets/cut.png" type="Texture" id=6]
+[ext_resource path="res://nanogames/papercuts/assets/scissors.wav" type="AudioStream" id=7]
+[ext_resource path="res://nanogames/papercuts/assets/music.ogg" type="AudioStream" id=8]
+[ext_resource path="res://nanogames/papercuts/assets/decoration_1.png" type="Texture" id=9]
+[ext_resource path="res://nanogames/papercuts/assets/decoration_2.png" type="Texture" id=10]
+[ext_resource path="res://nanogames/papercuts/assets/win.wav" type="AudioStream" id=11]
+
 
 [sub_resource type="AudioStreamRandomPitch" id=1]
 audio_stream = ExtResource( 7 )

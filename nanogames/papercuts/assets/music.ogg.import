@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/music.ogg-d06f746d739a4e49ad78b188b79c2c10.oggstr"
+
+[deps]
+
+source_file="res://nanogames/papercuts/assets/music.ogg"
+dest_files=[ "res://.import/music.ogg-d06f746d739a4e49ad78b188b79c2c10.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

@@ -13,7 +13,7 @@ and this project adheres to
 - Nanogames:
   - Gadget Checkup
   - Gem Enchantment
-  - Papercut
+  - Papercuts
 - Add visual reference to the number of nanogames needed to be selected to
 start playing.
 - Show tooltips to cutoff labels on nanogame buttons in the selection screen.

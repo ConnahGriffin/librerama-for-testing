@@ -1,5 +1,5 @@
 {
-    "name": "Papercut",
+    "name": "Papercuts",
     "kickoff": "CUTOUT!",
     "description": "How about letting your inner child artist express themselves by cutting a piece of paper into something barely recognizable? So grab a pair of scissors and get crafty! Just try to avoid running with them, alright?",
     "author": "Librerama",
@@ -9,7 +9,7 @@
     "tags": "Crafts,Precision",
     "licenseCode": "GPL_3_LATER",
     "licenseAssets": "CC_BY_SA_4",
-    "source": "https://codeberg.org/Yeldham/librerama/src/master/nanogames/papercut",
+    "source": "https://codeberg.org/Yeldham/librerama/src/master/nanogames/papercuts",
     "thirdParty": [
         {
             "name": "014-bad_news",

@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/start.svg-df2faf14962bc41a71d696e60d461457.stex"
+path="res://.import/paper.png-4650f449e71f1785028047f7c1580f9f.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://nanogames/papercut/assets/start.svg"
-dest_files=[ "res://.import/start.svg-df2faf14962bc41a71d696e60d461457.stex" ]
+source_file="res://nanogames/papercuts/assets/paper.png"
+dest_files=[ "res://.import/paper.png-4650f449e71f1785028047f7c1580f9f.stex" ]
 
 [params]
 
@@ -19,7 +19,7 @@ compress/lossy_quality=0.7
 compress/hdr_mode=0
 compress/bptc_ldr=0
 compress/normal_map=0
-flags/repeat=0
+flags/repeat=1
 flags/filter=true
 flags/mipmaps=false
 flags/anisotropic=false
