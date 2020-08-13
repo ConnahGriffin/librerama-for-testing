@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/meter.png-0e7dc8caf39535780b58812b00f617aa.stex"
+path="res://.import/panel.png-b2a11813b5bfc834d770e0dbeb40800d.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://nanogames/gadget_checkup/assets/meter.png"
-dest_files=[ "res://.import/meter.png-0e7dc8caf39535780b58812b00f617aa.stex" ]
+source_file="res://nanogames/gadget_inspection/assets/panel.png"
+dest_files=[ "res://.import/panel.png-b2a11813b5bfc834d770e0dbeb40800d.stex" ]
 
 [params]
 

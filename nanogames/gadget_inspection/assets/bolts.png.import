@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/bolts.png-4c8ce4aefb02ccea438639b16d155b1a.stex"
+path="res://.import/bolts.png-3ca736dba3fb749538213cb3712f91ad.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://nanogames/gadget_checkup/assets/bolts.png"
-dest_files=[ "res://.import/bolts.png-4c8ce4aefb02ccea438639b16d155b1a.stex" ]
+source_file="res://nanogames/gadget_inspection/assets/bolts.png"
+dest_files=[ "res://.import/bolts.png-3ca736dba3fb749538213cb3712f91ad.stex" ]
 
 [params]
 

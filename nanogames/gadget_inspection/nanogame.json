@@ -1,5 +1,5 @@
 {
-    "name": "Gadget Checkup",
+    "name": "Gadget Inspection",
     "kickoff": "CALIBRATE!",
     "description": "Machinery needs calibration from time to time, and this one is no different. Stop the pointer on the mark enough times, so this hunk of metal can go back to do... Whatever it's supposed to be doing.",
     "author": "Librerama",
@@ -9,7 +9,7 @@
     "tags": "Machine,Timing",
     "licenseCode": "GPL_3_LATER",
     "licenseAssets": "CC_BY_SA_4",
-    "source": "https://codeberg.org/Yeldham/librerama/src/master/nanogames/gadget_checkup",
+    "source": "https://codeberg.org/Yeldham/librerama/src/master/nanogames/gadget_inspection",
     "thirdParty": [
         {
             "name": "Glitchy Battle",
