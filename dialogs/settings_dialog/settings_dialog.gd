@@ -21,12 +21,6 @@
 extends TabDialog
 
 
-const _LANGUAGE_NAMES := {
-	de = "Deutsche",
-	en = "English",
-	pt_BR = "Português (Brasil)",
-}
-
 var _language_button := OptionButton.new()
 
 var _volume_master_button := CheckButton.new()
@@ -58,10 +52,16 @@ func _ready() -> void:
 	_language_button.add_item("System Default")
 	_language_button.add_separator()
 
+	var file := File.new()
+	# warning-ignore:return_value_discarded
+	file.open("res://dialogs/settings_dialog/language_names.json", File.READ)
+	var language_names: Dictionary = parse_json(file.get_as_text())
+	file.close()
+
 	var is_locale_system_default := GameManager.is_locale_system_default()
 	var selected_id := 2 # Skip the "System Default" and the separator IDs.
 	for i in ProjectSettings.get_setting("locale/locale_filter")[1]:
-		_language_button.add_item(_LANGUAGE_NAMES[i])
+		_language_button.add_item(language_names[i])
 
 		if is_locale_system_default:
 			continue
