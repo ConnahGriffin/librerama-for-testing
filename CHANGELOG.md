@@ -11,6 +11,7 @@ and this project adheres to
 ### Added
 
 - Nanogames:
+  - Gadget Checkup
   - Gem Enchantment
   - Papercut
 - Add visual reference to the number of nanogames needed to be selected to

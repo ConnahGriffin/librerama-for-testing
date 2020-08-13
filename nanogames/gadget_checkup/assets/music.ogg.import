@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/music.ogg-3d37163cac9c10b13de5eebaf557938e.oggstr"
+
+[deps]
+
+source_file="res://nanogames/gadget_checkup/assets/music.ogg"
+dest_files=[ "res://.import/music.ogg-3d37163cac9c10b13de5eebaf557938e.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0
