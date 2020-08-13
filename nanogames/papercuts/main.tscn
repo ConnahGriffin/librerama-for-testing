@@ -12,7 +12,6 @@
 [ext_resource path="res://nanogames/papercuts/assets/decoration_2.png" type="Texture" id=10]
 [ext_resource path="res://nanogames/papercuts/assets/win.wav" type="AudioStream" id=11]
 
-
 [sub_resource type="AudioStreamRandomPitch" id=1]
 audio_stream = ExtResource( 7 )
 

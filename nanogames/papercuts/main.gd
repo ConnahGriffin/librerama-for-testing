@@ -173,7 +173,6 @@ func _on_AreaValid_input_event(
 					if area > area_biggest:
 						area_biggest = area
 
-						polygon.pop_back()
 						polygon_biggest = polygon
 
 					var polygon_fixed := []
@@ -193,7 +192,6 @@ func _on_AreaValid_input_event(
 			polygon_index += 1
 
 		if _get_polygon_size(polygon_main) > area_biggest:
-			polygon_main.pop_back()
 			polygon_biggest = polygon_main
 
 		($Foreground/Center/Cutout as Polygon2D).polygon = polygon_biggest
