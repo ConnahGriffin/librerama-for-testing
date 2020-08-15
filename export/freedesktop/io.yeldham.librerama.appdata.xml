@@ -34,6 +34,38 @@
     <url type="translate">https://codeberg.org/Yeldham/librerama/wiki/Translating-Librerama-to-Other-Languages</url>
     <launchable type="desktop-id">io.yeldham.librerama.desktop</launchable>
     <releases>
+        <release version="0.3.0" date="2020-08-15">
+            <description>
+                <p><em>Added</em></p>
+                <ul>
+                    <li>Add nanogames:</li>
+                    <li>- Gadget Inspection</li>
+                    <li>- Gem Enchantment</li>
+                    <li>- Papercuts</li>
+                    <li>Add visual reference to the number of nanogames needed to be selected to start playing.</li>
+                    <li>Show tooltips to cutoff labels on nanogame buttons in the selection screen.</li>
+                    <li>Make possible to access the "community_nanogames" directory via the choose/random screens.</li>
+                </ul>
+                <p><em>Changed</em></p>
+                <ul>
+                    <li>Heavily improve the joypad experience when navigating the interface. With a visual indicator of the current UI element focused, better navigation from one element to another, and the possibility to change tabs which the shoulder buttons.</li>
+                    <li>Nanogames:</li>
+                    <li>- Anagogic Clock: Change the ambiance sound effect to piano music.</li>
+                    <li>- Ballkeep: Make paddle rotation be from the top one's perspective, and the bottom paddle be the one to disappear in difficulty 3.</li>
+                    <li>Reposition the "Randomize" button and enable its text clearing functionality in the random selection screen.</li>
+                    <li>Make touch buttons in nanogame HUD update immediately on joypad (dis)connection and toggle of showing them by force.</li>
+                    <li>Make language names be shown in their respective languages in the settings dialog.</li>
+                </ul>
+                <p><em>Fixed</em></p>
+                <ul>
+                    <li>Fix volume sliders looking unthemed when focused.</li>
+                    <li>Nanogames:</li>
+                    <li>- Anagogic Clock: Fix hands listening to any input other than the left mouse button on the desktop.</li>
+                    <li>Fix difficulty up message appearing on nanogame transition while it's already maxed.</li>
+                    <li>Fix contents of the random selection screen overflowing on the minimal window width.</li>
+                </ul>
+            </description>
+        </release>
         <release version="0.2.0" date="2020-06-26">
             <description>
                 <p><em>Added</em></p>

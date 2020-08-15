@@ -6,11 +6,11 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to
 [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.3.0] - 2020-08-15
 
 ### Added
 
-- Nanogames:
+- Add nanogames:
   - Gadget Inspection
   - Gem Enchantment
   - Papercuts
@@ -30,6 +30,8 @@ buttons.
   - Anagogic Clock: Change the ambiance sound effect to piano music.
   - Ballkeep: Make paddle rotation be from the top one's perspective, and the
   bottom paddle be the one to disappear in difficulty 3.
+- Reposition the "Randomize" button and enable its text clearing functionality
+in the random selection screen.
 - Make touch buttons in nanogame HUD update immediately on joypad
 (dis)connection and toggle of showing them by force.
 - Make language names be shown in their respective languages in the settings
@@ -43,6 +45,8 @@ dialog.
   button on the desktop.
 - Fix difficulty up message appearing on nanogame transition while it's already
 maxed.
+- Fix contents of the random selection screen overflowing on the minimal window
+width.
 
 ## [0.2.0] - 2020-06-26
 
@@ -93,6 +97,6 @@ This error is very easy to encounter on Android.
 - Fix some areas not updating their texts when changing the language.
 - Fix incorrect source link in "Anagogic Clock" nanogame.
 
-[Unreleased]: https://codeberg.org/Yeldham/librerama/compare/v0.2.0...master
+[0.3.0]: https://codeberg.org/Yeldham/librerama/compare/v0.2.0...v0.3.0
 [0.2.0]: https://codeberg.org/Yeldham/librerama/compare/v0.1.1...v0.2.0
 [0.1.1]: https://codeberg.org/Yeldham/librerama/compare/v0.1.0...v0.1.1
