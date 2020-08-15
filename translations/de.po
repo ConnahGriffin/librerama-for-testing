@@ -2,14 +2,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Librerama\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2020-06-14 03:44+0200\n"
+"PO-Revision-Date: 2020-08-15 02:43+0200\n"
 "Last-Translator: Wuzzy <Wuzzy2@mail.ru>\n"
 "Language-Team: <Wuzzy2@mail.ru>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 2.3\n"
+"X-Generator: Poedit 2.3.1\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: ../arcade_machine/arcade_machine.tscn:107
@@ -108,7 +108,7 @@ msgstr ""
 "...\n"
 "Du wirst alles ignorieren, was ich gerade geschrieben habe, nicht wahr?"
 
-#: ../arcade_machine/arcade_machine.gd:82
+#: ../arcade_machine/arcade_machine.gd:93
 msgid ""
 "The user data directory is non-persistent, this means that [b]saving data "
 "will not be possible[/b]."
@@ -116,7 +116,7 @@ msgstr ""
 "Das Benutzerdatenverzeichnis ist nicht persistent, das bedeutet, dass das "
 "[b]Speichern von Daten nicht möglich sein wird[/b]."
 
-#: ../arcade_machine/arcade_machine.gd:89
+#: ../arcade_machine/arcade_machine.gd:100
 msgid ""
 "Make sure that you have third-party cookies enabled and that you're not in "
 "privacy mode."
@@ -124,7 +124,7 @@ msgstr ""
 "Stell sicher, dass du Cookies von Dritten akzeptierst und dass du nicht im "
 "Privatsphäremodus bist."
 
-#: ../arcade_machine/arcade_machine.gd:362
+#: ../arcade_machine/arcade_machine.gd:387
 msgid ""
 "An error occured while atempting to load the nanogame \"%s\", likely caused "
 "by it not being properly configured."
@@ -132,7 +132,7 @@ msgstr ""
 "Ein Fehler ist beim Versuch, das Nanospiel „%s“ zu laden, aufgetreten. Das "
 "liegt wahrscheinlich daran, dass es nicht richtig konfiguriert wurde."
 
-#: ../arcade_machine/arcade_machine.gd:371
+#: ../arcade_machine/arcade_machine.gd:396
 msgid ""
 "\n"
 "\n"
@@ -142,7 +142,7 @@ msgstr ""
 "\n"
 "Bitte öffne einen Fehlerbericht im [url=%s]Issue-Tracker[/url]."
 
-#: ../arcade_machine/arcade_machine.gd:376
+#: ../arcade_machine/arcade_machine.gd:401
 msgid ""
 "\n"
 "\n"
@@ -292,112 +292,112 @@ msgstr "Weiter"
 msgid "Stop"
 msgstr "Stopp"
 
-#: ../arcade_machine/nanogame_hud/nanogame_hud.gd:97
+#: ../arcade_machine/nanogame_hud/nanogame_hud.gd:107
 msgid "Starting"
 msgstr "Anfangen"
 
-#: ../arcade_machine/nanogame_hud/nanogame_hud.gd:117
+#: ../arcade_machine/nanogame_hud/nanogame_hud.gd:127
 msgid "Victory"
 msgstr "Sieg"
 
-#: ../arcade_machine/nanogame_hud/nanogame_hud.gd:161
+#: ../arcade_machine/nanogame_hud/nanogame_hud.gd:171
 msgid "Failure"
 msgstr "Fehlgeschlagen"
 
-#: ../arcade_machine/nanogame_hud/nanogame_hud.gd:364
+#: ../arcade_machine/nanogame_hud/nanogame_hud.gd:414
 msgid "Up Next:"
 msgstr "Es folgt:"
 
-#: ../arcade_machine/nanogame_hud/nanogame_hud.gd:366
-#: ../arcade_machine/nanogame_selection/nanogame_selection.gd:245
+#: ../arcade_machine/nanogame_hud/nanogame_hud.gd:416
+#: ../arcade_machine/nanogame_selection/nanogame_selection.gd:242
 #: ../arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:62
-#: ../arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:137
-#: ../dialogs/about_nanogame_dialog.gd:127
-#: ../dialogs/about_nanogame_dialog.gd:221
+#: ../arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:138
+#: ../dialogs/about_nanogame_dialog.gd:131
+#: ../dialogs/about_nanogame_dialog.gd:225
 msgid "[No Name]"
 msgstr "[Kein Name]"
 
-#: ../arcade_machine/nanogame_hud/nanogame_hud.gd:446
+#: ../arcade_machine/nanogame_hud/nanogame_hud.gd:440
 #: ../arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:67
-#: ../arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:146
-#: ../dialogs/about_nanogame_dialog.gd:134
+#: ../arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:148
+#: ../dialogs/about_nanogame_dialog.gd:138
 msgid "[No Kickoff]"
 msgstr "[Kein Kickoff]"
 
-#: ../arcade_machine/nanogame_hud/nanogame_hud.gd:463
+#: ../arcade_machine/nanogame_hud/nanogame_hud.gd:458
 msgid "Timer:"
 msgstr "Zeit:"
 
-#: ../arcade_machine/nanogame_hud/nanogame_hud.gd:492
+#: ../arcade_machine/nanogame_hud/nanogame_hud.gd:487
 msgid "Game Over"
 msgstr "Game Over"
 
-#: ../arcade_machine/nanogame_selection/nanogame_selection.gd:206
+#: ../arcade_machine/nanogame_selection/nanogame_selection.gd:524
 msgid "No nanogames found."
 msgstr "Keine Nanospiele gefunden."
 
-#: ../arcade_machine/nanogame_selection/nanogame_selection.gd:209
+#: ../arcade_machine/nanogame_selection/nanogame_selection.gd:527
+#: ../arcade_machine/random_nanogames/random_nanogames.gd:140
 msgid "No nanogames available."
 msgstr "Keine Nanospiele verfügbar."
 
-#: ../arcade_machine/nanogame_selection/nanogame_selection.gd:212
+#: ../arcade_machine/nanogame_selection/nanogame_selection.gd:532
+#: ../arcade_machine/random_nanogames/random_nanogames.gd:145
 msgid ""
-"\n"
-"Place them in the \"%s\" directory,\n"
+"Place them in the \"[url=%s]%s[/url]\" directory,\n"
 "then restart the game."
 msgstr ""
-"\n"
-"Platziere sie im „%s“-Verzeichnis,\n"
+"Platziere sie im „[url=%s]%s[/url]“-Verzeichnis,\n"
 "dann starte das Spiel neu."
 
-#: ../arcade_machine/nanogame_selection/nanogame_selection.tscn:48
-#: ../arcade_machine/random_nanogames/random_nanogames.tscn:45
+#: ../arcade_machine/nanogame_selection/nanogame_selection.tscn:49
+#: ../arcade_machine/random_nanogames/random_nanogames.tscn:46
 msgid "Filter"
 msgstr "Filter"
 
-#: ../arcade_machine/nanogame_selection/nanogame_selection.tscn:56
-#: ../arcade_machine/random_nanogames/random_nanogames.tscn:73
+#: ../arcade_machine/nanogame_selection/nanogame_selection.tscn:59
+#: ../arcade_machine/random_nanogames/random_nanogames.tscn:74
 msgid "Inputs"
 msgstr "Eingaben"
 
-#: ../arcade_machine/nanogame_selection/nanogame_selection.tscn:65
-#: ../arcade_machine/random_nanogames/random_nanogames.tscn:92
+#: ../arcade_machine/nanogame_selection/nanogame_selection.tscn:70
+#: ../arcade_machine/random_nanogames/random_nanogames.tscn:93
 msgid "Timers"
 msgstr "Timer"
 
-#: ../arcade_machine/nanogame_selection/nanogame_selection.tscn:110
+#: ../arcade_machine/nanogame_selection/nanogame_selection.tscn:114
 msgid "Go to first page."
 msgstr "Zur ersten Seite."
 
-#: ../arcade_machine/nanogame_selection/nanogame_selection.tscn:118
+#: ../arcade_machine/nanogame_selection/nanogame_selection.tscn:122
 msgid "Go to previous page."
 msgstr "Zur vorherigen Seite."
 
-#: ../arcade_machine/nanogame_selection/nanogame_selection.tscn:137
+#: ../arcade_machine/nanogame_selection/nanogame_selection.tscn:142
 msgid "Go to next page."
 msgstr "Zur nächsten Seite."
 
-#: ../arcade_machine/nanogame_selection/nanogame_selection.tscn:145
+#: ../arcade_machine/nanogame_selection/nanogame_selection.tscn:151
 msgid "Go to last page."
 msgstr "Zur letzten Seite."
 
 #: ../arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:66
-#: ../dialogs/about_nanogame_dialog.gd:133
+#: ../dialogs/about_nanogame_dialog.gd:137
 msgid "\"%s\""
 msgstr "„%s“"
 
 #: ../arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:71
-#: ../arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:154
-#: ../dialogs/about_nanogame_dialog.gd:139
-#: ../dialogs/about_nanogame_dialog.gd:229 ../dialogs/about_dialog.gd:177
+#: ../arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:158
+#: ../dialogs/about_nanogame_dialog.gd:143
+#: ../dialogs/about_nanogame_dialog.gd:233 ../dialogs/about_dialog.gd:177
 #: ../dialogs/about_dialog.gd:203 ../dialogs/about_dialog.gd:228
 msgid "By %s"
 msgstr "Von %s"
 
 #: ../arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:72
-#: ../arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:155
-#: ../dialogs/about_nanogame_dialog.gd:140
-#: ../dialogs/about_nanogame_dialog.gd:230
+#: ../arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:159
+#: ../dialogs/about_nanogame_dialog.gd:144
+#: ../dialogs/about_nanogame_dialog.gd:234
 msgid "[No Author]"
 msgstr "[Kein Autor]"
 
@@ -409,15 +409,15 @@ msgstr "Eingabe: %s"
 msgid "Timer: %s"
 msgstr "Zeit: %s"
 
-#: ../arcade_machine/nanogame_selection/nanogame_button/nanogame_button.tscn:125
+#: ../arcade_machine/nanogame_selection/nanogame_button/nanogame_button.tscn:129
 msgid "Show more information about the nanogame."
 msgstr "Mehr Informationen über das Nanospiel anzeigen."
 
-#: ../arcade_machine/random_nanogames/random_nanogames.tscn:55
+#: ../arcade_machine/random_nanogames/random_nanogames.tscn:56
 msgid "Randomize"
 msgstr "Würfeln"
 
-#: ../arcade_machine/random_nanogames/random_nanogames.tscn:119
+#: ../arcade_machine/random_nanogames/random_nanogames.tscn:142
 msgid ""
 "Not enough nanogames were found meeting the current criteria.\n"
 "\n"
@@ -473,101 +473,53 @@ msgstr "Übungsmodus"
 msgid "Third-party"
 msgstr "Von Dritten"
 
-#: ../dialogs/about_nanogame_dialog.gd:147
-#: ../dialogs/about_nanogame_dialog.gd:245 ../dialogs/about_dialog.gd:186
+#: ../dialogs/about_nanogame_dialog.gd:151
+#: ../dialogs/about_nanogame_dialog.gd:249 ../dialogs/about_dialog.gd:186
 #: ../dialogs/about_dialog.gd:211 ../dialogs/about_dialog.gd:236
 msgid "Source"
 msgstr "Quelle"
 
-#: ../dialogs/about_nanogame_dialog.gd:151
-#: ../dialogs/about_nanogame_dialog.gd:249
+#: ../dialogs/about_nanogame_dialog.gd:155
+#: ../dialogs/about_nanogame_dialog.gd:253
 msgid "[No Source]"
 msgstr "[Keine Quelle]"
 
-#: ../dialogs/about_nanogame_dialog.gd:159
+#: ../dialogs/about_nanogame_dialog.gd:163
 msgid "[No Description]"
 msgstr "[Keine Beschreibung]"
 
-#: ../dialogs/about_nanogame_dialog.gd:167
+#: ../dialogs/about_nanogame_dialog.gd:171
 msgid "[b]Input:[/b] %s"
 msgstr "[b]Eingabe:[/b] %s"
 
-#: ../dialogs/about_nanogame_dialog.gd:173
+#: ../dialogs/about_nanogame_dialog.gd:177
 msgid "[b]Timer:[/b] %s"
 msgstr "[b]Zeit:[/b] %s"
 
-#: ../dialogs/about_nanogame_dialog.gd:179
+#: ../dialogs/about_nanogame_dialog.gd:183
 msgid "[b]Tags:[/b] %s"
 msgstr "[b]Etiketten:[/b] %s"
 
-#: ../dialogs/about_nanogame_dialog.gd:180
+#: ../dialogs/about_nanogame_dialog.gd:184
 msgid "[None]"
 msgstr "[Keine]"
 
-#: ../dialogs/about_nanogame_dialog.gd:188
+#: ../dialogs/about_nanogame_dialog.gd:192
 msgid "[b]Code License:[/b] %s"
 msgstr "[b]Codelizenz:[/b] %s"
 
-#: ../dialogs/about_nanogame_dialog.gd:198
+#: ../dialogs/about_nanogame_dialog.gd:202
 msgid "[b]Assets License:[/b] %s"
 msgstr "[b]Mediendatenlizenz:[/b] %s"
 
-#: ../dialogs/about_nanogame_dialog.gd:220 ../dialogs/about_dialog.gd:169
+#: ../dialogs/about_nanogame_dialog.gd:224 ../dialogs/about_dialog.gd:169
 #: ../dialogs/about_dialog.gd:195 ../dialogs/about_dialog.gd:219
 msgid "• %s"
 msgstr "• %s"
 
-#: ../dialogs/about_nanogame_dialog.gd:261
+#: ../dialogs/about_nanogame_dialog.gd:265
 msgid "No third-parties used."
 msgstr "Keine dritten Quellen verwendet."
-
-#: ../dialogs/settings_dialog.gd:38
-msgid "Language:"
-msgstr "Sprache:"
-
-#: ../dialogs/settings_dialog.gd:50
-msgid "System Default"
-msgstr "Systemstandard"
-
-#: ../dialogs/settings_dialog.gd:76
-msgid "Fullscreen Window"
-msgstr "Vollbildfenster"
-
-#: ../dialogs/settings_dialog.gd:86
-msgid "Pause When the Game Loses Focus"
-msgstr "Pausieren, wenn das Spiel den Fokus verliert"
-
-#: ../dialogs/settings_dialog.gd:97
-msgid "Mute When the Game Loses Focus"
-msgstr "Verstummen, wenn das Spiel den Fokus verliert"
-
-#: ../dialogs/settings_dialog.gd:107
-msgid "Show Warning About Community Nanogames"
-msgstr "Warnung über Gemeinschaftsnanospiele zeigen"
-
-#: ../dialogs/settings_dialog.gd:119
-msgid "Force Touch Controls to Appear"
-msgstr "Anzeige der Touch-Steuerung erzwingen"
-
-#: ../dialogs/settings_dialog.gd:130
-msgid "General"
-msgstr "Allgemein"
-
-#: ../dialogs/settings_dialog.gd:196
-msgid "Volume"
-msgstr "Lautstärke"
-
-#: ../dialogs/settings_dialog.gd:206
-msgid "Master:"
-msgstr "Haupt:"
-
-#: ../dialogs/settings_dialog.gd:209
-msgid "Music:"
-msgstr "Musik:"
-
-#: ../dialogs/settings_dialog.gd:212
-msgid "Effects:"
-msgstr "Effekte:"
 
 #: ../dialogs/about_dialog.gd:55
 msgid "Donate"
@@ -622,6 +574,54 @@ msgid ""
 msgstr ""
 "Für die Lizenzen von Komponenten von Dritten, die von den Nanospielen "
 "benutzt werden, lies die entsprechende „Über“-Informationen."
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:40
+msgid "Language:"
+msgstr "Sprache:"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:51
+msgid "System Default"
+msgstr "Systemstandard"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:83
+msgid "Fullscreen Window"
+msgstr "Vollbildfenster"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:93
+msgid "Pause When the Game Loses Focus"
+msgstr "Pausieren, wenn das Spiel den Fokus verliert"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:104
+msgid "Mute When the Game Loses Focus"
+msgstr "Verstummen, wenn das Spiel den Fokus verliert"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:114
+msgid "Show Warning About Community Nanogames"
+msgstr "Warnung über Gemeinschaftsnanospiele zeigen"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:126
+msgid "Force Touch Controls to Appear"
+msgstr "Anzeige der Touch-Steuerung erzwingen"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:137
+msgid "General"
+msgstr "Allgemein"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:203
+msgid "Volume"
+msgstr "Lautstärke"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:217
+msgid "Master:"
+msgstr "Haupt:"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:220
+msgid "Music:"
+msgstr "Musik:"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:223
+msgid "Effects:"
+msgstr "Effekte:"
 
 #: ../dialogs/simple_dialog/simple_dialog.tscn:46
 msgid "Cancel"
@@ -743,6 +743,63 @@ msgstr ""
 msgid "Target"
 msgstr "Ziel"
 
+#: ../nanogames/gadget_inspection/nanogame.json:2
+msgid "Gadget Inspection"
+msgstr "Maschineninspektion"
+
+#: ../nanogames/gadget_inspection/nanogame.json:3
+msgid "CALIBRATE!"
+msgstr "KALIBRIERE!"
+
+#: ../nanogames/gadget_inspection/nanogame.json:4
+msgid ""
+"Machinery needs calibration from time to time, and this one is no different. "
+"Stop the pointer on the mark enough times, so this hunk of metal can go back "
+"to do... Whatever it's supposed to be doing."
+msgstr ""
+"Maschinen müssen von Zeit zu Zeit kalibriert werden, also auch diese "
+"Maschine. Halte den Zeiger an der Markierung oft genug an, damit dieser "
+"Metallhaufen wieder … das tun kann, was auch immer er tun sollte."
+
+#: ../nanogames/gadget_inspection/nanogame.json:9
+msgid "Machine"
+msgstr "Maschine"
+
+#: ../nanogames/gadget_inspection/nanogame.json:9
+msgid "Timing"
+msgstr "Timing"
+
+#: ../nanogames/gem_enchantment/nanogame.json:2
+msgid "Gem Enchantment"
+msgstr "Edelsteinzauber"
+
+#: ../nanogames/gem_enchantment/nanogame.json:3
+msgid "ENCHANT!"
+msgstr "VERZAUBERE!"
+
+#: ../nanogames/gem_enchantment/nanogame.json:4
+msgid ""
+"The gems of Katrak, follow the pattern to make them reveal their true magic "
+"power and- No, for the last time, grandpa, those are NOT demonic symbols!"
+msgstr ""
+"Die Edelsteine von Katrak. Folge dem Muster, um ihre wahre magische Natur "
+"aufzudecken und – nein, zum letzten Mal, Opa, dies sind KEINE satanischen "
+"Zeichen!"
+
+#: ../nanogames/gem_enchantment/nanogame.json:9
+msgid "Magic"
+msgstr "Magie"
+
+#: ../nanogames/gem_enchantment/nanogame.json:9
+#: ../nanogames/input_flow/nanogame.json:9
+msgid "Match"
+msgstr "Zuordnen"
+
+#: ../nanogames/gem_enchantment/nanogame.json:9
+#: ../nanogames/input_flow/nanogame.json:9
+msgid "Memory"
+msgstr "Gedächtnis"
+
 #: ../nanogames/input_flow/nanogame.json:2
 msgid "Input Flow"
 msgstr "Eingabefluss"
@@ -758,14 +815,6 @@ msgid ""
 msgstr ""
 "Lass dich vom Beat nicht zu sehr ablenken und beachte den Fluss der "
 "Eingaben, die auf den Bildschirm auftauchen."
-
-#: ../nanogames/input_flow/nanogame.json:9
-msgid "Match"
-msgstr "Zuordnen"
-
-#: ../nanogames/input_flow/nanogame.json:9
-msgid "Memory"
-msgstr "Gedächtnis"
 
 #: ../nanogames/neo_highway/nanogame.json:2
 msgid "Neo Highway"
@@ -796,6 +845,32 @@ msgstr "Stadt"
 #: ../nanogames/neo_highway/nanogame.json:9
 msgid "Future"
 msgstr "Zukunft"
+
+#: ../nanogames/papercuts/nanogame.json:2
+msgid "Papercuts"
+msgstr "Papierschnitte"
+
+#: ../nanogames/papercuts/nanogame.json:3
+msgid "CUTOUT!"
+msgstr "SCHNEID AUS!"
+
+#: ../nanogames/papercuts/nanogame.json:4
+msgid ""
+"How about letting your inner child artist express themselves by cutting a "
+"piece of paper into something barely recognizable? So grab a pair of "
+"scissors and get crafty! Just try to avoid running with them, alright?"
+msgstr ""
+"Was hältst du davon, dein inneres Künstlerkind austoben zu lassen, indem du "
+"ein Stück Papier zu etwas halbwegs Erkennbaren schneidest? Also schnapp dir "
+"eine Schere und sei kreativ! Aber lauf bloß nicht mit ihr herum, okay?"
+
+#: ../nanogames/papercuts/nanogame.json:9
+msgid "Crafts"
+msgstr "Basteleien"
+
+#: ../nanogames/papercuts/nanogame.json:9
+msgid "Precision"
+msgstr "Präzision"
 
 #: ../nanogames/punchbag_wallop/nanogame.json:2
 msgid "Punchbag Wallop"
