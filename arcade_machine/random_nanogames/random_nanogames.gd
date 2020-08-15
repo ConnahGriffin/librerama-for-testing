@@ -68,14 +68,14 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_VISIBILITY_CHANGED and is_visible_in_tree():
 		if not OS.has_feature("mobile"):
-			($HBoxContainer/NanogameRandomizer/VBoxContainer/HBoxContainer/\
-					Filter as LineEdit).grab_focus()
+			($HBoxContainer/NanogameRandomizer/VBoxContainer/Filter\
+					as LineEdit).grab_focus()
 
 		emit_signal("start_status_changed", _nanogames_selected.empty() or\
 				_nanogames_selected.size() < min(
 						ArcadeManager.get_owned_official_nanogames().size()
-						if not ArcadeManager.community_mode
-						else ArcadeManager.get_community_nanogames().size(),
+						if not ArcadeManager.community_mode else
+						ArcadeManager.get_community_nanogames().size(),
 						_start_quantity))
 
 
@@ -117,10 +117,10 @@ func _update_empty_state() -> void:
 			if not ArcadeManager.community_mode else\
 			not ArcadeManager.get_community_nanogames().empty()
 
-	($HBoxContainer/NanogameRandomizer/VBoxContainer/HBoxContainer/Filter\
-			as LineEdit).editable = has_nanogames
-	($HBoxContainer/NanogameRandomizer/VBoxContainer/HBoxContainer/Randomize\
-			as Button).disabled = not has_nanogames
+	($HBoxContainer/NanogameRandomizer/VBoxContainer/Filter as LineEdit).\
+			editable = has_nanogames
+	($HBoxContainer/NanogameRandomizer/VBoxContainer/Randomize as Button).\
+			visible = has_nanogames
 	($HBoxContainer/NanogameRandomizer/VBoxContainer/Types as HBoxContainer).\
 			visible = has_nanogames
 
@@ -196,8 +196,8 @@ func _on_Randomize_pressed() -> void:
 	_nanogames_selected.clear()
 
 	var filter_list: PoolStringArray =\
-			($HBoxContainer/NanogameRandomizer/VBoxContainer/HBoxContainer/\
-					Filter as LineEdit).text.split(",", false)
+			($HBoxContainer/NanogameRandomizer/VBoxContainer/Filter\
+					as LineEdit).text.split(",", false)
 
 	var inputs_toggled := []
 	for i in ($HBoxContainer/NanogameRandomizer/VBoxContainer/Types/Inputs\

@@ -35,36 +35,22 @@ margin_top = 7.0
 margin_right = 829.0
 margin_bottom = 713.0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/NanogameRandomizer/VBoxContainer"]
+[node name="Filter" type="LineEdit" parent="HBoxContainer/NanogameRandomizer/VBoxContainer"]
 margin_right = 822.0
-margin_bottom = 24.0
-
-[node name="Filter" type="LineEdit" parent="HBoxContainer/NanogameRandomizer/VBoxContainer/HBoxContainer"]
-margin_right = 568.0
 margin_bottom = 24.0
 size_flags_horizontal = 3
+clear_button_enabled = true
 placeholder_text = "Filter"
 caret_blink = true
-
-[node name="Randomize" type="Button" parent="HBoxContainer/NanogameRandomizer/VBoxContainer/HBoxContainer"]
-margin_left = 572.0
-margin_right = 822.0
-margin_bottom = 24.0
-rect_min_size = Vector2( 250, 0 )
-size_flags_horizontal = 0
-disabled = true
-text = "Randomize"
-clip_text = true
 
 [node name="Types" type="HBoxContainer" parent="HBoxContainer/NanogameRandomizer/VBoxContainer"]
 margin_top = 28.0
 margin_right = 822.0
-margin_bottom = 706.0
-size_flags_vertical = 3
+margin_bottom = 73.0
 
 [node name="Inputs" type="VBoxContainer" parent="HBoxContainer/NanogameRandomizer/VBoxContainer/Types"]
 margin_right = 405.0
-margin_bottom = 678.0
+margin_bottom = 45.0
 size_flags_horizontal = 3
 
 [node name="Title" type="Label" parent="HBoxContainer/NanogameRandomizer/VBoxContainer/Types/Inputs"]
@@ -78,12 +64,12 @@ clip_text = true
 [node name="VSeparator" type="VSeparator" parent="HBoxContainer/NanogameRandomizer/VBoxContainer/Types"]
 margin_left = 409.0
 margin_right = 413.0
-margin_bottom = 678.0
+margin_bottom = 45.0
 
 [node name="Timers" type="VBoxContainer" parent="HBoxContainer/NanogameRandomizer/VBoxContainer/Types"]
 margin_left = 417.0
 margin_right = 822.0
-margin_bottom = 678.0
+margin_bottom = 45.0
 size_flags_horizontal = 3
 
 [node name="Title" type="Label" parent="HBoxContainer/NanogameRandomizer/VBoxContainer/Types/Timers"]
@@ -92,6 +78,17 @@ margin_bottom = 45.0
 custom_fonts/font = ExtResource( 3 )
 text = "Timers"
 align = 1
+clip_text = true
+
+[node name="Randomize" type="Button" parent="HBoxContainer/NanogameRandomizer/VBoxContainer"]
+margin_left = 286.0
+margin_top = 381.0
+margin_right = 536.0
+margin_bottom = 401.0
+rect_min_size = Vector2( 250, 0 )
+size_flags_horizontal = 4
+size_flags_vertical = 6
+text = "Randomize"
 clip_text = true
 
 [node name="EmptyMessage" type="RichTextLabel" parent="HBoxContainer/NanogameRandomizer/VBoxContainer"]
@@ -147,7 +144,7 @@ confirmation_mode = true
 [node name="ActiveReappear" type="Timer" parent="."]
 wait_time = 0.1
 one_shot = true
-[connection signal="pressed" from="HBoxContainer/NanogameRandomizer/VBoxContainer/HBoxContainer/Randomize" to="." method="_on_Randomize_pressed"]
+[connection signal="pressed" from="HBoxContainer/NanogameRandomizer/VBoxContainer/Randomize" to="." method="_on_Randomize_pressed"]
 [connection signal="meta_clicked" from="HBoxContainer/NanogameRandomizer/VBoxContainer/EmptyMessage" to="." method="_on_EmptyMessage_meta_clicked"]
 [connection signal="ok_pressed" from="InsufficientNanogames" to="." method="_on_ArcadePopup_ok_pressed"]
 [connection signal="timeout" from="ActiveReappear" to="HBoxContainer/NanogamesSelected/Panel/NanogamesActive" method="set_visible" binds= [ true ]]
