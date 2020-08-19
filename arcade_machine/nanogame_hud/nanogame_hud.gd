@@ -57,7 +57,6 @@ func _ready() -> void:
 	# warning-ignore:return_value_discarded
 	Input.connect(
 			"joy_connection_changed", self, "_on_Input_joy_connection_changed")
-	_on_Input_joy_connection_changed(0, false)
 
 
 func _notification(what: int) -> void:
@@ -258,8 +257,8 @@ func _update_status() -> void:
 
 	var difficulty_old := int(($GateTop/Status/Difficulty as Label).text)
 	if _difficulty != difficulty_old:
-		var tween_speed: float = min(1,
-				STATUS_TWEEN_TRANSITION * abs(difficulty_old - _difficulty))
+		var tween_speed: float = min(
+				1, STATUS_TWEEN_TRANSITION * abs(difficulty_old - _difficulty))
 
 		# warning-ignore:return_value_discarded
 		tween.interpolate_method(self, "_set_difficulty_label", difficulty_old,
@@ -365,10 +364,13 @@ func _update_status() -> void:
 
 
 func _update_touch_buttons() -> void:
+	if _nanogame == null:
+		return
+
 	($TouchNavigation as Control).hide()
 	($TouchAction as Control).hide()
 
-	if _nanogame == null or not ProjectSettings.get_setting(
+	if not ProjectSettings.get_setting(
 			"game_settings/force_touch_controls") and\
 			not (OS.has_touchscreen_ui_hint() and
 					Input.get_connected_joypads().empty()):
@@ -405,6 +407,8 @@ func _update_touch_buttons() -> void:
 
 
 func _prepare_nanogame_start() -> void:
+	_update_touch_buttons()
+
 	### Main Information ###
 
 	var nanogame_icon: StreamTexture = _nanogame.get_icon()
@@ -418,9 +422,7 @@ func _prepare_nanogame_start() -> void:
 			if not _nanogame.get_name().empty() else "[No Name]"
 
 
-	### Touch Buttons and Kickoff ###
-
-	_update_touch_buttons()
+	### Kickoff ###
 
 	var input_icon: StreamTexture
 	match _nanogame.get_input():
