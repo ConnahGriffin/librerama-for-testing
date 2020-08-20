@@ -36,7 +36,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	var direction = Vector2()
+	var direction := Vector2()
 
 	if Input.is_action_pressed("nanogame_left"):
 		direction.x -= 1
