@@ -25,9 +25,8 @@ signal hit
 
 const SPEED = 400
 
+var _direction_speed := Vector2()
 var _movement_area := Rect2()
-
-onready var _trail = $Trail as Particles2D
 
 
 func _ready() -> void:
@@ -35,28 +34,33 @@ func _ready() -> void:
 	connect("area_entered", self, "_on_area_entered")
 
 
-func _physics_process(delta: float) -> void:
-	var direction := Vector2()
+func _unhandled_input(_event: InputEvent) -> void:
+	_direction_speed = Vector2()
 
+	# Use 'Input' instead of the received event so multiple actions can be
+	# detected at once. Not directly placed in '_process()' as to not capture
+	# inputs when it shouldn't.
 	if Input.is_action_pressed("nanogame_left"):
-		direction.x -= 1
+		_direction_speed.x -= 1
 	if Input.is_action_pressed("nanogame_right"):
-		direction.x += 1
+		_direction_speed.x += 1
 	if Input.is_action_pressed("nanogame_up"):
-		direction.y -= 1
+		_direction_speed.y -= 1
 	if Input.is_action_pressed("nanogame_down"):
-		direction.y += 1
+		_direction_speed.y += 1
 
-	if direction == Vector2():
-		return
+	_direction_speed = _direction_speed.normalized() * SPEED
 
-	position += direction.normalized() * SPEED * delta
-	position.x =\
-			clamp(position.x, _movement_area.position.x, _movement_area.end.x)
-	position.y =\
-			clamp(position.y, _movement_area.position.y, _movement_area.end.y)
+	($Trail as Particles2D).emitting =\
+			_direction_speed.x != 0 or _direction_speed.y != 0
 
-	_trail.emitting = direction.x != 0 or direction.y != 0
+
+func _process(delta: float) -> void:
+	position += _direction_speed * delta
+	position.x = clamp(
+			position.x, _movement_area.position.x, _movement_area.end.x)
+	position.y = clamp(
+			position.y, _movement_area.position.y, _movement_area.end.y)
 
 
 func disable_hitbox() -> void:
@@ -78,7 +82,7 @@ func get_hitbox_radius() -> float:
 
 
 func _on_area_entered(_area: Area2D) -> void:
-	set_physics_process(false)
+	set_process(false)
 
 	($CollisionShape2D as CollisionShape2D).call_deferred("set_disabled", true)
 

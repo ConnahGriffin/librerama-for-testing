@@ -38,9 +38,6 @@ var _difficulty := 0
 
 
 func _ready() -> void:
-	# Avoid capturing inputs before the kickoff ends.
-	($Spaceship as Area2D).set_physics_process(false)
-
 	# Delay the play area update, otherwise the values will be incorrect.
 	# warning-ignore:return_value_discarded
 	get_viewport().connect("size_changed", $ResizeDelay as Timer, "start")
@@ -57,8 +54,6 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 
 func nanogame_start() -> void:
 	_spawn_black_hole()
-
-	($Spaceship as Area2D).set_physics_process(true)
 
 	($BlackHoleSpawn as Timer).start()
 
