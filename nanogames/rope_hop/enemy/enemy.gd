@@ -29,7 +29,7 @@ var _direction_speed := 0
 
 
 func _ready() -> void:
-	set_process(false)
+	set_physics_process(false)
 
 	if flipped:
 		($CollisionShape2D/Sprite as Sprite).offset.x *= -1
@@ -39,8 +39,9 @@ func _ready() -> void:
 	connect("area_entered", self, "_on_area_entered")
 
 
-func _process(delta: float) -> void:
-	position.x += _direction_speed * delta
+func _physics_process(delta: float) -> void:
+	if _direction_speed != 0:
+		position.x += _direction_speed * delta
 
 
 func jump(direction: int) -> void:
@@ -51,6 +52,6 @@ func jump(direction: int) -> void:
 
 
 func _on_area_entered(_area: Area2D) -> void:
-	set_process(false)
+	set_physics_process(false)
 
 	($AnimationPlayer as AnimationPlayer).play("fall")

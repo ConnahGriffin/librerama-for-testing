@@ -35,7 +35,7 @@ onready var _sprite_offset_x: int =\
 
 
 func _ready() -> void:
-	set_process(false)
+	set_physics_process(false)
 
 	# warning-ignore:return_value_discarded
 	connect("area_entered", self, "_on_area_entered")
@@ -66,7 +66,10 @@ func _unhandled_input(_event: InputEvent) -> void:
 	_direction_speed *= SPEED
 
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	if _direction_speed == 0:
+		return
+
 	position.x += _direction_speed * delta
 	position.x = clamp(position.x, _collision_width_half,
 			NanogamePlayer.VIEW_SIZE.x - _collision_width_half)
@@ -77,7 +80,7 @@ func disable_hitbox() -> void:
 
 
 func _on_area_entered(_area: Area2D) -> void:
-	set_process(false)
+	set_physics_process(false)
 
 	($AnimationPlayer as AnimationPlayer).play("fall")
 

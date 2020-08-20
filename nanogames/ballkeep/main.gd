@@ -47,7 +47,7 @@ func nanogame_start() -> void:
 
 func _on_Stay_body_exited(_body: Node) -> void:
 	# Avoid it spinning wildly if the player is still moving them.
-	($Paddle as StaticBody2D).set_process(false)
+	($Paddle as StaticBody2D).set_physics_process(false)
 
 	($Alarm as AudioStreamPlayer).play()
 	($AnimationPlayer as AnimationPlayer).play("alarm")

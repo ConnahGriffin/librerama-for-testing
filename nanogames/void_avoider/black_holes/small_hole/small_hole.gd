@@ -30,7 +30,7 @@ func _ready() -> void:
 	($Spawn as AudioStreamPlayer2D).play()
 
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	position += _direction_speed * delta
 
 

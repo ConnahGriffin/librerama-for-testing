@@ -55,7 +55,10 @@ func _unhandled_input(_event: InputEvent) -> void:
 			_direction_speed.x != 0 or _direction_speed.y != 0
 
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	if _direction_speed == Vector2():
+		return
+
 	position += _direction_speed * delta
 	position.x = clamp(
 			position.x, _movement_area.position.x, _movement_area.end.x)
@@ -82,7 +85,7 @@ func get_hitbox_radius() -> float:
 
 
 func _on_area_entered(_area: Area2D) -> void:
-	set_process(false)
+	set_physics_process(false)
 
 	($CollisionShape2D as CollisionShape2D).call_deferred("set_disabled", true)
 

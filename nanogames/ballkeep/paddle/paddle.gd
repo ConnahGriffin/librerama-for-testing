@@ -43,8 +43,9 @@ func _unhandled_input(_event: InputEvent) -> void:
 	_direction_speed *= SPEED
 
 
-func _process(delta: float) -> void:
-	rotation += _direction_speed * delta
+func _physics_process(delta: float) -> void:
+	if _direction_speed != 0:
+		rotation += _direction_speed * delta
 
 
 func enable_shorter_mode() -> void:

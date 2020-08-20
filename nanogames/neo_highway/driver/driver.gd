@@ -49,7 +49,10 @@ func _unhandled_input(_event: InputEvent) -> void:
 	_direction_speed *= SPEED
 
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	if _direction_speed == 0:
+		return
+
 	position.y += _direction_speed * delta
 	position.y = clamp(position.y, _movement_line.x, _movement_line.y)
 
@@ -74,6 +77,6 @@ func get_height() -> int:
 
 
 func _on_area_entered(_area: Area2D) -> void:
-	set_process(false)
+	set_physics_process(false)
 
 	emit_signal("hit")
