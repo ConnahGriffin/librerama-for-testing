@@ -45,8 +45,8 @@ func _unhandled_input(_event: InputEvent) -> void:
 	_direction_speed = 0
 
 	# Use 'Input' instead of the received event so multiple actions can be
-	# detected at once. Not directly placed in '_process()' as to not capture
-	# inputs when it shouldn't.
+	# detected at once. Not directly placed in '_physics_process()' as to not
+	# capture inputs when it shouldn't.
 	if Input.is_action_pressed("nanogame_left"):
 		_direction_speed -= 1
 
