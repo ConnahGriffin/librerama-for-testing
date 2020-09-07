@@ -305,7 +305,7 @@ func _on_nanogame_selected_button_pressed(button: TextureButton) -> void:
 	button.queue_free()
 	yield(get_tree(), "idle_frame") # Wait for the button to be freed.
 
-	# Pass the focus to another UI element accordingly with the context.
+	# Pass the focus to another UI element according with the context.
 	if not Input.get_connected_joypads().empty() and\
 			not _nanogames_selected.empty():
 		if button_index < _nanogames_selected.size():
