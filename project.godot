@@ -161,7 +161,6 @@ translations=PoolStringArray( "res://translations/pt_BR.po", "res://translations
 
 file_logging/enable_file_logging=true
 file_logging/log_path="user://logs/log"
-file_logging/max_log_files=5
 
 [rendering]
 
