@@ -16,6 +16,13 @@ and this project adheres to
 
 - Change style of unselected tabs on dialogs.
 
+### Fixed
+
+- Nanogames:
+  - Papercuts: Fix cutting very close to the inner cutout area making the
+  nanogame unwinnable instead of triggering the failure state in rare
+  occasions.
+
 ## [0.3.0] - 2020-08-15
 
 ### Added

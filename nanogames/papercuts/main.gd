@@ -101,6 +101,29 @@ func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 	shape.polygon = area_outer_points
 
 
+func _miscut() -> void:
+	if not _is_cutting:
+		return
+
+	_is_cutting = false
+
+	_cut_marks.add_point(_mouse_position_correct)
+
+	var scissors_indicator := $ScissorsIndicator as Sprite
+	scissors_indicator.texture = preload("assets/mistake.svg")
+	scissors_indicator.position = _mouse_position_correct
+	scissors_indicator.rotation = 0
+	scissors_indicator.self_modulate.a = 1
+	scissors_indicator.show()
+
+	($EndNoise as AudioStreamPlayer).stream = preload("assets/fail.wav")
+	($EndNoise as AudioStreamPlayer).play()
+
+	get_viewport().set_input_as_handled()
+
+	emit_signal("ended", false)
+
+
 func _get_polygon_size(polygon: Array) -> float:
 	var count = polygon.size() - 1
 	var size := 0.0
@@ -214,6 +237,18 @@ func _on_AreaValid_input_event(
 		return
 
 	if event.position.distance_to(_cut_position_current) > CUT_DISTANCE:
+		# Check if the new line cut doesn't intersect with the inner points of
+		# the polygon, as it's possible to create one without triggering the
+		# 'mouse_exit' signal of the area if done fast.
+		var points: Array = _area_inner_points
+		points.append(_area_inner_points[0])
+		for i in points.size() - 1:
+			if Geometry.segment_intersects_segment_2d(_cut_position_current,
+					event.position, points[i], points[i + 1]) != null:
+				_miscut()
+
+				return
+
 		_cut_position_current = event.position
 
 		_cut_marks.add_point(event.position)
@@ -221,26 +256,3 @@ func _on_AreaValid_input_event(
 		_scissors_noise.position = event.position
 		if not _scissors_noise.playing:
 			_scissors_noise.play()
-
-
-func _on_AreaValid_mouse_exited() -> void:
-	if not _is_cutting:
-		return
-
-	_is_cutting = false
-
-	_cut_marks.add_point(_mouse_position_correct)
-
-	var scissors_indicator := $ScissorsIndicator as Sprite
-	scissors_indicator.texture = preload("assets/mistake.svg")
-	scissors_indicator.position = _mouse_position_correct
-	scissors_indicator.rotation = 0
-	scissors_indicator.self_modulate.a = 1
-	scissors_indicator.show()
-
-	($EndNoise as AudioStreamPlayer).stream = preload("assets/fail.wav")
-	($EndNoise as AudioStreamPlayer).play()
-
-	get_viewport().set_input_as_handled()
-
-	emit_signal("ended", false)
