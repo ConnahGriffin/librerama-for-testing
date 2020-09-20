@@ -25,6 +25,8 @@ const START_QUANTITY = 6
 
 const SCORE_BASE = 100
 
+const TICKETS_TWEEN_TRANSITION = 0.25
+
 const ISSUE_TRACKER_LINK = GameManager.REPOSITORY_LINK + "/issues"
 
 const STYLE_FOCUS = preload("res://arcade_machine/resources/style_focus.tres")
@@ -307,11 +309,18 @@ func _on_NanogamePlayer_stopped() -> void:
 		return
 
 	yield(_nanogame_hud, "animation_finished")
-
-	var tween_delay: float =\
-			min(3, max(0.1, (ArcadeManager.tickets - tickets_old) * 0.05))
-
 	var tween := $Tween as Tween
+	var tween_delay: float = min(3, max(TICKETS_TWEEN_TRANSITION,
+			(ArcadeManager.tickets - tickets_old) * 0.05))
+
+	# warning-ignore:return_value_discarded
+	tween.interpolate_property($Tickets/Icon as TextureRect, "self_modulate",
+			ColorN("white"), ColorN("limegreen"), TICKETS_TWEEN_TRANSITION)
+	# warning-ignore:return_value_discarded
+	tween.interpolate_property($Tickets/Icon as TextureRect, "self_modulate",
+			ColorN("limegreen"), ColorN("white"), TICKETS_TWEEN_TRANSITION,
+			Tween.TRANS_LINEAR, Tween.EASE_IN_OUT, tween_delay)
+
 	# warning-ignore:return_value_discarded
 	tween.interpolate_method(self, "_set_tickets_label", tickets_old,
 			ArcadeManager.tickets, tween_delay)
@@ -320,16 +329,12 @@ func _on_NanogamePlayer_stopped() -> void:
 	gain.text = "+ " + str(ArcadeManager.tickets - tickets_old)
 	gain.self_modulate.a = 1
 	# warning-ignore:return_value_discarded
-	tween.interpolate_property(gain, "self_modulate:a", 1, 0, 0.25,
-			Tween.TRANS_LINEAR, Tween.EASE_IN_OUT, tween_delay)
-
+	tween.interpolate_property(
+			gain, "self_modulate:a", 0, 1, TICKETS_TWEEN_TRANSITION)
 	# warning-ignore:return_value_discarded
-	tween.interpolate_property($Tickets/Icon as TextureRect, "self_modulate",
-			ColorN("white"), ColorN("green"), 0.25)
-	# warning-ignore:return_value_discarded
-	tween.interpolate_property($Tickets/Icon as TextureRect, "self_modulate",
-			ColorN("green"), ColorN("white"), 0.25, Tween.TRANS_LINEAR,
-			Tween.EASE_IN_OUT, tween_delay)
+	tween.interpolate_property(gain, "self_modulate:a", 1, 0,
+			TICKETS_TWEEN_TRANSITION, Tween.TRANS_LINEAR, Tween.EASE_IN_OUT,
+			tween_delay)
 
 	# warning-ignore:return_value_discarded
 	tween.start()

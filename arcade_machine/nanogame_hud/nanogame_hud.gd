@@ -359,7 +359,9 @@ func _update_status() -> void:
 
 			var score_gain_node := $GateBottom/VBoxContainer/ScoreGain as Label
 			score_gain_node.text = "+ " + str(score_gain)
-			score_gain_node.self_modulate.a = 1
+			# warning-ignore:return_value_discarded
+			tween.interpolate_property(score_gain_node, "self_modulate:a", 0,
+					1, STATUS_TWEEN_TRANSITION)
 			# warning-ignore:return_value_discarded
 			tween.interpolate_property(score_gain_node, "self_modulate:a", 1,
 					0, STATUS_TWEEN_TRANSITION, Tween.TRANS_LINEAR,
