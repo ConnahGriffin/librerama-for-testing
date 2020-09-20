@@ -308,20 +308,20 @@ func _on_NanogamePlayer_stopped() -> void:
 
 	yield(_nanogame_hud, "animation_finished")
 
-	var tween_speed: float =\
+	var tween_delay: float =\
 			min(3, max(0.1, (ArcadeManager.tickets - tickets_old) * 0.05))
 
 	var tween := $Tween as Tween
 	# warning-ignore:return_value_discarded
 	tween.interpolate_method(self, "_set_tickets_label", tickets_old,
-			ArcadeManager.tickets, tween_speed)
+			ArcadeManager.tickets, tween_delay)
 
 	var gain := $Tickets/Gain as Label
 	gain.text = "+ " + str(ArcadeManager.tickets - tickets_old)
 	gain.self_modulate.a = 1
 	# warning-ignore:return_value_discarded
 	tween.interpolate_property(gain, "self_modulate:a", 1, 0, 0.25,
-			Tween.TRANS_LINEAR, Tween.EASE_IN_OUT, 1)
+			Tween.TRANS_LINEAR, Tween.EASE_IN_OUT, tween_delay)
 
 	# warning-ignore:return_value_discarded
 	tween.interpolate_property($Tickets/Icon as TextureRect, "self_modulate",
@@ -329,7 +329,7 @@ func _on_NanogamePlayer_stopped() -> void:
 	# warning-ignore:return_value_discarded
 	tween.interpolate_property($Tickets/Icon as TextureRect, "self_modulate",
 			ColorN("green"), ColorN("white"), 0.25, Tween.TRANS_LINEAR,
-			Tween.EASE_IN_OUT, tween_speed)
+			Tween.EASE_IN_OUT, tween_delay)
 
 	# warning-ignore:return_value_discarded
 	tween.start()

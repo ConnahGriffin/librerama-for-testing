@@ -96,10 +96,8 @@ func animate_player_start() -> void:
 
 	($GateTop/Status/DifficultyIcon as TextureRect).self_modulate =\
 			ColorN("white")
-	($GateTop/Status/SpeedIcon as TextureRect).self_modulate =\
-			ColorN("white")
-	($GateTop/Status/EnergyIcon as TextureRect).self_modulate =\
-			ColorN("gold")
+	($GateTop/Status/SpeedIcon as TextureRect).self_modulate = ColorN("white")
+	($GateTop/Status/EnergyIcon as TextureRect).self_modulate = ColorN("gold")
 
 	($GateTop/Icon as TextureRect).texture = preload("assets/starting.svg")
 
