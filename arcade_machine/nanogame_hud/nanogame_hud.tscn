@@ -595,7 +595,8 @@ stretch_mode = 4
 [node name="Kickoff" type="Label" parent="KickoffScreen/VBoxContainer"]
 margin_top = 4.0
 margin_right = 960.0
-margin_bottom = 18.0
+margin_bottom = 49.0
+custom_fonts/font = ExtResource( 4 )
 align = 1
 valign = 1
 clip_text = true
