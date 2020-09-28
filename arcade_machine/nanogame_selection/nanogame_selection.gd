@@ -81,10 +81,11 @@ func _notification(what: int) -> void:
 						as LineEdit).grab_focus()
 
 			emit_signal("start_status_changed", _nanogames_selected.empty() or\
-					_nanogames_selected.size() < min((
-							$HBoxContainer/NanogameSelector/VBoxContainer/\
-							Panel/NanogamesAvailable as GridContainer).\
-							get_child_count(), _start_quantity))
+					_nanogames_selected.size() < min(
+							ArcadeManager.get_owned_official_nanogames().size()
+							if not ArcadeManager.community_mode else
+							ArcadeManager.get_community_nanogames().size(),
+							_start_quantity))
 		NOTIFICATION_TRANSLATION_CHANGED:
 			_update_nanogame_available_buttons()
 

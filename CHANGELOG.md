@@ -18,6 +18,8 @@ and this project adheres to
 
 ### Fixed
 
+- Fix occasions where one could start playing with less nanogames selected than
+necessary in the selection screen.
 - Nanogames:
   - Papercuts: Fix cutting very close to the inner cutout area making the
   nanogame unwinnable instead of triggering the failure state in rare
