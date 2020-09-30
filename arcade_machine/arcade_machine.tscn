@@ -317,7 +317,7 @@ bbcode_text = "[center][b]THIS IS A WORK IN PROGRESS![/b][/center]
 It's unfinished, has a very small catalog of nanogames, and it's rough around the edges. Please take this into consideration before judging it.
 
 ...
-You will ignore everything I just wrote, aren't you?"
+You are going to ignore everything I just wrote, aren’t you?"
 
 [node name="Music" type="AudioStreamPlayer" parent="."]
 autoplay = true
