@@ -35,6 +35,8 @@ func _ready() -> void:
 	### About ###
 
 	_about.bbcode_enabled = true
+	_about.add_font_override(
+			"italics_font", preload("res://fonts/font_italic.tres"))
 
 	# translation-extract:"About"
 	add_tab("About", _about)
@@ -134,10 +136,12 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 	_about.pop()
 	_about.newline()
 
+	_about.push_italics()
 	# translation-extract:"\"%s\""
 	# translation-extract:"[No Kickoff]"
 	_about.add_text(tr("\"%s\"") % nanogame.get_kickoff(true)
 			if not nanogame.get_kickoff(true).empty() else tr("[No Kickoff]"))
+	_about.pop()
 	_about.newline()
 
 	# translation-extract:"By %s"

@@ -14,6 +14,7 @@ and this project adheres to
 
 ### Changed
 
+- Make small visual improvements to the nanogame selection button.
 - Change style of unselected tabs on dialogs.
 
 ### Fixed

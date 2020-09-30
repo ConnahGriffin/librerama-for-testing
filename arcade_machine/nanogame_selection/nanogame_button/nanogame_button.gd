@@ -25,6 +25,9 @@ extends Button
 # warning-ignore:unused_signal
 signal about_nanogame_pressed
 
+# Extra padding to workaround Godot's current lack of kerning in dynamic fonts.
+const ELLIPSIS_PADDING_WORKAROUD = 12
+
 var nanogame: Nanogame setget set_nanogame
 
 var author_visible := true setget set_author_visible
@@ -60,19 +63,19 @@ func set_nanogame(new_nanogame: Nanogame) -> void:
 			preload("res://arcade_machine/assets/unknown.svg")
 
 	# translation-extract:"[No Name]"
-	($Contents/Information/Main/Name/Label as Label).text =\
+	($Contents/Information/Main/Text/Name/Label as Label).text =\
 			new_nanogame.get_name(true)\
 			if not new_nanogame.get_name(true).empty() else "[No Name]"
 	# translation-extract:"\"%s\""
 	# translation-extract:"[No Kickoff]"
-	($Contents/Information/Main/Kickoff/Label as Label).text =\
+	($Contents/Information/Main/Text/Kickoff/Label as Label).text =\
 			tr("\"%s\"") % tr(new_nanogame.get_kickoff(true))\
 			if not new_nanogame.get_kickoff(true).empty() else "[No Kickoff]"
 	# translation-extract:"By %s"
 	# translation-extract:"[No Author]"
-	($Contents/Information/Main/Author/Label as Label).text =\
-			(tr("By %s") % new_nanogame.get_author())\
-			if not new_nanogame.get_author().empty() else "[No Author]"
+	($Contents/Information/Extra/Author/Label as Label).text =\
+			new_nanogame.get_author() if not new_nanogame.get_author().empty()\
+			else "[No Author]"
 
 	_update_label_ellipsis()
 
@@ -92,10 +95,10 @@ func set_nanogame(new_nanogame: Nanogame) -> void:
 			else:
 				input_icon = preload("assets/inputs/screen_mouse.svg")
 
-	($Contents/Information/Extra/Type/Input as TextureRect).texture =\
+	($Contents/Information/Extra/Input as TextureRect).texture =\
 			input_icon
 	# translation-extract:"Input: %s"
-	($Contents/Information/Extra/Type/Input as TextureRect).hint_tooltip =\
+	($Contents/Information/Extra/Input as TextureRect).hint_tooltip =\
 			tr("Input: %s") %\
 					tr(new_nanogame.get_input_name(new_nanogame.get_input()))
 
@@ -111,10 +114,10 @@ func set_nanogame(new_nanogame: Nanogame) -> void:
 			timer_icon =\
 					preload("res://arcade_machine/assets/timer_survival.svg")
 
-	($Contents/Information/Extra/Type/Timer as TextureRect).texture =\
+	($Contents/Information/Extra/Timer as TextureRect).texture =\
 			timer_icon
 	# translation-extract:"Timer: %s"
-	($Contents/Information/Extra/Type/Timer as TextureRect).hint_tooltip =\
+	($Contents/Information/Extra/Timer as TextureRect).hint_tooltip =\
 			tr("Timer: %s") %\
 					tr(new_nanogame.get_timer_name(new_nanogame.get_timer()))
 
@@ -122,7 +125,7 @@ func set_nanogame(new_nanogame: Nanogame) -> void:
 func set_author_visible(is_visible: bool) -> void:
 	author_visible = is_visible
 
-	($Contents/Information/Main/Author as HBoxContainer).visible = is_visible
+	($Contents/Information/Extra/Author as HBoxContainer).visible = is_visible
 
 
 func set_highlight(is_highlighted: bool) -> void:
@@ -133,33 +136,33 @@ func set_highlight(is_highlighted: bool) -> void:
 func _update_label_ellipsis() -> void:
 	var font: Font = get_font("font")
 
-	var name_ellipsis := $Contents/Information/Main/Name/Ellipsis as Label
-	var name_label := $Contents/Information/Main/Name/Label as Label
+	var name_ellipsis := $Contents/Information/Main/Text/Name/Ellipsis as Label
+	var name_label := $Contents/Information/Main/Text/Name/Label as Label
 	# translation-extract:"[No Name]"
 	name_ellipsis.visible = font.get_string_size((tr(nanogame.get_name(true)))\
-			if not nanogame.get_name(true).empty() else tr("[No Name]")).x >\
-			name_label.rect_size.x +\
+			if not nanogame.get_name(true).empty() else tr("[No Name]")).x +\
+			ELLIPSIS_PADDING_WORKAROUD > name_label.rect_size.x +\
 			(name_ellipsis.rect_size.x if name_ellipsis.visible else 0.0)
 	name_label.hint_tooltip = name_label.text if name_ellipsis.visible else ""
 
 	var kickoff_ellipsis :=\
-			$Contents/Information/Main/Kickoff/Ellipsis as Label
-	var kickoff_label := $Contents/Information/Main/Kickoff/Label as Label
+			$Contents/Information/Main/Text/Kickoff/Ellipsis as Label
+	var kickoff_label := $Contents/Information/Main/Text/Kickoff/Label as Label
 	# translation-extract:"[No Kickoff]"
 	kickoff_ellipsis.visible = font.get_string_size((tr(nanogame.get_kickoff(
 			true))) if not nanogame.get_kickoff(true).empty() else\
-			tr("[No Kickoff]")).x > kickoff_label.rect_size.x +\
-			(kickoff_ellipsis.rect_size.x if kickoff_ellipsis.visible else 0.0)
+			tr("[No Kickoff]")).x + ELLIPSIS_PADDING_WORKAROUD >\
+			kickoff_label.rect_size.x + (kickoff_ellipsis.rect_size.x
+					if kickoff_ellipsis.visible else 0.0)
 	kickoff_label.hint_tooltip =\
 			kickoff_label.text if kickoff_ellipsis.visible else ""
 
-	var author_ellipsis := $Contents/Information/Main/Author/Ellipsis as Label
-	var author_label := $Contents/Information/Main/Author/Label as Label
-	# translation-extract:"By %s"
+	var author_ellipsis := $Contents/Information/Extra/Author/Ellipsis as Label
+	var author_label := $Contents/Information/Extra/Author/Label as Label
 	# translation-extract:"[No Author]"
-	author_ellipsis.visible = font.get_string_size(tr("By %s") %\
-			nanogame.get_author() if not nanogame.get_author().empty()\
-			else tr("[No Author]")).x > author_label.rect_size.x +\
+	author_ellipsis.visible = font.get_string_size(nanogame.get_author()
+			if not nanogame.get_author().empty() else tr("[No Author]")).x +\
+			ELLIPSIS_PADDING_WORKAROUD > author_label.rect_size.x +\
 			(author_ellipsis.rect_size.x if author_ellipsis.visible else 0.0)
 	author_label.hint_tooltip =\
 			author_label.text if author_ellipsis.visible else ""
