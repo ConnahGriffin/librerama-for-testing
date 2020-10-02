@@ -20,7 +20,7 @@ __meta__ = {
 texture = ExtResource( 1 )
 offset = Vector2( 0, -105 )
 region_enabled = true
-region_rect = Rect2( 1189, 370, 110, 210 )
+region_rect = Rect2( 1165, 370, 110, 210 )
 
 [node name="Handle" type="CollisionShape2D" parent="."]
 position = Vector2( 0, -168 )
@@ -30,7 +30,7 @@ shape = SubResource( 1 )
 self_modulate = Color( 1, 1, 1, 0 )
 texture = ExtResource( 1 )
 region_enabled = true
-region_rect = Rect2( 1331, 351, 120, 120 )
+region_rect = Rect2( 1307, 351, 120, 120 )
 
 [node name="Grab" type="AudioStreamPlayer2D" parent="Handle"]
 stream = ExtResource( 4 )

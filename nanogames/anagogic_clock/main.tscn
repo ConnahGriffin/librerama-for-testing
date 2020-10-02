@@ -29,21 +29,21 @@ position = Vector2( 480, 360 )
 position = Vector2( 480, 360 )
 texture = ExtResource( 4 )
 region_enabled = true
-region_rect = Rect2( 1200, 17, 240, 196 )
+region_rect = Rect2( 1176, 17, 240, 196 )
 
 [node name="Hour" type="Sprite" parent="Goal"]
 position = Vector2( -61, 0 )
 texture = ExtResource( 4 )
 hframes = 10
 region_enabled = true
-region_rect = Rect2( 1200, 272, 313, 44 )
+region_rect = Rect2( 1176, 272, 313, 44 )
 
 [node name="Hour2" type="Sprite" parent="Goal"]
 position = Vector2( -30, 0 )
 texture = ExtResource( 4 )
 hframes = 10
 region_enabled = true
-region_rect = Rect2( 1200, 272, 313, 44 )
+region_rect = Rect2( 1176, 272, 313, 44 )
 
 [node name="Minute" type="Sprite" parent="Goal"]
 visible = false
@@ -51,7 +51,7 @@ position = Vector2( 29, 0 )
 texture = ExtResource( 4 )
 hframes = 10
 region_enabled = true
-region_rect = Rect2( 1200, 272, 313, 44 )
+region_rect = Rect2( 1176, 272, 313, 44 )
 
 [node name="Minute2" type="Sprite" parent="Goal"]
 visible = false
@@ -59,7 +59,7 @@ position = Vector2( 60, 0 )
 texture = ExtResource( 4 )
 hframes = 10
 region_enabled = true
-region_rect = Rect2( 1200, 272, 313, 44 )
+region_rect = Rect2( 1176, 272, 313, 44 )
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2( 480, 360 )
