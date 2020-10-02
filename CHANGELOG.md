@@ -28,6 +28,8 @@ necessary in the selection screen.
   - Papercuts: Fix cutting very close to the inner cutout area making the
   nanogame unwinnable instead of triggering the failure state in rare
   occasions.
+  - Void Avoider: Fix black hole spawns being wrongfully offset, leading to
+  some cases where it could spawn inside the player.
 
 ## [0.3.0] - 2020-08-15
 

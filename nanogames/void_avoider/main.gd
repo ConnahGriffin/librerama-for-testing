@@ -76,6 +76,7 @@ func _spawn_black_hole() -> void:
 
 	var spawn_position := Vector2()
 	var viewport_size: Vector2 = get_viewport_rect().size
+	var canvas_origin = get_canvas_transform().origin
 	var spaceship := $Spaceship as Area2D
 	var no_spawn_radius: float = (black_hole.get_hitbox_radius() +
 			spaceship.get_hitbox_radius()) * 2
@@ -83,12 +84,13 @@ func _spawn_black_hole() -> void:
 		# Choose a random location for it to spawn.
 		spawn_position.x = randi() % int(viewport_size.x)
 		spawn_position.y = randi() % int(viewport_size.y)
+		spawn_position -= canvas_origin
 
 		# Avoid spawning it right where the player is.
 		if not Geometry.is_point_in_circle(spawn_position,
 				spaceship.position, no_spawn_radius):
 			break
-	black_hole.position = spawn_position - get_canvas_transform().origin
+	black_hole.position = spawn_position
 
 	black_hole.set_target_position(spaceship.position)
 
