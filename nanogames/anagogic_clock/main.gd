@@ -47,21 +47,11 @@ func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 
 			break
 
-	# Set the first hour sprite to 1 even if the hour goal is 0, as it means
-	# it's 12 o'clock.
 	if _hour_time_goal == 0 or _hour_time_goal > 9:
-		($Goal/Hour as Sprite).region_rect.position.x +=\
-				($Goal/Hour as Sprite).region_rect.size.x + 0.5
+		($Goal/Hour as Sprite).frame = 1
 
-	if _hour_time_goal > 0:
-		($Goal/Hour2 as Sprite).region_rect.position.x +=\
-				(($Goal/Hour2 as Sprite).region_rect.size.x + 0.5) *\
-				(_hour_time_goal if _hour_time_goal < 10
-						else _hour_time_goal - 10)
-	else:
-		# Set the second hour sprite to 2. See above.
-		($Goal/Hour2 as Sprite).region_rect.position.x +=\
-				(($Goal/Hour2 as Sprite).region_rect.size.x + 0.5) * 2
+	($Goal/Hour2 as Sprite).frame =\
+			_hour_time_goal % 10 if _hour_time_goal > 0 else 2
 
 	if difficulty > 1:
 		($Minute as InstancePlaceholder).replace_by_instance()
@@ -97,25 +87,17 @@ func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 
 				break
 
-		# Set the first minute sprite directly if the conversion was loose.
-		if difficulty == 2 and _minute_time_goal > 0:
-			($Goal/Minute as Sprite).region_rect.position.x +=\
-					(($Goal/Minute as Sprite).region_rect.size.x + 0.5) *\
-					_minute_time_goal
-		elif _minute_time_goal / 10.0 >= 1:
-			($Goal/Minute as Sprite).region_rect.position.x +=\
-					(($Goal/Minute as Sprite).region_rect.size.x + 0.5) *\
-					floor(_minute_time_goal / 10.0)
-
 		($Goal/Minute as Sprite).show()
 
-		if difficulty == 3:
-			var minute_2 := $Goal/Minute2 as Sprite
-			minute_2.region_rect.position.x +=\
-					(minute_2.region_rect.size.x + 0.5) *\
-					float(_minute_time_goal % 10)
+		match difficulty:
+			2:
+				($Goal/Minute as Sprite).frame = _minute_time_goal % 10
+			3:
+				($Goal/Minute as Sprite).frame =\
+						int(floor(_minute_time_goal / 10.0))
 
-			minute_2.show()
+				($Goal/Minute2 as Sprite).frame = _minute_time_goal % 10
+				($Goal/Minute2 as Sprite).show()
 
 
 func _on_hand_released() -> void:
