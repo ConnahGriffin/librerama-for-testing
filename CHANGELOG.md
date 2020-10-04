@@ -17,7 +17,8 @@ and this project adheres to
 - Nanogames:
   - Anagogic Clock: Add a "x" mark to empty slots in the time display, to
   better convey that any number is acceptable for them.
-- Make small visual improvements to the nanogame selection button.
+- Make small visual improvements to the nanogame selection button and the
+"About Nanogame" dialog.
 - Change style of unselected tabs on dialogs.
 
 ### Fixed

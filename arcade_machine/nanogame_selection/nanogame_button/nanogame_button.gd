@@ -57,25 +57,35 @@ func set_nanogame(new_nanogame: Nanogame) -> void:
 
 	nanogame = new_nanogame
 
-	var nanogame_icon: StreamTexture = new_nanogame.get_icon()
-	($Contents/Icon as TextureRect).texture = nanogame_icon\
-			if nanogame_icon != null else\
+	($Contents/Icon as TextureRect).texture = new_nanogame.get_icon()\
+			if new_nanogame.get_icon() != null else\
 			preload("res://arcade_machine/assets/unknown.svg")
 
 	# translation-extract:"[No Name]"
 	($Contents/Information/Main/Text/Name/Label as Label).text =\
 			new_nanogame.get_name(true)\
-			if not new_nanogame.get_name(true).empty() else "[No Name]"
+			if not new_nanogame.get_name().empty() else "[No Name]"
+	($Contents/Information/Main/Text/Name as HBoxContainer).modulate =\
+			ColorN("white") if not new_nanogame.get_name().empty()\
+			else ColorN("gray")
+
 	# translation-extract:"\"%s\""
 	# translation-extract:"[No Kickoff]"
 	($Contents/Information/Main/Text/Kickoff/Label as Label).text =\
 			tr("\"%s\"") % tr(new_nanogame.get_kickoff(true))\
-			if not new_nanogame.get_kickoff(true).empty() else "[No Kickoff]"
+			if not new_nanogame.get_kickoff().empty() else "[No Kickoff]"
+	($Contents/Information/Main/Text/Kickoff as HBoxContainer).modulate =\
+			ColorN("white") if not new_nanogame.get_name().empty()\
+			else ColorN("gray")
+
 	# translation-extract:"By %s"
 	# translation-extract:"[No Author]"
 	($Contents/Information/Extra/Author/Label as Label).text =\
 			(tr("By %s") % new_nanogame.get_author())\
 			if not new_nanogame.get_author().empty() else "[No Author]"
+	($Contents/Information/Extra/Author as HBoxContainer).modulate =\
+			ColorN("white") if not new_nanogame.get_name().empty()\
+			else ColorN("gray")
 
 	_update_label_ellipsis()
 
@@ -140,7 +150,7 @@ func _update_label_ellipsis() -> void:
 	var name_label := $Contents/Information/Main/Text/Name/Label as Label
 	# translation-extract:"[No Name]"
 	name_ellipsis.visible = font.get_string_size((tr(nanogame.get_name(true)))\
-			if not nanogame.get_name(true).empty() else tr("[No Name]")).x +\
+			if not nanogame.get_name().empty() else tr("[No Name]")).x +\
 			ELLIPSIS_PADDING_WORKAROUD > name_label.rect_size.x +\
 			(name_ellipsis.rect_size.x if name_ellipsis.visible else 0.0)
 	name_label.hint_tooltip = name_label.text if name_ellipsis.visible else ""
@@ -150,7 +160,7 @@ func _update_label_ellipsis() -> void:
 	var kickoff_label := $Contents/Information/Main/Text/Kickoff/Label as Label
 	# translation-extract:"[No Kickoff]"
 	kickoff_ellipsis.visible = font.get_string_size((tr(nanogame.get_kickoff(
-			true))) if not nanogame.get_kickoff(true).empty() else\
+			true))) if not nanogame.get_kickoff().empty() else\
 			tr("[No Kickoff]")).x + ELLIPSIS_PADDING_WORKAROUD >\
 			kickoff_label.rect_size.x + (kickoff_ellipsis.rect_size.x
 					if kickoff_ellipsis.visible else 0.0)
