@@ -74,8 +74,8 @@ func set_nanogame(new_nanogame: Nanogame) -> void:
 	# translation-extract:"By %s"
 	# translation-extract:"[No Author]"
 	($Contents/Information/Extra/Author/Label as Label).text =\
-			new_nanogame.get_author() if not new_nanogame.get_author().empty()\
-			else "[No Author]"
+			(tr("By %s") % new_nanogame.get_author())\
+			if not new_nanogame.get_author().empty() else "[No Author]"
 
 	_update_label_ellipsis()
 
@@ -159,11 +159,13 @@ func _update_label_ellipsis() -> void:
 
 	var author_ellipsis := $Contents/Information/Extra/Author/Ellipsis as Label
 	var author_label := $Contents/Information/Extra/Author/Label as Label
+	# translation-extract:"By %s"
 	# translation-extract:"[No Author]"
-	author_ellipsis.visible = font.get_string_size(nanogame.get_author()
-			if not nanogame.get_author().empty() else tr("[No Author]")).x +\
-			ELLIPSIS_PADDING_WORKAROUD > author_label.rect_size.x +\
-			(author_ellipsis.rect_size.x if author_ellipsis.visible else 0.0)
+	author_ellipsis.visible = font.get_string_size(tr("By %s") %\
+			nanogame.get_author() if not nanogame.get_author().empty()
+			else tr("[No Author]")).x + ELLIPSIS_PADDING_WORKAROUD >\
+			author_label.rect_size.x + (author_ellipsis.rect_size.x
+			if author_ellipsis.visible else 0.0)
 	author_label.hint_tooltip =\
 			author_label.text if author_ellipsis.visible else ""
 
