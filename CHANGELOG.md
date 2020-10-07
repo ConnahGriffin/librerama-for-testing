@@ -17,6 +17,7 @@ and this project adheres to
 - Nanogames:
   - Anagogic Clock: Add a "x" mark to empty slots in the time display, to
   better convey that any number is acceptable for them.
+- It's now possible to pause/quit at the very start of nanogame playing.
 - Make small visual improvements to the nanogame selection button and the
 "About Nanogame" dialog.
 - Change style of unselected tabs on dialogs.

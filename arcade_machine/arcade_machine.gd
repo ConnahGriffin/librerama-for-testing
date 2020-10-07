@@ -361,6 +361,10 @@ func _on_NanogamePlayer_next_nanogame_yielded() -> void:
 		_nanogame_hud.set_energy(_nanogame_player.energy)
 		_nanogame_hud.set_score(_score)
 
+	# Avoid clashing with the starting animation.
+	if _is_player_starting:
+		return
+
 	yield(_nanogame_hud, "gates_changed")
 	# Check if still playing, in case the player is stopped before the gates
 	# actually change.
@@ -428,24 +432,33 @@ func _on_Exit_pressed() -> void:
 func _on_Start_pressed() -> void:
 	_is_player_starting = true
 
+	_nanogame_player.add_nanogames(($SubmenuContext/Submenus as TabContainer).\
+			get_current_tab_control().get_nanogames_selected())
+	_nanogame_player.start()
+
 	_nanogame_hud.animate_player_start()
 
 	yield(_nanogame_hud, "gates_changed")
 
 	_is_player_starting = false
+
 	_hide_submenu(true)
-	_is_player_starting = true
+
+	# Check if still playing, in case the player is stopped before the gates
+	# actually change.
+	if not _nanogame_player.is_playing():
+		return
 
 	($Background as TextureRect).hide()
 	($Music as AudioStreamPlayer).stop()
 
 	yield(_nanogame_hud, "animation_finished")
-	_nanogame_player.add_nanogames(($SubmenuContext/Submenus as TabContainer).\
-			get_current_tab_control().get_nanogames_selected())
-	_nanogame_player.start()
+	if not _nanogame_player.is_playing():
+		return
 
-	_is_player_starting = false
+	_nanogame_player.resume_yield()
 
+	_nanogame_hud.set_time(_nanogame_player.get_time())
 	_nanogame_hud.animate_nanogame_start(
 			_nanogame_player.get_current_nanogame())
 
@@ -453,25 +466,32 @@ func _on_Start_pressed() -> void:
 func _on_NanogameSelection_practice_mode_started(nanogame: Nanogame) -> void:
 	_is_player_starting = true
 
+	_nanogame_player.energy_lock = true
+	_nanogame_player.add_nanogames([nanogame])
+	_nanogame_player.start()
+
 	_nanogame_hud.practice_mode = true
 	_nanogame_hud.animate_player_start()
 
 	yield(_nanogame_hud, "gates_changed")
 
 	_is_player_starting = false
+
 	_hide_submenu(true)
-	_is_player_starting = true
+
+	if not _nanogame_player.is_playing():
+		return
 
 	($Background as TextureRect).hide()
 	($Music as AudioStreamPlayer).stop()
 
 	yield(_nanogame_hud, "animation_finished")
-	_nanogame_player.energy_lock = true
-	_nanogame_player.add_nanogames([nanogame])
-	_nanogame_player.start()
+	if not _nanogame_player.is_playing():
+		return
 
-	_is_player_starting = false
+	_nanogame_player.resume_yield()
 
+	_nanogame_hud.set_time(_nanogame_player.get_time())
 	_nanogame_hud.animate_nanogame_start(nanogame)
 
 
