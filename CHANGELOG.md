@@ -10,6 +10,8 @@ and this project adheres to
 
 ### Added
 
+- Add nanogames:
+  - Woozy Chomper
 - Add labels showing how much was gained on score and tickets counters.
 
 ### Changed
