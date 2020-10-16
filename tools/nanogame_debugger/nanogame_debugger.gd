@@ -342,6 +342,27 @@ func _on_NanogamePlayer_kickoff_started() -> void:
 		($TopBar/HBoxContainer/Speed as SpinBox).value = _nanogame_player.speed
 
 
+func _on_NanogamePlayer_error_occured() -> void:
+	set_process(false)
+
+	get_tree().paused = false
+
+	($KickoffDim as ColorRect).hide()
+
+	($TopBar/HBoxContainer/Timer as TextureRect).self_modulate =\
+			ColorN("white")
+	_time.text = "0.0"
+
+	($TopBar/HBoxContainer/Start as Button).icon =\
+			preload("assets/start.svg")
+	($TopBar/HBoxContainer/Pause as Button).disabled = true
+
+	($BottomBar/HBoxContainer/OpenNanogameButton as Button).disabled = false
+	($BottomBar/HBoxContainer/ReloadNanogame as Button).disabled = false
+
+	($NanogameError as AcceptDialog).popup_centered()
+
+
 func _on_bar_mouse_entered() -> void:
 	if not _is_auto_hiding:
 		return
@@ -393,6 +414,11 @@ func _on_Start_pressed() -> void:
 	if not is_playing:
 		_nanogame_player.start()
 
+		# Stop if the nanogame player is not in a playable state, as it likely
+		# errored out.
+		if not _nanogame_player.is_playing():
+			return
+
 		match _timer:
 			Nanogame.Timers.OBJECTIVE:
 				($TopBar/HBoxContainer/Timer as TextureRect).self_modulate =\
@@ -428,7 +454,6 @@ func _on_Start_pressed() -> void:
 
 	($BottomBar/HBoxContainer/OpenNanogameButton as Button).disabled =\
 			not is_playing
-
 	($BottomBar/HBoxContainer/ReloadNanogame as Button).disabled =\
 			not is_playing
 
