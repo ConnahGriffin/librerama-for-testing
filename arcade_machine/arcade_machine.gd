@@ -444,8 +444,8 @@ func _on_Start_pressed() -> void:
 
 	_hide_submenu(true)
 
-	# Check if still playing, in case the player is stopped before the gates
-	# actually change.
+	# Check if still playing at every stage, in case the player is stopped
+	# between animation changes.
 	if not _nanogame_player.is_playing():
 		return
 
@@ -456,11 +456,14 @@ func _on_Start_pressed() -> void:
 	if not _nanogame_player.is_playing():
 		return
 
-	_nanogame_player.resume_yield()
-
-	_nanogame_hud.set_time(_nanogame_player.get_time())
 	_nanogame_hud.animate_nanogame_start(
 			_nanogame_player.get_current_nanogame())
+
+	yield(_nanogame_hud, "gates_changed")
+	if _nanogame_player.is_playing():
+		_nanogame_hud.set_time(_nanogame_player.get_time())
+
+		_nanogame_player.resume_yield()
 
 
 func _on_NanogameSelection_practice_mode_started(nanogame: Nanogame) -> void:
@@ -479,6 +482,8 @@ func _on_NanogameSelection_practice_mode_started(nanogame: Nanogame) -> void:
 
 	_hide_submenu(true)
 
+	# Check if still playing at every stage, in case the player is stopped
+	# between animation changes.
 	if not _nanogame_player.is_playing():
 		return
 
@@ -489,10 +494,13 @@ func _on_NanogameSelection_practice_mode_started(nanogame: Nanogame) -> void:
 	if not _nanogame_player.is_playing():
 		return
 
-	_nanogame_player.resume_yield()
-
-	_nanogame_hud.set_time(_nanogame_player.get_time())
 	_nanogame_hud.animate_nanogame_start(nanogame)
+
+	yield(_nanogame_hud, "gates_changed")
+	if _nanogame_player.is_playing():
+		_nanogame_hud.set_time(_nanogame_player.get_time())
+
+		_nanogame_player.resume_yield()
 
 
 func _on_CommunityMode_toggled(is_enabled: bool) -> void:
