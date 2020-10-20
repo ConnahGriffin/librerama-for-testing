@@ -66,8 +66,7 @@ func set_nanogame(new_nanogame: Nanogame) -> void:
 			new_nanogame.get_name(true)\
 			if not new_nanogame.get_name().empty() else "[No Name]"
 	($Contents/Information/Main/Text/Name as HBoxContainer).modulate =\
-			ColorN("white") if not new_nanogame.get_name().empty()\
-			else ColorN("gray")
+			ColorN("white" if not new_nanogame.get_name().empty() else "gray")
 
 	# translation-extract:"\"%s\""
 	# translation-extract:"[No Kickoff]"
@@ -75,17 +74,16 @@ func set_nanogame(new_nanogame: Nanogame) -> void:
 			tr("\"%s\"") % tr(new_nanogame.get_kickoff(true))\
 			if not new_nanogame.get_kickoff().empty() else "[No Kickoff]"
 	($Contents/Information/Main/Text/Kickoff as HBoxContainer).modulate =\
-			ColorN("white") if not new_nanogame.get_name().empty()\
-			else ColorN("gray")
+			ColorN("white" if not new_nanogame.get_kickoff().empty()
+			else "gray")
 
 	# translation-extract:"By %s"
 	# translation-extract:"[No Author]"
 	($Contents/Information/Extra/Author/Label as Label).text =\
 			(tr("By %s") % new_nanogame.get_author())\
 			if not new_nanogame.get_author().empty() else "[No Author]"
-	($Contents/Information/Extra/Author as HBoxContainer).modulate =\
-			ColorN("white") if not new_nanogame.get_name().empty()\
-			else ColorN("gray")
+	($Contents/Information/Extra/Author as HBoxContainer).modulate = ColorN(
+			"white" if not new_nanogame.get_author().empty() else "gray")
 
 	_update_label_ellipsis()
 

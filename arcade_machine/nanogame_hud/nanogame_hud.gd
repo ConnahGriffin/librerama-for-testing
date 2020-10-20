@@ -111,6 +111,11 @@ func animate_player_start() -> void:
 
 
 func animate_nanogame_start(nanogame: Nanogame) -> void:
+	# Remove the color modulation if the previous nanogame was nameless.
+	if _nanogame != null and _nanogame.get_name().empty():
+		($GateBottom/VBoxContainer/Message as Label).self_modulate =\
+				ColorN("white")
+
 	_nanogame = nanogame
 
 	($AnimationPlayer as AnimationPlayer).queue("nanogame_start")
@@ -200,6 +205,11 @@ func hide_kickoff() -> void:
 
 
 func force_clear() -> void:
+	# Remove the color modulation if the previous nanogame was nameless.
+	if _nanogame != null and _nanogame.get_name().empty():
+		($GateBottom/VBoxContainer/Message as Label).self_modulate =\
+				ColorN("white")
+
 	_nanogame = null
 
 	($KickoffScreen as ColorRect).modulate.a = 0
@@ -424,11 +434,16 @@ func _prepare_nanogame_start() -> void:
 	($GateTop/Icon as TextureRect).texture =\
 			nanogame_icon if nanogame_icon != null\
 			else preload("res://arcade_machine/assets/unknown.svg")
+
 	# translation-extract:"Up Next:"
 	($GateBottom/VBoxContainer/State as Label).text = "Up Next:"
+
 	# translation-extract:"[No Name]"
 	($GateBottom/VBoxContainer/Message as Label).text = _nanogame.get_name()\
 			if not _nanogame.get_name().empty() else "[No Name]"
+	if _nanogame.get_name().empty():
+		($GateBottom/VBoxContainer/Message as Label).self_modulate =\
+				ColorN("gray")
 
 
 	### Kickoff ###
@@ -452,6 +467,8 @@ func _prepare_nanogame_start() -> void:
 	($KickoffScreen/VBoxContainer/Kickoff as Label).text =\
 			_nanogame.get_kickoff() if not _nanogame.get_kickoff().empty()\
 			else "[No Kickoff]"
+	($KickoffScreen/VBoxContainer/Kickoff as Label).self_modulate =\
+			ColorN("white" if not _nanogame.get_kickoff().empty() else "gray")
 
 
 	### Timer Icon ###
@@ -491,6 +508,11 @@ func _prepare_nanogame_start() -> void:
 
 
 func _prepare_player_stop() -> void:
+	# Remove the color modulation if the previous nanogame was nameless.
+	if _nanogame != null and _nanogame.get_name().empty():
+		($GateBottom/VBoxContainer/Message as Label).self_modulate =\
+				ColorN("white")
+
 	_nanogame = null
 
 	($GateTop/Icon as TextureRect).texture = preload("assets/stopping.svg")
