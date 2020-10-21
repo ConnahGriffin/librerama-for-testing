@@ -120,6 +120,12 @@
     </releases>
     <project_license>GPL-3.0-or-later</project_license>
     <developer_name>Michael Alexsander</developer_name>
+    <recommends>
+        <control>gamepad</control>
+        <control>pointing</control>
+        <control>keyboard</control>
+        <control>touch</control>
+    </recommends>
     <screenshots>
         <screenshot type="default" width="1024" height="600">
             <image type="source">https://codeberg.org/Yeldham/librerama/raw/branch/master/export/screenshots/punchbag_wallop.png</image>
