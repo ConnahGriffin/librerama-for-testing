@@ -404,6 +404,9 @@ func _next_nanogame() -> void:
 
 		return
 
+	_nanogame_viewport.physics_object_picking =\
+			_nanogame_current.get_input() == Nanogame.Inputs.SCREEN
+
 	_nanogame_viewport.add_child(_nanogame_scene)
 
 	_nanogame_scene.nanogame_prepare(difficulty, debug_code)
