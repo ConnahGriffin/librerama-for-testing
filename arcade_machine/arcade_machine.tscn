@@ -251,7 +251,8 @@ __meta__ = {
 [node name="Icon" type="TextureRect" parent="Tickets"]
 margin_right = 128.0
 margin_bottom = 64.0
-hint_tooltip = "Ticket quantity."
+hint_tooltip = "Ticket quantity.
+Currently useless, but just you wait!"
 texture = ExtResource( 18 )
 
 [node name="Quantity" type="Label" parent="Tickets"]
