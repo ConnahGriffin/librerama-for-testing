@@ -14,6 +14,7 @@ and this project adheres to
   - Countin' Candy
   - Woozy Chomper
 - Add labels showing how much was gained on score and tickets counters.
+- Add new phrases to the nanogame intermissions.
 
 ### Changed
 
