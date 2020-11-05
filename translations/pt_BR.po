@@ -2,14 +2,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Librerama\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2020-08-13 16:03-0300\n"
+"PO-Revision-Date: 2020-10-05 14:45-0300\n"
 "Last-Translator: Michael Alexsander <michaelalexsander@protonmail.com>\n"
 "Language-Team: <michaelalexsander@protonmail.com>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 2.3.1\n"
+"X-Generator: Poedit 2.4.1\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #: ../arcade_machine/arcade_machine.tscn:107
@@ -768,7 +768,7 @@ msgstr "Afinação"
 
 #: ../nanogames/gem_enchantment/nanogame.json:2
 msgid "Gem Enchantment"
-msgstr "Encanta Gemas"
+msgstr "Encanta-Gemas"
 
 #: ../nanogames/gem_enchantment/nanogame.json:3
 msgid "ENCHANT!"
