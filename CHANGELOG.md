@@ -11,6 +11,7 @@ and this project adheres to
 ### Added
 
 - Add nanogames:
+  - Countin' Candy
   - Woozy Chomper
 - Add labels showing how much was gained on score and tickets counters.
 
