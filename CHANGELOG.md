@@ -22,6 +22,8 @@ and this project adheres to
 - Nanogames:
   - Anagogic Clock: Add a "x" mark to empty slots in the time display, to
   better convey that any number is acceptable for them.
+  - Punchbag Wallop: Make punching bags translucent when they flinch away and
+  can't be hit.
 - It's now possible to pause/quit at the very start of nanogame playing.
 - Make small visual improvements to the nanogame selection button and the
 "About Nanogame" dialog.
