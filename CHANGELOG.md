@@ -12,6 +12,7 @@ and this project adheres to
 
 - Add nanogames:
   - Countin' Candy
+  - Shuffle Dance
   - Woozy Chomper
 - Add labels showing how much was gained on score and tickets counters.
 - Add new phrases to the nanogame intermissions.
