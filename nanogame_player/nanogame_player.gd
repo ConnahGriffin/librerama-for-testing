@@ -116,6 +116,13 @@ func _notification(what: int) -> void:
 			_nanogame_translation = _nanogame_current.get_current_translation()
 			if _nanogame_translation != null:
 				TranslationServer.add_translation(_nanogame_translation)
+		NOTIFICATION_WM_QUIT_REQUEST:
+			# Avoid getting an error in case the nanogame has something that
+			# triggers the signal when offscreen (e.g.
+			# 'VisibilityNotifier2D/3D').
+			if is_instance_valid(_nanogame_scene) and _nanogame_scene.\
+					is_connected("ended", self, "_end_nanogame"):
+				_nanogame_scene.disconnect("ended", self, "_end_nanogame")
 
 
 
