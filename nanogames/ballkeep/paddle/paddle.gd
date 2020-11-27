@@ -26,7 +26,10 @@ const SPEED = 4
 var _direction_speed := 0
 
 var _is_short := false
+
 var _is_bottom_disabled := false
+
+var _was_moved := false
 
 
 func _unhandled_input(_event: InputEvent) -> void:
@@ -39,6 +42,11 @@ func _unhandled_input(_event: InputEvent) -> void:
 		_direction_speed -= 1
 	if Input.is_action_pressed("nanogame_right"):
 		_direction_speed += 1
+
+	if not _was_moved and _direction_speed != 0:
+		_was_moved = true
+
+		($AnimationPlayer as AnimationPlayer).play("hide_arrows")
 
 	_direction_speed *= SPEED
 
@@ -53,6 +61,9 @@ func enable_shorter_mode() -> void:
 		return
 
 	_is_short = true
+
+	($ArrowLeft as Sprite).rotation /= 2
+	($ArrowRight as Sprite).rotation /= 2
 
 	var polygons: Array = ($Top as CollisionPolygon2D).polygon
 	polygons.resize(8)

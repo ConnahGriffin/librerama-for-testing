@@ -21,15 +21,22 @@
 extends KinematicBody2D
 
 
-const SPEED_MAX = 320
-
+const SPEED_MAX = 345
+const SPEED_START_BASE = 0.75
 var _speed := Vector2()
+
+var _has_bounced_once := false
 
 
 func _physics_process(delta: float) -> void:
 	var collision: KinematicCollision2D = move_and_collide(_speed * delta)
 	if collision == null:
 		return
+
+	if not _has_bounced_once:
+		_has_bounced_once = true
+
+		_speed /= SPEED_START_BASE
 
 	_speed = _speed.bounce(collision.normal)
 
@@ -40,4 +47,6 @@ func _physics_process(delta: float) -> void:
 
 
 func direct_to(rotation: float) -> void:
-	_speed = Vector2(0, SPEED_MAX).rotated(rotation)
+	_has_bounced_once = false
+
+	_speed = Vector2(0, SPEED_MAX * SPEED_START_BASE).rotated(rotation)

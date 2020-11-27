@@ -22,6 +22,9 @@ and this project adheres to
 - Nanogames:
   - Anagogic Clock: Add a "x" mark to empty slots in the time display, to
   better convey that any number is acceptable for them.
+  - Ballkeep: Slow down the ball at the start, but raise the speed further
+  after the first bounce. Also add arrows on the dominant paddle that disappear
+  after moving it.
   - Punchbag Wallop: Make punching bags translucent when they flinch away and
   can't be hit.
   - Thing Factory: Make "things" spawn indefinitely instead of a fixed amount.
