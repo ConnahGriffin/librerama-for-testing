@@ -25,9 +25,6 @@ signal ended(has_won)
 
 const Thing = preload("thing/thing.tscn")
 
-const SPAWN_TOY_MAX = 5
-var _spawned_things := 0
-
 var _thing_correct := Thing.instance() as Area2D
 
 var _difficulty := 0
@@ -77,10 +74,6 @@ func nanogame_start() -> void:
 
 
 func _spawn_things() -> void:
-	_spawned_things += 1
-	if _spawned_things == SPAWN_TOY_MAX:
-		($ThingSpawn as Timer).stop()
-
 	var conveyors: Array =\
 			($CanvasLayer/Conveyors as VBoxContainer).get_children()
 	if _difficulty < 3:

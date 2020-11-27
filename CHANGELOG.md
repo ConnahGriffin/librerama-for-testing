@@ -24,6 +24,7 @@ and this project adheres to
   better convey that any number is acceptable for them.
   - Punchbag Wallop: Make punching bags translucent when they flinch away and
   can't be hit.
+  - Thing Factory: Make "things" spawn indefinitely instead of a fixed amount.
 - It's now possible to pause/quit at the very start of nanogame playing.
 - Make small visual improvements to the nanogame selection button and the
 "About Nanogame" dialog.
