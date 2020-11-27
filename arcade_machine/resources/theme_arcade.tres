@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=51 format=2]
+[gd_resource type="Theme" load_steps=52 format=2]
 
 [ext_resource path="res://fonts/font_bold.tres" type="DynamicFont" id=1]
 [ext_resource path="res://fonts/font_regular.tres" type="DynamicFont" id=2]
@@ -274,15 +274,11 @@ border_color = Color( 0.0627451, 0.0588235, 0.0588235, 0.490196 )
 
 [sub_resource type="StyleBoxEmpty" id=30]
 
-[sub_resource type="StyleBoxFlat" id=31]
+[sub_resource type="StyleBoxEmpty" id=31]
 content_margin_left = 8.0
 content_margin_right = 8.0
 content_margin_top = 8.0
 content_margin_bottom = 8.0
-bg_color = Color( 0.278431, 0.678431, 0.839216, 1 )
-border_width_top = 62
-border_color = Color( 0.160784, 0.470588, 0.596078, 1 )
-expand_margin_top = 62.0
 
 [sub_resource type="StyleBoxFlat" id=32]
 content_margin_left = 20.0
@@ -306,7 +302,18 @@ border_width_right = 2
 border_color = Color( 0.160784, 0.470588, 0.596078, 1 )
 expand_margin_top = 2.0
 
-[sub_resource type="StyleBoxFlat" id=34]
+[sub_resource type="StyleBoxFlat" id=40]
+content_margin_left = 8.0
+content_margin_right = 8.0
+content_margin_top = 8.0
+content_margin_bottom = 10.0
+bg_color = Color( 0.278431, 0.678431, 0.839216, 1 )
+border_width_top = 60
+border_width_bottom = 2
+border_color = Color( 0.160784, 0.470588, 0.596078, 1 )
+shadow_size = 2
+
+[sub_resource type="StyleBoxFlat" id=35]
 content_margin_left = 8.0
 content_margin_right = 8.0
 content_margin_top = 8.0
@@ -316,7 +323,7 @@ border_width_bottom = 2
 border_color = Color( 0.376471, 0.376471, 0.376471, 1 )
 shadow_size = 2
 
-[sub_resource type="StyleBoxFlat" id=35]
+[sub_resource type="StyleBoxFlat" id=36]
 content_margin_left = 8.0
 content_margin_right = 8.0
 content_margin_top = 8.0
@@ -329,7 +336,7 @@ corner_radius_top_left = 16
 corner_radius_bottom_left = 16
 shadow_size = 2
 
-[sub_resource type="StyleBoxFlat" id=36]
+[sub_resource type="StyleBoxFlat" id=37]
 content_margin_left = 8.0
 content_margin_right = 8.0
 content_margin_top = 8.0
@@ -342,7 +349,7 @@ corner_radius_top_left = 16
 corner_radius_bottom_left = 16
 shadow_size = 2
 
-[sub_resource type="StyleBoxFlat" id=37]
+[sub_resource type="StyleBoxFlat" id=38]
 content_margin_left = 8.0
 content_margin_right = 8.0
 content_margin_top = 8.0
@@ -355,7 +362,7 @@ corner_radius_top_left = 16
 corner_radius_bottom_left = 16
 shadow_size = 2
 
-[sub_resource type="StyleBoxEmpty" id=38]
+[sub_resource type="StyleBoxEmpty" id=39]
 content_margin_left = 16.0
 content_margin_right = 16.0
 content_margin_top = 4.0
@@ -422,10 +429,11 @@ TabContainer/icons/increment_highlight = ExtResource( 4 )
 TabContainer/styles/panel = SubResource( 31 )
 TabContainer/styles/tab_bg = SubResource( 32 )
 TabContainer/styles/tab_fg = SubResource( 33 )
-TooltipPanel/styles/panel = SubResource( 34 )
+TabDialog/styles/panel = SubResource( 40 )
+TooltipPanel/styles/panel = SubResource( 35 )
 VBoxContainer/constants/separation = 8
-VScrollBar/styles/grabber = SubResource( 35 )
-VScrollBar/styles/grabber_highlight = SubResource( 36 )
-VScrollBar/styles/grabber_pressed = SubResource( 37 )
-VScrollBar/styles/scroll = SubResource( 38 )
+VScrollBar/styles/grabber = SubResource( 36 )
+VScrollBar/styles/grabber_highlight = SubResource( 37 )
+VScrollBar/styles/grabber_pressed = SubResource( 38 )
+VScrollBar/styles/scroll = SubResource( 39 )
 VSeparator/styles/separator = SubResource( 29 )

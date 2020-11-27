@@ -24,8 +24,9 @@ extends PopupDialog
 
 signal tab_changed(tab)
 
-
 var _was_game_dimmed := false
+
+var _is_ignoring_theme_notification := false
 
 
 func _ready() -> void:
@@ -44,6 +45,14 @@ func _notification(what: int) -> void:
 
 			if not _was_game_dimmed:
 				GameManager.dim = false
+		NOTIFICATION_THEME_CHANGED:
+			if not _is_ignoring_theme_notification:
+				_is_ignoring_theme_notification = true
+
+				add_stylebox_override(
+						"panel", get_stylebox("panel", "TabDialog"))
+
+				_is_ignoring_theme_notification = false
 
 
 func _input(event: InputEvent) -> void:
