@@ -43,22 +43,18 @@ func _ready() -> void:
 	### Tab Creation ###
 
 	_about.bbcode_enabled = true
-	_about.add_font_override("bold_font", FONT_BOLD)
-	_about.add_font_override("italics_font", FONT_ITALIC)
 	# translation-extract:"About"
 	add_tab("About", _about)
 	# warning-ignore:return_value_discarded
 	_about.connect("meta_clicked", self, "_on_rich_text_label_meta_clicked")
 
 	_donate.bbcode_enabled = true
-	_donate.add_font_override("italics_font", FONT_ITALIC)
 	# translation-extract:"Donate"
 	add_tab("Donate", _donate)
 	# warning-ignore:return_value_discarded
 	_donate.connect("meta_clicked", self, "_on_rich_text_label_meta_clicked")
 
 	_thirdparty.bbcode_enabled = true
-	_thirdparty.add_font_override("bold_font", FONT_BOLD)
 	# translation-extract:"Third-party"
 	add_tab("Third-party", _thirdparty)
 	# warning-ignore:return_value_discarded

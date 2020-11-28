@@ -35,8 +35,6 @@ func _ready() -> void:
 	### About ###
 
 	_about.bbcode_enabled = true
-	_about.add_font_override(
-			"italics_font", preload("res://fonts/font_italic.tres"))
 
 	# translation-extract:"About"
 	add_tab("About", _about)
