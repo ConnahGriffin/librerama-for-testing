@@ -36,6 +36,7 @@ const FONT_ITALIC = preload("res://fonts/font_italic.tres")
 
 var _about := RichTextLabel.new()
 var _donate := RichTextLabel.new()
+var _contributors := RichTextLabel.new()
 var _thirdparty := RichTextLabel.new()
 
 
@@ -53,6 +54,13 @@ func _ready() -> void:
 	add_tab("Donate", _donate)
 	# warning-ignore:return_value_discarded
 	_donate.connect("meta_clicked", self, "_on_rich_text_label_meta_clicked")
+
+	_contributors.bbcode_enabled = true
+	# translation-extract:"Donate"
+	add_tab("Contributors", _contributors)
+	# warning-ignore:return_value_discarded
+	_contributors.connect(
+			"meta_clicked", self, "_on_rich_text_label_meta_clicked")
 
 	_thirdparty.bbcode_enabled = true
 	# translation-extract:"Third-party"
@@ -154,6 +162,37 @@ func _update_texts() -> void:
 			"You can donate to me via [url=%s]Liberapay[/url]. The money " +
 			"will be used to help me put more work not just into this game, " +
 			"but also my general work in free/libre gaming.") % DONATE_LINK)
+
+
+	### Contributors ###
+
+	_contributors.clear()
+
+	# translation-extract:"
+	#The wonderful people listed below offered sizable
+	# contributions to the game. Make sure to check them out."
+	_contributors.add_text(tr(
+			"The wonderful people listed below offered sizable " +
+			"contributions to the game. Make sure to check them out."))
+	_contributors.newline()
+
+	_contributors.newline()
+
+	_contributors.push_align(RichTextLabel.ALIGN_CENTER)
+	_contributors.push_bold()
+	# translation-extract:"Translation:"
+	_contributors.add_text(tr("Translation:"))
+	_contributors.pop()
+	_contributors.pop()
+	_contributors.newline()
+
+	_contributors.push_bold()
+	# translation-extract:"• %s: "
+	# translation-extract:"German"
+	_contributors.add_text(tr("• %s: ") % tr("German"))
+	_contributors.pop()
+
+	_contributors.add_text("Wuzzy")
 
 
 	### Third-party ###

@@ -15,6 +15,7 @@ and this project adheres to
   - Shuffle Dance
   - Woozy Chomper
 - Add labels showing how much was gained on score and tickets counters.
+- Add "Contributors" tab to the "About" dialog.
 - Add new phrases to the nanogame intermissions.
 
 ### Changed
