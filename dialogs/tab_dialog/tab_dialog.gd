@@ -41,6 +41,7 @@ func _notification(what: int) -> void:
 			_was_game_dimmed = GameManager.dim
 			GameManager.dim = true
 		NOTIFICATION_POPUP_HIDE:
+			# Prevent switching tabs while hidden when using a joypad.
 			set_process_input(false)
 
 			if not _was_game_dimmed:
