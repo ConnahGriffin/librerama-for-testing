@@ -56,7 +56,7 @@ func _ready() -> void:
 	_donate.connect("meta_clicked", self, "_on_rich_text_label_meta_clicked")
 
 	_contributors.bbcode_enabled = true
-	# translation-extract:"Donate"
+	# translation-extract:"Contributors"
 	add_tab("Contributors", _contributors)
 	# warning-ignore:return_value_discarded
 	_contributors.connect(
