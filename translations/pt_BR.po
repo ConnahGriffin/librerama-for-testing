@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Librerama\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2020-11-28 23:07-0300\n"
+"PO-Revision-Date: 2020-11-30 17:38-0300\n"
 "Last-Translator: Michael Alexsander <michaelalexsander@protonmail.com>\n"
 "Language-Team: <michaelalexsander@protonmail.com>\n"
 "Language: pt_BR\n"
@@ -29,7 +29,7 @@ msgid "Statistics"
 msgstr "Estatísticas"
 
 #: ../arcade_machine/arcade_machine.tscn:149
-#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:974
+#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:905
 msgid "Settings"
 msgstr "Configuração"
 
@@ -307,39 +307,39 @@ msgstr "Acaba aqui!"
 msgid "That's all, folks!"
 msgstr "Isso é tudo, pessoal!"
 
-#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:648
+#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:582
 msgid "Pause the nanogame."
 msgstr "Pausar o nanojogo."
 
-#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:745
-#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:898
+#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:676
+#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:829
 msgid "Difficulty"
 msgstr "Dificuldade"
 
-#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:760
-#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:913
+#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:691
+#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:844
 msgid "Speed"
 msgstr "Velocidade"
 
-#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:775
-#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:928
+#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:706
+#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:859
 msgid "Energy"
 msgstr "Energia"
 
-#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:862
-#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:1006
+#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:793
+#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:937
 msgid "Score"
 msgstr "Pontuação"
 
-#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:958
+#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:889
 msgid "Paused"
 msgstr "Pausado"
 
-#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:966
+#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:897
 msgid "Continue"
 msgstr "Continuar"
 
-#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:986
+#: ../arcade_machine/nanogame_hud/nanogame_hud.tscn:917
 msgid "Stop"
 msgstr "Parar"
 
@@ -831,7 +831,7 @@ msgstr "CONTE!"
 #: ../nanogames/countin_candy/nanogame.json:4
 msgid ""
 "Oh, the horror! Look at all those sweets being dumped right into the floor! "
-"HOW MANY DELICIOUS TREATS WHERE MERCILESSLY WASTED?! Well, that's up to you "
+"HOW MANY DELICIOUS TREATS WERE MERCILESSLY WASTED?! Well, that's up to you "
 "to answer."
 msgstr ""
 "Ah, que horror! Olhe para todos esses doces sendo despejados no chão! "
