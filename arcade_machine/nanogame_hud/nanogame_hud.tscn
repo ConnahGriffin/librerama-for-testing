@@ -655,6 +655,7 @@ __meta__ = {
 
 [node name="TouchNavigation" type="Control" parent="."]
 visible = false
+modulate = Color( 1, 1, 1, 0.490196 )
 anchor_bottom = 1.0
 margin_left = 112.0
 margin_top = 413.0
@@ -665,7 +666,6 @@ __meta__ = {
 }
 
 [node name="Up" type="TouchScreenButton" parent="TouchNavigation"]
-self_modulate = Color( 1, 1, 1, 0.490196 )
 position = Vector2( 92, 0 )
 normal = ExtResource( 8 )
 pressed = ExtResource( 9 )
@@ -673,7 +673,6 @@ passby_press = true
 action = "nanogame_up"
 
 [node name="Left" type="TouchScreenButton" parent="TouchNavigation"]
-self_modulate = Color( 1, 1, 1, 0.490196 )
 position = Vector2( 0, 92 )
 normal = ExtResource( 21 )
 pressed = ExtResource( 14 )
@@ -681,14 +680,12 @@ passby_press = true
 action = "nanogame_left"
 
 [node name="Right" type="TouchScreenButton" parent="TouchNavigation"]
-self_modulate = Color( 1, 1, 1, 0.490196 )
 position = Vector2( 184, 92 )
 normal = ExtResource( 11 )
 passby_press = true
 action = "nanogame_right"
 
 [node name="Down" type="TouchScreenButton" parent="TouchNavigation"]
-self_modulate = Color( 1, 1, 1, 0.490196 )
 position = Vector2( 92, 184 )
 normal = ExtResource( 12 )
 pressed = ExtResource( 22 )
@@ -697,6 +694,7 @@ action = "nanogame_down"
 
 [node name="TouchAction" type="Control" parent="."]
 visible = false
+modulate = Color( 1, 1, 1, 0.490196 )
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
@@ -713,7 +711,6 @@ __meta__ = {
 }
 
 [node name="Action" type="TouchScreenButton" parent="TouchAction"]
-self_modulate = Color( 1, 1, 1, 0.490196 )
 normal = ExtResource( 19 )
 pressed = ExtResource( 18 )
 passby_press = true
