@@ -162,7 +162,7 @@ func animate_nanogame_won(next_nanogame: Nanogame, is_harder:=false) -> void:
 				#		preload("assets/difficulty_increased_2.ogg")
 
 	($AnimationPlayer as AnimationPlayer).play("close_gates")
-	($AnimationPlayer as AnimationPlayer).queue("nanogame_won")
+	($AnimationPlayer as AnimationPlayer).queue("nanogame_result")
 
 	animate_nanogame_start(next_nanogame)
 
@@ -191,7 +191,7 @@ func animate_nanogame_lost(next_nanogame: Nanogame) -> void:
 			#		preload("assets/nanogame_lost_3.ogg")
 
 	($AnimationPlayer as AnimationPlayer).play("close_gates")
-	($AnimationPlayer as AnimationPlayer).queue("nanogame_lost")
+	($AnimationPlayer as AnimationPlayer).queue("nanogame_result")
 
 	if next_nanogame != null:
 		animate_nanogame_start(next_nanogame)
