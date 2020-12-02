@@ -12,7 +12,7 @@
 [ext_resource path="res://arcade_machine/nanogame_hud/assets/gate.svg" type="Texture" id=24]
 
 [sub_resource type="ConvexPolygonShape2D" id=1]
-points = PoolVector2Array( -122, 16, -84, -26, -40, -48, 0, -52, 40, -48, 84, -26, 122, 16, 0, 86 )
+points = PoolVector2Array( -122, 16, -70, -36, -36, -50, 36, -50, 70, -36, 122, 16, 24, 72, 24, 110, -24, 110, -24, 72 )
 
 [sub_resource type="ShaderMaterial" id=2]
 shader = ExtResource( 20 )
@@ -599,7 +599,7 @@ passby_press = true
 action = "nanogame_up"
 
 [node name="Left" type="TouchScreenButton" parent="TouchNavigation"]
-position = Vector2( 66, 149 )
+position = Vector2( 66, 150 )
 rotation = -1.5708
 shape = SubResource( 1 )
 shape_centered = false
@@ -607,7 +607,7 @@ passby_press = true
 action = "nanogame_left"
 
 [node name="Right" type="TouchScreenButton" parent="TouchNavigation"]
-position = Vector2( 238, 149 )
+position = Vector2( 238, 150 )
 rotation = 1.5708
 shape = SubResource( 1 )
 shape_centered = false
@@ -615,7 +615,7 @@ passby_press = true
 action = "nanogame_right"
 
 [node name="Down" type="TouchScreenButton" parent="TouchNavigation"]
-position = Vector2( 152, 234 )
+position = Vector2( 152, 236 )
 rotation = 3.14159
 shape = SubResource( 1 )
 shape_centered = false
