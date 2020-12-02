@@ -20,6 +20,7 @@ and this project adheres to
 
 ### Changed
 
+- Improve the directional touch controls. Now allowing diagonal inputs.
 - Nanogames:
   - Anagogic Clock: Add a "x" mark to empty slots in the time display, to
   better convey that any number is acceptable for them.

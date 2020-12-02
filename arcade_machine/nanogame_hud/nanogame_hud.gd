@@ -386,7 +386,8 @@ func _update_touch_buttons() -> void:
 	if _nanogame == null:
 		return
 
-	($TouchNavigation as Control).hide()
+	var touch_navigation := $TouchNavigation as TextureRect
+	touch_navigation.hide()
 	($TouchAction as Control).hide()
 
 	if not ProjectSettings.get_setting(
@@ -398,31 +399,25 @@ func _update_touch_buttons() -> void:
 	var nanogame_input: int = _nanogame.get_input()
 	match nanogame_input:
 		Nanogame.Inputs.NAVIGATION:
-			($TouchNavigation as Control).show()
+			touch_navigation.show()
 		Nanogame.Inputs.ACTION:
 			($TouchAction as Control).show()
 		Nanogame.Inputs.NAVIGATION_ACTION:
-			($TouchNavigation as Control).show()
+			touch_navigation.show()
 			($TouchAction as Control).show()
 
 	if nanogame_input == Nanogame.Inputs.NAVIGATION or\
 			nanogame_input == Nanogame.Inputs.NAVIGATION_ACTION:
 		match _nanogame.get_input_modifier():
 			Nanogame.InputModifiers.NONE:
-				($TouchNavigation/Up as TouchScreenButton).show()
-				($TouchNavigation/Left as TouchScreenButton).show()
-				($TouchNavigation/Right as TouchScreenButton).show()
-				($TouchNavigation/Down as TouchScreenButton).show()
+				touch_navigation.texture =\
+						preload("assets/touch_buttons/navigation_full.svg")
 			Nanogame.InputModifiers.HORIZONTAL:
-				($TouchNavigation/Up as TouchScreenButton).hide()
-				($TouchNavigation/Left as TouchScreenButton).show()
-				($TouchNavigation/Right as TouchScreenButton).show()
-				($TouchNavigation/Down as TouchScreenButton).hide()
+				touch_navigation.texture = preload(\
+						"assets/touch_buttons/navigation_horizontal.svg")
 			Nanogame.InputModifiers.VERTICAL:
-				($TouchNavigation/Up as TouchScreenButton).show()
-				($TouchNavigation/Left as TouchScreenButton).hide()
-				($TouchNavigation/Right as TouchScreenButton).hide()
-				($TouchNavigation/Down as TouchScreenButton).show()
+				touch_navigation.texture =\
+						preload("assets/touch_buttons/navigation_vertical.svg")
 
 
 func _prepare_nanogame_start() -> void:

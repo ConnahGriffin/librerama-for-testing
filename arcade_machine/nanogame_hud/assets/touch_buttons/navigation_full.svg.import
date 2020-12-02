@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/action_normal.svg-ba04e93e60b41e3281877a405fb3742e.stex"
+path="res://.import/navigation_full.svg-27f919f300b5b028eccbb1771d35b034.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://arcade_machine/nanogame_hud/assets/touch_buttons/action_normal.svg"
-dest_files=[ "res://.import/action_normal.svg-ba04e93e60b41e3281877a405fb3742e.stex" ]
+source_file="res://arcade_machine/nanogame_hud/assets/touch_buttons/navigation_full.svg"
+dest_files=[ "res://.import/navigation_full.svg-27f919f300b5b028eccbb1771d35b034.stex" ]
 
 [params]
 
