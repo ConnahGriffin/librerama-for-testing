@@ -39,6 +39,8 @@ and this project adheres to
 
 - Fix occasions where one could start playing with less nanogames selected than
 necessary in the selection screen.
+- Fix bug in nanogame selection screen when typing too fast in the search bar.
+Turns out that it wasn't Android only.
 - Nanogames:
   - Papercuts: Fix cutting very close to the inner cutout area making the
   nanogame unwinnable instead of triggering the failure state in rare

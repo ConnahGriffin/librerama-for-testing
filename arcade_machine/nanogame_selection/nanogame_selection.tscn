@@ -180,10 +180,6 @@ __meta__ = {
 
 [node name="AboutNanogameDialog" parent="." instance=ExtResource( 2 )]
 script = ExtResource( 4 )
-
-[node name="FilterUpdateButtons" type="Timer" parent="."]
-wait_time = 0.01
-one_shot = true
 [connection signal="text_changed" from="HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Search" to="." method="_on_Search_text_changed"]
 [connection signal="resized" from="HBoxContainer/NanogameSelector/VBoxContainer/Panel/NanogamesAvailable" to="." method="_update_column_quantity"]
 [connection signal="meta_clicked" from="HBoxContainer/NanogameSelector/VBoxContainer/Panel/EmptyMessage" to="." method="_on_EmptyMessage_meta_clicked"]
@@ -192,4 +188,3 @@ one_shot = true
 [connection signal="pressed" from="HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/Next" to="." method="_on_Next_pressed"]
 [connection signal="pressed" from="HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/Last" to="." method="_on_Last_pressed"]
 [connection signal="practice_mode_started" from="AboutNanogameDialog" to="." method="_on_AboutNanogameDialog_practice_mode_started"]
-[connection signal="timeout" from="FilterUpdateButtons" to="." method="_update_filtered_nanogames"]

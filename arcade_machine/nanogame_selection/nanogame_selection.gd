@@ -34,6 +34,8 @@ var _start_quantity := 1
 
 var _page_current := 0
 
+var _is_updating_nanogame_buttons := false
+
 var _nanogames_filtered := []
 var _nanogames_selected := []
 
@@ -280,10 +282,19 @@ func _update_filtered_nanogames() -> void:
 
 
 func _update_nanogame_available_buttons() -> void:
+	# Avoid visual glitches when updating at the same frame.
+	if _is_updating_nanogame_buttons:
+		return
+
 	for i in ($HBoxContainer/NanogameSelector/VBoxContainer/\
 			Panel/NanogamesAvailable as GridContainer).get_children():
 		i.queue_free()
+
+	_is_updating_nanogame_buttons = true
+
 	yield(get_tree(), "idle_frame") # Wait for the buttons to be freed.
+
+	_is_updating_nanogame_buttons = false
 
 	var nanogames_available := $HBoxContainer/NanogameSelector/VBoxContainer/\
 			Panel/NanogamesAvailable as GridContainer
@@ -551,13 +562,7 @@ func _on_nanogame_selected_button_pressed(button: TextureButton) -> void:
 
 
 func _on_Search_text_changed(_new_text: String) -> void:
-	if not OS.has_feature("mobile"):
-		_update_filtered_nanogames()
-	else:
-		# Workaround button avalanche when typing too fast in the search bar on
-		# Android. Use a timer instead of yielding, so it can be reset when
-		# typing again.
-		($FilterUpdateButtons as Timer).start()
+	_update_filtered_nanogames()
 
 
 func _on_Filter_index_pressed(index: int) -> void:
