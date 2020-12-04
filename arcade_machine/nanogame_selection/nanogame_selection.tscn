@@ -41,33 +41,22 @@ size_flags_vertical = 3
 margin_right = 822.0
 margin_bottom = 24.0
 
-[node name="Filter" type="LineEdit" parent="HBoxContainer/NanogameSelector/VBoxContainer/TopBar"]
-margin_right = 314.0
+[node name="Search" type="LineEdit" parent="HBoxContainer/NanogameSelector/VBoxContainer/TopBar"]
+margin_right = 568.0
 margin_bottom = 24.0
 size_flags_horizontal = 3
 clear_button_enabled = true
-placeholder_text = "Filter"
+placeholder_text = "Search"
 caret_blink = true
 
-[node name="Inputs" type="MenuButton" parent="HBoxContainer/NanogameSelector/VBoxContainer/TopBar"]
-margin_left = 318.0
-margin_right = 568.0
-margin_bottom = 24.0
-rect_min_size = Vector2( 250, 0 )
-focus_mode = 2
-enabled_focus_mode = 2
-text = "Inputs"
-flat = false
-clip_text = true
-
-[node name="Timers" type="MenuButton" parent="HBoxContainer/NanogameSelector/VBoxContainer/TopBar"]
+[node name="Filter" type="MenuButton" parent="HBoxContainer/NanogameSelector/VBoxContainer/TopBar"]
 margin_left = 572.0
 margin_right = 822.0
 margin_bottom = 24.0
 rect_min_size = Vector2( 250, 0 )
 focus_mode = 2
 enabled_focus_mode = 2
-text = "Timers"
+text = "Filter"
 flat = false
 clip_text = true
 
@@ -192,10 +181,10 @@ __meta__ = {
 [node name="AboutNanogameDialog" parent="." instance=ExtResource( 2 )]
 script = ExtResource( 4 )
 
-[node name="NanogameButtonDeletion" type="Timer" parent="."]
+[node name="FilterUpdateButtons" type="Timer" parent="."]
 wait_time = 0.01
 one_shot = true
-[connection signal="text_changed" from="HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Filter" to="." method="_on_Filter_text_changed"]
+[connection signal="text_changed" from="HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Search" to="." method="_on_Search_text_changed"]
 [connection signal="resized" from="HBoxContainer/NanogameSelector/VBoxContainer/Panel/NanogamesAvailable" to="." method="_update_column_quantity"]
 [connection signal="meta_clicked" from="HBoxContainer/NanogameSelector/VBoxContainer/Panel/EmptyMessage" to="." method="_on_EmptyMessage_meta_clicked"]
 [connection signal="pressed" from="HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/First" to="." method="_on_First_pressed"]
@@ -203,4 +192,4 @@ one_shot = true
 [connection signal="pressed" from="HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/Next" to="." method="_on_Next_pressed"]
 [connection signal="pressed" from="HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/Last" to="." method="_on_Last_pressed"]
 [connection signal="practice_mode_started" from="AboutNanogameDialog" to="." method="_on_AboutNanogameDialog_practice_mode_started"]
-[connection signal="timeout" from="NanogameButtonDeletion" to="." method="_on_NanogameButtonDeletion_timeout"]
+[connection signal="timeout" from="FilterUpdateButtons" to="." method="_update_filtered_nanogames"]
