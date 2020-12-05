@@ -174,6 +174,7 @@ func _update_filtered_nanogames() -> void:
 			while true:
 				var nanogame: Nanogame = _nanogames_filtered[nanogame_index]
 				var match_count := 0
+				var negative_unmatch_count := 0
 				var is_full_match_obligatory := false
 
 				if not search_list.empty():
@@ -191,6 +192,7 @@ func _update_filtered_nanogames() -> void:
 						if is_filter_negative or is_filter_obligatory:
 							j.erase(0, 1)
 
+						# Find if anything matches.
 						if name_lower.find(j) != -1 or\
 								kickoff_lower.find(j) != -1 or\
 								tags_lower.find(j) != -1 or\
@@ -206,6 +208,14 @@ func _update_filtered_nanogames() -> void:
 							is_full_match_obligatory = true
 
 							break
+						elif is_filter_negative:
+							negative_unmatch_count += 1
+
+				# Allow for the nanogame to be present if the search terms
+				# where all negatives and none matched.
+				if match_count == 0 and\
+						negative_unmatch_count == search_list.size():
+					match_count = search_list.size()
 
 				if ((is_full_match_obligatory and
 						match_count == search_list.size()) or
