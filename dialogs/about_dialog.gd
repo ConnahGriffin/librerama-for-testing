@@ -181,6 +181,27 @@ func _update_texts() -> void:
 	_contributors.push_align(RichTextLabel.ALIGN_CENTER)
 	_contributors.push_bold()
 	# translation-extract:"Translation:"
+	_contributors.add_text(tr("Music:"))
+	_contributors.pop()
+	_contributors.pop()
+	_contributors.newline()
+
+	_contributors.push_bold()
+	# translation-extract:"• %s: "
+	# warning-ignore:return_value_discarded
+	_contributors.append_bbcode(tr("• %s: ") %\
+			"[url=https://www.francescorrado.com]Francesco Corrado[/url]")
+	_contributors.pop()
+
+	# translation-extract:"Arcade Menu Theme and Jingles"
+	_contributors.add_text(tr("Arcade Menu Theme and Jingles"))
+	_contributors.newline()
+
+	_contributors.newline()
+
+	_contributors.push_align(RichTextLabel.ALIGN_CENTER)
+	_contributors.push_bold()
+	# translation-extract:"Translation:"
 	_contributors.add_text(tr("Translation:"))
 	_contributors.pop()
 	_contributors.pop()
@@ -188,11 +209,11 @@ func _update_texts() -> void:
 
 	_contributors.push_bold()
 	# translation-extract:"• %s: "
-	# translation-extract:"German"
-	_contributors.add_text(tr("• %s: ") % tr("German"))
+	_contributors.add_text(tr("• %s: ") % "Wuzzy")
 	_contributors.pop()
 
-	_contributors.add_text("Wuzzy")
+	# translation-extract:"German"
+	_contributors.add_text(tr("German"))
 
 
 	### Third-party ###
@@ -229,7 +250,7 @@ func _update_texts() -> void:
 	_thirdparty.push_bold()
 	# translation-extract:"• %s"
 	# warning-ignore:return_value_discarded
-	_thirdparty.append_bbcode(tr("• %s") % "FreeType")
+	_thirdparty.add_text(tr("• %s") % "FreeType")
 	_thirdparty.pop()
 	_thirdparty.newline()
 
@@ -252,9 +273,8 @@ func _update_texts() -> void:
 	_thirdparty.newline()
 
 	# translation-extract:"• %s"
-	# warning-ignore:return_value_discarded
 	_thirdparty.push_bold()
-	_thirdparty.append_bbcode(tr("• %s") % "Noto Fonts")
+	_thirdparty.add_text(tr("• %s") % "Noto Fonts")
 	_thirdparty.pop()
 	_thirdparty.newline()
 

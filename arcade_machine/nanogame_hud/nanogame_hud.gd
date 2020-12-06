@@ -132,34 +132,27 @@ func animate_nanogame_won(next_nanogame: Nanogame, is_harder:=false) -> void:
 		($GateBottom/VBoxContainer/Message as Label).text =\
 				_messages["win"][randi() % _messages["win"].size()]
 
-		# TODO: Uncomment when the music files are added.
 		match _difficulty:
 			1:
-				pass
-				#($Music as AudioStreamPlayer).stream =\
-				#		preload("assets/nanogame_won_1.ogg")
+				($Music as AudioStreamPlayer).stream =\
+						preload("assets/nanogame_won_1.ogg")
 			2:
-				pass
-				#($Music as AudioStreamPlayer).stream =\
-				#		preload("assets/nanogame_won_2.ogg")
+				($Music as AudioStreamPlayer).stream =\
+						preload("assets/nanogame_won_2.ogg")
 			3:
-				pass
-				#($Music as AudioStreamPlayer).stream =\
-				#		preload("assets/nanogame_won_3.ogg")
+				($Music as AudioStreamPlayer).stream =\
+						preload("assets/nanogame_won_3.ogg")
 	else:
 		($GateBottom/VBoxContainer/Message as Label).text =\
 				_messages["winHarder"][randi() % _messages["winHarder"].size()]
 
-		# TODO: Uncomment when the music files are added.
 		match _difficulty:
 			1:
-				pass
-				#($Music as AudioStreamPlayer).stream =\
-				#		preload("assets/difficulty_increased_1.ogg")
+				($Music as AudioStreamPlayer).stream =\
+						preload("assets/difficulty_increased_1.ogg")
 			2:
-				pass
-				#($Music as AudioStreamPlayer).stream =\
-				#		preload("assets/difficulty_increased_2.ogg")
+				($Music as AudioStreamPlayer).stream =\
+						preload("assets/difficulty_increased_2.ogg")
 
 	($AnimationPlayer as AnimationPlayer).play("close_gates")
 	($AnimationPlayer as AnimationPlayer).queue("nanogame_result")
@@ -175,20 +168,16 @@ func animate_nanogame_lost(next_nanogame: Nanogame) -> void:
 	($GateBottom/VBoxContainer/Message as Label).text =\
 			_messages["lose"][randi() % _messages["lose"].size()]
 
-	# TODO: Uncomment when the music files are added.
 	match _difficulty:
 		1:
-			pass
-			#($Music as AudioStreamPlayer).stream =\
-			#		preload("assets/nanogame_lost_1.ogg")
+			($Music as AudioStreamPlayer).stream =\
+					preload("assets/nanogame_lost_1.ogg")
 		2:
-			pass
-			#($Music as AudioStreamPlayer).stream =\
-			#		preload("assets/nanogame_lost_2.ogg")
+			($Music as AudioStreamPlayer).stream =\
+					preload("assets/nanogame_lost_2.ogg")
 		3:
-			pass
-			#($Music as AudioStreamPlayer).stream =\
-			#		preload("assets/nanogame_lost_3.ogg")
+			($Music as AudioStreamPlayer).stream =\
+					preload("assets/nanogame_lost_3.ogg")
 
 	($AnimationPlayer as AnimationPlayer).play("close_gates")
 	($AnimationPlayer as AnimationPlayer).queue("nanogame_result")
@@ -485,20 +474,16 @@ func _prepare_nanogame_start() -> void:
 
 	### Music ###
 
-	# TODO: Uncomment when the music files are added.
 	match _difficulty:
 		1:
-			pass
-			#($Music as AudioStreamPlayer).stream =\
-			#		preload("assets/nanogame_start_1.ogg")
+			($Music as AudioStreamPlayer).stream =\
+					preload("assets/nanogame_start_1.ogg")
 		2:
-			pass
-			#($Music as AudioStreamPlayer).stream =\
-			#		preload("assets/nanogame_start_2.ogg")
+			($Music as AudioStreamPlayer).stream =\
+					preload("assets/nanogame_start_2.ogg")
 		3:
-			pass
-			#($Music as AudioStreamPlayer).stream =\
-			#		preload("assets/nanogame_start_3.ogg")
+			($Music as AudioStreamPlayer).stream =\
+					preload("assets/nanogame_start_3.ogg")
 	($Music as AudioStreamPlayer).play()
 
 
@@ -517,20 +502,16 @@ func _prepare_player_stop() -> void:
 	($GateBottom/VBoxContainer/Message as Label).text =\
 			_messages["stop"][randi() % _messages["stop"].size()]
 
-	# TODO: Uncomment when the music files are added.
 	match _difficulty:
 		1:
-			pass
-			#($Music as AudioStreamPlayer).stream =\
-			#		preload("assets/player_stop_1.ogg")
+			($Music as AudioStreamPlayer).stream =\
+					preload("assets/player_stop_1.ogg")
 		2:
-			pass
-			#($Music as AudioStreamPlayer).stream =\
-			#		preload("assets/player_stop_2.ogg")
+			($Music as AudioStreamPlayer).stream =\
+					preload("assets/player_stop_2.ogg")
 		3:
-			pass
-			#($Music as AudioStreamPlayer).stream =\
-			#		preload("assets/player_stop_3.ogg")
+			($Music as AudioStreamPlayer).stream =\
+					preload("assets/player_stop_3.ogg")
 	($Music as AudioStreamPlayer).play()
 
 

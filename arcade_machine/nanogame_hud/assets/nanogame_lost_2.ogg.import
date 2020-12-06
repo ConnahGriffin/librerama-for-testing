@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/nanogame_lost_2.ogg-07e0b080788f5de227449eb342210c23.oggstr"
+
+[deps]
+
+source_file="res://arcade_machine/nanogame_hud/assets/nanogame_lost_2.ogg"
+dest_files=[ "res://.import/nanogame_lost_2.ogg-07e0b080788f5de227449eb342210c23.oggstr" ]
+
+[params]
+
+loop=false
+loop_offset=0

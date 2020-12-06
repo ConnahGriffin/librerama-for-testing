@@ -10,6 +10,8 @@ and this project adheres to
 
 ### Added
 
+- Add music! A menu theme and various jingles all composed by Francesco
+Corrado.
 - Add nanogames:
   - Countin' Candy
   - Shuffle Dance

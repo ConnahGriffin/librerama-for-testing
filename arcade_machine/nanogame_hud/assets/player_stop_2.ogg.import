@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/player_stop_2.ogg-7b4674ffc61182f46c2abbce45e81877.oggstr"
+
+[deps]
+
+source_file="res://arcade_machine/nanogame_hud/assets/player_stop_2.ogg"
+dest_files=[ "res://.import/player_stop_2.ogg-7b4674ffc61182f46c2abbce45e81877.oggstr" ]
+
+[params]
+
+loop=false
+loop_offset=0
