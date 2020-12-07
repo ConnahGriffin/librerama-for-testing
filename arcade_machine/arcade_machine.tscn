@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=2]
+[gd_scene load_steps=23 format=2]
 
 [ext_resource path="res://arcade_machine/resources/theme_arcade.tres" type="Theme" id=1]
 [ext_resource path="res://arcade_machine/arcade_machine.gd" type="Script" id=2]
@@ -6,7 +6,6 @@
 [ext_resource path="res://arcade_machine/nanogame_hud/nanogame_hud.tscn" type="PackedScene" id=4]
 [ext_resource path="res://arcade_machine/statistics/statistics.tscn" type="PackedScene" id=5]
 [ext_resource path="res://dialogs/tab_dialog/tab_dialog.tscn" type="PackedScene" id=6]
-[ext_resource path="res://arcade_machine/random_nanogames/random_nanogames.tscn" type="PackedScene" id=7]
 [ext_resource path="res://arcade_machine/nanogame_selection/nanogame_selection.tscn" type="PackedScene" id=8]
 [ext_resource path="res://arcade_machine/assets/background.svg" type="Texture" id=9]
 [ext_resource path="res://shaders/texture_scroll.shader" type="Shader" id=10]
@@ -62,6 +61,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+custom_constants/separation = 40
 alignment = 1
 __meta__ = {
 "_edit_lock_": true,
@@ -69,104 +69,61 @@ __meta__ = {
 }
 
 [node name="Logo" type="TextureRect" parent="MainMenu"]
-margin_top = 110.0
+margin_top = 154.0
 margin_right = 960.0
-margin_bottom = 238.0
+margin_bottom = 282.0
 texture = ExtResource( 16 )
 stretch_mode = 4
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="Space" type="Control" parent="MainMenu"]
-margin_top = 246.0
-margin_right = 960.0
-margin_bottom = 278.0
-rect_min_size = Vector2( 0, 32 )
+[node name="Main" type="GridContainer" parent="MainMenu"]
+margin_left = 210.0
+margin_top = 322.0
+margin_right = 750.0
+margin_bottom = 460.0
+size_flags_horizontal = 4
+custom_constants/hseparation = 40
+columns = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MainMenu"]
-margin_top = 286.0
-margin_right = 960.0
-margin_bottom = 497.0
-alignment = 1
-
-[node name="Play" type="PanelContainer" parent="MainMenu/HBoxContainer"]
-margin_left = 198.0
-margin_right = 464.0
-margin_bottom = 211.0
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu/HBoxContainer/Play"]
-margin_left = 8.0
-margin_top = 8.0
-margin_right = 258.0
-margin_bottom = 199.0
-
-[node name="Label" type="Label" parent="MainMenu/HBoxContainer/Play/VBoxContainer"]
-margin_right = 250.0
-margin_bottom = 45.0
-custom_fonts/font = ExtResource( 13 )
-text = "Play"
-align = 1
-clip_text = true
-
-[node name="Choose" type="Button" parent="MainMenu/HBoxContainer/Play/VBoxContainer"]
-margin_top = 53.0
-margin_right = 250.0
-margin_bottom = 118.0
-rect_min_size = Vector2( 250, 0 )
-text = "Choose"
-clip_text = true
-
-[node name="Random" type="Button" parent="MainMenu/HBoxContainer/Play/VBoxContainer"]
-margin_top = 126.0
-margin_right = 250.0
-margin_bottom = 191.0
-rect_min_size = Vector2( 250, 0 )
-text = "Random"
-clip_text = true
-
-[node name="Space" type="Control" parent="MainMenu/HBoxContainer"]
-margin_left = 472.0
-margin_right = 504.0
-margin_bottom = 211.0
-rect_min_size = Vector2( 32, 0 )
-
-[node name="Misc" type="VBoxContainer" parent="MainMenu/HBoxContainer"]
-margin_left = 512.0
-margin_right = 762.0
-margin_bottom = 211.0
-
-[node name="Statistics" type="Button" parent="MainMenu/HBoxContainer/Misc"]
+[node name="Play" type="Button" parent="MainMenu/Main"]
 margin_right = 250.0
 margin_bottom = 65.0
+rect_min_size = Vector2( 250, 0 )
+custom_fonts/font = ExtResource( 13 )
+text = "Play"
+clip_text = true
+
+[node name="Settings" type="Button" parent="MainMenu/Main"]
+margin_left = 290.0
+margin_right = 540.0
+margin_bottom = 65.0
+rect_min_size = Vector2( 250, 0 )
+text = "Settings"
+clip_text = true
+
+[node name="Statistics" type="Button" parent="MainMenu/Main"]
+margin_top = 73.0
+margin_right = 250.0
+margin_bottom = 138.0
 rect_min_size = Vector2( 250, 0 )
 text = "Statistics"
 clip_text = true
 
-[node name="Settings" type="Button" parent="MainMenu/HBoxContainer/Misc"]
+[node name="About" type="Button" parent="MainMenu/Main"]
+margin_left = 290.0
 margin_top = 73.0
-margin_right = 250.0
+margin_right = 540.0
 margin_bottom = 138.0
-text = "Settings"
-clip_text = true
-
-[node name="About" type="Button" parent="MainMenu/HBoxContainer/Misc"]
-margin_top = 146.0
-margin_right = 250.0
-margin_bottom = 211.0
+rect_min_size = Vector2( 250, 0 )
 text = "About"
-
-[node name="Space2" type="Control" parent="MainMenu"]
-margin_top = 505.0
-margin_right = 960.0
-margin_bottom = 537.0
-rect_min_size = Vector2( 0, 32 )
 
 [node name="Exit" type="Button" parent="MainMenu"]
 margin_left = 355.0
-margin_top = 545.0
+margin_top = 500.0
 margin_right = 605.0
-margin_bottom = 610.0
+margin_bottom = 565.0
 rect_min_size = Vector2( 250, 0 )
 size_flags_horizontal = 4
 text = "Exit"
@@ -233,9 +190,6 @@ custom_styles/panel = SubResource( 2 )
 tabs_visible = false
 
 [node name="NanogameSelection" parent="SubmenuContext/Submenus" instance=ExtResource( 8 )]
-
-[node name="RandomNanogames" parent="SubmenuContext/Submenus" instance=ExtResource( 7 )]
-visible = false
 
 [node name="Statistics" parent="SubmenuContext/Submenus" instance=ExtResource( 5 )]
 visible = false
@@ -340,19 +294,17 @@ bus = "Effects"
 [connection signal="next_nanogame_yielded" from="NanogamePlayer" to="." method="_on_NanogamePlayer_next_nanogame_yielded"]
 [connection signal="stopped" from="NanogamePlayer" to="." method="_on_NanogamePlayer_stopped"]
 [connection signal="timer_stopped" from="NanogamePlayer" to="." method="set_process" binds= [ false ]]
-[connection signal="pressed" from="MainMenu/HBoxContainer/Play/VBoxContainer/Choose" to="." method="_show_submenu" binds= [ 0, "Choose", true ]]
-[connection signal="pressed" from="MainMenu/HBoxContainer/Play/VBoxContainer/Random" to="." method="_show_submenu" binds= [ 1, "Random", true ]]
-[connection signal="pressed" from="MainMenu/HBoxContainer/Misc/Statistics" to="." method="_show_submenu" binds= [ 2, "Statistics", false ]]
-[connection signal="pressed" from="MainMenu/HBoxContainer/Misc/Settings" to="MenuNoise" method="play"]
-[connection signal="pressed" from="MainMenu/HBoxContainer/Misc/Settings" to="SettingsDialog" method="popup_centered"]
-[connection signal="pressed" from="MainMenu/HBoxContainer/Misc/About" to="AboutDialog" method="popup_centered"]
-[connection signal="pressed" from="MainMenu/HBoxContainer/Misc/About" to="MenuNoise" method="play"]
+[connection signal="pressed" from="MainMenu/Main/Play" to="." method="_show_submenu" binds= [ 0, "Play", true ]]
+[connection signal="pressed" from="MainMenu/Main/Settings" to="MenuNoise" method="play"]
+[connection signal="pressed" from="MainMenu/Main/Settings" to="SettingsDialog" method="popup_centered"]
+[connection signal="pressed" from="MainMenu/Main/Statistics" to="." method="_show_submenu" binds= [ 1, "Statistics", false ]]
+[connection signal="pressed" from="MainMenu/Main/About" to="MenuNoise" method="play"]
+[connection signal="pressed" from="MainMenu/Main/About" to="AboutDialog" method="popup_centered"]
 [connection signal="pressed" from="MainMenu/Exit" to="." method="_on_Exit_pressed"]
 [connection signal="pressed" from="SubmenuContext/TopBar/Back" to="." method="_hide_submenu"]
 [connection signal="pressed" from="SubmenuContext/TopBar/Start" to="." method="_on_Start_pressed"]
 [connection signal="practice_mode_started" from="SubmenuContext/Submenus/NanogameSelection" to="." method="_on_NanogameSelection_practice_mode_started"]
 [connection signal="start_status_changed" from="SubmenuContext/Submenus/NanogameSelection" to="SubmenuContext/TopBar/Start" method="set_disabled"]
-[connection signal="start_status_changed" from="SubmenuContext/Submenus/RandomNanogames" to="SubmenuContext/TopBar/Start" method="set_disabled"]
 [connection signal="toggled" from="CommunityMode" to="." method="_on_CommunityMode_toggled"]
 [connection signal="settings_requested" from="NanogameHUD" to="SettingsDialog" method="popup_centered"]
 [connection signal="stop_requested" from="NanogameHUD" to="NanogamePlayer" method="stop"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=2]
+[gd_scene load_steps=10 format=2]
 
 [ext_resource path="res://arcade_machine/nanogame_selection/nanogame_selection.gd" type="Script" id=1]
 [ext_resource path="res://dialogs/tab_dialog/tab_dialog.tscn" type="PackedScene" id=2]
@@ -8,6 +8,7 @@
 [ext_resource path="res://arcade_machine/nanogame_selection/assets/first_page.svg" type="Texture" id=6]
 [ext_resource path="res://arcade_machine/nanogame_selection/assets/last_page.svg" type="Texture" id=7]
 [ext_resource path="res://arcade_machine/assets/spot.svg" type="Texture" id=8]
+[ext_resource path="res://arcade_machine/nanogame_selection/assets/randomize.svg" type="Texture" id=9]
 
 [node name="NanogameSelection" type="Control"]
 anchor_right = 1.0
@@ -39,20 +40,20 @@ size_flags_vertical = 3
 
 [node name="TopBar" type="HBoxContainer" parent="HBoxContainer/NanogameSelector/VBoxContainer"]
 margin_right = 822.0
-margin_bottom = 24.0
+margin_bottom = 38.0
 
 [node name="Search" type="LineEdit" parent="HBoxContainer/NanogameSelector/VBoxContainer/TopBar"]
-margin_right = 568.0
-margin_bottom = 24.0
+margin_right = 424.0
+margin_bottom = 38.0
 size_flags_horizontal = 3
 clear_button_enabled = true
 placeholder_text = "Search"
 caret_blink = true
 
 [node name="Filter" type="MenuButton" parent="HBoxContainer/NanogameSelector/VBoxContainer/TopBar"]
-margin_left = 572.0
-margin_right = 822.0
-margin_bottom = 24.0
+margin_left = 428.0
+margin_right = 678.0
+margin_bottom = 38.0
 rect_min_size = Vector2( 250, 0 )
 focus_mode = 2
 enabled_focus_mode = 2
@@ -60,8 +61,20 @@ text = "Filter"
 flat = false
 clip_text = true
 
+[node name="Randomize" type="Button" parent="HBoxContainer/NanogameSelector/VBoxContainer/TopBar"]
+margin_left = 682.0
+margin_right = 822.0
+margin_bottom = 38.0
+hint_tooltip = "Select random nanogames based on filtered results.
+Available spots will be taken, but if there's none,
+everything is randomized."
+icon = ExtResource( 9 )
+__meta__ = {
+"_editor_description_": ""
+}
+
 [node name="Panel" type="Panel" parent="HBoxContainer/NanogameSelector/VBoxContainer"]
-margin_top = 28.0
+margin_top = 42.0
 margin_right = 822.0
 margin_bottom = 664.0
 size_flags_vertical = 3
@@ -181,6 +194,7 @@ __meta__ = {
 [node name="AboutNanogameDialog" parent="." instance=ExtResource( 2 )]
 script = ExtResource( 4 )
 [connection signal="text_changed" from="HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Search" to="." method="_on_Search_text_changed"]
+[connection signal="pressed" from="HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Randomize" to="." method="_on_Randomize_pressed"]
 [connection signal="resized" from="HBoxContainer/NanogameSelector/VBoxContainer/Panel/NanogamesAvailable" to="." method="_update_column_quantity"]
 [connection signal="meta_clicked" from="HBoxContainer/NanogameSelector/VBoxContainer/Panel/EmptyMessage" to="." method="_on_EmptyMessage_meta_clicked"]
 [connection signal="pressed" from="HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/First" to="." method="_on_First_pressed"]

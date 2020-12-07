@@ -68,7 +68,7 @@ func _ready() -> void:
 	_nanogames_filtered = ArcadeManager.get_owned_official_nanogames()\
 			if not ArcadeManager.community_mode else\
 			ArcadeManager.get_community_nanogames()
-	_update_nanogame_available_buttons()
+	_update_filtered_nanogames()
 
 	# warning-ignore:return_value_discarded
 	ArcadeManager.connect("community_mode_changed", self,
@@ -146,6 +146,49 @@ func set_start_quantity(value: int) -> void:
 
 func get_nanogames_selected() -> Array:
 	return _nanogames_selected.duplicate()
+
+
+func _add_nanogame_selected(nanogame: Nanogame) -> void:
+	_nanogames_selected.append(nanogame)
+
+	var button := TextureButton.new()
+	button.expand = true
+	button.texture_normal = nanogame.get_icon() if nanogame.get_icon() != null\
+			else preload("res://arcade_machine/assets/unknown.svg")
+	# translation-extract:"[No Name]"
+	button.hint_tooltip = nanogame.get_name(true)\
+			if not nanogame.get_name(true).empty() else "[No Name]"
+
+	# Make the button a perfect square.
+	button.rect_min_size.y = ($HBoxContainer/NanogamesSelected/Panel/\
+			NanogamesActive as VBoxContainer).rect_size.x
+	($HBoxContainer/NanogamesSelected/Panel/NanogamesActive\
+			as VBoxContainer).add_child(button)
+
+	# warning-ignore:return_value_discarded
+	button.connect("pressed", self, "_on_nanogame_selected_button_pressed",
+			[button])
+
+	# warning-ignore:return_value_discarded
+	button.connect("button_down", button, "set_self_modulate",
+			[ColorN("dark_red")])
+
+	# warning-ignore:return_value_discarded
+	button.connect("focus_entered", button, "set_self_modulate",
+			[ColorN("red")])
+	# warning-ignore:return_value_discarded
+	button.connect("mouse_entered", button, "set_self_modulate",
+			[ColorN("red")])
+
+	# warning-ignore:return_value_discarded
+	button.connect("focus_exited", button, "set_self_modulate",
+			[ColorN("white")])
+	# warning-ignore:return_value_discarded
+	button.connect("mouse_exited", button, "set_self_modulate",
+			[ColorN("white")])
+
+	_update_nanogame_spots()
+	_update_start_ready_status()
 
 
 func _update_filtered_nanogames() -> void:
@@ -249,6 +292,8 @@ func _update_filtered_nanogames() -> void:
 			editable = has_nanogames
 	($HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Filter\
 			as MenuButton).disabled = not has_nanogames
+	($HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Randomize\
+			as Button).disabled = not has_nanogames
 
 	var empty_message := $HBoxContainer/NanogameSelector/VBoxContainer/Panel/\
 			EmptyMessage as RichTextLabel
@@ -471,45 +516,7 @@ func _on_arcade_manager_community_mode_changed() -> void:
 
 func _on_nanogame_available_button_pressed(nanogame_button: Button) -> void:
 	if nanogame_button.pressed:
-		_nanogames_selected.append(nanogame_button.nanogame)
-
-		var button := TextureButton.new()
-		button.expand = true
-		button.texture_normal = nanogame_button.nanogame.get_icon()\
-				if nanogame_button.nanogame.get_icon() != null else\
-				preload("res://arcade_machine/assets/unknown.svg")
-		# translation-extract:"[No Name]"
-		button.hint_tooltip = nanogame_button.nanogame.get_name(true)\
-				if not nanogame_button.nanogame.get_name(true).empty() else\
-				"[No Name]"
-
-		# Make the button a perfect square.
-		button.rect_min_size.y = ($HBoxContainer/NanogamesSelected/Panel/\
-				NanogamesActive as VBoxContainer).rect_size.x
-		($HBoxContainer/NanogamesSelected/Panel/NanogamesActive\
-				as VBoxContainer).add_child(button)
-
-		# warning-ignore:return_value_discarded
-		button.connect("pressed", self, "_on_nanogame_selected_button_pressed",
-				[button])
-
-		# warning-ignore:return_value_discarded
-		button.connect("button_down", button, "set_self_modulate",
-				[ColorN("dark_red")])
-
-		# warning-ignore:return_value_discarded
-		button.connect("focus_entered", button, "set_self_modulate",
-				[ColorN("red")])
-		# warning-ignore:return_value_discarded
-		button.connect("mouse_entered", button, "set_self_modulate",
-				[ColorN("red")])
-
-		# warning-ignore:return_value_discarded
-		button.connect("focus_exited", button, "set_self_modulate",
-				[ColorN("white")])
-		# warning-ignore:return_value_discarded
-		button.connect("mouse_exited", button, "set_self_modulate",
-				[ColorN("white")])
+		_add_nanogame_selected(nanogame_button.nanogame)
 	else:
 		var nanogame_index: int =\
 				_nanogames_selected.find(nanogame_button.nanogame)
@@ -518,8 +525,8 @@ func _on_nanogame_available_button_pressed(nanogame_button: Button) -> void:
 
 		_nanogames_selected.remove(nanogame_index)
 
-	_update_nanogame_spots()
-	_update_start_ready_status()
+		_update_nanogame_spots()
+		_update_start_ready_status()
 
 
 func _on_nanogame_selected_button_pressed(button: TextureButton) -> void:
@@ -583,6 +590,63 @@ func _on_Filter_index_pressed(index: int) -> void:
 					get_popup().is_item_checked(index))
 
 	_update_filtered_nanogames()
+
+
+func _on_Randomize_pressed() -> void:
+	var nanogames_available_buttons: Array =\
+			($HBoxContainer/NanogameSelector/VBoxContainer/Panel/\
+					NanogamesAvailable as GridContainer).get_children()
+
+	# Ramdomize all nanogames if all spots are taken.
+	if _nanogames_selected.size() == _start_quantity:
+		for i in nanogames_available_buttons:
+			if not i is Button:
+				break
+
+			i.disabled = false
+			i.pressed = false
+
+		_nanogames_selected.clear()
+
+		for i in ($HBoxContainer/NanogamesSelected/Panel/NanogamesActive\
+				as VBoxContainer).get_children():
+			i.queue_free()
+
+	var nanogames_disposable: Array = _nanogames_filtered.duplicate()
+	nanogames_disposable.shuffle()
+
+	var spots_remaining: int = _start_quantity - _nanogames_selected.size()
+	for i in nanogames_disposable:
+		if _nanogames_selected.has(i):
+			continue
+
+		_add_nanogame_selected(i)
+
+		for j in nanogames_available_buttons:
+			if not j is Button:
+				break
+
+			if j.nanogame == i:
+				j.pressed = true
+
+		spots_remaining -= 1
+		if spots_remaining == 0:
+			return
+
+	# Add nanogames that didn't match the filtering if not enough that did were
+	# available.
+	nanogames_disposable = ArcadeManager.get_owned_official_nanogames()
+	nanogames_disposable.shuffle()
+
+	for i in nanogames_disposable:
+		if _nanogames_selected.has(i) or _nanogames_filtered.has(i):
+			continue
+
+		_add_nanogame_selected(i)
+
+		spots_remaining -= 1
+		if spots_remaining == 0:
+			return
 
 
 func _on_EmptyMessage_meta_clicked(meta) -> void:

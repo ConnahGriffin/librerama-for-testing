@@ -22,6 +22,7 @@ Corrado.
 
 ### Changed
 
+- Unify the nanogame selection and random screens.
 - Improve the directional touch controls. Now allowing diagonal inputs.
 - Nanogames:
   - Anagogic Clock: Add a "x" mark to empty slots in the time display, to
