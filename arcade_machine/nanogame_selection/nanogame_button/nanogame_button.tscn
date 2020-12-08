@@ -164,4 +164,9 @@ margin_right = 217.0
 margin_bottom = 54.0
 size_flags_vertical = 8
 stretch_mode = 4
+
+[node name="EllipsisUpdateDelay" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
 [connection signal="pressed" from="Contents/Information/Main/AboutNanogame" to="." method="emit_signal" binds= [ "about_nanogame_pressed" ]]
+[connection signal="timeout" from="EllipsisUpdateDelay" to="." method="_update_label_ellipsis"]

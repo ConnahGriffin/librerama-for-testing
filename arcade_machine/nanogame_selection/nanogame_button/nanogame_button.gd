@@ -38,8 +38,10 @@ var _is_ignoring_theme_notification := false
 
 
 func _ready() -> void:
+	# Delay the ellipsis update, otherwise the check will be incorrect.
 	# warning-ignore:return_value_discarded
-	connect("resized", self, "_update_label_ellipsis", [], CONNECT_DEFERRED)
+	connect("resized", $EllipsisUpdateDelay as Timer, "start")
+	_update_label_ellipsis()
 
 
 func _notification(what: int) -> void:

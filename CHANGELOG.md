@@ -51,6 +51,7 @@ Turns out that it wasn't Android only.
   occasions.
   - Void Avoider: Fix black hole spawns being wrongfully offset, leading to
   some cases where it could spawn inside the player.
+- Fix ellipsis on cutoff names in nanogame buttons glitching on window resize.
 
 ## [0.3.0] - 2020-08-15
 
