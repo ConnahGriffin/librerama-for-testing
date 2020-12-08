@@ -106,6 +106,13 @@ func animate_player_start() -> void:
 	($GateBottom/VBoxContainer/Message as Label).text =\
 			_messages["start"][randi() % _messages["start"].size()]
 
+	($PauseScreen/Status/DifficultyIcon as TextureRect).self_modulate =\
+			ColorN("white")
+	($PauseScreen/Status/SpeedIcon as TextureRect).self_modulate =\
+			ColorN("white")
+	($PauseScreen/Status/EnergyIcon as TextureRect).self_modulate =\
+			ColorN("gold")
+
 	($AnimationPlayer as AnimationPlayer).play("close_gates")
 	($AnimationPlayer as AnimationPlayer).queue("player_start")
 
@@ -273,6 +280,10 @@ func _update_status() -> void:
 				else ColorN("gold"), STATUS_TWEEN_TRANSITION,
 				Tween.TRANS_LINEAR, Tween.EASE_IN_OUT, tween_speed)
 
+		($PauseScreen/Status/DifficultyIcon as TextureRect).self_modulate =\
+				ColorN("white") if _difficulty < NanogamePlayer.DIFFICULTY_MAX\
+				else ColorN("gold")
+
 
 	### Speed ###
 
@@ -296,6 +307,10 @@ func _update_status() -> void:
 				else ColorN("gold"), STATUS_TWEEN_TRANSITION,
 				Tween.TRANS_LINEAR, Tween.EASE_IN_OUT, tween_speed)
 
+		($PauseScreen/Status/SpeedIcon as TextureRect).self_modulate =\
+				ColorN("white") if _speed < NanogamePlayer.SPEED_MAX\
+				else ColorN("gold")
+
 		var is_speed_max: bool = _speed == NanogamePlayer.SPEED_MAX
 		# Visually notify that the difficulty can increase if speed is at max
 		# but the difficulty isn't, or remove it if it just increased.
@@ -309,6 +324,11 @@ func _update_status() -> void:
 					ColorN("purple") if is_speed_max else ColorN("white"),
 					STATUS_TWEEN_TRANSITION, Tween.TRANS_LINEAR,
 					Tween.EASE_IN_OUT)
+
+			($PauseScreen/Status/DifficultyIcon as TextureRect).\
+					self_modulate = ColorN("purple") if is_speed_max\
+					else ColorN("white")
+
 
 	if not practice_mode:
 		### Energy ###
@@ -344,6 +364,9 @@ func _update_status() -> void:
 			tween.interpolate_property(energy_icon, "self_modulate",
 					color_start, color_end, STATUS_TWEEN_TRANSITION,
 					Tween.TRANS_LINEAR, Tween.EASE_IN_OUT, tween_speed)
+
+			($PauseScreen/Status/EnergyIcon as TextureRect).self_modulate =\
+					color_end
 
 
 		### Score ###
