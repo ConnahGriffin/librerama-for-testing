@@ -31,9 +31,6 @@ const FREETYPE_SOURCE_LINK =\
 		"https://git.savannah.gnu.org/cgit/freetype/freetype2.git/"
 const NOTO_SOURCE_LINK = "https://github.com/googlefonts/noto-fonts"
 
-const FONT_BOLD = preload("res://fonts/font_bold.tres")
-const FONT_ITALIC = preload("res://fonts/font_italic.tres")
-
 var _about := RichTextLabel.new()
 var _donate := RichTextLabel.new()
 var _contributors := RichTextLabel.new()

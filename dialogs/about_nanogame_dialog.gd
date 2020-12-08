@@ -66,6 +66,8 @@ func _ready() -> void:
 	_practice_button.text = "Start Practice Mode"
 	_practice_button.rect_min_size.x = 250
 	_practice_button.size_flags_horizontal = SIZE_SHRINK_CENTER
+	_practice_button.add_font_override(
+			"font", preload("res://fonts/font_bold.tres"))
 	practice_container.add_child(_practice_button)
 
 	# translation-extract:"Practice Mode"

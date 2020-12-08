@@ -194,11 +194,13 @@ tabs_visible = false
 [node name="Statistics" parent="SubmenuContext/Submenus" instance=ExtResource( 5 )]
 visible = false
 
-[node name="Tickets" type="HBoxContainer" parent="."]
+[node name="Tickets" type="GridContainer" parent="."]
 margin_left = 16.0
 margin_top = 16.0
-margin_right = 40.0
-margin_bottom = 40.0
+margin_right = 206.0
+margin_bottom = 125.0
+custom_constants/vseparation = 0
+columns = 2
 __meta__ = {
 "_edit_lock_": true
 }
@@ -215,14 +217,24 @@ margin_left = 136.0
 margin_top = 9.0
 margin_right = 154.0
 margin_bottom = 54.0
+hint_tooltip = "Ticket quantity.
+Currently useless, but just you wait!"
+mouse_filter = 1
+size_flags_horizontal = 0
+custom_fonts/font = ExtResource( 13 )
 text = "0"
+
+[node name="Space" type="Control" parent="Tickets"]
+margin_top = 64.0
+margin_right = 128.0
+margin_bottom = 109.0
 
 [node name="Gain" type="Label" parent="Tickets"]
 self_modulate = Color( 1, 1, 1, 0 )
-margin_left = 162.0
-margin_top = 9.0
-margin_right = 162.0
-margin_bottom = 54.0
+margin_left = 136.0
+margin_top = 64.0
+margin_right = 154.0
+margin_bottom = 109.0
 custom_fonts/font = ExtResource( 13 )
 custom_colors/font_color = Color( 0.2, 0.8, 0.2, 1 )
 
@@ -234,6 +246,7 @@ anchor_bottom = 1.0
 margin_left = -409.0
 margin_top = -72.0
 grow_horizontal = 0
+hint_tooltip = "Switch from official to community made nanogames."
 text = "Community Mode"
 align = 2
 __meta__ = {

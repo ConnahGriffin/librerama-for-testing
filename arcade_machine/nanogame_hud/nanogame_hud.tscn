@@ -560,6 +560,7 @@ margin_bottom = 14.0
 margin_left = 4.0
 margin_right = 4.0
 margin_bottom = 14.0
+custom_fonts/font = ExtResource( 4 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -681,7 +682,10 @@ margin_left = 322.0
 margin_right = 402.0
 margin_bottom = 64.0
 rect_min_size = Vector2( 80, 0 )
+hint_tooltip = "Difficulty"
+mouse_filter = 1
 size_flags_vertical = 1
+custom_fonts/font = ExtResource( 4 )
 valign = 1
 
 [node name="SpeedIcon" type="TextureRect" parent="GateTop/Status"]
@@ -696,7 +700,10 @@ margin_left = 474.0
 margin_right = 554.0
 margin_bottom = 64.0
 rect_min_size = Vector2( 80, 0 )
+hint_tooltip = "Speed"
+mouse_filter = 1
 size_flags_vertical = 1
+custom_fonts/font = ExtResource( 4 )
 valign = 1
 
 [node name="EnergyIcon" type="TextureRect" parent="GateTop/Status"]
@@ -711,7 +718,10 @@ margin_left = 626.0
 margin_right = 706.0
 margin_bottom = 64.0
 rect_min_size = Vector2( 80, 0 )
+hint_tooltip = "Energy"
+mouse_filter = 1
 size_flags_vertical = 1
+custom_fonts/font = ExtResource( 4 )
 valign = 1
 
 [node name="Icon" type="TextureRect" parent="GateTop"]
@@ -834,7 +844,10 @@ margin_left = 322.0
 margin_right = 402.0
 margin_bottom = 64.0
 rect_min_size = Vector2( 80, 0 )
+hint_tooltip = "Difficulty"
+mouse_filter = 1
 size_flags_vertical = 1
+custom_fonts/font = ExtResource( 4 )
 valign = 1
 
 [node name="SpeedIcon" type="TextureRect" parent="PauseScreen/Status"]
@@ -849,7 +862,10 @@ margin_left = 474.0
 margin_right = 554.0
 margin_bottom = 64.0
 rect_min_size = Vector2( 80, 0 )
+hint_tooltip = "Speed"
+mouse_filter = 1
 size_flags_vertical = 1
+custom_fonts/font = ExtResource( 4 )
 valign = 1
 
 [node name="EnergyIcon" type="TextureRect" parent="PauseScreen/Status"]
@@ -864,7 +880,10 @@ margin_left = 626.0
 margin_right = 706.0
 margin_bottom = 64.0
 rect_min_size = Vector2( 80, 0 )
+hint_tooltip = "Energy"
+mouse_filter = 1
 size_flags_vertical = 1
+custom_fonts/font = ExtResource( 4 )
 valign = 1
 
 [node name="Menu" type="VBoxContainer" parent="PauseScreen"]
@@ -894,6 +913,7 @@ clip_text = true
 margin_top = 331.0
 margin_right = 250.0
 margin_bottom = 351.0
+custom_fonts/font = ExtResource( 4 )
 text = "Continue"
 clip_text = true
 expand_icon = true

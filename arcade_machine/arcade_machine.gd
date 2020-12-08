@@ -169,7 +169,7 @@ func _show_submenu(index: int, title: String, is_showing_start: bool) -> void:
 	_button_focus_last = get_focus_owner()
 
 	($MainMenu as VBoxContainer).hide()
-	($Tickets as HBoxContainer).hide()
+	($Tickets as GridContainer).hide()
 	($CommunityMode as CheckButton).hide()
 
 	($SubmenuContext/TopBar/Back as Button).grab_focus()
@@ -196,7 +196,7 @@ func _hide_submenu(is_hiding_main_menu := false) -> void:
 		return
 
 	($MainMenu as VBoxContainer).show()
-	($Tickets as HBoxContainer).show()
+	($Tickets as GridContainer).show()
 	($CommunityMode as CheckButton).show()
 
 	if _button_focus_last != null:
@@ -247,7 +247,7 @@ func _on_NanogamePlayer_stopped() -> void:
 		yield(_nanogame_hud, "gates_changed")
 	($Background as TextureRect).show()
 	($MainMenu as VBoxContainer).show()
-	($Tickets as HBoxContainer).show()
+	($Tickets as GridContainer).show()
 	($CommunityMode as CheckButton).show()
 
 	if _button_focus_last != null:

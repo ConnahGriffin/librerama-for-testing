@@ -335,7 +335,7 @@ func _update_status() -> void:
 
 			var color_end: Color
 			if _energy <= NanogamePlayer.ENERGY_LOSS:
-				color_end = ColorN("darkred")
+				color_end = ColorN("firebrick")
 			elif _energy == NanogamePlayer.ENERGY_MAX:
 				color_end = ColorN("gold")
 			else:
