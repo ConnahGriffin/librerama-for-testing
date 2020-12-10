@@ -25,7 +25,8 @@ const START_QUANTITY = 6
 
 const SCORE_BASE = 100
 
-const TICKETS_TWEEN_TRANSITION = 0.25
+const TICKETS_TWEEN_SPEED_TRANSITION = 0.25
+const TICKETS_TWEEN_SPEED_INTERPOLATION = 2
 
 const ISSUE_TRACKER_LINK = GameManager.REPOSITORY_LINK + "/issues"
 
@@ -306,31 +307,34 @@ func _on_NanogamePlayer_stopped() -> void:
 
 	yield(_nanogame_hud, "animation_finished")
 	var tween := $Tween as Tween
-	var tween_delay: float = min(3, max(TICKETS_TWEEN_TRANSITION,
-			(ArcadeManager.tickets - tickets_old) * 0.05))
 
 	# warning-ignore:return_value_discarded
 	tween.interpolate_property($Tickets/Icon as TextureRect, "self_modulate",
-			ColorN("white"), ColorN("limegreen"), TICKETS_TWEEN_TRANSITION)
+			ColorN("white"), ColorN("limegreen"),
+			TICKETS_TWEEN_SPEED_TRANSITION)
 	# warning-ignore:return_value_discarded
 	tween.interpolate_property($Tickets/Icon as TextureRect, "self_modulate",
-			ColorN("limegreen"), ColorN("white"), TICKETS_TWEEN_TRANSITION,
-			Tween.TRANS_LINEAR, Tween.EASE_IN_OUT, tween_delay)
+			ColorN("limegreen"), ColorN("white"),
+			TICKETS_TWEEN_SPEED_TRANSITION, Tween.TRANS_LINEAR,
+			Tween.EASE_IN_OUT,
+			TICKETS_TWEEN_SPEED_INTERPOLATION + TICKETS_TWEEN_SPEED_TRANSITION)
 
 	# warning-ignore:return_value_discarded
 	tween.interpolate_method(self, "_set_tickets_label", tickets_old,
-			ArcadeManager.tickets, tween_delay)
+			ArcadeManager.tickets, TICKETS_TWEEN_SPEED_INTERPOLATION,
+			Tween.TRANS_LINEAR, Tween.EASE_IN_OUT,
+			TICKETS_TWEEN_SPEED_TRANSITION)
 
 	var gain := $Tickets/Gain as Label
 	gain.text = "+ " + str(ArcadeManager.tickets - tickets_old)
-	gain.self_modulate.a = 1
 	# warning-ignore:return_value_discarded
 	tween.interpolate_property(
-			gain, "self_modulate:a", 0, 1, TICKETS_TWEEN_TRANSITION)
+			gain, "self_modulate:a", 0, 1, TICKETS_TWEEN_SPEED_TRANSITION)
 	# warning-ignore:return_value_discarded
 	tween.interpolate_property(gain, "self_modulate:a", 1, 0,
-			TICKETS_TWEEN_TRANSITION, Tween.TRANS_LINEAR, Tween.EASE_IN_OUT,
-			tween_delay)
+			TICKETS_TWEEN_SPEED_TRANSITION, Tween.TRANS_LINEAR,
+			Tween.EASE_IN_OUT,
+			TICKETS_TWEEN_SPEED_INTERPOLATION + TICKETS_TWEEN_SPEED_TRANSITION)
 
 	# warning-ignore:return_value_discarded
 	tween.start()

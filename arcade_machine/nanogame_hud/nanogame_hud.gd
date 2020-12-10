@@ -33,7 +33,8 @@ signal gates_changed
 
 signal animation_finished
 
-const STATUS_TWEEN_TRANSITION = 0.25
+const STATUS_TWEEN_SPEED_BASE = 0.25
+const STATUS_TWEEN_SPEED_MAX = 1.0
 
 var practice_mode := false setget set_practice_mode
 
@@ -261,24 +262,25 @@ func _update_status() -> void:
 
 	var difficulty_old := int(($GateTop/Status/Difficulty as Label).text)
 	if _difficulty != difficulty_old:
-		var tween_speed: float = min(
-				1, STATUS_TWEEN_TRANSITION * abs(difficulty_old - _difficulty))
-
+		var interpolation_speed: float = min(STATUS_TWEEN_SPEED_MAX,
+				STATUS_TWEEN_SPEED_BASE * abs(difficulty_old - _difficulty))
 		# warning-ignore:return_value_discarded
 		tween.interpolate_method(self, "_set_difficulty_label", difficulty_old,
-				_difficulty, tween_speed)
+				_difficulty, interpolation_speed, Tween.TRANS_LINEAR,
+				Tween.EASE_IN_OUT, STATUS_TWEEN_SPEED_BASE)
 
 		var difficulty_icon := $GateTop/Status/DifficultyIcon as TextureRect
 		# warning-ignore:return_value_discarded
 		tween.interpolate_property(difficulty_icon, "self_modulate",
 				difficulty_icon.self_modulate, ColorN("dodgerblue"),
-				STATUS_TWEEN_TRANSITION)
+				STATUS_TWEEN_SPEED_BASE)
 		# warning-ignore:return_value_discarded
 		tween.interpolate_property(difficulty_icon, "self_modulate",
 				ColorN("dodgerblue"), ColorN("white")
 				if _difficulty < NanogamePlayer.DIFFICULTY_MAX
-				else ColorN("gold"), STATUS_TWEEN_TRANSITION,
-				Tween.TRANS_LINEAR, Tween.EASE_IN_OUT, tween_speed)
+				else ColorN("gold"), STATUS_TWEEN_SPEED_BASE,
+				Tween.TRANS_LINEAR, Tween.EASE_IN_OUT,
+				interpolation_speed + STATUS_TWEEN_SPEED_BASE)
 
 		($PauseScreen/Status/DifficultyIcon as TextureRect).self_modulate =\
 				ColorN("white") if _difficulty < NanogamePlayer.DIFFICULTY_MAX\
@@ -289,23 +291,24 @@ func _update_status() -> void:
 
 	var speed_old := int(($GateTop/Status/Speed as Label).text)
 	if _speed != speed_old:
-		var tween_speed: float =\
-				min(1, STATUS_TWEEN_TRANSITION * abs(speed_old - _speed))
+		var interpolation_speed: float = min(STATUS_TWEEN_SPEED_MAX,
+				STATUS_TWEEN_SPEED_BASE * abs(speed_old - _speed))
 		# warning-ignore:return_value_discarded
 		tween.interpolate_method(self, "_set_speed_label", speed_old, _speed,
-				tween_speed)
+				interpolation_speed, Tween.TRANS_LINEAR, Tween.EASE_IN_OUT,
+				STATUS_TWEEN_SPEED_BASE)
 
 		var speed_icon := $GateTop/Status/SpeedIcon as TextureRect
 		# warning-ignore:return_value_discarded
 		tween.interpolate_property(speed_icon, "self_modulate",
 				speed_icon.self_modulate, ColorN("dodgerblue"),
-				STATUS_TWEEN_TRANSITION)
+				STATUS_TWEEN_SPEED_BASE)
 		# warning-ignore:return_value_discarded
 		tween.interpolate_property(speed_icon, "self_modulate",
-				ColorN("dodgerblue"),
-				ColorN("white") if _speed < NanogamePlayer.SPEED_MAX
-				else ColorN("gold"), STATUS_TWEEN_TRANSITION,
-				Tween.TRANS_LINEAR, Tween.EASE_IN_OUT, tween_speed)
+				ColorN("dodgerblue"), ColorN("white")
+				if _speed < NanogamePlayer.SPEED_MAX else ColorN("gold"),
+				STATUS_TWEEN_SPEED_BASE, Tween.TRANS_LINEAR, Tween.EASE_IN_OUT,
+				interpolation_speed + STATUS_TWEEN_SPEED_BASE)
 
 		($PauseScreen/Status/SpeedIcon as TextureRect).self_modulate =\
 				ColorN("white") if _speed < NanogamePlayer.SPEED_MAX\
@@ -322,8 +325,7 @@ func _update_status() -> void:
 			tween.interpolate_property(difficulty_icon, "self_modulate",
 					ColorN("white") if is_speed_max else ColorN("purple"),
 					ColorN("purple") if is_speed_max else ColorN("white"),
-					STATUS_TWEEN_TRANSITION, Tween.TRANS_LINEAR,
-					Tween.EASE_IN_OUT)
+					STATUS_TWEEN_SPEED_BASE)
 
 			($PauseScreen/Status/DifficultyIcon as TextureRect).\
 					self_modulate = ColorN("purple") if is_speed_max\
@@ -335,11 +337,12 @@ func _update_status() -> void:
 
 		var energy_old := int(($GateTop/Status/Energy as Label).text)
 		if _energy != energy_old:
-			var tween_speed: float =\
-					min(1, STATUS_TWEEN_TRANSITION * abs(energy_old - _energy))
+			var interpolation_speed: float = min(STATUS_TWEEN_SPEED_MAX,
+					STATUS_TWEEN_SPEED_BASE * abs(energy_old - _energy))
 			# warning-ignore:return_value_discarded
 			tween.interpolate_method(self, "_set_energy_label", energy_old,
-					_energy, tween_speed)
+					_energy, interpolation_speed, Tween.TRANS_LINEAR,
+					Tween.EASE_IN_OUT, STATUS_TWEEN_SPEED_BASE)
 
 			var color_start: Color
 			if _energy > energy_old:
@@ -351,7 +354,7 @@ func _update_status() -> void:
 			# warning-ignore:return_value_discarded
 			tween.interpolate_property(energy_icon, "self_modulate",
 					energy_icon.self_modulate, color_start,
-					STATUS_TWEEN_TRANSITION)
+					STATUS_TWEEN_SPEED_BASE)
 
 			var color_end: Color
 			if _energy <= NanogamePlayer.ENERGY_LOSS:
@@ -362,8 +365,9 @@ func _update_status() -> void:
 				color_end = ColorN("white")
 			# warning-ignore:return_value_discarded
 			tween.interpolate_property(energy_icon, "self_modulate",
-					color_start, color_end, STATUS_TWEEN_TRANSITION,
-					Tween.TRANS_LINEAR, Tween.EASE_IN_OUT, tween_speed)
+					color_start, color_end, STATUS_TWEEN_SPEED_BASE,
+					Tween.TRANS_LINEAR, Tween.EASE_IN_OUT,
+					interpolation_speed + STATUS_TWEEN_SPEED_BASE)
 
 			($PauseScreen/Status/EnergyIcon as TextureRect).self_modulate =\
 					color_end
@@ -376,18 +380,20 @@ func _update_status() -> void:
 		var score_gain: int = _score - score_old
 		if score_gain > 0:
 			# warning-ignore:return_value_discarded
-			tween.interpolate_method(
-					self, "_set_score_label", score_old, _score, 1)
+			tween.interpolate_method(self, "_set_score_label", score_old,
+					_score, STATUS_TWEEN_SPEED_MAX, Tween.TRANS_LINEAR,
+					Tween.EASE_IN_OUT, STATUS_TWEEN_SPEED_BASE)
 
 			var score_gain_node := $GateBottom/VBoxContainer/ScoreGain as Label
 			score_gain_node.text = "+ " + str(score_gain)
 			# warning-ignore:return_value_discarded
 			tween.interpolate_property(score_gain_node, "self_modulate:a", 0,
-					1, STATUS_TWEEN_TRANSITION)
+					1, STATUS_TWEEN_SPEED_BASE)
 			# warning-ignore:return_value_discarded
 			tween.interpolate_property(score_gain_node, "self_modulate:a", 1,
-					0, STATUS_TWEEN_TRANSITION, Tween.TRANS_LINEAR,
-					Tween.EASE_IN_OUT, 1)
+					0, STATUS_TWEEN_SPEED_BASE, Tween.TRANS_LINEAR,
+					Tween.EASE_IN_OUT, STATUS_TWEEN_SPEED_MAX +
+					STATUS_TWEEN_SPEED_BASE)
 
 
 	# warning-ignore:return_value_discarded
