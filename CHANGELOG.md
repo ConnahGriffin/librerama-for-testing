@@ -33,6 +33,7 @@ Corrado.
   - Punchbag Wallop: Make punching bags translucent when they flinch away and
   can't be hit.
   - Thing Factory: Make "things" spawn indefinitely instead of a fixed amount.
+  Also increase size of their touch area.
 - It's now possible to pause/quit at the very start of nanogame playing.
 - Allow for search terms in the selection screen to only contain negatives.
 - Make status icons on the pause menu in the nanogame HUD have the same color
