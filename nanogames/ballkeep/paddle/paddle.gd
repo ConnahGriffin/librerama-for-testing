@@ -62,8 +62,8 @@ func enable_shorter_mode() -> void:
 
 	_is_short = true
 
-	($ArrowLeft as Sprite).rotation /= 2
-	($ArrowRight as Sprite).rotation /= 2
+	($ArrowLeft as Sprite).rotation /= 1.6
+	($ArrowRight as Sprite).rotation /= 1.6
 
 	var polygons: Array = ($Top as CollisionPolygon2D).polygon
 	polygons.resize(8)

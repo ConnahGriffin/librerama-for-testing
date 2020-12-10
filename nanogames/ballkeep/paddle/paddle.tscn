@@ -39,12 +39,12 @@ __meta__ = {
 }
 
 [node name="ArrowLeft" type="Sprite" parent="."]
-rotation = -0.523599
+rotation = -0.698132
 texture = ExtResource( 3 )
 offset = Vector2( 0, -300 )
 
 [node name="ArrowRight" type="Sprite" parent="."]
-rotation = 0.523599
+rotation = 0.698132
 texture = ExtResource( 3 )
 offset = Vector2( 0, -300 )
 flip_h = true
