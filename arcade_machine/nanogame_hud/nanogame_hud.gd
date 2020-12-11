@@ -134,8 +134,8 @@ func animate_nanogame_won(next_nanogame: Nanogame, is_harder:=false) -> void:
 	($GateTop/Icon as TextureRect).texture =\
 			preload("res://arcade_machine/nanogame_hud/assets/victory.svg")
 
-	# translation-extract:"Victory"
-	($GateBottom/VBoxContainer/State as Label).text = "Victory"
+	# translation-extract:"Victory!"
+	($GateBottom/VBoxContainer/State as Label).text = "Victory!"
 	if not is_harder:
 		($GateBottom/VBoxContainer/Message as Label).text =\
 				_messages["win"][randi() % _messages["win"].size()]
@@ -171,8 +171,8 @@ func animate_nanogame_won(next_nanogame: Nanogame, is_harder:=false) -> void:
 func animate_nanogame_lost(next_nanogame: Nanogame) -> void:
 	($GateTop/Icon as TextureRect).texture = preload("assets/failure.svg")
 
-	# translation-extract:"Failure"
-	($GateBottom/VBoxContainer/State as Label).text = "Failure"
+	# translation-extract:"Failure!"
+	($GateBottom/VBoxContainer/State as Label).text = "Failure!"
 	($GateBottom/VBoxContainer/Message as Label).text =\
 			_messages["lose"][randi() % _messages["lose"].size()]
 

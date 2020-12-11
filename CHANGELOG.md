@@ -38,9 +38,7 @@ Corrado.
 - Allow for search terms in the selection screen to only contain negatives.
 - Make status icons on the pause menu in the nanogame HUD have the same color
 as their unpaused counterparts.
-- Make small visual improvements to the nanogame selection button and the
-"About Nanogame" dialog.
-- Change style of unselected tabs on dialogs.
+- Various minor visual changes across the game's interface.
 
 ### Fixed
 

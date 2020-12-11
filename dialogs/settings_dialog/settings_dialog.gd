@@ -21,6 +21,8 @@
 extends TabDialog
 
 
+const FONT_BOLD = preload("res://fonts/font_bold.tres")
+
 var _language_button := OptionButton.new()
 
 var _volume_master_button := CheckButton.new()
@@ -44,6 +46,7 @@ func _ready() -> void:
 	language_label.clip_text = true
 	language_label.size_flags_horizontal = SIZE_EXPAND_FILL
 	language_label.size_flags_vertical = SIZE_FILL
+	language_label.add_font_override("font", FONT_BOLD)
 	language_container.add_child(language_label)
 
 	_language_button.clip_text = true
@@ -142,10 +145,19 @@ func _ready() -> void:
 
 	var volume := VBoxContainer.new()
 
-	_volume_master_button.clip_text = true
+	var master_container := HBoxContainer.new()
+	volume.add_child(master_container)
+
+	var master_label := Label.new()
+	# translation-extract:"Master:"
+	master_label.text = "Master:"
+	master_label.clip_text = true
+	master_label.size_flags_horizontal = SIZE_EXPAND_FILL
+	master_label.add_font_override("font", FONT_BOLD)
+	master_container.add_child(master_label)
+
 	_volume_master_button.pressed = not AudioServer.is_bus_mute(0)
-	_volume_master_button.size_flags_horizontal = SIZE_EXPAND_FILL
-	volume.add_child(_volume_master_button)
+	master_container.add_child(_volume_master_button)
 	# warning-ignore:return_value_discarded
 	_volume_master_button.connect(
 			"toggled", self, "_on_volume_button_toggled", ["Master"])
@@ -160,11 +172,20 @@ func _ready() -> void:
 	master_slider.connect("value_changed", self,
 			"_on_volume_slider_value_changed", ["Master"])
 
-	_volume_music_button.clip_text = true
+	var music_container := HBoxContainer.new()
+	volume.add_child(music_container)
+
+	var music_label := Label.new()
+	# translation-extract:"Music:"
+	music_label.text = "Music:"
+	music_label.clip_text = true
+	music_label.size_flags_horizontal = SIZE_EXPAND_FILL
+	music_label.add_font_override("font", FONT_BOLD)
+	music_container.add_child(music_label)
+
 	_volume_music_button.pressed =\
 			not AudioServer.is_bus_mute(AudioServer.get_bus_index("Music"))
-	_volume_music_button.size_flags_horizontal = SIZE_EXPAND_FILL
-	volume.add_child(_volume_music_button)
+	music_container.add_child(_volume_music_button)
 	# warning-ignore:return_value_discarded
 	_volume_music_button.connect(
 			"toggled", self, "_on_volume_button_toggled", ["Music"])
@@ -179,11 +200,20 @@ func _ready() -> void:
 	music_slider.connect("value_changed", self,
 			"_on_volume_slider_value_changed", ["Music"])
 
-	_volume_effects_button.clip_text = true
+	var effects_container := HBoxContainer.new()
+	volume.add_child(effects_container)
+
+	var effects_label := Label.new()
+	# translation-extract:"Music:"
+	effects_label.text = "Effects:"
+	effects_label.clip_text = true
+	effects_label.size_flags_horizontal = SIZE_EXPAND_FILL
+	effects_label.add_font_override("font", FONT_BOLD)
+	effects_container.add_child(effects_label)
+
 	_volume_effects_button.pressed =\
 			not AudioServer.is_bus_mute(AudioServer.get_bus_index("Effects"))
-	_volume_effects_button.size_flags_horizontal = SIZE_EXPAND_FILL
-	volume.add_child(_volume_effects_button)
+	effects_container.add_child(_volume_effects_button)
 	# warning-ignore:return_value_discarded
 	_volume_effects_button.connect(
 			"toggled", self, "_on_volume_button_toggled", ["Effects"])
@@ -214,14 +244,11 @@ func _notification(what: int) -> void:
 
 
 func _update_volume_buttons() -> void:
-	# translation-extract:"Master:"
-	_volume_master_button.text = tr("Master:") + " " +\
+	_volume_master_button.text =\
 			str(int(db2linear(AudioServer.get_bus_volume_db(0)) * 100)) + "%"
-	# translation-extract:"Music:"
-	_volume_music_button.text = tr("Music:") + " " +\
+	_volume_music_button.text =\
 			str(int(db2linear(AudioServer.get_bus_volume_db(1)) * 100)) + "%"
-	# translation-extract:"Effects:"
-	_volume_effects_button.text = tr("Effects:") + " " +\
+	_volume_effects_button.text =\
 			str(int(db2linear(AudioServer.get_bus_volume_db(2)) * 100)) + "%"
 
 
