@@ -28,7 +28,7 @@ const SPAWN_WIDTH = 700
 const CANDY_COUNTING_TIME = 3.0
 const CANDY_FALL_TIME = 1.0
 
-const CANDY_QUANTITY_BASE = 5
+const CANDY_QUANTITY_BASE = 4
 
 var CANDIES_TEXTURE = preload("assets/candies.png")
 
