@@ -41,7 +41,6 @@ func _ready() -> void:
 	# Delay the ellipsis update, otherwise the check will be incorrect.
 	# warning-ignore:return_value_discarded
 	connect("resized", $EllipsisUpdateDelay as Timer, "start")
-	_update_label_ellipsis()
 
 
 func _notification(what: int) -> void:
