@@ -79,16 +79,16 @@ func _spawn_fruit() -> void:
 
 		if spawn_position.distance_to(woozy.position) <\
 				woozy.HEAD_RADIUS + fruit_radius or spawn_position.distance_to(
-						_fruit_position_last) < fruit_radius:
+						_fruit_position_last) < fruit_radius * 2:
 			continue
 
-		var _is_position_valid := false
+		var _is_position_valid := true
 		for i in segments:
 			if spawn_position.distance_to(i.position) <\
 					segment_radius + fruit_radius:
-				break
+				_is_position_valid = false
 
-			_is_position_valid = true
+				break
 
 		if _is_position_valid:
 			break
