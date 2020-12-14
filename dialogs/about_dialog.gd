@@ -177,8 +177,8 @@ func _update_texts() -> void:
 
 	_contributors.push_align(RichTextLabel.ALIGN_CENTER)
 	_contributors.push_bold()
-	# translation-extract:"Translation:"
-	_contributors.add_text(tr("Music:"))
+	# translation-extract:"Music"
+	_contributors.add_text(tr("Music"))
 	_contributors.pop()
 	_contributors.pop()
 	_contributors.newline()
@@ -198,8 +198,8 @@ func _update_texts() -> void:
 
 	_contributors.push_align(RichTextLabel.ALIGN_CENTER)
 	_contributors.push_bold()
-	# translation-extract:"Translation:"
-	_contributors.add_text(tr("Translation:"))
+	# translation-extract:"Translation"
+	_contributors.add_text(tr("Translation"))
 	_contributors.pop()
 	_contributors.pop()
 	_contributors.newline()
