@@ -23,11 +23,11 @@ extends Node2D
 
 signal ended(has_won)
 
-const FOOD_GOAL = 3
+const FRUIT_GOAL = 3
 const Fruit := preload("fruit/fruit.tscn")
 
-var _fruit_position_last := Vector2()
 var _fruit_eaten := 0
+var _fruit_queue := []
 
 
 func nanogame_prepare(difficulty: int, debug_code: int) -> void:
@@ -48,14 +48,17 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 	if debug_code == 1:
 		($Woozy as Area2D).damage_enabled = false
 
+	_queue_fruit()
+
 
 func nanogame_start() -> void:
-	_spawn_fruit()
+	_fruit_queue.front().burst()
+	_queue_fruit()
 
 	($Woozy as Area2D).start_movement()
 
 
-func _spawn_fruit() -> void:
+func _queue_fruit() -> void:
 	# Avoid error about flushing queries in physical objects.
 	yield(get_tree(), "idle_frame")
 
@@ -78,8 +81,11 @@ func _spawn_fruit() -> void:
 		spawn_position.y = randi() % int(fruit_area.y) + fruit_radius
 
 		if spawn_position.distance_to(woozy.position) <\
-				woozy.HEAD_RADIUS + fruit_radius or spawn_position.distance_to(
-						_fruit_position_last) < fruit_radius * 2:
+				woozy.HEAD_RADIUS + fruit_radius:
+			continue
+
+		if not _fruit_queue.empty() and spawn_position.distance_to(
+				_fruit_queue.front().position) < fruit_radius * 2:
 			continue
 
 		var _is_position_valid := true
@@ -92,21 +98,25 @@ func _spawn_fruit() -> void:
 
 		if _is_position_valid:
 			break
+
 	fruit.position = spawn_position
-	_fruit_position_last = spawn_position
+	_fruit_queue.append(fruit)
 
 
 func _on_Woozy_eat() -> void:
 	_fruit_eaten += 1
-	if _fruit_eaten == FOOD_GOAL:
+	if _fruit_eaten == FRUIT_GOAL:
 		emit_signal("ended", true)
 
 		return
 
-	if _fruit_eaten == FOOD_GOAL - 1:
+	if _fruit_eaten == FRUIT_GOAL - 1:
 		($Woozy as Area2D).last_fruit = true
 
-	_spawn_fruit()
+	_fruit_queue.pop_front()
+	_fruit_queue.front().burst()
+	if _fruit_eaten < FRUIT_GOAL - 1:
+		_queue_fruit()
 
 
 func _on_Woozy_damaged() -> void:

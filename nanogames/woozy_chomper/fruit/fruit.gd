@@ -26,8 +26,14 @@ func _ready() -> void:
 	($Sprite as Sprite).flip_h = bool(randi() % 2)
 	($Sprite as Sprite).flip_v = bool(randi() % 2)
 
-	($Debris as Particles2D).emitting = true
 
+func burst() -> void:
+	($Hint as Particles2D).emitting = false
+	($Burst as Particles2D).emitting = true
+
+	($CollisionShape2D as CollisionShape2D).disabled = false
+
+	($AnimationPlayer as AnimationPlayer).play("burst")
 	($AnimationPlayer as AnimationPlayer).queue("idle")
 
 
