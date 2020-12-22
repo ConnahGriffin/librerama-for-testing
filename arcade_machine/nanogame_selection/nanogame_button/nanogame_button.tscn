@@ -8,7 +8,7 @@
 [node name="NanogameButton" type="Button"]
 margin_right = 365.0
 margin_bottom = 168.0
-focus_neighbour_right = NodePath("Contents/Information/Extra/AboutNanogame")
+focus_neighbour_right = NodePath("Contents/Information/Main/AboutNanogame")
 size_flags_horizontal = 3
 size_flags_vertical = 3
 toggle_mode = true
