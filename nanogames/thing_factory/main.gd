@@ -25,9 +25,9 @@ signal ended(has_won)
 
 const Thing = preload("thing/thing.tscn")
 
-var _thing_correct := Thing.instance() as Area2D
-
 var _difficulty := 0
+
+onready var _thing_correct := $ThingSign/ThingCorrect as Area2D
 
 
 func nanogame_prepare(difficulty: int, debug_code: int) -> void:
@@ -62,9 +62,6 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 
 	_thing_correct.thing_index =\
 			randi() % _thing_correct.get_thing_index_size()
-	_thing_correct.input_pickable = false
-	add_child(_thing_correct)
-	_thing_correct.position = ($ThingSign as Sprite).position
 
 
 func nanogame_start() -> void:
