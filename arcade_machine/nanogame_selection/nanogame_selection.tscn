@@ -66,12 +66,9 @@ margin_left = 682.0
 margin_right = 822.0
 margin_bottom = 38.0
 hint_tooltip = "Select random nanogames based on filtered results.
-Available spots will be taken, but if there's none,
-everything is randomized."
+Available spots will be taken, but if it's full, everything
+is randomized."
 icon = ExtResource( 9 )
-__meta__ = {
-"_editor_description_": ""
-}
 
 [node name="Panel" type="Panel" parent="HBoxContainer/NanogameSelector/VBoxContainer"]
 margin_top = 42.0
