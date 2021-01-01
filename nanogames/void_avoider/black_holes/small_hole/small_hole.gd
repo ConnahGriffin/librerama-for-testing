@@ -1,6 +1,6 @@
 ###############################################################################
 # Librerama                                                                   #
-# Copyright (C) 2020 Michael Alexsander                                       #
+# Copyright (C) 2021 Michael Alexsander                                       #
 #-----------------------------------------------------------------------------#
 # This file is part of Librerama.                                             #
 #                                                                             #
