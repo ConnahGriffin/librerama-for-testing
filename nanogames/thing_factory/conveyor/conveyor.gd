@@ -23,7 +23,7 @@ extends TextureRect
 
 signal end_reached(thing)
 
-const THING_SPEED = 2.5
+const THING_MOVE_DURATION = 2.5
 
 
 func place_thing(thing: Area2D) -> void:
@@ -38,7 +38,7 @@ func place_thing(thing: Area2D) -> void:
 	# warning-ignore:return_value_discarded
 	($Tween as Tween).interpolate_property(
 			thing, "position:x", thing.position.x,
-			($SpawnEnd as Position2D).position.x, THING_SPEED)
+			($SpawnEnd as Position2D).position.x, THING_MOVE_DURATION)
 	# warning-ignore:return_value_discarded
 	($Tween as Tween).start()
 

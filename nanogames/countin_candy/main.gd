@@ -26,7 +26,7 @@ signal ended(has_won)
 const SPAWN_WIDTH = 700
 
 const CANDY_COUNTING_TIME = 3.0
-const CANDY_FALL_TIME = 1.0
+const CANDY_FALL_DURATION = 1.0
 
 const CANDY_QUANTITY_BASE = 4
 
@@ -94,11 +94,11 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 
 		# warning-ignore:return_value_discarded
 		tween.interpolate_property(candy, "position:y", candy.position.y,
-				spawn_end, CANDY_FALL_TIME, Tween.TRANS_LINEAR,
+				spawn_end, CANDY_FALL_DURATION, Tween.TRANS_LINEAR,
 				Tween.EASE_IN_OUT, spawn_interval * i)
 		# warning-ignore:return_value_discarded
 		tween.interpolate_property(candy, "rotation", 0,
-				(TAU if randi() % 2 == 0 else -TAU) / 2, CANDY_FALL_TIME,
+				(TAU if randi() % 2 == 0 else -TAU) / 2, CANDY_FALL_DURATION,
 				Tween.TRANS_LINEAR, Tween.EASE_IN_OUT, spawn_interval * i)
 
 
