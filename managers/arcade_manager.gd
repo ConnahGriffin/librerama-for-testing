@@ -447,8 +447,6 @@ func has_highlighted_owned_nanogames() -> bool:
 			_nanogames_official_owned.front().has_meta("highlight")
 
 
-
-
 func get_best_scores() -> Array:
 	return _best_scores.duplicate()
 
