@@ -252,7 +252,7 @@ func set_energy(value: int) -> void:
 
 func set_score(value: int) -> void:
 	_score = value
-	($PauseScreen/Score/Value as Label).text = "%09d" % value
+	($PauseScreen/Score/Value as Label).text = "%06d" % value
 
 
 func _update_status() -> void:
@@ -557,7 +557,7 @@ func _set_energy_label(value: int) -> void:
 
 
 func _set_score_label(value: int) -> void:
-	($GateBottom/VBoxContainer/ScoreValue as Label).text = "%09d" % value
+	($GateBottom/VBoxContainer/ScoreValue as Label).text = "%06d" % value
 
 
 func _on_pause_changed(is_paused: bool) -> void:
