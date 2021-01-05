@@ -31,7 +31,7 @@ const OFFICIAL_NANOGAMES_PATH = "res://nanogames/"
 const COMMUNITY_NANOGAMES_PATH_RES = "res://community_nanogames/"
 const COMMUNITY_NANOGAMES_PATH_USER = "user://community_nanogames/"
 
-const BEST_SCORES_SIZE = 3
+const BEST_SCORES_SIZE = 6
 
 var tickets := 0 setget set_tickets
 

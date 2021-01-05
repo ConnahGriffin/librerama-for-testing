@@ -31,7 +31,7 @@ var _key_words_tscn :=\
 		["bbcode_text", "hint_tooltip", "placeholder_text", "text"]
 var _key_words_nanogame := ["name", "kickoff", "description", "tags"]
 
-var _blacklisted_strings := ["0", "0 / 0" , "1º", "2º", "3º", "-", "..."]
+var _blacklisted_strings := ["0", "0 / 0", "-", "..."]
 var _blacklisted_directories :=\
 		["addons", "binaries", "exports", "tools", "translations"]
 

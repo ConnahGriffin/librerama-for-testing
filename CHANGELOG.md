@@ -35,6 +35,7 @@ Corrado.
   - Thing Factory: Make "things" spawn indefinitely instead of a fixed amount.
   Also increase size of their touch area.
 - It's now possible to pause/quit at the very start of nanogame playing.
+- Double best score slots in the statistics screen from 3 to 6.
 - Allow for search terms in the selection screen to only contain negatives.
 - Make status icons on the pause menu in the nanogame HUD have the same color
 as their unpaused counterparts.
