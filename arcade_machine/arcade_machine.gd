@@ -177,6 +177,9 @@ func _show_submenu(index: int, title: String, is_showing_start: bool) -> void:
 	($SubmenuContext/TopBar/Title as Label).text = title
 	($SubmenuContext/TopBar/Start as Button).self_modulate.a =\
 			float(is_showing_start)
+	# Make it ignore the mouse so the tooltip doesn't appear on hover.
+	($SubmenuContext/TopBar/Start as Button).mouse_filter =\
+			MOUSE_FILTER_STOP if is_showing_start else MOUSE_FILTER_IGNORE
 
 	($SubmenuContext/Submenus as TabContainer).current_tab = index
 
