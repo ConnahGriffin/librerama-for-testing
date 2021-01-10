@@ -201,62 +201,10 @@ func hide_kickoff() -> void:
 	($AnimationPlayer as AnimationPlayer).play("hide_kickoff")
 
 
-func force_clear() -> void:
-	# Remove the color modulation if the previous nanogame was nameless.
-	if _nanogame != null and _nanogame.get_name().empty():
-		($GateBottom/VBoxContainer/Message as Label).self_modulate =\
-				ColorN("white")
-
-	_nanogame = null
-
-	($KickoffScreen as ColorRect).modulate.a = 0
-
-	($Timer as PanelContainer).hide()
-	($Pause as Button).hide()
-
-	($TouchNavigation as Control).hide()
-	($TouchAction as Control).hide()
-
-
-func set_practice_mode(is_enabled: bool) -> void:
-	practice_mode = is_enabled
-
-	($GateTop/Status/EnergyIcon as TextureRect).visible = not is_enabled
-	($GateTop/Status/Energy as Label).visible = not is_enabled
-	($GateBottom/VBoxContainer/ScoreLabel as Label).visible = not is_enabled
-	($GateBottom/VBoxContainer/ScoreValue as Label).visible = not is_enabled
-
-	($PauseScreen/Status/EnergyIcon as TextureRect).visible = not is_enabled
-	($PauseScreen/Status/Energy as Label).visible = not is_enabled
-	($PauseScreen/Score as VBoxContainer).visible = not is_enabled
-
-
-func set_time(time: float) -> void:
-	($Timer/HBoxContainer/Time as Label).text = "%1.1f" % time
-
-
-func set_difficulty(value: int) -> void:
-	_difficulty = value
-	($PauseScreen/Status/Difficulty as Label).text = str(value)
-
-
-func set_speed(value: int) -> void:
-	_speed = value
-	($PauseScreen/Status/Speed as Label).text = str(value)
-
-
-func set_energy(value: int) -> void:
-	_energy = value
-	($PauseScreen/Status/Energy as Label).text = str(value)
-
-
-func set_score(value: int) -> void:
-	_score = value
-	($PauseScreen/Score/Value as Label).text = "%06d" % value
-
-
-func _update_status() -> void:
+func update_status_labels() -> void:
 	var tween := $Tween as Tween
+	# warning-ignore:return_value_discarded
+	tween.stop_all()
 
 	### Difficulty ###
 
@@ -398,6 +346,60 @@ func _update_status() -> void:
 
 	# warning-ignore:return_value_discarded
 	tween.start()
+
+
+func force_clear() -> void:
+	# Remove the color modulation if the previous nanogame was nameless.
+	if _nanogame != null and _nanogame.get_name().empty():
+		($GateBottom/VBoxContainer/Message as Label).self_modulate =\
+				ColorN("white")
+
+	_nanogame = null
+
+	($KickoffScreen as ColorRect).modulate.a = 0
+
+	($Timer as PanelContainer).hide()
+	($Pause as Button).hide()
+
+	($TouchNavigation as Control).hide()
+	($TouchAction as Control).hide()
+
+
+func set_practice_mode(is_enabled: bool) -> void:
+	practice_mode = is_enabled
+
+	($GateTop/Status/EnergyIcon as TextureRect).visible = not is_enabled
+	($GateTop/Status/Energy as Label).visible = not is_enabled
+	($GateBottom/VBoxContainer/ScoreLabel as Label).visible = not is_enabled
+	($GateBottom/VBoxContainer/ScoreValue as Label).visible = not is_enabled
+
+	($PauseScreen/Status/EnergyIcon as TextureRect).visible = not is_enabled
+	($PauseScreen/Status/Energy as Label).visible = not is_enabled
+	($PauseScreen/Score as VBoxContainer).visible = not is_enabled
+
+
+func set_time(time: float) -> void:
+	($Timer/HBoxContainer/Time as Label).text = "%1.1f" % time
+
+
+func set_difficulty(value: int) -> void:
+	_difficulty = value
+	($PauseScreen/Status/Difficulty as Label).text = str(value)
+
+
+func set_speed(value: int) -> void:
+	_speed = value
+	($PauseScreen/Status/Speed as Label).text = str(value)
+
+
+func set_energy(value: int) -> void:
+	_energy = value
+	($PauseScreen/Status/Energy as Label).text = str(value)
+
+
+func set_score(value: int) -> void:
+	_score = value
+	($PauseScreen/Score/Value as Label).text = "%06d" % value
 
 
 func _update_touch_buttons() -> void:

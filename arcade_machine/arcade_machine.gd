@@ -469,9 +469,11 @@ func _on_Start_pressed() -> void:
 		_nanogame_player.resume_yield()
 
 
-func _on_NanogameSelection_practice_mode_started(nanogame: Nanogame) -> void:
+func _on_NanogameSelection_practice_mode_started(
+		nanogame: Nanogame, difficulty: int) -> void:
 	_is_player_starting = true
 
+	_nanogame_player.difficulty = difficulty
 	_nanogame_player.energy_lock = true
 	_nanogame_player.add_nanogames([nanogame])
 	_nanogame_player.start()
@@ -480,6 +482,8 @@ func _on_NanogameSelection_practice_mode_started(nanogame: Nanogame) -> void:
 	_nanogame_hud.animate_player_start()
 
 	yield(_nanogame_hud, "gates_changed")
+
+	_nanogame_hud.update_status_labels()
 
 	_is_player_starting = false
 

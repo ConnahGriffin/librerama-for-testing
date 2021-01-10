@@ -23,7 +23,7 @@ extends Control
 
 signal start_status_changed(is_disabled)
 
-signal practice_mode_started(nanogame)
+signal practice_mode_started(nanogame, difficulty)
 
 const NANOGAME_BUTTON_WIDTH = 480
 
@@ -678,5 +678,6 @@ func _on_Last_pressed() -> void:
 	_update_nanogame_available_buttons()
 
 
-func _on_AboutNanogameDialog_practice_mode_started(nanogame: Nanogame) -> void:
-	emit_signal("practice_mode_started", nanogame)
+func _on_AboutNanogameDialog_practice_mode_started(
+		nanogame: Nanogame, difficulty: int) -> void:
+	emit_signal("practice_mode_started", nanogame, difficulty)

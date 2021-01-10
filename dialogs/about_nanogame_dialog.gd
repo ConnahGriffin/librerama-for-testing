@@ -21,14 +21,14 @@
 extends TabDialog
 
 
-signal practice_mode_started(nanogame)
+signal practice_mode_started(nanogame, difficulty)
 
 var _nanogame: Nanogame
 
 var _about := RichTextLabel.new()
 var _thirdparty := RichTextLabel.new()
 
-var _practice_button: Button
+var _practice_button: MenuButton
 
 
 func _ready() -> void:
@@ -61,20 +61,32 @@ func _ready() -> void:
 	practice_container.add_child(practice_label)
 	practice_label.size_flags_vertical = SIZE_EXPAND_FILL
 
-	_practice_button = Button.new()
-	# translation-extract:"Start Practice Mode"
-	_practice_button.text = "Start Practice Mode"
+	_practice_button = MenuButton.new()
+	_practice_button.flat = false
+	# translation-extract:"Choose Start Difficulty"
+	_practice_button.text = "Choose Start Difficulty"
+	_practice_button.focus_mode = Control.FOCUS_ALL
 	_practice_button.rect_min_size.x = 250
 	_practice_button.size_flags_horizontal = SIZE_SHRINK_CENTER
 	_practice_button.add_font_override(
 			"font", preload("res://fonts/font_bold.tres"))
 	practice_container.add_child(_practice_button)
 
+	var practice_menu: PopupMenu = _practice_button.get_popup()
+	for i in NanogamePlayer.DIFFICULTY_MAX:
+		# translation-extract:"Difficulty %d"
+		practice_menu.add_item(
+				"Difficulty %d" % (i + NanogamePlayer.DIFFICULTY_MIN))
+		practice_menu.set_item_id(i, i + NanogamePlayer.DIFFICULTY_MIN)
+
 	# translation-extract:"Practice Mode"
 	add_tab("Practice Mode", practice_container)
 
 	# warning-ignore:return_value_discarded
-	_practice_button.connect("pressed", self, "_on_practice_button_pressed")
+	practice_menu.connect(
+			"visibility_changed", self, "_on_practice_menu_visibility_changed")
+	# warning-ignore:return_value_discarded
+	practice_menu.connect("id_pressed", self, "_on_practice_menu_id_pressed")
 
 
 	### Third-party ###
@@ -112,6 +124,12 @@ func _notification(what: int) -> void:
 					"hover", get_stylebox("hover", "ButtonPositive"))
 			_practice_button.add_stylebox_override(
 					"pressed", get_stylebox("pressed", "ButtonPositive"))
+
+			var practice_menu: PopupMenu = _practice_button.get_popup()
+			practice_menu.add_stylebox_override(
+					"panel", get_stylebox("panel", "PopupMenuPositive"))
+			practice_menu.add_stylebox_override(
+					"hover", get_stylebox("hover", "PopupMenuPositive"))
 
 
 func popup_nanogame(nanogame: Nanogame) -> void:
@@ -299,8 +317,17 @@ func _on_rich_text_label_meta_clicked(meta: String) -> void:
 	OS.shell_open(meta)
 
 
-func _on_practice_button_pressed() -> void:
-	emit_signal("practice_mode_started", _nanogame)
+func _on_practice_menu_visibility_changed() -> void:
+	var practice_menu: PopupMenu = _practice_button.get_popup()
+	if practice_menu.visible:
+		# Adjust the position so it's spawn above the button, to avoid it
+		# hugging the bottom of the screen.
+		practice_menu.rect_position.y -=\
+				_practice_button.rect_size.y + practice_menu.rect_size.y
+
+
+func _on_practice_menu_id_pressed(id: int) -> void:
+	emit_signal("practice_mode_started", _nanogame, id)
 
 	# Hide later, to avoid nulling the last reference of the nanogame.
 	hide()

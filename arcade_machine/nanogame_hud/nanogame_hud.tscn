@@ -146,7 +146,7 @@ tracks/3/keys = {
 "transitions": PoolRealArray( 1 ),
 "values": [ {
 "args": [  ],
-"method": "_update_status"
+"method": "update_status_labels"
 } ]
 }
 tracks/4/type = "method"
