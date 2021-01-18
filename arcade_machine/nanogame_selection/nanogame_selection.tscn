@@ -56,7 +56,6 @@ margin_right = 678.0
 margin_bottom = 38.0
 rect_min_size = Vector2( 250, 0 )
 focus_mode = 2
-enabled_focus_mode = 2
 text = "Filter"
 flat = false
 clip_text = true

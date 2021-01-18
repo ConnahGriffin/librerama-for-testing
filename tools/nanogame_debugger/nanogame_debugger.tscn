@@ -196,7 +196,6 @@ hint_tooltip = "Lock the timer."
 focus_mode = 0
 mouse_filter = 1
 toggle_mode = true
-enabled_focus_mode = 0
 icon = ExtResource( 2 )
 
 [node name="VSeparator" type="VSeparator" parent="TopBar/HBoxContainer"]
@@ -229,7 +228,6 @@ hint_tooltip = "Lock the difficulty."
 focus_mode = 0
 mouse_filter = 1
 toggle_mode = true
-enabled_focus_mode = 0
 icon = ExtResource( 2 )
 
 [node name="VSeparator2" type="VSeparator" parent="TopBar/HBoxContainer"]
@@ -262,7 +260,6 @@ hint_tooltip = "Lock the speed."
 focus_mode = 0
 mouse_filter = 1
 toggle_mode = true
-enabled_focus_mode = 0
 icon = ExtResource( 2 )
 
 [node name="VSeparator3" type="VSeparator" parent="TopBar/HBoxContainer"]
@@ -279,7 +276,6 @@ hint_tooltip = "Start/Stop the nanogame."
 focus_mode = 0
 mouse_filter = 1
 disabled = true
-enabled_focus_mode = 0
 icon = ExtResource( 7 )
 
 [node name="Pause" type="Button" parent="TopBar/HBoxContainer"]
@@ -291,7 +287,6 @@ focus_mode = 0
 mouse_filter = 1
 disabled = true
 toggle_mode = true
-enabled_focus_mode = 0
 icon = ExtResource( 4 )
 
 [node name="BottomBar" type="PanelContainer" parent="."]
@@ -321,7 +316,6 @@ margin_bottom = 24.0
 hint_tooltip = "Open a nanogame file to debug."
 focus_mode = 0
 mouse_filter = 1
-enabled_focus_mode = 0
 clip_text = true
 
 [node name="CurrentNanogame" type="Label" parent="BottomBar/HBoxContainer"]
@@ -344,7 +338,6 @@ hint_tooltip = "Reload the nanogame."
 focus_mode = 0
 mouse_filter = 1
 disabled = true
-enabled_focus_mode = 0
 
 [node name="VSeparator" type="VSeparator" parent="BottomBar/HBoxContainer"]
 margin_left = 428.0
@@ -384,7 +377,6 @@ hint_tooltip = "Toggle the visual references of the arcade interface elements."
 focus_mode = 0
 mouse_filter = 1
 toggle_mode = true
-enabled_focus_mode = 0
 icon = ExtResource( 6 )
 
 [node name="ToggleAutoHide" type="Button" parent="BottomBar/HBoxContainer"]
@@ -396,7 +388,6 @@ it while a nanogame is being played."
 focus_mode = 0
 mouse_filter = 1
 toggle_mode = true
-enabled_focus_mode = 0
 
 [node name="OpenNanogame" type="FileDialog" parent="."]
 margin_right = 500.0
