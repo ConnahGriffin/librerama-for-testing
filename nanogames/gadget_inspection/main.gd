@@ -33,7 +33,7 @@ var _difficulty := 0
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed("nanogame_action"):
+	if not event.is_action_pressed("nanogame_action") or _difficulty < 1:
 		return
 
 	set_process_unhandled_input(false)
