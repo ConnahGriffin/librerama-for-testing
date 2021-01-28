@@ -1,4 +1,13 @@
+# Godot
 .import/
+export_presets.cfg
+
+# Librerama
 tools/nanogame_debugger/debug_session.ini
 translations/translation.pot
-export_presets.cfg
+
+# Mono
+.mono/
+
+# IDEs
+.vscode/
