@@ -6,7 +6,7 @@
     "input": "SCREEN",
     "inputModifier": "NONE",
     "timer": "OBJECTIVE",
-    "tags": "Baggage,Briefcase,Luggage,Memory",
+    "tags": "Attention,Baggage,Luggage,Memory",
     "licenseCode": "GPL_3_LATER",
     "licenseAssets": "CC_BY_SA_4",
     "source": "https://codeberg.org/Yeldham/librerama/src/master/nanogames/suitcase_by_case",

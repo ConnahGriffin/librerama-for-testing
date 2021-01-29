@@ -6,7 +6,7 @@
     "input": "NAVIGATION",
     "inputModifier": "HORIZONTAL",
     "timer": "OBJECTIVE",
-    "tags": "Creature,Fruit,Weird",
+    "tags": "Creature,Fruit",
     "licenseCode": "GPL_3_LATER",
     "licenseAssets": "CC_BY_SA_4",
     "source": "https://codeberg.org/Yeldham/librerama/src/master/nanogames/woozy_chomper",

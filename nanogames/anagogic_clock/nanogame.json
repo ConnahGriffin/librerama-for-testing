@@ -6,7 +6,7 @@
     "input": "SCREEN",
     "inputModifier": "NONE",
     "timer": "OBJECTIVE",
-    "tags": "Analog",
+    "tags": "Analog,Time",
     "licenseCode": "GPL_3_LATER",
     "licenseAssets": "CC_BY_SA_4",
     "source": "https://codeberg.org/Yeldham/librerama/src/master/nanogames/anagogic_clock",
