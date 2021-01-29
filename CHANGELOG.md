@@ -15,6 +15,7 @@ Corrado.
 - Add nanogames:
   - Countin' Candy
   - Shuffle Dance
+  - Suitcase-by-Case
   - Woozy Chomper
 - Add labels showing how much was gained on score and tickets counters.
 - Add "Contributors" tab to the "About" dialog.
