@@ -172,7 +172,7 @@ show_behind_parent = true
 margin_top = -16.0
 margin_right = 60.0
 margin_bottom = 20.0
-color = Color( 0.184314, 0.733333, 0.372549, 0.784314 )
+color = Color( 0.172775, 0.660156, 0.339877, 0.784314 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
