@@ -45,6 +45,9 @@ func _ready() -> void:
 
 func _notification(what: int) -> void:
 	match what:
+		NOTIFICATION_READY:
+			if nanogame != null:
+				($EllipsisUpdateDelay as Timer).start()
 		NOTIFICATION_THEME_CHANGED:
 			if highlight and not _is_ignoring_theme_notification:
 				_update_styleboxes()
@@ -86,7 +89,8 @@ func set_nanogame(new_nanogame: Nanogame) -> void:
 	($Contents/Information/Extra/Author as HBoxContainer).modulate = ColorN(
 			"white" if not new_nanogame.get_author().empty() else "gray")
 
-	_update_label_ellipsis()
+	if is_inside_tree():
+		_update_label_ellipsis()
 
 	### Input Icon ###
 
