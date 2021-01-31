@@ -10,6 +10,7 @@ flag_disable_z = true
 spread = 180.0
 gravity = Vector3( 0, 0, 0 )
 initial_velocity = 240.0
+initial_velocity_random = 0.5
 orbit_velocity = 0.0
 orbit_velocity_random = 0.0
 angle = 720.0
@@ -101,7 +102,7 @@ __meta__ = {
 }
 
 [node name="Hint" type="Particles2D" parent="."]
-amount = 2
+amount = 4
 lifetime = 0.3
 process_material = SubResource( 1 )
 texture = ExtResource( 3 )
