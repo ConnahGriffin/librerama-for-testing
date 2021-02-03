@@ -204,7 +204,7 @@ func _ready() -> void:
 	volume.add_child(effects_container)
 
 	var effects_label := Label.new()
-	# translation-extract:"Music:"
+	# translation-extract:"Effects:"
 	effects_label.text = "Effects:"
 	effects_label.clip_text = true
 	effects_label.size_flags_horizontal = SIZE_EXPAND_FILL

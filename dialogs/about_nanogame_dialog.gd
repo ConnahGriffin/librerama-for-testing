@@ -72,21 +72,17 @@ func _ready() -> void:
 			"font", preload("res://fonts/font_bold.tres"))
 	practice_container.add_child(_practice_button)
 
-	var practice_menu: PopupMenu = _practice_button.get_popup()
-	for i in NanogamePlayer.DIFFICULTY_MAX:
-		# translation-extract:"Difficulty %d"
-		practice_menu.add_item(
-				"Difficulty %d" % (i + NanogamePlayer.DIFFICULTY_MIN))
-		practice_menu.set_item_id(i, i + NanogamePlayer.DIFFICULTY_MIN)
+	_update_practice_menu()
 
 	# translation-extract:"Practice Mode"
 	add_tab("Practice Mode", practice_container)
 
 	# warning-ignore:return_value_discarded
-	practice_menu.connect(
+	_practice_button.get_popup().connect(
 			"visibility_changed", self, "_on_practice_menu_visibility_changed")
 	# warning-ignore:return_value_discarded
-	practice_menu.connect("id_pressed", self, "_on_practice_menu_id_pressed")
+	_practice_button.get_popup().connect(
+			"id_pressed", self, "_on_practice_menu_id_pressed")
 
 
 	### Third-party ###
@@ -112,6 +108,8 @@ func _notification(what: int) -> void:
 
 			reset()
 		NOTIFICATION_TRANSLATION_CHANGED:
+			_update_practice_menu()
+
 			if _nanogame != null:
 				popup_nanogame(_nanogame)
 		NOTIFICATION_THEME_CHANGED:
@@ -305,6 +303,21 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 		_thirdparty.pop()
 
 	popup_centered()
+
+
+func _update_practice_menu() -> void:
+	# Wait for the button to be ready if called right at the start.
+	if _practice_button == null:
+		yield(get_tree(), "idle_frame")
+
+	var practice_menu: PopupMenu = _practice_button.get_popup()
+	practice_menu.clear()
+
+	for i in NanogamePlayer.DIFFICULTY_MAX:
+		# translation-extract:"Difficulty %d"
+		practice_menu.add_item(
+				tr("Difficulty %d") % (i + NanogamePlayer.DIFFICULTY_MIN))
+		practice_menu.set_item_id(i, i + NanogamePlayer.DIFFICULTY_MIN)
 
 
 func _on_tab_changed(tab: int) -> void:
