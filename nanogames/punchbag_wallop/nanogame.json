@@ -6,7 +6,7 @@
     "input": "ACTION",
     "inputModifier": "NONE",
     "timer": "OBJECTIVE",
-    "tags": "Boxe,Boxing,Old",
+    "tags": "Boxing,Old",
     "licenseCode": "GPL_3_LATER",
     "licenseAssets": "CC_BY_SA_4",
     "source": "https://codeberg.org/Yeldham/librerama/src/master/nanogames/boxing_training",
