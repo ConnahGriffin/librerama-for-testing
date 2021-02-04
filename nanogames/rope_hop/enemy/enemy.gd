@@ -21,7 +21,7 @@
 extends Area2D
 
 
-const SPEED = 200
+const SPEED = 250
 
 export var flipped := false
 

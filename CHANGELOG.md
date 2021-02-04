@@ -82,6 +82,7 @@ buttons.
   - Anagogic Clock: Change the ambiance sound effect to piano music.
   - Ballkeep: Make paddle rotation be from the top one's perspective, and the
   bottom paddle be the one to disappear in difficulty 3.
+  - Rope Hop: Slightly increase jump distance of enemies.
 - Reposition the "Randomize" button and enable its text clearing functionality
 in the random selection screen.
 - Make touch buttons in nanogame HUD update immediately on joypad
