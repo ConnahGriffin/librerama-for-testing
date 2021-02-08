@@ -1,6 +1,5 @@
 # Godot
 .import/
-export_presets.cfg
 
 # Librerama
 tools/nanogame_debugger/debug_session.ini
