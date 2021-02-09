@@ -28,7 +28,8 @@ signal ended(has_won)
 const SmallHole = preload("black_holes/small_hole/small_hole.tscn")
 const BigHole = preload("black_holes/big_hole/big_hole.tscn")
 
-const BIG_HOLE_INTERVAL = 2
+const SPAWN_RADIUS_DISTANCE = 5
+const SPAWN_BIG_HOLE_INTERVAL = 2
 
 const STAR_QUANTITY_DIVISOR = 100
 
@@ -60,7 +61,7 @@ func nanogame_start() -> void:
 
 func _spawn_black_hole() -> void:
 	var black_hole: Area2D
-	if _interval_current < BIG_HOLE_INTERVAL:
+	if _interval_current < SPAWN_BIG_HOLE_INTERVAL:
 		black_hole = SmallHole.instance() as Area2D
 		# Make the 'SmallHole's always be above 'BigHole's for visibility.
 		black_hole.z_index = 1
@@ -78,8 +79,8 @@ func _spawn_black_hole() -> void:
 	var viewport_size: Vector2 = get_viewport_rect().size
 	var canvas_origin = get_canvas_transform().origin
 	var spaceship := $Spaceship as Area2D
-	var no_spawn_radius: float = (black_hole.get_hitbox_radius() +
-			spaceship.get_hitbox_radius()) * 2
+	var no_spawn_radius: float = spaceship.get_hitbox_radius() *\
+			SPAWN_RADIUS_DISTANCE + black_hole.get_hitbox_radius()
 	while true:
 		# Choose a random location for it to spawn.
 		spawn_position.x = randi() % int(viewport_size.x)

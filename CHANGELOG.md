@@ -35,6 +35,8 @@ Corrado.
   can't be hit.
   - Thing Factory: Make "things" spawn indefinitely instead of a fixed amount.
   Also increase size of their touch area.
+  - Void Avoider: Increase minimum distance between the player and black hole
+  spawns.
 - Allow choosing which difficulty to start from in practice mode.
 - It's now possible to pause/quit at the very start of nanogame playing.
 - Double best score slots in the statistics screen from 3 to 6.
