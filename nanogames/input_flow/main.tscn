@@ -289,4 +289,5 @@ anims/match_input = SubResource( 11 )
 anims/show_input = SubResource( 12 )
 anims/start = SubResource( 13 )
 anims/win = SubResource( 14 )
+
 [connection signal="timeout" from="ResizeDelay" to="." method="_on_ResizeDelay_timeout"]

@@ -188,4 +188,5 @@ bus = "Effects"
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 anims/break = SubResource( 1 )
 anims/flinch_away = SubResource( 2 )
+
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_AnimationPlayer_animation_finished"]

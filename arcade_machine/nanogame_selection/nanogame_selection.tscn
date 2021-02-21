@@ -189,6 +189,7 @@ __meta__ = {
 
 [node name="AboutNanogameDialog" parent="." instance=ExtResource( 2 )]
 script = ExtResource( 4 )
+
 [connection signal="text_changed" from="HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Search" to="." method="_on_Search_text_changed"]
 [connection signal="pressed" from="HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Randomize" to="." method="_on_Randomize_pressed"]
 [connection signal="resized" from="HBoxContainer/NanogameSelector/VBoxContainer/Panel/NanogamesAvailable" to="." method="_update_column_quantity"]

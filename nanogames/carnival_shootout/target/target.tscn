@@ -297,4 +297,5 @@ anims/raise = SubResource( 3 )
 [node name="Hit" type="AnimationPlayer" parent="."]
 anims/hit_left = SubResource( 4 )
 anims/hit_right = SubResource( 5 )
+
 [connection signal="input_event" from="Base/Hitbox" to="." method="_on_Hitbox_input_event"]

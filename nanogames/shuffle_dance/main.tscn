@@ -59,6 +59,7 @@ __meta__ = {
 "_edit_lock_": true,
 "_edit_use_anchors_": false
 }
+
 [connection signal="selected" from="Cards/Card" to="." method="_on_Card_selected"]
 [connection signal="selected" from="Cards/Card2" to="." method="_on_Card_selected"]
 [connection signal="selected" from="Cards/Card3" to="." method="_on_Card_selected"]

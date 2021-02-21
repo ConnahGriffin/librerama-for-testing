@@ -74,5 +74,6 @@ __meta__ = {
 "_edit_lock_": true,
 "_edit_use_anchors_": false
 }
+
 [connection signal="punch_missed" from="Boxer" to="Effects" method="play"]
 [connection signal="punched" from="Boxer" to="." method="_on_Boxer_punched"]

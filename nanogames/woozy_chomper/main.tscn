@@ -126,5 +126,6 @@ __meta__ = {
 "_edit_lock_": true,
 "_edit_use_anchors_": false
 }
+
 [connection signal="damaged" from="Woozy" to="." method="_on_Woozy_damaged"]
 [connection signal="eat" from="Woozy" to="." method="_on_Woozy_eat"]

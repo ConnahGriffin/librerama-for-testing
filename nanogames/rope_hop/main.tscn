@@ -319,4 +319,5 @@ anims/move = SubResource( 3 )
 autoplay = "idle"
 anims/idle = SubResource( 4 )
 anims/stop = SubResource( 5 )
+
 [connection signal="hit" from="Jumper" to="." method="_on_Jumper_hit"]

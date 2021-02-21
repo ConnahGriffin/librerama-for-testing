@@ -329,5 +329,6 @@ autoplay = "idle"
 anims/die = SubResource( 5 )
 anims/eat = SubResource( 6 )
 anims/idle = SubResource( 7 )
+
 [connection signal="timeout" from="SegmentsUpdate" to="." method="_on_SegmentsUpdate_timeout"]
 [connection signal="timeout" from="EyesAnimate" to="." method="_on_EyesAnimate_timeout"]

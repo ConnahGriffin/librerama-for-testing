@@ -214,5 +214,6 @@ playback_process_mode = 0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 anims/thought_transition = SubResource( 6 )
+
 [connection signal="timeout" from="BaggageSpawn" to="." method="_spawn_baggage"]
 [connection signal="timeout" from="ThoughtVanish" to="AnimationPlayer" method="play" binds= [ "thought_transition" ]]

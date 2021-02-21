@@ -230,5 +230,6 @@ texture = ExtResource( 4 )
 autoplay = "indicator_blink"
 anims/cutout_popout = SubResource( 2 )
 anims/indicator_blink = SubResource( 3 )
+
 [connection signal="input_event" from="AreaValid" to="." method="_on_AreaValid_input_event"]
 [connection signal="mouse_exited" from="AreaValid" to="." method="_miscut"]

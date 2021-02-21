@@ -27,9 +27,9 @@ align = 1
 clip_text = true
 
 [node name="Scores" type="HBoxContainer" parent="VBoxContainer"]
-margin_left = 42.0
+margin_left = 43.0
 margin_top = 49.0
-margin_right = 902.0
+margin_right = 903.0
 margin_bottom = 192.0
 rect_min_size = Vector2( 860, 0 )
 size_flags_horizontal = 4
@@ -172,9 +172,9 @@ align = 1
 clip_text = true
 
 [node name="Nanogames" type="HBoxContainer" parent="VBoxContainer"]
-margin_left = 42.0
+margin_left = 43.0
 margin_top = 281.0
-margin_right = 902.0
+margin_right = 903.0
 margin_bottom = 424.0
 rect_min_size = Vector2( 860, 0 )
 size_flags_horizontal = 4

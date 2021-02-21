@@ -37,5 +37,6 @@ margin_bottom = 574.0
 rect_min_size = Vector2( 250, 0 )
 size_flags_horizontal = 4
 text = "Close"
+
 [connection signal="tab_changed" from="VBoxContainer/TabContainer" to="." method="_on_TabContainer_tab_changed"]
 [connection signal="pressed" from="VBoxContainer/Close" to="." method="hide"]

@@ -129,5 +129,6 @@ bus = "Effects"
 autoplay = "idle"
 anims/fail = SubResource( 2 )
 anims/idle = SubResource( 3 )
+
 [connection signal="end_reached" from="CanvasLayer/Conveyors/Conveyor" to="." method="_on_conveyor_end_reached"]
 [connection signal="timeout" from="ThingSpawn" to="." method="_spawn_things"]

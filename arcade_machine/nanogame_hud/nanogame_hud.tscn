@@ -986,6 +986,7 @@ anims/nanogame_start = SubResource( 7 )
 anims/open_gates = SubResource( 8 )
 anims/player_start = SubResource( 9 )
 anims/player_stop = SubResource( 10 )
+
 [connection signal="pressed" from="Pause" to="." method="_on_pause_changed" binds= [ true ]]
 [connection signal="pressed" from="PauseScreen/Menu/Continue" to="." method="_on_pause_changed" binds= [ false ]]
 [connection signal="pressed" from="PauseScreen/Menu/Settings" to="." method="emit_signal" binds= [ "settings_requested" ]]

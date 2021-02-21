@@ -404,6 +404,7 @@ rect_min_size = Vector2( 300, 0 )
 window_title = "Nanogame Error"
 dialog_text = "An error occured while atempting to load the nanogame, likely caused by it not being properly configured."
 dialog_autowrap = true
+
 [connection signal="error_occured" from="NanogamePlayer" to="." method="_on_NanogamePlayer_error_occured"]
 [connection signal="kickoff_ended" from="NanogamePlayer" to="KickoffDim" method="set_visible" binds= [ false ]]
 [connection signal="kickoff_ended" from="NanogamePlayer" to="." method="set_process" binds= [ true ]]

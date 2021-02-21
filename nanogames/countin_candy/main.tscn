@@ -293,6 +293,7 @@ autoplay = "lid_open"
 anims/jar_shake = SubResource( 4 )
 anims/lid_open = SubResource( 5 )
 anims/show_answers = SubResource( 6 )
+
 [connection signal="input_event" from="GUI/Fade/CandyCounter/Answers/Label/Answer" to="." method="_on_Answer_input_event"]
 [connection signal="mouse_entered" from="GUI/Fade/CandyCounter/Answers/Label/Answer" to="." method="_on_Answer_mouse_entered" binds= [ 0 ]]
 [connection signal="input_event" from="GUI/Fade/CandyCounter/Answers/Label2/Answer" to="." method="_on_Answer_input_event"]

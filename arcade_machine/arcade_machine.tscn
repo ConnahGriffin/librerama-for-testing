@@ -298,6 +298,7 @@ stream = ExtResource( 20 )
 bus = "Effects"
 
 [node name="Tween" type="Tween" parent="."]
+
 [connection signal="error_occured" from="NanogamePlayer" to="." method="_on_NanogamePlayer_error_occured"]
 [connection signal="free_nanogame_yielded" from="NanogamePlayer" to="." method="_on_NanogamePlayer_free_nanogame_yielded"]
 [connection signal="kickoff_ended" from="NanogamePlayer" to="NanogameHUD" method="hide_kickoff"]

@@ -243,4 +243,5 @@ bus = "Effects"
 anims/break = SubResource( 1 )
 anims/flinch = SubResource( 2 )
 anims/flinch_away = SubResource( 3 )
+
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_AnimationPlayer_animation_finished"]

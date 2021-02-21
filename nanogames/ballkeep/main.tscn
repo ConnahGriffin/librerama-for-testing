@@ -92,4 +92,5 @@ __meta__ = {
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 anims/alarm = SubResource( 2 )
+
 [connection signal="body_exited" from="Stay" to="." method="_on_Stay_body_exited"]

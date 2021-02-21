@@ -34,6 +34,7 @@ one_shot = true
 
 [node name="Failure" type="Timer" parent="."]
 one_shot = true
+
 [connection signal="timeout" from="Kickoff" to="." method="_on_Kickoff_timeout"]
 [connection signal="timeout" from="Goal" to="." method="_on_Goal_timeout"]
 [connection signal="timeout" from="Victory" to="." method="_win_nanogame"]

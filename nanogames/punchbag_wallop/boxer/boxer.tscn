@@ -419,4 +419,5 @@ anims/idle = SubResource( 1 )
 anims/punch = SubResource( 2 )
 anims/punch_fail = SubResource( 3 )
 anims/win = SubResource( 4 )
+
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_AnimationPlayer_finished"]

@@ -236,5 +236,6 @@ one_shot = true
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 anims/crash = SubResource( 4 )
 anims/enemy_move = SubResource( 5 )
+
 [connection signal="hit" from="Driver" to="." method="_on_Driver_hit"]
 [connection signal="timeout" from="EnemySpawn" to="." method="_on_EnemySpawn_timeout"]

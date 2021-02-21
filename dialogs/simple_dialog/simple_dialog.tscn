@@ -57,6 +57,7 @@ margin_right = 525.0
 margin_bottom = 20.0
 rect_min_size = Vector2( 250, 0 )
 text = "OK"
+
 [connection signal="meta_clicked" from="VBoxContainer/RichTextLabel" to="." method="_on_RichTextLabel_meta_clicked"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/Cancel" to="." method="hide"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/CloseOK" to="." method="_on_CloseOK_pressed"]

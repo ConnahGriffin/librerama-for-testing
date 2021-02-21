@@ -45,4 +45,5 @@ bus = "Effects"
 [node name="TurnStop" type="Timer" parent="."]
 wait_time = 0.1
 one_shot = true
+
 [connection signal="timeout" from="TurnStop" to="Turn" method="stop"]
