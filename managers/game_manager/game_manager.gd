@@ -99,6 +99,11 @@ func _ready() -> void:
 			if value != null and value is bool:
 				AudioServer.set_bus_mute(i, value)
 
+				# Prevent unmuting of "Master" bus if the game started
+				# unfocused.
+				if i == 0:
+					_was_muted = value
+
 		if config.has_section_key("audio", bus_name + "_volume"):
 			value = config.get_value("audio", bus_name + "_volume", null)
 			if value != null and value is float and value >= 0 and value <= 1:
