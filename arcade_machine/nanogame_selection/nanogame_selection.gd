@@ -454,8 +454,7 @@ func _update_nanogame_spots() -> void:
 	if height > 0:
 		nanogame_spots.show()
 		# Avoid resizing problems if called before the control is initialized.
-		nanogame_spots.set_deferred(
-				"rect_size", Vector2(nanogame_spots.rect_size.x, height))
+		nanogame_spots.call_deferred("set_indexed", "rect_size:y", height)
 	else:
 		nanogame_spots.hide()
 
