@@ -25,9 +25,7 @@ const FONT_BOLD = preload("res://fonts/font_bold.tres")
 
 var _language_button := OptionButton.new()
 
-var _volume_master_button := CheckButton.new()
-var _volume_music_button := CheckButton.new()
-var _volume_effects_button := CheckButton.new()
+var _volume_buttons := []
 
 
 func _ready() -> void:
@@ -145,88 +143,36 @@ func _ready() -> void:
 
 	var volume := VBoxContainer.new()
 
-	var master_container := HBoxContainer.new()
-	volume.add_child(master_container)
+	for i in AudioServer.bus_count:
+		var container := HBoxContainer.new()
+		volume.add_child(container)
 
-	var master_label := Label.new()
-	# translation-extract:"Master:"
-	master_label.text = "Master:"
-	master_label.clip_text = true
-	master_label.size_flags_horizontal = SIZE_EXPAND_FILL
-	master_label.add_font_override("font", FONT_BOLD)
-	master_container.add_child(master_label)
+		var label := Label.new()
+		# translation-extract:"Master:"
+		# translation-extract:"Music:"
+		# translation-extract:"Effects:"
+		label.text = AudioServer.get_bus_name(i) + ":"
+		label.clip_text = true
+		label.size_flags_horizontal = SIZE_EXPAND_FILL
+		label.add_font_override("font", FONT_BOLD)
+		container.add_child(label)
 
-	_volume_master_button.pressed = not AudioServer.is_bus_mute(0)
-	master_container.add_child(_volume_master_button)
-	# warning-ignore:return_value_discarded
-	_volume_master_button.connect(
-			"toggled", self, "_on_volume_button_toggled", ["Master"])
+		var volume_button := CheckButton.new()
+		volume_button.pressed = not AudioServer.is_bus_mute(i)
+		_volume_buttons.append(volume_button)
+		container.add_child(volume_button)
+		# warning-ignore:return_value_discarded
+		volume_button.connect(
+				"toggled", self, "_on_volume_button_toggled", [i])
 
-	var master_slider := HSlider.new()
-	master_slider.max_value = 1
-	master_slider.step = 0.01
-	master_slider.value = db2linear(
-			AudioServer.get_bus_volume_db(AudioServer.get_bus_index("Master")))
-	volume.add_child(master_slider)
-	# warning-ignore:return_value_discarded
-	master_slider.connect("value_changed", self,
-			"_on_volume_slider_value_changed", ["Master"])
-
-	var music_container := HBoxContainer.new()
-	volume.add_child(music_container)
-
-	var music_label := Label.new()
-	# translation-extract:"Music:"
-	music_label.text = "Music:"
-	music_label.clip_text = true
-	music_label.size_flags_horizontal = SIZE_EXPAND_FILL
-	music_label.add_font_override("font", FONT_BOLD)
-	music_container.add_child(music_label)
-
-	_volume_music_button.pressed =\
-			not AudioServer.is_bus_mute(AudioServer.get_bus_index("Music"))
-	music_container.add_child(_volume_music_button)
-	# warning-ignore:return_value_discarded
-	_volume_music_button.connect(
-			"toggled", self, "_on_volume_button_toggled", ["Music"])
-
-	var music_slider := HSlider.new()
-	music_slider.max_value = 1
-	music_slider.step = 0.01
-	music_slider.value = db2linear(
-			AudioServer.get_bus_volume_db(AudioServer.get_bus_index("Music")))
-	volume.add_child(music_slider)
-	# warning-ignore:return_value_discarded
-	music_slider.connect("value_changed", self,
-			"_on_volume_slider_value_changed", ["Music"])
-
-	var effects_container := HBoxContainer.new()
-	volume.add_child(effects_container)
-
-	var effects_label := Label.new()
-	# translation-extract:"Effects:"
-	effects_label.text = "Effects:"
-	effects_label.clip_text = true
-	effects_label.size_flags_horizontal = SIZE_EXPAND_FILL
-	effects_label.add_font_override("font", FONT_BOLD)
-	effects_container.add_child(effects_label)
-
-	_volume_effects_button.pressed =\
-			not AudioServer.is_bus_mute(AudioServer.get_bus_index("Effects"))
-	effects_container.add_child(_volume_effects_button)
-	# warning-ignore:return_value_discarded
-	_volume_effects_button.connect(
-			"toggled", self, "_on_volume_button_toggled", ["Effects"])
-
-	var effects_slider := HSlider.new()
-	effects_slider.max_value = 1
-	effects_slider.step = 0.01
-	effects_slider.value = db2linear(AudioServer.get_bus_volume_db(
-			AudioServer.get_bus_index("Effects")))
-	volume.add_child(effects_slider)
-	# warning-ignore:return_value_discarded
-	effects_slider.connect("value_changed", self,
-			"_on_volume_slider_value_changed", ["Effects"])
+		var slider := HSlider.new()
+		slider.max_value = 1
+		slider.step = 0.01
+		slider.value = db2linear(AudioServer.get_bus_volume_db(i))
+		volume.add_child(slider)
+		# warning-ignore:return_value_discarded
+		slider.connect(
+				"value_changed", self, "_on_volume_slider_value_changed", [i])
 
 	_update_volume_buttons()
 
@@ -244,12 +190,9 @@ func _notification(what: int) -> void:
 
 
 func _update_volume_buttons() -> void:
-	_volume_master_button.text =\
-			str(int(db2linear(AudioServer.get_bus_volume_db(0)) * 100)) + "%"
-	_volume_music_button.text =\
-			str(int(db2linear(AudioServer.get_bus_volume_db(1)) * 100)) + "%"
-	_volume_effects_button.text =\
-			str(int(db2linear(AudioServer.get_bus_volume_db(2)) * 100)) + "%"
+	for i in _volume_buttons.size():
+		_volume_buttons[i].text = str(int(db2linear(
+				AudioServer.get_bus_volume_db(i)) * 100)) + "%"
 
 
 func _on_tab_changed(tab: int) -> void:
@@ -257,7 +200,7 @@ func _on_tab_changed(tab: int) -> void:
 		0: # "General".
 			_language_button.grab_focus()
 		1: # "Volume".
-			_volume_master_button.grab_focus()
+			_volume_buttons.front().grab_focus()
 
 
 func _on_language_button_item_selected(id: int) -> void:
@@ -304,16 +247,14 @@ func _on_force_touch_controls_toggled(button_pressed: bool) -> void:
 	GameManager.save_settings()
 
 
-func _on_volume_button_toggled(button_pressed: bool, bus: String) -> void:
-	AudioServer.set_bus_mute(
-			AudioServer.get_bus_index(bus), not button_pressed)
+func _on_volume_button_toggled(button_pressed: bool, bus: int) -> void:
+	AudioServer.set_bus_mute(bus, not button_pressed)
 
 	GameManager.save_settings()
 
 
-func _on_volume_slider_value_changed(value: float, bus: String) -> void:
-	AudioServer.set_bus_volume_db(
-			AudioServer.get_bus_index(bus), linear2db(value))
+func _on_volume_slider_value_changed(value: float, bus: int) -> void:
+	AudioServer.set_bus_volume_db(bus, linear2db(value))
 
 	_update_volume_buttons()
 
