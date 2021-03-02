@@ -184,11 +184,6 @@ func _ready() -> void:
 	connect("tab_changed", self, "_on_tab_changed")
 
 
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_TRANSLATION_CHANGED:
-		_update_volume_buttons()
-
-
 func _update_volume_buttons() -> void:
 	for i in _volume_buttons.size():
 		_volume_buttons[i].text = str(int(db2linear(
