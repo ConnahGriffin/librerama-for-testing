@@ -452,9 +452,8 @@ func _update_nanogame_spots() -> void:
 					_start_quantity) - _nanogames_selected.size()) *\
 			nanogame_spots.texture.get_size().x
 	if height > 0:
+		nanogame_spots.rect_size.y = height
 		nanogame_spots.show()
-		# Avoid resizing problems if called before the control is initialized.
-		nanogame_spots.call_deferred("set_indexed", "rect_size:y", height)
 	else:
 		nanogame_spots.hide()
 
