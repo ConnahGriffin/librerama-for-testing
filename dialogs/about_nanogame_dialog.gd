@@ -46,7 +46,6 @@ func _ready() -> void:
 	### Practice Mode ###
 
 	var practice_container := VBoxContainer.new()
-	practice_container.add_constant_override("separation", 8)
 
 	var practice_label := Label.new()
 	# translation-extract:"The practice mode lets your sharpen your skills
@@ -298,8 +297,8 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 				index_current += 1
 	else:
 		_thirdparty.push_align(RichTextLabel.ALIGN_CENTER)
-		# translation-extract:"No third-parties used."
-		_thirdparty.add_text(tr("No third-parties used."))
+		# translation-extract:"No third-party resources used."
+		_thirdparty.add_text(tr("No third-party resources used."))
 		_thirdparty.pop()
 
 	popup_centered()
