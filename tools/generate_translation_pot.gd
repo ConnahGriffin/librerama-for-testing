@@ -22,20 +22,20 @@ tool
 extends EditorScript
 
 
-var _translatable_strings := {}
-
-var _translate_extra :=\
+const _TRANSLATE_EXTRA =\
 		["Cut", "Copy", "Paste", "Select All", "Clear", "Undo", "Redo"]
 
-var _key_words_tscn :=\
+const _KEY_WORDS_TSCN =\
 		["bbcode_text", "hint_tooltip", "placeholder_text", "text"]
-var _key_words_nanogame := ["name", "kickoff", "description", "tags"]
+const _KEY_WORDS_NANOGAME = ["name", "kickoff", "description", "tags"]
 
-var _blacklisted_strings := ["0", "0 / 0", "-", "..."]
-var _blacklisted_directories :=\
+const _BLACKLISTED_STRINGS = ["0", "0 / 0", "-", "..."]
+const _BLACKLISTED_DIRECTORIES =\
 		["addons", "binaries", "exports", "tools", "translations"]
 
 var _is_extraction_aborting := false
+
+var _translatable_strings := {}
 
 
 func _run() -> void:
@@ -46,7 +46,7 @@ func _run() -> void:
 
 		return
 
-	_translatable_strings[""] = [_translate_extra, []]
+	_translatable_strings[""] = [_TRANSLATE_EXTRA, []]
 
 	_format_translation_pot()
 
@@ -67,7 +67,7 @@ func _extract_strings_from(path := "") -> void:
 	var file := File.new()
 	while not file_name.empty():
 		if directory.current_is_dir():
-			if not _blacklisted_directories.has(path + file_name):
+			if not _BLACKLISTED_DIRECTORIES.has(path + file_name):
 				# Insert it into the list alphabeticaly.
 				var is_inserted := false
 				for i in subdirectory_list.size():
@@ -122,7 +122,7 @@ func _extract_strings_from(path := "") -> void:
 
 							line = line.trim_prefix("# translation-extract:\"")
 					"tscn":
-						for i in _key_words_tscn:
+						for i in _KEY_WORDS_TSCN:
 							if line.begins_with(i + " = \""):
 								is_extracting = true
 								has_extraction_began = true
@@ -132,7 +132,7 @@ func _extract_strings_from(path := "") -> void:
 								break
 					"json":
 						if file_name == "nanogame.json":
-							for i in _key_words_nanogame:
+							for i in _KEY_WORDS_NANOGAME:
 								if line.begins_with("\"" + i + "\": \""):
 									is_extracting = true
 									has_extraction_began = true
@@ -188,7 +188,7 @@ func _extract_strings_from(path := "") -> void:
 
 						is_extracting = false
 
-						if not _blacklisted_strings.has(string_current):
+						if not _BLACKLISTED_STRINGS.has(string_current):
 							if file_extension == "tscn":
 								# Escape "new line" characters.
 								string_current =\
@@ -204,7 +204,7 @@ func _extract_strings_from(path := "") -> void:
 							# strings aren't extracted.
 							if file_name == "nanogame.json" and\
 									strings.size() - string_group_size + 1 ==\
-											_key_words_nanogame.size():
+											_KEY_WORDS_NANOGAME.size():
 								break
 						else:
 							rows.resize(rows.size() - 1)
