@@ -69,7 +69,7 @@ func _on_RichTextLabel_meta_clicked(meta) -> void:
 
 
 func _on_CloseOK_pressed() -> void:
-	hide()
-
 	if confirmation_mode:
 		emit_signal("ok_pressed")
+
+	hide()
