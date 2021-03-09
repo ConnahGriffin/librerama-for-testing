@@ -91,7 +91,7 @@ func _ready() -> void:
 		yield(get_tree().create_timer(0.01), "timeout")
 
 	if not OS.is_userfs_persistent():
-		var cannot_save := $CannotSave as PopupDialog
+		var cannot_save := $CannotSave as SimpleDialog
 		# translation-extract:"The user data directory is non-persistent,
 		# this means that [b]saving data will not be possible[/b]."
 		cannot_save.bbcode_text = tr(
@@ -108,7 +108,7 @@ func _ready() -> void:
 
 		cannot_save.popup_centered()
 
-	($WIPWarning as PopupDialog).popup_centered()
+	($WIPWarning as SimpleDialog).popup_centered()
 
 
 func _notification(what: int) -> void:
@@ -401,7 +401,7 @@ func _on_NanogamePlayer_free_nanogame_yielded() -> void:
 func _on_NanogamePlayer_error_occured() -> void:
 	_was_player_error = true
 
-	var _nanogame_error := $NanogameError as PopupDialog
+	var _nanogame_error := $NanogameError as SimpleDialog
 	# translation-extract:"
 	#An error occured while atempting to load the nanogame \"%s\",
 	# likely caused by it not being properly configured."
@@ -513,7 +513,7 @@ func _on_NanogameSelection_practice_mode_started(
 func _on_CommunityMode_toggled(is_enabled: bool) -> void:
 	if is_enabled:
 		if ProjectSettings.get_setting("game_settings/show_community_warning"):
-			($CommunityWarning as PopupDialog).popup_centered()
+			($CommunityWarning as SimpleDialog).popup_centered()
 
 			($MenuNoise as AudioStreamPlayer).play()
 	elif ArcadeManager.has_highlighted_owned_nanogames():

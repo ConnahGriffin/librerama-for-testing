@@ -18,6 +18,7 @@
 # along with Librerama.  If not, see <http://www.gnu.org/licenses/>.          #
 ###############################################################################
 
+class_name SimpleDialog
 extends PopupDialog
 
 

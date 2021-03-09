@@ -20,6 +20,11 @@ _global_script_classes=[ {
 "path": "res://nanogame_player/nanogame_player.gd"
 }, {
 "base": "PopupDialog",
+"class": "SimpleDialog",
+"language": "GDScript",
+"path": "res://dialogs/simple_dialog/simple_dialog.gd"
+}, {
+"base": "PopupDialog",
 "class": "TabDialog",
 "language": "GDScript",
 "path": "res://dialogs/tab_dialog/tab_dialog.gd"
@@ -27,6 +32,7 @@ _global_script_classes=[ {
 _global_script_class_icons={
 "Nanogame": "",
 "NanogamePlayer": "",
+"SimpleDialog": "",
 "TabDialog": ""
 }
 
