@@ -29,6 +29,7 @@ signal meta_clicked(meta)
 export(String, MULTILINE) var bbcode_text setget set_bbcode_text
 
 export var confirmation_mode := false setget set_confirmation_mode
+export var ok_enabled := true setget set_ok_enabled
 
 var _was_game_dimmed := false
 
@@ -62,6 +63,16 @@ func set_confirmation_mode(is_enabled: bool) -> void:
 	# translation-extract:"OK"
 	($VBoxContainer/HBoxContainer/CloseOK as Button).text =\
 			"Close" if not is_enabled else "OK"
+	($VBoxContainer/HBoxContainer/CloseOK as Button).disabled =\
+				not ok_enabled if confirmation_mode else false
+
+
+func set_ok_enabled(is_enabled: bool) -> void:
+	ok_enabled = is_enabled
+
+	if confirmation_mode:
+		($VBoxContainer/HBoxContainer/CloseOK as Button).disabled =\
+				not is_enabled
 
 
 func _on_RichTextLabel_meta_clicked(meta) -> void:
