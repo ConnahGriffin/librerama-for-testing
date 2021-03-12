@@ -41,6 +41,8 @@ Corrado.
 - It's now possible to pause/quit at the very start of nanogame playing.
 - Double best score slots in the statistics screen from 3 to 6.
 - Allow for search terms in the selection screen to only contain negatives.
+- Disable "Mute When the Game Loses Focus" option by default, as it doesn't
+work correctly on some cases.
 - Make status icons on the pause menu in the nanogame HUD have the same color
 as their unpaused counterparts.
 - Various minor visual changes across the game's interface.

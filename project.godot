@@ -70,7 +70,7 @@ import/open_asset_import/use_fbx=false
 [game_settings]
 
 pause_focus_lost=true
-mute_focus_lost=true
+mute_focus_lost=false
 show_community_warning=true
 force_touch_controls=false
 
