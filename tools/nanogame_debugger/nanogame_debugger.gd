@@ -234,17 +234,15 @@ func _load_session() -> void:
 
 		return
 
-	var value
-
 	# Timer Lock.
 	if config.has_section_key("status", "lock_timer"):
-		value = config.get_value("status", "lock_timer", null)
+		var value = config.get_value("status", "lock_timer", null)
 		if value != null and value is bool:
 			($TopBar/HBoxContainer/LockTimer as Button).pressed = value
 
 	# Difficulty.
 	if config.has_section_key("status", "difficulty"):
-		value = config.get_value("status", "difficulty", null)
+		var value = config.get_value("status", "difficulty", null)
 		if value != null and value is int and\
 				value >= NanogamePlayer.DIFFICULTY_MIN and\
 				value <= NanogamePlayer.DIFFICULTY_MAX:
@@ -252,13 +250,13 @@ func _load_session() -> void:
 
 	# Difficulty Lock.
 	if config.has_section_key("status", "lock_difficulty"):
-		value = config.get_value("status", "lock_difficulty", null)
+		var value = config.get_value("status", "lock_difficulty", null)
 		if value != null and value is bool:
 			($TopBar/HBoxContainer/LockDifficulty as Button).pressed = value
 
 	# Speed.
 	if config.has_section_key("status", "speed"):
-		value = config.get_value("status", "speed", null)
+		var value = config.get_value("status", "speed", null)
 		if value != null and value is int and\
 				value >= NanogamePlayer.SPEED_MIN and\
 				value <= NanogamePlayer.SPEED_MAX:
@@ -266,34 +264,34 @@ func _load_session() -> void:
 
 	# Speed Lock.
 	if config.has_section_key("status", "lock_speed"):
-		value = config.get_value("status", "lock_speed", null)
+		var value = config.get_value("status", "lock_speed", null)
 		if value != null and value is bool:
 			($TopBar/HBoxContainer/LockSpeed as Button).pressed = value
 
 	# Nanogame Path.
 	if config.has_section_key("nanogame", "nanogame_path"):
-		value = config.get_value("nanogame", "nanogame_path", null)
+		var value = config.get_value("nanogame", "nanogame_path", null)
 		if value != null and value is String and not value.empty() and\
 				_load_nanogame(value.plus_file("nanogame.json")) == OK:
 			($OpenNanogame as FileDialog).current_path = value
 
 	# Debug Code.
 	if config.has_section_key("nanogame", "code"):
-		value = config.get_value("nanogame", "code", null)
+		var value = config.get_value("nanogame", "code", null)
 		if value != null and value is int and value >= 0:
 			($BottomBar/HBoxContainer/Code as SpinBox).value = value
 			_nanogame_player.debug_code = value
 
 	# References.
 	if config.has_section_key("hud", "references"):
-		value = config.get_value("hud", "references", null)
+		var value = config.get_value("hud", "references", null)
 		if value != null and value is bool:
 			($BottomBar/HBoxContainer/ToggleReferences as Button).pressed =\
 					value
 
 	# Auto Hide.
 	if config.has_section_key("hud", "auto_hide"):
-		value = config.get_value("hud", "auto_hide", null)
+		var value = config.get_value("hud", "auto_hide", null)
 		if value != null and value is bool:
 			($BottomBar/HBoxContainer/ToggleAutoHide as Button).pressed = value
 

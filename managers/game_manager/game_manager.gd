@@ -66,10 +66,8 @@ func _ready() -> void:
 
 		return
 
-	var value
-
 	if config.has_section_key("general", "language"):
-		value = config.get_value("general", "language", null)
+		var value = config.get_value("general", "language", null)
 		if value != null and value is String and not value.empty() and\
 				ProjectSettings.get_setting(
 						"locale/locale_filter")[1].has(value):
@@ -80,14 +78,14 @@ func _ready() -> void:
 		set_locale_system_default()
 
 	if config.has_section_key("general", "fullscreen_window"):
-		value = config.get_value("general", "fullscreen_window", null)
+		var value = config.get_value("general", "fullscreen_window", null)
 		if value != null and value is bool:
 			OS.window_fullscreen = value
 
 	for i in ["pause_focus_lost", "mute_focus_lost",
 			"show_community_warning", "force_touch_controls"]:
 		if config.has_section_key("general", i):
-			value = config.get_value("general", i, null)
+			var value = config.get_value("general", i, null)
 			if value != null and value is bool:
 				ProjectSettings.set_setting("game_settings/" + i, value)
 
@@ -95,7 +93,7 @@ func _ready() -> void:
 		var bus_name: String = AudioServer.get_bus_name(i).to_lower()
 
 		if config.has_section_key("audio", bus_name + "_mute"):
-			value = config.get_value("audio", bus_name + "_mute", null)
+			var value = config.get_value("audio", bus_name + "_mute", null)
 			if value != null and value is bool:
 				AudioServer.set_bus_mute(i, value)
 
@@ -105,7 +103,7 @@ func _ready() -> void:
 					_was_muted = value
 
 		if config.has_section_key("audio", bus_name + "_volume"):
-			value = config.get_value("audio", bus_name + "_volume", null)
+			var value = config.get_value("audio", bus_name + "_volume", null)
 			if value != null and value is float and value >= 0 and value <= 1:
 				AudioServer.set_bus_volume_db(i, linear2db(value))
 

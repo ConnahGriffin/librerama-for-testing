@@ -142,21 +142,19 @@ func _ready() -> void:
 
 		return
 
-	var value
-
 	if config.has_section_key("arcade", "tickets"):
-		value = config.get_value("arcade", "tickets", null)
+		var value = config.get_value("arcade", "tickets", null)
 		if value != null and value is int and value >= 0:
 			tickets = value
 
 	if config.has_section_key("arcade", "community_mode"):
-		value = config.get_value("arcade", "community_mode", null)
+		var value = config.get_value("arcade", "community_mode", null)
 		if value != null and value is bool:
 			community_mode = value
 
 	# TODO: Uncomment this once proper nanogame buying is implemented.
 #	if config.has_section_key("arcade", "nanogames_owned"):
-#		value = config.get_value("arcade", "nanogames_owned", null)
+#		var value = config.get_value("arcade", "nanogames_owned", null)
 #		if value != null and value is PoolStringArray:
 #			var nanogame_new_quantity := 0
 #			if config.has_section_key("arcade", "nanogames_highlighted"):
@@ -184,7 +182,7 @@ func _ready() -> void:
 #			sort_owned_official_nanogames()
 
 	if config.has_section_key("statistics", "best_scores"):
-		value = config.get_value("statistics", "best_scores", null)
+		var value = config.get_value("statistics", "best_scores", null)
 		if value != null and value is Array:
 			if value.size() > BEST_SCORES_SIZE:
 				value.resize(BEST_SCORES_SIZE)
@@ -199,7 +197,7 @@ func _ready() -> void:
 				_best_scores = value
 
 	if config.has_section_key("statistics", "best_scores_highlighted"):
-		value = config.get_value("statistics", "best_scores_highlighted", null)
+		var value = config.get_value("statistics", "best_scores_highlighted", null)
 		if value != null and value is Array:
 			for i in value:
 				if i == null or not i is bool:
@@ -216,22 +214,22 @@ func _ready() -> void:
 				_best_scores_highlighted = value
 
 	if config.has_section_key("statistics", "nanogames_won"):
-		value = config.get_value("statistics", "nanogames_won", null)
+		var value = config.get_value("statistics", "nanogames_won", null)
 		if value != null and value is int and value >= 0:
 			_nanogames_won_count = value
 
 	if config.has_section_key("statistics", "nanogames_lost"):
-		value = config.get_value("statistics", "nanogames_lost", null)
+		var value = config.get_value("statistics", "nanogames_lost", null)
 		if value != null and value is int and value >= 0:
 			_nanogames_lost_count = value
 
 	if config.has_section_key("statistics", "win_streak_best"):
-		value = config.get_value("statistics", "win_streak_best", null)
+		var value = config.get_value("statistics", "win_streak_best", null)
 		if value != null and value is int and value >= 0:
 			_win_streak_best = value
 
 	if config.has_section_key("statistics", "win_streak_best_highlighted"):
-		value = config.get_value(
+		var value = config.get_value(
 				"statistics", "win_streak_best_highlighted", null)
 		if value != null and value is bool:
 			_win_streak_best_highlighted = value
