@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=2]
+[gd_scene load_steps=23 format=2]
 
 [ext_resource path="res://arcade_machine/nanogame_hud/assets/status_speed.svg" type="Texture" id=1]
 [ext_resource path="res://arcade_machine/nanogame_hud/assets/gate_noise.wav" type="AudioStream" id=2]
@@ -8,6 +8,7 @@
 [ext_resource path="res://arcade_machine/nanogame_hud/assets/status_energy.svg" type="Texture" id=6]
 [ext_resource path="res://arcade_machine/nanogame_hud/assets/pause.svg" type="Texture" id=7]
 [ext_resource path="res://arcade_machine/nanogame_hud/assets/player_start.ogg" type="AudioStream" id=8]
+[ext_resource path="res://arcade_machine/nanogame_hud/assets/touch_buttons/navigation_full.svg" type="Texture" id=9]
 [ext_resource path="res://arcade_machine/nanogame_hud/assets/touch_buttons/action.svg" type="Texture" id=19]
 [ext_resource path="res://shaders/texture_scroll.shader" type="Shader" id=20]
 [ext_resource path="res://arcade_machine/nanogame_hud/assets/gate.svg" type="Texture" id=24]
@@ -593,8 +594,11 @@ anchor_top = 1.0
 anchor_bottom = 1.0
 margin_left = 112.0
 margin_top = -304.0
-margin_right = 152.0
-margin_bottom = -264.0
+margin_right = 416.0
+texture = ExtResource( 9 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
 
 [node name="Up" type="TouchScreenButton" parent="TouchNavigation"]
 position = Vector2( 152, 64 )
@@ -634,12 +638,10 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_left = -291.0
+margin_left = -292.0
 margin_top = -246.0
-margin_right = -251.0
+margin_right = -252.0
 margin_bottom = -206.0
-grow_horizontal = 0
-grow_vertical = 0
 __meta__ = {
 "_edit_group_": true,
 "_edit_use_anchors_": false

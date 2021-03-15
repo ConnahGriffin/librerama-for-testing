@@ -33,6 +33,8 @@ signal gates_changed
 
 signal animation_finished
 
+const TOUCH_CONTROLS_MARGIN = 112
+
 const STATUS_TWEEN_SPEED_BASE = 0.25
 const STATUS_TWEEN_SPEED_MAX = 1.0
 
@@ -67,7 +69,7 @@ func _notification(what: int) -> void:
 
 			($PauseScreen/Menu/Continue as Button).grab_focus()
 		NOTIFICATION_UNPAUSED:
-			# Check if touch buttons where set to be forcibly shown ot not.
+			# Check if the touch buttons settings where modified ot not.
 			_update_touch_buttons()
 
 			($PauseScreen as ColorRect).hide()
@@ -408,23 +410,37 @@ func _update_touch_buttons() -> void:
 
 	var touch_navigation := $TouchNavigation as TextureRect
 	touch_navigation.hide()
-	($TouchAction as Control).hide()
+	var touch_action := $TouchAction as Control
+	touch_action.hide()
 
-	if not ProjectSettings.get_setting(
-			"game_settings/force_touch_controls") and\
-			not (OS.has_touchscreen_ui_hint() and
-					Input.get_connected_joypads().empty()):
+	if not OS.has_touchscreen_ui_hint() or\
+			not Input.get_connected_joypads().empty():
 		return
+
+	if ProjectSettings.get_setting("game_settings/switch_touch_controls"):
+		touch_navigation.anchor_left = ANCHOR_END
+		touch_navigation.margin_left =\
+				-TOUCH_CONTROLS_MARGIN - touch_navigation.texture.get_width()
+
+		touch_action.anchor_right = ANCHOR_BEGIN
+		touch_action.margin_left = TOUCH_CONTROLS_MARGIN
+	else:
+		touch_navigation.anchor_right = ANCHOR_BEGIN
+		touch_navigation.margin_left = TOUCH_CONTROLS_MARGIN
+
+		touch_action.anchor_left = ANCHOR_END
+		touch_action.margin_left = -TOUCH_CONTROLS_MARGIN -\
+				($TouchAction/Action as TouchScreenButton).normal.get_width()
 
 	var nanogame_input: int = _nanogame.get_input()
 	match nanogame_input:
 		Nanogame.Inputs.NAVIGATION:
 			touch_navigation.show()
 		Nanogame.Inputs.ACTION:
-			($TouchAction as Control).show()
+			touch_action.show()
 		Nanogame.Inputs.NAVIGATION_ACTION:
 			touch_navigation.show()
-			($TouchAction as Control).show()
+			touch_action.show()
 
 	if nanogame_input == Nanogame.Inputs.NAVIGATION or\
 			nanogame_input == Nanogame.Inputs.NAVIGATION_ACTION:

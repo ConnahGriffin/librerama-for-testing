@@ -32,6 +32,14 @@ const REPOSITORY_LINK = "https://codeberg.org/Yeldham/librerama"
 
 const FADE_SPEED = 0.25
 
+const _NANOGAME_INPUT_ACTIONS = [
+	"nanogame_up",
+	"nanogame_down",
+	"nanogame_left",
+	"nanogame_right",
+	"nanogame_action"
+]
+
 var dim := false setget set_dim
 
 var _is_switching_scene := false
@@ -82,10 +90,38 @@ func _ready() -> void:
 		if value != null and value is bool:
 			OS.window_fullscreen = value
 
-	for i in ["pause_focus_lost", "mute_focus_lost",
-			"show_community_warning", "force_touch_controls"]:
+	for i in ["pause_focus_lost", "mute_focus_lost", "show_community_warning"]:
 		if config.has_section_key("general", i):
 			var value = config.get_value("general", i, null)
+			if value != null and value is bool:
+				ProjectSettings.set_setting("game_settings/" + i, value)
+
+	for i in _NANOGAME_INPUT_ACTIONS:
+		var input_events: Array = InputMap.get_action_list(i)
+
+		if config.has_section_key("controls", i + "_keyboard"):
+			var value = config.get_value("controls", i + "_keyboard", null)
+			if value != null and value is int and\
+					OS.get_scancode_string(value) != "":
+				for j in input_events:
+					if j is InputEventKey:
+						j.scancode = value
+
+						break
+
+		if config.has_section_key("controls", i + "_joypad"):
+			var value = config.get_value("controls", i + "_joypad", null)
+			if value != null and value is int and value >= 0 and\
+					value <= JOY_BUTTON_MAX:
+				for j in input_events:
+					if j is InputEventJoypadButton:
+						j.button_index = value
+
+						break
+
+	for i in ["force_touch_controls", "switch_touch_controls"]:
+		if config.has_section_key("controls", i):
+			var value = config.get_value("controls", i, null)
 			if value != null and value is bool:
 				ProjectSettings.set_setting("game_settings/" + i, value)
 
@@ -171,9 +207,27 @@ func save_settings() -> void:
 
 	config.set_value("general", "fullscreen_window", OS.window_fullscreen)
 
-	for i in ["pause_focus_lost", "mute_focus_lost", "show_community_warning",
-			"force_touch_controls"]:
+	for i in ["pause_focus_lost", "mute_focus_lost", "show_community_warning"]:
 		config.set_value("general", i,
+				ProjectSettings.get_setting("game_settings/" + i))
+
+	for i in _NANOGAME_INPUT_ACTIONS:
+		var input_events: Array = InputMap.get_action_list(i)
+
+		for j in input_events:
+			if j is InputEventKey:
+				config.set_value("controls", i + "_keyboard", j.scancode)
+
+				break
+
+		for j in input_events:
+			if j is InputEventJoypadButton:
+				config.set_value("controls", i + "_joypad", j.button_index)
+
+				break
+
+	for i in ["force_touch_controls", "switch_touch_controls"]:
+		config.set_value("controls", i,
 				ProjectSettings.get_setting("game_settings/" + i))
 
 	for i in AudioServer.bus_count:
@@ -225,3 +279,7 @@ func set_locale_system_default() -> void:
 
 func is_locale_system_default() -> bool:
 	return _is_locale_system_default
+
+
+func get_nanogame_input_actions() -> Array:
+	return _NANOGAME_INPUT_ACTIONS.duplicate()

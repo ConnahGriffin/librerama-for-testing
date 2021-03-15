@@ -25,10 +25,20 @@ const FONT_BOLD = preload("res://fonts/font_bold.tres")
 
 var _language_button := OptionButton.new()
 
+var _inputs_section := VBoxContainer.new()
+var _input_buttons := ButtonGroup.new()
+var _input_dialog :=\
+		preload("res://dialogs/simple_dialog/simple_dialog.tscn").instance()\
+		as SimpleDialog
+
+var _switch_touch_controls := CheckBox.new()
+
 var _volume_buttons := []
 
 
 func _ready() -> void:
+	var is_mobile: bool = OS.has_feature("mobile")
+
 	### General ###
 
 	var general := VBoxContainer.new()
@@ -79,7 +89,7 @@ func _ready() -> void:
 	_language_button.connect(
 			"item_selected", self, "_on_language_button_item_selected")
 
-	if not OS.has_feature("mobile"):
+	if not is_mobile:
 		var fullscreen_window := CheckBox.new()
 		# translation-extract:"Fullscreen Window"
 		fullscreen_window.text = "Fullscreen Window"
@@ -122,7 +132,60 @@ func _ready() -> void:
 	show_community_warning.connect(
 			"toggled", self, "_on_show_community_warning_toggled")
 
-	if not OS.has_feature("mobile") and not OS.has_feature("web"):
+	# translation-extract:"General"
+	add_tab("General", general)
+
+
+	### Controls ###
+
+	var controls := VBoxContainer.new()
+
+	var nanogame_input_actions: Array =\
+			GameManager.get_nanogame_input_actions()
+	var inputs := {
+		# translation-extract:"Up:"
+		"Up:": nanogame_input_actions[0],
+		# translation-extract:"Down:"
+		"Down:": nanogame_input_actions[1],
+		# translation-extract:"Left:"
+		"Left:": nanogame_input_actions[2],
+		# translation-extract:"Right:"
+		"Right:": nanogame_input_actions[3],
+		# translation-extract:"Action:"
+		"Action:": nanogame_input_actions[4]
+	}
+
+	for i in inputs.keys():
+		var container := HBoxContainer.new()
+		_inputs_section.add_child(container)
+
+		var label := Label.new()
+		label.text = i
+		label.clip_text = true
+		label.size_flags_horizontal = SIZE_EXPAND_FILL
+		label.add_font_override("font", FONT_BOLD)
+		container.add_child(label)
+
+		var input_button := Button.new()
+		input_button.toggle_mode = true
+		input_button.group = _input_buttons
+		input_button.size_flags_horizontal = SIZE_EXPAND_FILL
+		input_button.set_meta("action", inputs[i])
+		container.add_child(input_button)
+		# warning-ignore:return_value_discarded
+		input_button.connect("pressed", _input_dialog, "popup_centered")
+
+	controls.add_child(_inputs_section)
+
+	_input_dialog.set_script(
+			preload("res://dialogs/settings_dialog/input_dialog.gd"))
+	_inputs_section.add_child(_input_dialog)
+	# warning-ignore:return_value_discarded
+	_input_dialog.connect("ok_pressed", self, "_on_input_dialog_ok_pressed")
+	# warning-ignore:return_value_discarded
+	_input_dialog.connect("hide", self, "_on_input_dialog_hide")
+
+	if not is_mobile:
 		var force_touch_controls := CheckBox.new()
 		# translation-extract:"Force Touch Controls to Appear"
 		force_touch_controls.text =\
@@ -130,13 +193,32 @@ func _ready() -> void:
 		force_touch_controls.clip_text = true
 		force_touch_controls.pressed = ProjectSettings.get_setting(
 				"game_settings/force_touch_controls")
-		general.add_child(force_touch_controls)
+		controls.add_child(force_touch_controls)
 		# warning-ignore:return_value_discarded
 		force_touch_controls.connect(
 				"toggled", self, "_on_force_touch_controls_toggled")
 
-	# translation-extract:"General"
-	add_tab("General", general)
+	# translation-extract:"Switch Touch Controls Positions"
+	_switch_touch_controls.text = "Switch Touch Controls Positions"
+	_switch_touch_controls.clip_text = true
+	_switch_touch_controls.pressed = ProjectSettings.get_setting(
+			"game_settings/switch_touch_controls")
+	controls.add_child(_switch_touch_controls)
+	# warning-ignore:return_value_discarded
+	_switch_touch_controls.connect(
+			"toggled", self, "_on_switch_touch_controls_toggled")
+
+	var controls_scroll := ScrollContainer.new()
+	controls.size_flags_horizontal = SIZE_EXPAND_FILL
+	controls_scroll.add_child(controls)
+
+	# warning-ignore:return_value_discarded
+	Input.connect(
+			"joy_connection_changed", self, "_on_Input_joy_connection_changed")
+	_on_Input_joy_connection_changed(0, false)
+
+	# translation-extract:"Controls"
+	add_tab("Controls", controls_scroll)
 
 
 	### Volume ###
@@ -194,7 +276,15 @@ func _on_tab_changed(tab: int) -> void:
 	match tab:
 		0: # "General".
 			_language_button.grab_focus()
-		1: # "Volume".
+		1: # "Controls".
+			if OS.has_feature("mobile"):
+				if not Input.get_connected_joypads().empty():
+					_switch_touch_controls.grab_focus()
+
+					return
+
+			_input_buttons.get_buttons()[0].grab_focus()
+		2: # "Volume".
 			_volume_buttons.front().grab_focus()
 
 
@@ -242,6 +332,13 @@ func _on_force_touch_controls_toggled(button_pressed: bool) -> void:
 	GameManager.save_settings()
 
 
+func _on_switch_touch_controls_toggled(button_pressed: bool) -> void:
+	ProjectSettings.set_setting(
+			"game_settings/switch_touch_controls", button_pressed)
+
+	GameManager.save_settings()
+
+
 func _on_volume_button_toggled(button_pressed: bool, bus: int) -> void:
 	AudioServer.set_bus_mute(bus, not button_pressed)
 
@@ -254,3 +351,57 @@ func _on_volume_slider_value_changed(value: float, bus: int) -> void:
 	_update_volume_buttons()
 
 	GameManager.save_settings()
+
+
+func _on_input_dialog_ok_pressed() -> void:
+	var input_button: Button = _input_buttons.get_pressed_button()
+	var has_joypads: bool = not Input.get_connected_joypads().empty()
+	for i in InputMap.get_action_list(input_button.get_meta("action")):
+		if has_joypads:
+			if i is InputEventJoypadButton:
+				input_button.text = Input.get_joy_button_string(
+						_input_dialog.get_input_index())
+
+				i.button_index = _input_dialog.get_input_index()
+
+				break
+		elif i is InputEventKey:
+			input_button.text =\
+					OS.get_scancode_string(_input_dialog.get_input_index())
+
+			i.scancode = _input_dialog.get_input_index()
+
+			break
+
+	GameManager.save_settings()
+
+
+func _on_input_dialog_hide() -> void:
+	_input_buttons.get_pressed_button().pressed = false
+
+
+func _on_Input_joy_connection_changed(_device: int, _connected: bool) -> void:
+	if _input_dialog.visible:
+		_input_dialog.hide()
+
+	var has_joypads: bool = not Input.get_connected_joypads().empty()
+	if OS.has_feature("mobile") and not has_joypads:
+		_inputs_section.hide()
+
+		return
+
+	for i in _input_buttons.get_buttons():
+		i.text = ""
+
+		for j in InputMap.get_action_list(i.get_meta("action")):
+			if has_joypads:
+				if j is InputEventJoypadButton:
+					i.text = Input.get_joy_button_string(j.button_index)
+
+					break
+			elif j is InputEventKey:
+				i.text = OS.get_scancode_string(j.scancode)
+
+				break
+
+	_inputs_section.show()

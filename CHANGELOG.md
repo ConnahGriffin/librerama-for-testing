@@ -12,6 +12,8 @@ and this project adheres to
 
 - Add music! A menu theme and various jingles all composed by Francesco
 Corrado.
+- Add control settings. With options to change nanogame controls, and to mirror
+the positions of touch buttons.
 - Add nanogames:
   - Countin' Candy
   - Shuffle Dance
