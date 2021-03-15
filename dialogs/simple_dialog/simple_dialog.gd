@@ -31,6 +31,8 @@ export(String, MULTILINE) var bbcode_text setget set_bbcode_text
 export var confirmation_mode := false setget set_confirmation_mode
 export var ok_enabled := true setget set_ok_enabled
 
+export var update_on_translation_change := true
+
 var _was_game_dimmed := false
 
 
@@ -43,8 +45,9 @@ func _notification(what: int) -> void:
 			if not _was_game_dimmed:
 				GameManager.dim = false
 		NOTIFICATION_TRANSLATION_CHANGED:
-			($VBoxContainer/RichTextLabel as RichTextLabel).bbcode_text =\
-					tr(bbcode_text)
+			if update_on_translation_change:
+				($VBoxContainer/RichTextLabel as RichTextLabel).bbcode_text =\
+						tr(bbcode_text)
 
 
 func set_bbcode_text(text: String) -> void:
