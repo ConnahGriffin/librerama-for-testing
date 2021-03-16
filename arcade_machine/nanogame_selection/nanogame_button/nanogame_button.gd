@@ -42,12 +42,12 @@ func _ready() -> void:
 	# warning-ignore:return_value_discarded
 	connect("resized", $EllipsisUpdateDelay as Timer, "start")
 
+	if nanogame != null:
+		($EllipsisUpdateDelay as Timer).start()
+
 
 func _notification(what: int) -> void:
 	match what:
-		NOTIFICATION_READY:
-			if nanogame != null:
-				($EllipsisUpdateDelay as Timer).start()
 		NOTIFICATION_THEME_CHANGED:
 			if highlight and not _is_ignoring_theme_notification:
 				_update_styleboxes()
