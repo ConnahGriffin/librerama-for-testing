@@ -474,7 +474,7 @@ func _prepare_nanogame_start() -> void:
 			if not _nanogame.get_name().empty() else "[No Name]"
 	if _nanogame.get_name().empty():
 		($GateBottom/VBoxContainer/Message as Label).self_modulate =\
-				ColorN("gray")
+				ColorN("silver")
 
 
 	### Kickoff ###
@@ -498,8 +498,8 @@ func _prepare_nanogame_start() -> void:
 	($KickoffScreen/VBoxContainer/Kickoff as Label).text =\
 			_nanogame.get_kickoff() if not _nanogame.get_kickoff().empty()\
 			else "[No Kickoff]"
-	($KickoffScreen/VBoxContainer/Kickoff as Label).self_modulate =\
-			ColorN("white" if not _nanogame.get_kickoff().empty() else "gray")
+	($KickoffScreen/VBoxContainer/Kickoff as Label).self_modulate = ColorN(
+			"white" if not _nanogame.get_kickoff().empty() else "silver")
 
 
 	### Timer Icon ###

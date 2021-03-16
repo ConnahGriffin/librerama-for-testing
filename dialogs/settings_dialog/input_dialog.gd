@@ -95,10 +95,11 @@ func _update_text(is_invalid:=false) -> void:
 	var input_status := ""
 	if is_invalid:
 		# translation-extract:"[Invalid Input]"
-		input_status = tr("[Invalid Input]")
+		input_status = "[color=#" + ColorN("tomato").to_html() + "]" +\
+				tr("[Invalid Input]") + "[/color]"
 	elif _input_index == -1:
 		# translation-extract:"[None Selected]"
-		input_status = tr("[None Selected]")
+		input_status = "[color=silver]" + tr("[None Selected]") + "[/color]"
 	else:
 		input_status = Input.get_joy_button_string(_input_index)\
 				if _has_joypads else OS.get_scancode_string(_input_index)

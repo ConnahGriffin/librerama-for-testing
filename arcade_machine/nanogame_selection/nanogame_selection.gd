@@ -175,10 +175,10 @@ func _add_nanogame_selected(nanogame: Nanogame) -> void:
 
 	# warning-ignore:return_value_discarded
 	button.connect("focus_entered", button, "set_self_modulate",
-			[ColorN("red")])
+			[ColorN("tomato")])
 	# warning-ignore:return_value_discarded
 	button.connect("mouse_entered", button, "set_self_modulate",
-			[ColorN("red")])
+			[ColorN("tomato")])
 
 	# warning-ignore:return_value_discarded
 	button.connect("focus_exited", button, "set_self_modulate",

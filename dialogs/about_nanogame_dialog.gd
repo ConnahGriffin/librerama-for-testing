@@ -145,17 +145,17 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 	_about.push_align(RichTextLabel.ALIGN_CENTER)
 
 	_about.push_color(
-			ColorN("white" if not nanogame.get_name().empty() else "gray"))
+			ColorN("white" if not nanogame.get_name().empty() else "silver"))
 	_about.push_bold()
 	# translation-extract:"[No Name]"
-	_about.add_text(nanogame.get_name(true)
-			if not nanogame.get_name().empty() else tr("[No Name]"))
+	_about.add_text(nanogame.get_name(true) if not nanogame.get_name().empty()
+			else tr("[No Name]"))
 	_about.pop()
 	_about.pop()
 	_about.newline()
 
-	_about.push_color(
-			ColorN("white" if not nanogame.get_kickoff().empty() else "gray"))
+	_about.push_color(ColorN(
+			"white" if not nanogame.get_kickoff().empty() else "silver"))
 	_about.push_italics()
 	# translation-extract:"\"%s\""
 	# translation-extract:"[No Kickoff]"
@@ -166,7 +166,7 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 	_about.newline()
 
 	_about.push_color(
-			ColorN("white" if not nanogame.get_author().empty() else "gray"))
+			ColorN("white" if not nanogame.get_author().empty() else "silver"))
 	# translation-extract:"By %s"
 	# translation-extract:"[No Author]"
 	_about.add_text(tr("By %s") % nanogame.get_author()
@@ -179,8 +179,8 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 		# translation-extract:"Source"
 		_about.add_text(tr("Source"))
 		_about.pop()
-	else :
-		_about.push_color(ColorN("gray"))
+	else:
+		_about.push_color(ColorN("silver"))
 		# translation-extract:"[No Source]"
 		_about.add_text(tr("[No Source]"))
 		_about.pop()
@@ -191,7 +191,7 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 	_about.newline()
 
 	_about.push_color(ColorN("white"
-			if not nanogame.get_description().empty() else "gray"))
+			if not nanogame.get_description().empty() else "silver"))
 	# translation-extract:"[No Description]"
 	_about.add_text(nanogame.get_description(true)
 			if not nanogame.get_description().empty()
@@ -216,12 +216,11 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 	# translation-extract:"[b]Tags:[/b] %s"
 	# translation-extract:"[None]"
 	# warning-ignore:return_value_discarded
-	# Set the empty tags color manually, as the value for "gray" is different.
 	_about.append_bbcode(tr("[b]Tags:[/b] %s") %
 			(nanogame.get_tags(ArcadeManager.community_mode or
-					TranslationServer.get_locale() != "en_US")
-			if not nanogame.get_tags().empty()
-			else tr("[color=#BFBFBF][None][/color]")))
+							TranslationServer.get_locale() != "en_US")
+					if not nanogame.get_tags().empty() else
+					("[color=silver]" + tr("[None]") + "[/color]")))
 	_about.newline()
 
 	# translation-extract:"[b]Code License:[/b] %s"
