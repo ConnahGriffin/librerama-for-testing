@@ -209,6 +209,7 @@ func _ready() -> void:
 			"toggled", self, "_on_switch_touch_controls_toggled")
 
 	var controls_scroll := ScrollContainer.new()
+	controls_scroll.follow_focus = true
 	controls.size_flags_horizontal = SIZE_EXPAND_FILL
 	controls_scroll.add_child(controls)
 
