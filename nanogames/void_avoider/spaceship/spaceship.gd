@@ -87,7 +87,7 @@ func get_hitbox_radius() -> float:
 func _on_area_entered(_area: Area2D) -> void:
 	set_physics_process(false)
 
-	($CollisionShape2D as CollisionShape2D).call_deferred("set_disabled", true)
+	($CollisionShape2D as CollisionShape2D).set_deferred("disabled", true)
 
 	($Die as AudioStreamPlayer2D).play()
 	($AnimationPlayer as AnimationPlayer).play("die")

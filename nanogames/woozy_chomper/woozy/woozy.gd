@@ -140,7 +140,7 @@ func _die() -> void:
 	_tween.stop_all()
 
 	# Avoid error about flushing queries in physical objects.
-	($CollisionShape2D as CollisionShape2D).call_deferred("set_disabled", true)
+	($CollisionShape2D as CollisionShape2D).set_deferred("disabled", true)
 
 	($SegmentsUpdate as Timer).stop()
 	($EyesAnimate as Timer).stop()
@@ -204,7 +204,7 @@ func _on_SegmentsUpdate_timeout() -> void:
 		else:
 			segment_previous.remove_meta("teleport")
 
-			i.call_deferred("set_position", segment_previous.position)
+			i.set_deferred("position", segment_previous.position)
 			i.call_deferred("set_meta", "teleport", true)
 
 		segment_previous = i
