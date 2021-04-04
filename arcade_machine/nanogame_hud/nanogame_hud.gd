@@ -413,8 +413,10 @@ func _update_touch_buttons() -> void:
 	var touch_action := $TouchAction as Control
 	touch_action.hide()
 
-	if not OS.has_touchscreen_ui_hint() or\
-			not Input.get_connected_joypads().empty():
+	if not ProjectSettings.get_setting(
+			"game_settings/force_touch_controls") and\
+			not (OS.has_touchscreen_ui_hint() and
+					Input.get_connected_joypads().empty()):
 		return
 
 	if ProjectSettings.get_setting("game_settings/switch_touch_controls"):
