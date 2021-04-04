@@ -147,81 +147,19 @@ func _update_references() -> void:
 	($TimerReference as ColorRect).visible = is_showing_references
 	($PauseReference as ColorRect).visible = is_showing_references
 
-	($TouchNavigationReference as GridContainer).hide()
-	($TouchActionReference as ColorRect).hide()
-
 	if not is_showing_references:
 		return
 
 	match _nanogame_player.get_nanogames().front().get_input():
 		Nanogame.Inputs.NAVIGATION:
-			($TouchNavigationReference as GridContainer).show()
-
-			match _nanogame_player.get_nanogames().front().\
-					get_input_modifier():
-				Nanogame.InputModifiers.NONE:
-					($TouchNavigationReference/Up as ColorRect).\
-							self_modulate.a = 1
-					($TouchNavigationReference/Left as ColorRect).\
-							self_modulate.a = 1
-					($TouchNavigationReference/Right as ColorRect).\
-							self_modulate.a = 1
-					($TouchNavigationReference/Down as ColorRect).\
-							self_modulate.a = 1
-				Nanogame.InputModifiers.HORIZONTAL:
-					($TouchNavigationReference/Up as ColorRect).\
-							self_modulate.a = 0
-					($TouchNavigationReference/Left as ColorRect).\
-							self_modulate.a = 1
-					($TouchNavigationReference/Right as ColorRect).\
-							self_modulate.a = 1
-					($TouchNavigationReference/Down as ColorRect).\
-							self_modulate.a = 0
-				Nanogame.InputModifiers.VERTICAL:
-					($TouchNavigationReference/Up as ColorRect).\
-							self_modulate.a = 1
-					($TouchNavigationReference/Left as ColorRect).\
-							self_modulate.a = 0
-					($TouchNavigationReference/Right as ColorRect).\
-							self_modulate.a = 0
-					($TouchNavigationReference/Down as ColorRect).\
-							self_modulate.a = 1
+			($TouchNavigationReference as Panel).show()
+			($TouchActionReference as Panel).hide()
 		Nanogame.Inputs.ACTION:
-			($TouchActionReference as ColorRect).show()
+			($TouchNavigationReference as Panel).hide()
+			($TouchActionReference as Panel).show()
 		Nanogame.Inputs.NAVIGATION_ACTION:
-			($TouchNavigationReference as GridContainer).show()
-
-			match _nanogame_player.get_nanogames().front().\
-					get_input_modifier():
-				Nanogame.InputModifiers.NONE:
-					($TouchNavigationReference/Up as ColorRect).\
-							self_modulate.a = 1
-					($TouchNavigationReference/Left as ColorRect).\
-							self_modulate.a = 1
-					($TouchNavigationReference/Right as ColorRect).\
-							self_modulate.a = 1
-					($TouchNavigationReference/Down as ColorRect).\
-							self_modulate.a = 1
-				Nanogame.InputModifiers.HORIZONTAL:
-					($TouchNavigationReference/Up as ColorRect).\
-							self_modulate.a = 0
-					($TouchNavigationReference/Left as ColorRect).\
-							self_modulate.a = 1
-					($TouchNavigationReference/Right as ColorRect).\
-							self_modulate.a = 1
-					($TouchNavigationReference/Down as ColorRect).\
-							self_modulate.a = 0
-				Nanogame.InputModifiers.VERTICAL:
-					($TouchNavigationReference/Up as ColorRect).\
-							self_modulate.a = 1
-					($TouchNavigationReference/Left as ColorRect).\
-							self_modulate.a = 0
-					($TouchNavigationReference/Right as ColorRect).\
-							self_modulate.a = 0
-					($TouchNavigationReference/Down as ColorRect).\
-							self_modulate.a = 1
-
-			($TouchActionReference as ColorRect).show()
+			($TouchNavigationReference as Panel).show()
+			($TouchActionReference as Panel).show()
 
 
 func _load_session() -> void:
@@ -324,8 +262,8 @@ func _save_session() -> void:
 func _on_NanogamePlayer_stopped() -> void:
 	($TimerReference as ColorRect).hide()
 	($PauseReference as ColorRect).hide()
-	($TouchNavigationReference as GridContainer).hide()
-	($TouchActionReference as ColorRect).hide()
+	($TouchNavigationReference as Panel).hide()
+	($TouchActionReference as Panel).hide()
 
 
 func _on_NanogamePlayer_kickoff_started() -> void:
