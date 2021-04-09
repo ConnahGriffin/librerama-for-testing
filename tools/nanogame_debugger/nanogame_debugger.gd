@@ -147,6 +147,9 @@ func _update_references() -> void:
 	($TimerReference as ColorRect).visible = is_showing_references
 	($PauseReference as ColorRect).visible = is_showing_references
 
+	($TouchNavigationReference as Panel).hide()
+	($TouchActionReference as Panel).hide()
+
 	if not is_showing_references:
 		return
 
