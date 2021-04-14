@@ -15,6 +15,7 @@ Corrado.
 - Add control settings. With options to change nanogame controls, and to mirror
 the positions of touch buttons.
 - Add nanogames:
+  - Buzzing Lunch
   - Countin' Candy
   - Shuffle Dance
   - Suitcase-by-Case
