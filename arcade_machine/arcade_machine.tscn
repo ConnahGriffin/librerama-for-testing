@@ -194,13 +194,13 @@ tabs_visible = false
 [node name="Statistics" parent="SubmenuContext/Submenus" instance=ExtResource( 5 )]
 visible = false
 
-[node name="Tickets" type="GridContainer" parent="."]
+[node name="Tickets" type="HBoxContainer" parent="."]
 margin_left = 16.0
 margin_top = 16.0
-margin_right = 206.0
-margin_bottom = 125.0
-custom_constants/vseparation = 0
-columns = 2
+margin_right = 170.0
+margin_bottom = 80.0
+hint_tooltip = "Ticket quantity.
+Currently useless, but just you wait!"
 __meta__ = {
 "_edit_lock_": true
 }
@@ -208,8 +208,7 @@ __meta__ = {
 [node name="Icon" type="TextureRect" parent="Tickets"]
 margin_right = 128.0
 margin_bottom = 64.0
-hint_tooltip = "Ticket quantity.
-Currently useless, but just you wait!"
+mouse_filter = 2
 texture = ExtResource( 18 )
 
 [node name="Quantity" type="Label" parent="Tickets"]
@@ -217,26 +216,21 @@ margin_left = 136.0
 margin_top = 9.0
 margin_right = 154.0
 margin_bottom = 54.0
-hint_tooltip = "Ticket quantity.
-Currently useless, but just you wait!"
-mouse_filter = 1
 size_flags_horizontal = 0
 custom_fonts/font = ExtResource( 13 )
 text = "0"
 
-[node name="Space" type="Control" parent="Tickets"]
-margin_top = 64.0
-margin_right = 128.0
-margin_bottom = 109.0
-
-[node name="Gain" type="Label" parent="Tickets"]
+[node name="Gain" type="Label" parent="Tickets/Quantity"]
 self_modulate = Color( 1, 1, 1, 0 )
-margin_left = 136.0
-margin_top = 64.0
-margin_right = 154.0
-margin_bottom = 109.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_bottom = 45.0
 custom_fonts/font = ExtResource( 13 )
 custom_colors/font_color = Color( 0.2, 0.8, 0.2, 1 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
 
 [node name="CommunityMode" type="CheckButton" parent="."]
 anchor_left = 1.0

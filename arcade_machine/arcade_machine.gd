@@ -170,7 +170,7 @@ func _show_submenu(index: int, title: String, is_showing_start: bool) -> void:
 	_button_focus_last = get_focus_owner()
 
 	($MainMenu as VBoxContainer).hide()
-	($Tickets as GridContainer).hide()
+	($Tickets as HBoxContainer).hide()
 	($CommunityMode as CheckButton).hide()
 
 	($SubmenuContext/TopBar/Back as Button).grab_focus()
@@ -200,7 +200,7 @@ func _hide_submenu(is_hiding_main_menu := false) -> void:
 		return
 
 	($MainMenu as VBoxContainer).show()
-	($Tickets as GridContainer).show()
+	($Tickets as HBoxContainer).show()
 	($CommunityMode as CheckButton).show()
 
 	if _button_focus_last != null:
@@ -251,7 +251,7 @@ func _on_NanogamePlayer_stopped() -> void:
 		yield(_nanogame_hud, "gates_changed")
 	($Background as TextureRect).show()
 	($MainMenu as VBoxContainer).show()
-	($Tickets as GridContainer).show()
+	($Tickets as HBoxContainer).show()
 	($CommunityMode as CheckButton).show()
 
 	if _button_focus_last != null:
@@ -328,7 +328,7 @@ func _on_NanogamePlayer_stopped() -> void:
 			Tween.TRANS_LINEAR, Tween.EASE_IN_OUT,
 			TICKETS_TWEEN_SPEED_TRANSITION)
 
-	var gain := $Tickets/Gain as Label
+	var gain := $Tickets/Quantity/Gain as Label
 	gain.text = "+ " + str(ArcadeManager.tickets - tickets_old)
 	# warning-ignore:return_value_discarded
 	tween.interpolate_property(
