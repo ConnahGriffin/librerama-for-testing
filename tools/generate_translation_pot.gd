@@ -30,8 +30,7 @@ const _KEY_WORDS_TSCN =\
 const _KEY_WORDS_NANOGAME = ["name", "kickoff", "description", "tags"]
 
 const _BLACKLISTED_STRINGS = ["0", "0 / 0", "-", "..."]
-const _BLACKLISTED_DIRECTORIES =\
-		["addons", "binaries", "exports", "tools", "translations"]
+const _BLACKLISTED_DIRECTORIES = ["tools"]
 
 var _is_extraction_aborting := false
 
