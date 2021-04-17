@@ -17,11 +17,23 @@ can also be played.
 **This game is a work-in-progress!** Which means that a lot of things are
 missing, and what is present can change at any moment.
 
+
+## Editing and Exporting
+
+The game is made using the
+**[Godot Engine](https://godotengine.org/download)**, and it's the only tool
+needed to both edit the project and to export binaries to be played across
+multiple platforms. Suffice to say, knowledge in how to use it is necessary.
+
+The *minimum* engine version expected is **3.2.3**, but it's *recommended* to
+use the latest **3.3.\*** version if possible.
+
 ## Documentation
 
-Information on how to make custom nanogames (including design tips) and how to
-help with translating the game to other languages can be found in the
-repository's internal wiki.
+Information on how to make custom nanogames (including some designing tips) and
+how to help with translating the game to other languages can be found in the
+repository's internal
+[wiki](https://codeberg.org/Yeldham/librerama/wiki/_pages).
 
 ## Donations
 
@@ -29,8 +41,8 @@ Librerama is not just free as in *freedom*, but also free as in
 *free of charge*, so monetary contributions are very much welcomed!
 
 Donations can be made to me via
-[Liberapay](https://liberapay.com/Yeldham/donate). The money will be used to
-help me put more work not just into this game, but also my general work in
+**[Liberapay](https://liberapay.com/Yeldham/donate)**. The money will be used
+to help me put more work not just into this game, but also my general work in
 free/libre gaming.
 
 ## Screenshots
@@ -61,15 +73,15 @@ otherwise specified.
 
 ### Third-party
 
-Librerama is developed using the [Godot Engine](https://godotengine.org), under
-the [MIT](https://opensource.org/licenses/MIT) license.
+Librerama is developed using the **[Godot Engine](https://godotengine.org)**,
+under the [MIT](https://opensource.org/licenses/MIT) license.
 
 Godot Engine, and therefore Librerama itself makes use of
-[FreeType](https://freetype.org) for font rendering, under the
+**[FreeType](https://freetype.org)** for font rendering, under the
 [FTL](https://git.savannah.gnu.org/cgit/freetype/freetype2.git/tree/docs/FTL.TXT)
 license.
 
-Librerama also uses Google's Noto family of fonts, all under the
+Librerama also uses Google's **Noto** family of fonts, all under the
 [OFL-1.1](https://opensource.org/licenses/OFL-1.1) license.
 
 For the licenses of the third-party components used by the nanogames themselves
