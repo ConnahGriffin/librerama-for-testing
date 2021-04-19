@@ -81,11 +81,11 @@ func _queue_fruit() -> void:
 		spawn_position.y = randi() % int(fruit_area.y) + fruit_radius
 
 		if spawn_position.distance_to(woozy.position) <\
-				woozy.HEAD_RADIUS + fruit_radius:
+				woozy.HEAD_RADIUS + fruit_radius * 2:
 			continue
 
 		if not _fruit_queue.empty() and spawn_position.distance_to(
-				_fruit_queue.front().position) < fruit_radius * 2:
+				_fruit_queue.front().position) < fruit_radius * 3:
 			continue
 
 		var _is_position_valid := true
