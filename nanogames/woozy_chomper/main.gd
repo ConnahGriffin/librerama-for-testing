@@ -35,11 +35,13 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 		($Woozy as Area2D).double_segment_gain = true
 
 		if difficulty == 3:
-			($ArrowLeft as Sprite).hide()
-			($ArrowRight as Sprite).hide()
 			($ArrowUp as Sprite).hide()
 			($ArrowDown as Sprite).hide()
+			($ArrowLeft as Sprite).hide()
+			($ArrowRight as Sprite).hide()
 
+			($Edges/WallUp as TextureRect).show()
+			($Edges/WallDown as TextureRect).show()
 			($Edges/WallLeft as TextureRect).show()
 			($Edges/WallRight as TextureRect).show()
 

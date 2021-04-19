@@ -27,6 +27,18 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
+[node name="ArrowUp" type="Sprite" parent="."]
+material = SubResource( 1 )
+position = Vector2( 480, 60 )
+rotation = 1.57079
+texture = ExtResource( 6 )
+
+[node name="ArrowDown" type="Sprite" parent="."]
+material = SubResource( 1 )
+position = Vector2( 480, 660 )
+rotation = -1.5708
+texture = ExtResource( 6 )
+
 [node name="ArrowLeft" type="Sprite" parent="."]
 material = SubResource( 1 )
 position = Vector2( 64, 360 )
@@ -37,18 +49,6 @@ material = SubResource( 1 )
 position = Vector2( 896, 360 )
 texture = ExtResource( 6 )
 flip_h = true
-
-[node name="ArrowUp" type="Sprite" parent="."]
-material = SubResource( 1 )
-position = Vector2( 480, 64 )
-rotation = 1.57079
-texture = ExtResource( 6 )
-
-[node name="ArrowDown" type="Sprite" parent="."]
-material = SubResource( 1 )
-position = Vector2( 480, 656 )
-rotation = 4.71239
-texture = ExtResource( 6 )
 
 [node name="Woozy" parent="." instance=ExtResource( 2 )]
 position = Vector2( 480, 600 )
@@ -86,6 +86,39 @@ texture = ExtResource( 4 )
 stretch_mode = 2
 flip_h = true
 flip_v = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="WallUp" type="TextureRect" parent="Edges"]
+visible = false
+anchor_left = 0.5
+anchor_right = 0.5
+margin_left = -480.0
+margin_top = 16.0
+margin_right = -354.0
+margin_bottom = 976.0
+rect_rotation = -89.9999
+texture = ExtResource( 7 )
+stretch_mode = 2
+flip_h = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="WallDown" type="TextureRect" parent="Edges"]
+visible = false
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+margin_left = -480.0
+margin_top = 110.0
+margin_right = -354.0
+margin_bottom = 1070.0
+rect_rotation = -89.9999
+texture = ExtResource( 7 )
+stretch_mode = 2
 __meta__ = {
 "_edit_use_anchors_": false
 }
