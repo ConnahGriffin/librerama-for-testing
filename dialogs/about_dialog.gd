@@ -206,7 +206,10 @@ func _update_texts() -> void:
 
 	_contributors.push_bold()
 	# translation-extract:"• %s: "
-	_contributors.add_text(tr("• %s: ") % "Wuzzy")
+	# warning-ignore:return_value_discarded
+	_contributors.append_bbcode(tr("• %s: ") %\
+			("[url=https://github.com/HaSa1002]HaSa[/url], " +
+					"Wuzzy"))
 	_contributors.pop()
 
 	# translation-extract:"German"
