@@ -358,17 +358,19 @@ func _on_input_dialog_ok_pressed() -> void:
 	var input_button: Button = _input_buttons.get_pressed_button()
 	var has_joypads: bool = not Input.get_connected_joypads().empty()
 	for i in InputMap.get_action_list(input_button.get_meta("action")):
+		# Append zero-width space at the end to avoid automatic translation.
 		if has_joypads:
 			if i is InputEventJoypadButton:
 				input_button.text = Input.get_joy_button_string(
-						_input_dialog.get_input_index())
+						_input_dialog.get_input_index()) + char(8203)
 
 				i.button_index = _input_dialog.get_input_index()
 
 				break
 		elif i is InputEventKey:
 			input_button.text =\
-					OS.get_scancode_string(_input_dialog.get_input_index())
+					OS.get_scancode_string(_input_dialog.get_input_index()) +\
+							char(8203)
 
 			i.scancode = _input_dialog.get_input_index()
 
@@ -394,14 +396,16 @@ func _on_Input_joy_connection_changed(_device: int, _connected: bool) -> void:
 	for i in _input_buttons.get_buttons():
 		i.text = ""
 
+		# Append zero-width space at the end to avoid automatic translation.
 		for j in InputMap.get_action_list(i.get_meta("action")):
 			if has_joypads:
 				if j is InputEventJoypadButton:
-					i.text = Input.get_joy_button_string(j.button_index)
+					i.text = Input.get_joy_button_string(j.button_index) +\
+							char(8203)
 
 					break
 			elif j is InputEventKey:
-				i.text = OS.get_scancode_string(j.scancode)
+				i.text = OS.get_scancode_string(j.scancode) + char(8203)
 
 				break
 
