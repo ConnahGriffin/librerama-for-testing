@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Librerama\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2021-04-15 13:43-0300\n"
+"PO-Revision-Date: 2021-04-20 22:44-0300\n"
 "Last-Translator: Michael Alexsander <michaelalexsander@protonmail.com>\n"
 "Language-Team: <michaelalexsander@protonmail.com>\n"
 "Language: pt_BR\n"
@@ -756,11 +756,11 @@ msgstr "Ação:"
 
 #: ../dialogs/settings_dialog/settings_dialog.gd:190
 msgid "Force Touch Controls to Appear"
-msgstr "Forçar Controles de Tela a Aparecerem"
+msgstr "Forçar Controles de Toque a Aparecerem"
 
 #: ../dialogs/settings_dialog/settings_dialog.gd:201
 msgid "Switch Touch Controls Positions"
-msgstr "Trocar Posições dos Controles de Tela"
+msgstr "Trocar Posições dos Controles de Toque"
 
 #: ../dialogs/settings_dialog/settings_dialog.gd:221
 msgid "Controls"
