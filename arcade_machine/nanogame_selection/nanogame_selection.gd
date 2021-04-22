@@ -612,11 +612,11 @@ func _on_Randomize_pressed() -> void:
 				as VBoxContainer).get_children():
 			i.queue_free()
 
-	var nanogames_disposable: Array = _nanogames_filtered.duplicate()
-	nanogames_disposable.shuffle()
+	var nanogames_present: Array = _nanogames_filtered.duplicate()
+	nanogames_present.shuffle()
 
 	var spots_remaining: int = _start_quantity - _nanogames_selected.size()
-	for i in nanogames_disposable:
+	for i in nanogames_present:
 		if _nanogames_selected.has(i):
 			continue
 
@@ -635,10 +635,12 @@ func _on_Randomize_pressed() -> void:
 
 	# Add nanogames that didn't match the filtering if not enough that did were
 	# available.
-	nanogames_disposable = ArcadeManager.get_owned_official_nanogames()
-	nanogames_disposable.shuffle()
+	nanogames_present = ArcadeManager.get_owned_official_nanogames()\
+			if not ArcadeManager.community_mode else\
+			ArcadeManager.get_community_nanogames()
+	nanogames_present.shuffle()
 
-	for i in nanogames_disposable:
+	for i in nanogames_present:
 		if _nanogames_selected.has(i) or _nanogames_filtered.has(i):
 			continue
 
