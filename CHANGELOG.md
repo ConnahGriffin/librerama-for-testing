@@ -8,6 +8,11 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Changed
+
+- Nanogames:
+  - Punchbag Wallop: Reduce length of the "punch missed" animation.
+
 ### Fixed
 
 - Fix "Randomize" button picking official nanogames on community mode in the

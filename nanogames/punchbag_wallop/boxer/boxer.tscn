@@ -149,7 +149,7 @@ tracks/5/keys = {
 
 [sub_resource type="Animation" id=3]
 resource_name = "punch_fail"
-length = 2.0
+length = 1.4
 tracks/0/type = "value"
 tracks/0/path = NodePath("Torso:position:y")
 tracks/0/interp = 1
@@ -169,10 +169,10 @@ tracks/1/loop_wrap = true
 tracks/1/imported = false
 tracks/1/enabled = true
 tracks/1/keys = {
-"times": PoolRealArray( 0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6 ),
-"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1, 1 ),
+"times": PoolRealArray( 0, 0.2, 0.4, 0.6, 0.8, 1, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1 ),
 "update": 1,
-"values": [ 0.0, 15.0, 0.0, -15.0, 0.0, 10.0, 0.0, -10.0, 0.0 ]
+"values": [ 0.0, 15.0, 0.0, -15.0, 0.0, 10.0, 0.0 ]
 }
 tracks/2/type = "value"
 tracks/2/path = NodePath("Torso/Head:rotation_degrees")
@@ -181,10 +181,10 @@ tracks/2/loop_wrap = true
 tracks/2/imported = false
 tracks/2/enabled = true
 tracks/2/keys = {
-"times": PoolRealArray( 0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6, 1.8 ),
-"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ),
+"times": PoolRealArray( 0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1 ),
 "update": 1,
-"values": [ 0.0, -20.0, 0.0, 20.0, 0.0, -10.0, 0.0, 10.0, 0.0, 10.0 ]
+"values": [ 0.0, -20.0, 0.0, 20.0, 0.0, -10.0, 0.0, 10.0 ]
 }
 tracks/3/type = "value"
 tracks/3/path = NodePath("Torso/ArmLeft:rotation_degrees")
@@ -193,10 +193,10 @@ tracks/3/loop_wrap = true
 tracks/3/imported = false
 tracks/3/enabled = true
 tracks/3/keys = {
-"times": PoolRealArray( 0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6, 1.8 ),
-"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ),
+"times": PoolRealArray( 0, 0.2, 0.4, 0.6, 0.8, 1, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1 ),
 "update": 1,
-"values": [ -10.0, 10.0, 30.0, 45.0, 20.0, -5.0, 10.0, 25.0, 5.0, -20.0 ]
+"values": [ -10.0, 10.0, 30.0, 45.0, 20.0, -5.0, -10.0 ]
 }
 tracks/4/type = "value"
 tracks/4/path = NodePath("Torso/ArmLeft/ForeArm:rotation_degrees")
@@ -205,10 +205,10 @@ tracks/4/loop_wrap = true
 tracks/4/imported = false
 tracks/4/enabled = true
 tracks/4/keys = {
-"times": PoolRealArray( 0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6 ),
-"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1, 1 ),
+"times": PoolRealArray( 0, 0.2, 0.4, 0.6, 0.8, 1, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1 ),
 "update": 1,
-"values": [ -125.0, -115.0, -100.0, -125.0, -100.0, -80.0, -95.0, -105.0, -100.0 ]
+"values": [ -125.0, -115.0, -100.0, -125.0, -100.0, -80.0, -95.0 ]
 }
 tracks/5/type = "value"
 tracks/5/path = NodePath("Torso/ArmRight:rotation_degrees")
@@ -217,10 +217,10 @@ tracks/5/loop_wrap = true
 tracks/5/imported = false
 tracks/5/enabled = true
 tracks/5/keys = {
-"times": PoolRealArray( 0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4 ),
-"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1 ),
+"times": PoolRealArray( 0, 0.2, 0.4, 0.6, 0.8, 1, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1 ),
 "update": 1,
-"values": [ -90.0, -110.0, -80.0, -45.0, -75.0, -105.0, -85.0, -60.0 ]
+"values": [ -90.0, -110.0, -80.0, -45.0, -75.0, -105.0, -60.0 ]
 }
 tracks/6/type = "value"
 tracks/6/path = NodePath("Torso/ArmRight/ForeArm:rotation_degrees")
@@ -229,10 +229,10 @@ tracks/6/loop_wrap = true
 tracks/6/imported = false
 tracks/6/enabled = true
 tracks/6/keys = {
-"times": PoolRealArray( 0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6, 1.8 ),
-"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ),
+"times": PoolRealArray( 0, 0.2, 0.4, 0.6, 0.8, 1, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1 ),
 "update": 1,
-"values": [ -70.0, -100.0, -90.0, -70.0, -95.0, -100.0, -80.0, -75.0, -90.0121, -105.0 ]
+"values": [ -70.0, -100.0, -90.0, -70.0, -95.0, -100.0, -105.0 ]
 }
 
 [sub_resource type="Animation" id=4]
