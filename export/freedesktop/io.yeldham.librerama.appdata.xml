@@ -33,6 +33,19 @@
     <url type="translate">https://codeberg.org/Yeldham/librerama/wiki/Translating-Librerama-to-Other-Languages</url>
     <launchable type="desktop-id">io.yeldham.librerama.desktop</launchable>
     <releases>
+        <release version="0.4.1" date="2021-04-26">
+            <description>
+                <p><em>Changed</em></p>
+                <ul>
+                    <li>Nanogames:</li>
+                    <li>- Punchbag Wallop: Reduce length of the "punch missed" animation.</li>
+                </ul>
+                <p><em>Fixed</em></p>
+                <ul>
+                    <li>Fix "Randomize" button picking official nanogames on community mode in the selection screen.</li>
+                </ul>
+            </description>
+        </release>
         <release version="0.4.0" date="2021-04-21">
             <description>
                 <p><em>Added</em></p>
