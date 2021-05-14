@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-    <id>io.yeldham.librerama</id>
+    <id>page.codeberg.yeldham.Librerama</id>
     <metadata_license>CC-BY-SA-4.0</metadata_license>
     <name>Librerama</name>
     <summary>A free/libre fast-paced arcade collection of mini-games</summary>
@@ -31,7 +31,7 @@
     <url type="donation">https://liberapay.com/Yeldham</url>
     <url type="help">https://codeberg.org/Yeldham/librerama/wiki</url>
     <url type="translate">https://codeberg.org/Yeldham/librerama/wiki/Translating-Librerama-to-Other-Languages</url>
-    <launchable type="desktop-id">io.yeldham.librerama.desktop</launchable>
+    <launchable type="desktop-id">page.codeberg.yeldham.Librerama.desktop</launchable>
     <releases>
         <release version="0.4.1" date="2021-04-26">
             <description>
