@@ -46,12 +46,13 @@ func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 			for i in FLY_BAD_QUANTITY * 2:
 				flies.append(FlyPoison.instance())
 
-	var spawn_area := Vector2(
-			NanogamePlayer.VIEW_SIZE.x, NanogamePlayer.VIEW_SIZE.y / 2)
+	var spawn_area :=\
+			Vector2(NanogamePlayer.VIEW_SIZE.x, NanogamePlayer.VIEW_SIZE.y / 2)
+
+	# Use a single radius value, as both fly types have it at the same size.
+	var fly_radius: float = flies[0].get_hitbox_radius()
+	var spawn_area_adjusted := spawn_area - Vector2(fly_radius, fly_radius) * 2
 	for i in flies:
-		var fly_radius: float = i.get_hitbox_radius()
-		var spawn_area_adjusted: Vector2 =\
-				spawn_area - Vector2(fly_radius, fly_radius) * 2
 		var spawn_position := Vector2()
 		while true:
 			# Choose a random location for it to spawn.
@@ -66,8 +67,7 @@ func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 				if j == i:
 					break
 
-				if spawn_position.distance_to(j.position) <=\
-						fly_radius + j.get_hitbox_radius():
+				if spawn_position.distance_to(j.position) <= fly_radius * 2:
 					is_valid = false
 
 					break
