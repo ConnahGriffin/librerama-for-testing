@@ -361,10 +361,12 @@ func force_clear() -> void:
 	($KickoffScreen as ColorRect).modulate.a = 0
 
 	($Timer as PanelContainer).hide()
-	($Pause as Button).hide()
 
 	($TouchNavigation as Control).hide()
 	($TouchAction as Control).hide()
+
+	($Pause as Button).mouse_filter = MOUSE_FILTER_IGNORE
+	($Pause as Button).self_modulate.a = 0
 
 
 func set_practice_mode(is_enabled: bool) -> void:
