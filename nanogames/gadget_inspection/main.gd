@@ -89,8 +89,7 @@ func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 
 	var target := $Meter/Indicators/Target as ColorRect
 	# Shrink the target size according to difficulty level.
-	target.rect_size.x *= 1.0 / NanogamePlayer.DIFFICULTY_MAX *\
-			(NanogamePlayer.DIFFICULTY_MAX - (difficulty - 1))
+	target.rect_size.x /= 1.0 + 0.5 * (difficulty - 1)
 
 	target.rect_position.x = rand_range(0, ($Meter/Indicators as\
 			TextureRect).rect_size.x - target.rect_size.x)

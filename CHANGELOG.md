@@ -11,6 +11,9 @@ and this project adheres to
 ### Changed
 
 - Keep pause button visible during nanogame intermissions.
+- Nanogames:
+  - Gadget Inspection: Tone down target area size decrease on later difficulty
+  levels.
 
 ## [0.4.1] - 2021-04-26
 
