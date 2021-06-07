@@ -234,6 +234,7 @@ wait_time = 0.8
 one_shot = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+playback_process_mode = 0
 anims/crash = SubResource( 4 )
 anims/enemy_move = SubResource( 5 )
 

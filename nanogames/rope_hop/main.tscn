@@ -312,6 +312,7 @@ __meta__ = {
 
 [node name="RopeAnimation" type="AnimationPlayer" parent="."]
 autoplay = "idle"
+playback_process_mode = 0
 anims/idle = SubResource( 2 )
 anims/move = SubResource( 3 )
 
