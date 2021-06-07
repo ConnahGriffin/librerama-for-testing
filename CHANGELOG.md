@@ -14,6 +14,7 @@ and this project adheres to
 - Nanogames:
   - Gadget Inspection: Tone down target area size decrease on later difficulty
   levels.
+  - Thing Factory: Change some visuals to better indicate the objective.
 
 ## [0.4.1] - 2021-04-26
 
