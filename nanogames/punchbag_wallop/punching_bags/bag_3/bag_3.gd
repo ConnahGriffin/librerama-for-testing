@@ -23,7 +23,7 @@ extends Node2D
 
 signal broke
 
-const BREAK_TARGET = 5
+const BREAK_TARGET = 6
 
 var _punch_count := 0
 

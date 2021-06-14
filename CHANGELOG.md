@@ -14,6 +14,10 @@ and this project adheres to
 - Nanogames:
   - Gadget Inspection: Tone down target area size decrease on later difficulty
   levels.
+  - Punchbag Wallop: Make difficulty 1 punching bag swing away after 3 hits and
+  decrease punches needed from 12 to 9, to better exemplify how later
+  difficulty levels work. Also increase hits needed from 5 to 6 for the
+  difficulty 3 bag.
   - Thing Factory: Change some visuals to better indicate the objective.
 
 ## [0.4.1] - 2021-04-26

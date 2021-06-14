@@ -23,7 +23,8 @@ extends Node2D
 
 signal broke
 
-const BREAK_TARGET = 12
+const BREAK_TARGET = 9
+const AWAY_TARGET = 3
 
 var _punch_count := 0
 
@@ -39,7 +40,12 @@ func hit() -> bool:
 	($AnimationPlayer as AnimationPlayer).stop()
 
 	if _punch_count < BREAK_TARGET:
-		($AnimationPlayer as AnimationPlayer).play("flinch")
+		if _punch_count % AWAY_TARGET == 0:
+			_can_be_hit = false
+
+			($AnimationPlayer as AnimationPlayer).play("flinch_away")
+		else:
+			($AnimationPlayer as AnimationPlayer).play("flinch")
 	else:
 		_can_be_hit = false
 
@@ -47,3 +53,8 @@ func hit() -> bool:
 		emit_signal("broke")
 
 	return true
+
+
+func _on_AnimationPlayer_animation_finished(anim_name: String) -> void:
+	if anim_name == "flinch_away":
+		_can_be_hit = true
