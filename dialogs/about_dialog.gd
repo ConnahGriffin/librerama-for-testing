@@ -21,6 +21,8 @@
 extends TabDialog
 
 
+const PERSONAL_WEBSITE_LINK = "https://yeldham.codeberg.page/"
+
 const DONATE_LINK = "https://liberapay.com/Yeldham/donate"
 const FREE_SOFTWARE_LINK = "https://www.gnu.org/philosophy/free-sw.html"
 
@@ -89,7 +91,12 @@ func _update_texts() -> void:
 	_about.add_text(" v" + GameManager.VERSION)
 	_about.newline()
 
-	_about.add_text("Copyright © 2021 Michael Alexsander")
+	_about.add_text("Copyright © 2021")
+	_about.push_bold()
+	# warning-ignore:return_value_discarded
+	_about.append_bbcode(
+			" [url=%s]Michael Alexsander[/url]" % PERSONAL_WEBSITE_LINK)
+	_about.pop()
 	_about.newline()
 
 	_about.newline()
