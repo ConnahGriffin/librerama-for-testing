@@ -24,7 +24,7 @@ extends CanvasLayer
 signal dim_changed
 
 # TODO: Use global project version in Godot 4.0.
-const VERSION = "0.4.1"
+const VERSION = "0.5.0"
 
 const SETTINGS_PATH = "user://settings.ini"
 
