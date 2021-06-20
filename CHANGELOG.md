@@ -12,6 +12,7 @@ and this project adheres to
 
 - Keep pause button visible during nanogame intermissions.
 - Nanogames:
+  - Countin' Candy: Slightly decrease max possible quantity of candy.
   - Gadget Inspection: Tone down target area size decrease on later difficulty
   levels.
   - Punchbag Wallop: Make difficulty 1 punching bag swing away after 3 hits and

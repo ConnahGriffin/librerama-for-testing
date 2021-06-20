@@ -28,7 +28,8 @@ const SPAWN_WIDTH = 700
 const CANDY_COUNTING_TIME = 3.0
 const CANDY_FALL_DURATION = 1.0
 
-const CANDY_QUANTITY_BASE = 4
+const CANDY_QUANTITY_BASE = 3
+const CANDY_OTHER_QUANTITY_MIN = 2
 
 var CANDIES_TEXTURE = preload("assets/candies.png")
 
@@ -41,7 +42,7 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 	_candy_quantity_answer = CANDY_QUANTITY_BASE
 	if difficulty > 1:
 		_candy_quantity_answer *= 2
-	_candy_quantity_answer += randi() % CANDY_QUANTITY_BASE
+	_candy_quantity_answer += randi() % CANDY_QUANTITY_BASE + 1
 
 	var candies := []
 	if difficulty < 3:
@@ -51,8 +52,8 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 		($GUI/Fade/CandyCounter/Result/Type as TextureRect).texture =\
 				preload("assets/peppermint.png")
 	else:
-		var candy_other_quantity :=\
-				int(max(2, randi() % _candy_quantity_answer))
+		var candy_other_quantity := int(max(
+				CANDY_OTHER_QUANTITY_MIN, randi() % _candy_quantity_answer))
 		for i in candy_other_quantity:
 			candies.append(1)
 
