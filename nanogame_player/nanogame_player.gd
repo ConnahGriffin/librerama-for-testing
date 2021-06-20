@@ -96,7 +96,10 @@ func _ready() -> void:
 
 	# warning-ignore:return_value_discarded
 	get_tree().connect("screen_resized", self, "_on_SceneTree_screen_resized")
-	_on_SceneTree_screen_resized()
+	# Delay first resize update, so the rect size isn't zero.
+	# warning-ignore:return_value_discarded
+	get_tree().create_timer(0.01).connect(
+			"timeout", self, "_on_SceneTree_screen_resized")
 
 
 func _notification(what: int) -> void:

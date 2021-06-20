@@ -20,6 +20,11 @@ and this project adheres to
   difficulty 3 bag.
   - Thing Factory: Change some visuals to better indicate the objective.
 
+### Fixed
+
+- Fix weird resolution in nanogames while in windowed mode if the window size
+is never changed.
+
 ## [0.4.1] - 2021-04-26
 
 ### Changed
