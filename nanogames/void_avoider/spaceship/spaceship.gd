@@ -35,7 +35,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(_event: InputEvent) -> void:
-	_direction_speed = Vector2()
+	_direction_speed = Vector2.ZERO
 
 	# Use 'Input' instead of the received event so multiple actions can be
 	# detected at once. Not directly placed in '_physics_process()' as to not
@@ -56,7 +56,7 @@ func _unhandled_input(_event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if _direction_speed == Vector2():
+	if _direction_speed == Vector2.ZERO:
 		return
 
 	position += _direction_speed * delta
