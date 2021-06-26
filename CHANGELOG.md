@@ -8,6 +8,11 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Added
+
+- Add nanogames:
+  - Garden Thyme
+
 ### Changed
 
 - Keep pause button visible during nanogame intermissions.

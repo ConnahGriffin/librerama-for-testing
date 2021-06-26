@@ -26,10 +26,17 @@ uniform vec2 speed;
 uniform vec2 waves;
 uniform vec2 strength;
 
-void fragment() {
-	vec2 distortion;
-	distortion.x = sin(TIME * speed.y + UV.y * waves.y * PI) * strength.y;
-	distortion.y = sin(TIME * speed.x + UV.x * waves.x * PI) * strength.x;
+uniform float interval;
 
-	COLOR = texture(TEXTURE, UV + distortion * TEXTURE_PIXEL_SIZE);
+void fragment() {
+	float time = TIME;
+	if (interval > 0.0) {
+		time = floor(time / interval);
+	}
+
+	vec2 distortion;
+	distortion.x = sin(time * speed.y + UV.y * waves.y * PI) * strength.y;
+	distortion.y = sin(time * speed.x + UV.x * waves.x * PI) * strength.x;
+
+	COLOR *= texture(TEXTURE, UV + distortion * TEXTURE_PIXEL_SIZE);
 }
