@@ -190,10 +190,12 @@ func _update_texts() -> void:
 	_contributors.pop()
 	_contributors.newline()
 
+	# TODO: Implement checking of right-to-left languages.
+	var bullet_point_colon := "• %s: "
+
 	_contributors.push_bold()
-	# translation-extract:"• %s: "
 	# warning-ignore:return_value_discarded
-	_contributors.append_bbcode(tr("• %s: ") %\
+	_contributors.append_bbcode(bullet_point_colon %\
 			"[url=https://www.francescorrado.com]Francesco Corrado[/url]")
 	_contributors.pop()
 
@@ -212,11 +214,9 @@ func _update_texts() -> void:
 	_contributors.newline()
 
 	_contributors.push_bold()
-	# translation-extract:"• %s: "
 	# warning-ignore:return_value_discarded
-	_contributors.append_bbcode(tr("• %s: ") %\
-			("[url=https://github.com/HaSa1002]HaSa[/url], " +
-					"Wuzzy"))
+	_contributors.append_bbcode(bullet_point_colon %\
+			("[url=https://github.com/HaSa1002]HaSa[/url], " + "Wuzzy"))
 	_contributors.pop()
 
 	# translation-extract:"German"
@@ -227,10 +227,12 @@ func _update_texts() -> void:
 
 	_thirdparty.clear()
 
+	# TODO: Implement checking of right-to-left languages.
+	var bullet_point := "• %s"
+
 	_thirdparty.push_bold()
 	var engine_version: Dictionary = Engine.get_version_info()
-	# translation-extract:"• %s"
-	_thirdparty.add_text(tr("• %s") % "Godot Engine")
+	_thirdparty.add_text(bullet_point % "Godot Engine")
 	_thirdparty.pop()
 	_thirdparty.add_text(" v" + engine_version["string"])
 	_thirdparty.newline()
@@ -255,9 +257,8 @@ func _update_texts() -> void:
 	_thirdparty.newline()
 
 	_thirdparty.push_bold()
-	# translation-extract:"• %s"
 	# warning-ignore:return_value_discarded
-	_thirdparty.add_text(tr("• %s") % "FreeType")
+	_thirdparty.add_text(bullet_point % "FreeType")
 	_thirdparty.pop()
 	_thirdparty.newline()
 
@@ -279,9 +280,8 @@ func _update_texts() -> void:
 	_thirdparty.pop()
 	_thirdparty.newline()
 
-	# translation-extract:"• %s"
 	_thirdparty.push_bold()
-	_thirdparty.add_text(tr("• %s") % "Noto Fonts")
+	_thirdparty.add_text(bullet_point % "Noto Fonts")
 	_thirdparty.pop()
 	_thirdparty.newline()
 

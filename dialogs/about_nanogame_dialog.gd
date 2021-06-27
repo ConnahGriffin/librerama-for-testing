@@ -252,12 +252,15 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 	var index_max: int
 	var index_current: = 0
 	if not nanogame.get_thirdparty().empty():
+		# TODO: Implement checking of right-to-left languages.
+		# Use a non-breaking space, so long names are still kept besides the
+		# bullet point.
+		var bullet_point := "•" + char(0032) + "%s"
 		index_max = nanogame.get_thirdparty().size() - 1
 		for i in nanogame.get_thirdparty():
 			_thirdparty.push_bold()
-			# translation-extract:"• %s"
 			# translation-extract:"[No Name]"
-			_thirdparty.add_text(tr("• %s") %
+			_thirdparty.add_text(bullet_point %
 					i["name"] if not i["name"].empty() else tr("[No Name]"))
 			_thirdparty.pop()
 			_thirdparty.newline()
