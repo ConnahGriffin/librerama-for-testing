@@ -311,6 +311,7 @@ shape = SubResource( 4 )
 
 [node name="Noises" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource( 5 )
+volume_db = 2.0
 bus = "Effects"
 
 [node name="SegmentsUpdate" type="Timer" parent="."]
