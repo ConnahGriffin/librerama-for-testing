@@ -30,8 +30,6 @@ var _movement_area := Rect2()
 func _ready() -> void:
 	set_physics_process(false)
 
-	($Sleep as Particles2D).preprocess = ($Sleep as Particles2D).lifetime
-
 	# warning-ignore:return_value_discarded
 	connect("area_entered", self, "_on_area_entered")
 

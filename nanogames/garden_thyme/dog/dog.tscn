@@ -8,36 +8,36 @@
 [ext_resource path="res://nanogames/garden_thyme/dog/assets/bark.wav" type="AudioStream" id=6]
 [ext_resource path="res://nanogames/garden_thyme/dog/assets/snore.wav" type="AudioStream" id=7]
 
-[sub_resource type="ShaderMaterial" id=15]
+[sub_resource type="ShaderMaterial" id=1]
 shader = ExtResource( 3 )
 shader_param/speed = Vector2( 10, 10 )
 shader_param/waves = Vector2( 8, 8 )
 shader_param/strength = Vector2( 1, 1 )
 shader_param/interval = 0.2
 
-[sub_resource type="ShaderMaterial" id=16]
+[sub_resource type="ShaderMaterial" id=2]
 shader = ExtResource( 3 )
 shader_param/speed = Vector2( 10, 10 )
 shader_param/waves = Vector2( 4, 4 )
 shader_param/strength = Vector2( 1, 1 )
 shader_param/interval = 0.2
 
-[sub_resource type="Gradient" id=17]
+[sub_resource type="Gradient" id=3]
 offsets = PoolRealArray( 0, 0.5, 0.9, 1 )
 colors = PoolColorArray( 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0 )
 
-[sub_resource type="GradientTexture" id=18]
-gradient = SubResource( 17 )
+[sub_resource type="GradientTexture" id=4]
+gradient = SubResource( 3 )
 width = 32
 
-[sub_resource type="Curve" id=19]
+[sub_resource type="Curve" id=5]
 _data = [ Vector2( 0, 0.5 ), 0.0, 0.0, 0, 0, Vector2( 1, 1 ), 1.0, 0.0, 0, 0 ]
 
-[sub_resource type="CurveTexture" id=20]
+[sub_resource type="CurveTexture" id=6]
 width = 32
-curve = SubResource( 19 )
+curve = SubResource( 5 )
 
-[sub_resource type="ParticlesMaterial" id=21]
+[sub_resource type="ParticlesMaterial" id=7]
 flag_disable_z = true
 direction = Vector3( 0, -1, 0 )
 spread = 32.0
@@ -47,16 +47,16 @@ angular_velocity = 6.0
 angular_velocity_random = 1.0
 orbit_velocity = 0.0
 orbit_velocity_random = 0.0
-scale_curve = SubResource( 20 )
-color_ramp = SubResource( 18 )
+scale_curve = SubResource( 6 )
+color_ramp = SubResource( 4 )
 
-[sub_resource type="AudioStreamRandomPitch" id=22]
+[sub_resource type="AudioStreamRandomPitch" id=8]
 audio_stream = ExtResource( 7 )
 
-[sub_resource type="RectangleShape2D" id=23]
+[sub_resource type="RectangleShape2D" id=9]
 extents = Vector2( 100, 46 )
 
-[sub_resource type="Animation" id=24]
+[sub_resource type="Animation" id=10]
 length = 1.1
 tracks/0/type = "value"
 tracks/0/path = NodePath("Sprite:offset:y")
@@ -121,10 +121,10 @@ tracks/4/keys = {
 "times": PoolRealArray( 0.2 )
 }
 
-[sub_resource type="AudioStreamRandomPitch" id=14]
+[sub_resource type="AudioStreamRandomPitch" id=11]
 audio_stream = ExtResource( 7 )
 
-[sub_resource type="Animation" id=25]
+[sub_resource type="Animation" id=12]
 length = 1.6
 loop = true
 tracks/0/type = "value"
@@ -161,15 +161,15 @@ tracks/2/keys = {
 "clips": [ {
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": SubResource( 14 )
+"stream": SubResource( 11 )
 } ],
 "times": PoolRealArray( 0 )
 }
 
-[sub_resource type="AudioStreamRandomPitch" id=26]
+[sub_resource type="AudioStreamRandomPitch" id=13]
 audio_stream = ExtResource( 6 )
 
-[sub_resource type="Animation" id=27]
+[sub_resource type="Animation" id=14]
 length = 1.2
 loop = true
 tracks/0/type = "value"
@@ -206,7 +206,7 @@ tracks/2/keys = {
 "clips": [ {
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": SubResource( 26 )
+"stream": SubResource( 13 )
 } ],
 "times": PoolRealArray( 0.3 )
 }
@@ -217,30 +217,31 @@ monitorable = false
 script = ExtResource( 1 )
 
 [node name="Sprite" type="Sprite" parent="."]
-material = SubResource( 15 )
+material = SubResource( 1 )
 position = Vector2( 0, -24 )
 texture = ExtResource( 2 )
 hframes = 3
 
 [node name="Sleep" type="Particles2D" parent="."]
-material = SubResource( 16 )
+material = SubResource( 2 )
 amount = 3
 lifetime = 4.0
-process_material = SubResource( 21 )
+preprocess = 4.0
+process_material = SubResource( 7 )
 texture = ExtResource( 4 )
 __meta__ = {
 "_edit_lock_": true
 }
 
 [node name="Noises" type="AudioStreamPlayer2D" parent="."]
-stream = SubResource( 22 )
+stream = SubResource( 8 )
 bus = "Effects"
 __meta__ = {
 "_edit_lock_": true
 }
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource( 23 )
+shape = SubResource( 9 )
 __meta__ = {
 "_edit_lock_": true
 }
@@ -250,8 +251,8 @@ wait_time = 1.5
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 autoplay = "sleep"
-anims/growl = SubResource( 24 )
-anims/sleep = SubResource( 25 )
-anims/walk = SubResource( 27 )
+anims/growl = SubResource( 10 )
+anims/sleep = SubResource( 12 )
+anims/walk = SubResource( 14 )
 
 [connection signal="timeout" from="ChangeDirection" to="." method="_on_ChangeDirection_timeout"]
