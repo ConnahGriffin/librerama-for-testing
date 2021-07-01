@@ -43,7 +43,7 @@ func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 	while true:
 		var hour_time: int = randi() % 12
 		if hour_time != _hour_time_goal:
-			_hour.rotation_degrees = hour_time * HOUR_CONVERSION
+			_hour.rotation = deg2rad(hour_time * HOUR_CONVERSION)
 
 			break
 
@@ -81,9 +81,9 @@ func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 									_minute_time_goal + 1, 0, minute_time_max):
 						continue
 
-				_minute.rotation_degrees = minute_time *\
+				_minute.rotation = deg2rad(minute_time *\
 						(MINUTE_LOOSE_CONVERSION if difficulty == 2
-						else MINUTE_PRECISE_CONVERSION)
+						else MINUTE_PRECISE_CONVERSION))
 
 				break
 
@@ -101,7 +101,7 @@ func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 
 
 func _on_hand_released() -> void:
-	var hour_time := int(_hour.global_rotation_degrees)
+	var hour_time := int(rad2deg(_hour.global_rotation))
 	if hour_time < 0:
 		hour_time += 360
 	hour_time /= HOUR_CONVERSION
@@ -115,7 +115,7 @@ func _on_hand_released() -> void:
 		return
 
 	if _difficulty > 1:
-		var minute_time := int(_minute.global_rotation_degrees)
+		var minute_time := int(rad2deg(_minute.global_rotation))
 		if minute_time < 0:
 			minute_time += 360
 
