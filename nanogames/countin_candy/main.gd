@@ -31,7 +31,7 @@ const CANDY_FALL_DURATION = 1.0
 const CANDY_QUANTITY_BASE = 3
 const CANDY_OTHER_QUANTITY_MIN = 2
 
-var CANDIES_TEXTURE = preload("assets/candies.png")
+const CANDIES_TEXTURE = preload("assets/candies.png")
 
 var _candy_quantity_answer := 0
 
@@ -75,10 +75,14 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 	### Candy Spawn ###
 
 	var tween := $Tween as Tween
+	# warning-ignore:integer_division
 	var spawn_width_adjusted: int =\
 			SPAWN_WIDTH - CANDIES_TEXTURE.get_width() / 2
+	# warning-ignore:integer_division
 	var spawn_position := Vector2(($Jar as Sprite).position.x -
 			spawn_width_adjusted / 2.0, -CANDIES_TEXTURE.get_height() / 2)
+	# warning-ignore:integer_division
+	# warning-ignore:narrowing_conversion
 	var spawn_end: int =\
 			NanogamePlayer.VIEW_SIZE.y + CANDIES_TEXTURE.get_height() / 2
 	var spawn_interval: float = CANDY_COUNTING_TIME / candies.size()
