@@ -83,7 +83,7 @@ func _spawn_things() -> void:
 
 	var conveyor_wrong: int = randi() % conveyors.size()
 	for i in conveyors:
-		var thing: Area2D = Thing.instance() as Area2D
+		var thing := Thing.instance() as Area2D
 
 		var thing_index = randi() % thing.get_thing_index_size()
 		if _difficulty > 1:
