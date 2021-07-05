@@ -108,7 +108,7 @@ func _on_MoveSwitch_timeout() -> void:
 	set_physics_process(not is_physics_processing())
 
 	if is_physics_processing():
-		_direction_speed = Vector2.UP.rotated(TAU * 2 * randf()) * SPEED
+		_direction_speed = Vector2.UP.rotated(TAU * randf()) * SPEED
 		_body.scale.x = -1 if _direction_speed.x < 0 else 1
 
 		($AnimationPlayer as AnimationPlayer).play(

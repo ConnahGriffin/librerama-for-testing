@@ -98,4 +98,4 @@ func _on_area_entered(_area: Area2D):
 
 
 func _on_ChangeDirection_timeout() -> void:
-	_direction_speed = Vector2.UP.rotated(TAU * 2 * randf()) * SPEED
+	_direction_speed = Vector2.UP.rotated(TAU * randf()) * SPEED
