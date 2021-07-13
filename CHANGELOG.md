@@ -11,6 +11,7 @@ and this project adheres to
 ### Added
 
 - Add nanogames:
+  - Digital Warp
   - Garden Thyme
 
 ### Changed
