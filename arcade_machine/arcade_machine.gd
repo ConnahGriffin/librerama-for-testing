@@ -275,8 +275,8 @@ func _update_icon_particles() -> void:
 
 	var offset := Vector2()
 	for i in nanogames:
-		var icon: Image = i.get_icon().get_data() if i.get_icon() != null\
-				else preload("res://arcade_machine/assets/unknown.svg")
+		var icon: Image = (i.get_icon() if i.get_icon() != null else\
+				preload("res://arcade_machine/assets/unknown.svg")).get_data()
 		sheet_image.blit_rect(
 				icon, Rect2(Vector2(), Nanogame.ICON_SIZE), offset)
 
