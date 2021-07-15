@@ -25,8 +25,10 @@ const START_QUANTITY = 6
 
 const SCORE_BASE = 100
 
-const TICKETS_TWEEN_SPEED_TRANSITION = 0.25
-const TICKETS_TWEEN_SPEED_INTERPOLATION = 2
+const TWEEN_SPEED_TRANSITION = 0.25
+const TWEEN_SPEED_INTERPOLATION = 2
+
+const ICON_PARTICLES_MAX = 20
 
 const ISSUE_TRACKER_LINK = GameManager.REPOSITORY_LINK + "/issues"
 
@@ -67,6 +69,7 @@ func _ready() -> void:
 	($Tickets/Quantity as Label).text = str(ArcadeManager.tickets)
 
 	_update_play_styleboxes()
+	_update_icon_particles()
 
 	if ArcadeManager.is_statistics_highlighted():
 		# warning-ignore:return_value_discarded
@@ -169,6 +172,7 @@ func _process(_delta: float) -> void:
 func _show_submenu(index: int, title: String, is_showing_start: bool) -> void:
 	_button_focus_last = get_focus_owner()
 
+	($IconParticles as Control).hide()
 	($MainMenu as VBoxContainer).hide()
 	($Tickets as HBoxContainer).hide()
 	($CommunityMode as CheckButton).hide()
@@ -191,6 +195,8 @@ func _show_submenu(index: int, title: String, is_showing_start: bool) -> void:
 func _hide_submenu(is_hiding_main_menu := false) -> void:
 	if _is_player_starting or not ($SubmenuContext as VBoxContainer).visible:
 		return
+
+	($IconParticles as Control).show()
 
 	($SubmenuContext as VBoxContainer).hide()
 
@@ -237,6 +243,54 @@ func _update_statistics_styleboxes(is_clearing := false) -> void:
 			if is_highlighted else null)
 
 
+func _update_icon_particles() -> void:
+	var nanogames: Array = ArcadeManager.get_official_nanogames()\
+			if not ArcadeManager.community_mode else\
+			ArcadeManager.get_community_nanogames()
+	nanogames.shuffle()
+
+	var particles_left := $IconParticles/Left as Particles2D
+	particles_left.hide() # Prevent the particles from flickering.
+	particles_left.restart()
+	particles_left.show()
+
+	var particles_right := $IconParticles/Anchor/Right as Particles2D
+	particles_right.hide() # Same as above.
+	particles_right.restart()
+	particles_right.show()
+
+	var columns := int(min(nanogames.size(), ICON_PARTICLES_MAX))
+	if columns == 0:
+		particles_left.emitting = false
+		particles_right.emitting = false
+
+		return
+
+	var sheet_texture := ImageTexture.new()
+	var sheet_image := Image.new()
+	# warning-ignore:narrowing_conversion
+	# warning-ignore:narrowing_conversion
+	sheet_image.create(Nanogame.ICON_SIZE.x * columns, Nanogame.ICON_SIZE.y,
+			false, Image.FORMAT_RGBA8)
+
+	var offset := Vector2()
+	for i in nanogames:
+		var icon: Image = i.get_icon().get_data() if i.get_icon() != null\
+				else preload("res://arcade_machine/assets/unknown.svg")
+		sheet_image.blit_rect(
+				icon, Rect2(Vector2(), Nanogame.ICON_SIZE), offset)
+
+		offset.x += Nanogame.ICON_SIZE.x
+
+	sheet_texture.create_from_image(sheet_image)
+
+	particles_left.texture = sheet_texture
+	particles_left.material.particles_anim_h_frames = columns
+	particles_left.emitting = true
+	particles_right.texture = sheet_texture
+	particles_right.emitting = true
+
+
 func _set_tickets_label(quantity: int) -> void:
 	($Tickets/Quantity as Label).text = str(quantity)
 
@@ -250,6 +304,7 @@ func _on_NanogamePlayer_stopped() -> void:
 	if not _was_player_error:
 		yield(_nanogame_hud, "gates_changed")
 	($Background as TextureRect).show()
+	($IconParticles as Control).show()
 	($MainMenu as VBoxContainer).show()
 	($Tickets as HBoxContainer).show()
 	($CommunityMode as CheckButton).show()
@@ -313,31 +368,27 @@ func _on_NanogamePlayer_stopped() -> void:
 
 	# warning-ignore:return_value_discarded
 	tween.interpolate_property($Tickets/Icon as TextureRect, "self_modulate",
-			ColorN("white"), ColorN("limegreen"),
-			TICKETS_TWEEN_SPEED_TRANSITION)
+			ColorN("white"), ColorN("limegreen"), TWEEN_SPEED_TRANSITION)
 	# warning-ignore:return_value_discarded
 	tween.interpolate_property($Tickets/Icon as TextureRect, "self_modulate",
-			ColorN("limegreen"), ColorN("white"),
-			TICKETS_TWEEN_SPEED_TRANSITION, Tween.TRANS_LINEAR,
-			Tween.EASE_IN_OUT,
-			TICKETS_TWEEN_SPEED_INTERPOLATION + TICKETS_TWEEN_SPEED_TRANSITION)
+			ColorN("limegreen"), ColorN("white"), TWEEN_SPEED_TRANSITION,
+			Tween.TRANS_LINEAR, Tween.EASE_IN_OUT,
+			TWEEN_SPEED_INTERPOLATION + TWEEN_SPEED_TRANSITION)
 
 	# warning-ignore:return_value_discarded
 	tween.interpolate_method(self, "_set_tickets_label", tickets_old,
-			ArcadeManager.tickets, TICKETS_TWEEN_SPEED_INTERPOLATION,
-			Tween.TRANS_LINEAR, Tween.EASE_IN_OUT,
-			TICKETS_TWEEN_SPEED_TRANSITION)
+			ArcadeManager.tickets, TWEEN_SPEED_INTERPOLATION,
+			Tween.TRANS_LINEAR, Tween.EASE_IN_OUT, TWEEN_SPEED_TRANSITION)
 
 	var gain := $Tickets/Quantity/Gain as Label
 	gain.text = "+ " + str(ArcadeManager.tickets - tickets_old)
 	# warning-ignore:return_value_discarded
 	tween.interpolate_property(
-			gain, "self_modulate:a", 0, 1, TICKETS_TWEEN_SPEED_TRANSITION)
+			gain, "self_modulate:a", 0, 1, TWEEN_SPEED_TRANSITION)
 	# warning-ignore:return_value_discarded
 	tween.interpolate_property(gain, "self_modulate:a", 1, 0,
-			TICKETS_TWEEN_SPEED_TRANSITION, Tween.TRANS_LINEAR,
-			Tween.EASE_IN_OUT,
-			TICKETS_TWEEN_SPEED_INTERPOLATION + TICKETS_TWEEN_SPEED_TRANSITION)
+			TWEEN_SPEED_TRANSITION, Tween.TRANS_LINEAR, Tween.EASE_IN_OUT,
+			TWEEN_SPEED_INTERPOLATION + TWEEN_SPEED_TRANSITION)
 
 	# warning-ignore:return_value_discarded
 	tween.start()
@@ -453,6 +504,7 @@ func _on_Start_pressed() -> void:
 		return
 
 	($Background as TextureRect).hide()
+	($IconParticles as Control).hide()
 	($Music as AudioStreamPlayer).stop()
 
 	yield(_nanogame_hud, "animation_finished")
@@ -495,6 +547,7 @@ func _on_NanogameSelection_practice_mode_started(
 		return
 
 	($Background as TextureRect).hide()
+	($IconParticles as Control).hide()
 	($Music as AudioStreamPlayer).stop()
 
 	yield(_nanogame_hud, "animation_finished")
@@ -521,6 +574,23 @@ func _on_CommunityMode_toggled(is_enabled: bool) -> void:
 
 	ArcadeManager.community_mode = is_enabled
 	ArcadeManager.save_data()
+
+	### Icon Particles Switch Fade ###
+
+	var tween := $Tween as Tween
+	# warning-ignore:return_value_discarded
+	tween.stop_all()
+	# warning-ignore:return_value_discarded
+	tween.interpolate_property($IconParticles as Control, "modulate:a",
+			($IconParticles as Control).modulate.a, 0, TWEEN_SPEED_TRANSITION)
+	# warning-ignore:return_value_discarded
+	tween.interpolate_callback(
+			self, TWEEN_SPEED_TRANSITION, "_update_icon_particles")
+	# warning-ignore:return_value_discarded
+	tween.interpolate_callback($IconParticles as Control,
+			TWEEN_SPEED_TRANSITION, "set_modulate", ColorN("white"))
+	# warning-ignore:return_value_discarded
+	tween.start()
 
 
 func _on_NanogameError_meta_clicked(meta: String) -> void:

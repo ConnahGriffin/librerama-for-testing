@@ -36,7 +36,7 @@ signal animation_finished
 const TOUCH_CONTROLS_MARGIN = 112
 
 const STATUS_TWEEN_SPEED_BASE = 0.25
-const STATUS_TWEEN_SPEED_MAX = 1.0
+const STATUS_TWEEN_SPEED_MAX = 1
 
 var practice_mode := false setget set_practice_mode
 

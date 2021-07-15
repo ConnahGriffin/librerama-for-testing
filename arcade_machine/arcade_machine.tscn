@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=2]
+[gd_scene load_steps=27 format=2]
 
 [ext_resource path="res://arcade_machine/resources/theme_arcade.tres" type="Theme" id=1]
 [ext_resource path="res://arcade_machine/arcade_machine.gd" type="Script" id=2]
@@ -27,7 +27,39 @@ shader_param/direction_speed = Vector2( 0, -0.5 )
 shader_param/offset_x = 0.0
 shader_param/offset_y = 0.0
 
-[sub_resource type="StyleBoxEmpty" id=2]
+[sub_resource type="CanvasItemMaterial" id=2]
+particles_animation = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id=3]
+offsets = PoolRealArray( 0.5, 1 )
+colors = PoolColorArray( 1, 1, 1, 0.784314, 1, 1, 1, 0 )
+
+[sub_resource type="GradientTexture" id=4]
+gradient = SubResource( 3 )
+width = 32
+
+[sub_resource type="ParticlesMaterial" id=5]
+emission_shape = 2
+emission_box_extents = Vector3( 1, 360, 1 )
+flag_disable_z = true
+spread = 10.0
+gravity = Vector3( 0, 0, 0 )
+initial_velocity = 100.0
+initial_velocity_random = 0.25
+angular_velocity = 20.0
+angular_velocity_random = 1.0
+orbit_velocity = 0.0
+orbit_velocity_random = 0.0
+angle = 360.0
+angle_random = 1.0
+color_ramp = SubResource( 4 )
+anim_offset = 1.0
+anim_offset_random = 1.0
+
+[sub_resource type="StyleBoxEmpty" id=6]
 
 [node name="ArcadeMachine" type="Control"]
 pause_mode = 2
@@ -55,6 +87,44 @@ __meta__ = {
 "_edit_lock_": true,
 "_edit_use_anchors_": false
 }
+
+[node name="IconParticles" type="Control" parent="."]
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+__meta__ = {
+"_edit_group_": true,
+"_edit_lock_": true,
+"_edit_use_anchors_": false
+}
+
+[node name="Left" type="Particles2D" parent="IconParticles"]
+material = SubResource( 2 )
+position = Vector2( -100, 0 )
+emitting = false
+amount = 10
+lifetime = 6.0
+visibility_rect = Rect2( 100, -360, 550, 720 )
+process_material = SubResource( 5 )
+
+[node name="Anchor" type="Control" parent="IconParticles"]
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Right" type="Particles2D" parent="IconParticles/Anchor"]
+material = SubResource( 2 )
+position = Vector2( 100, 0 )
+rotation = 3.14159
+emitting = false
+amount = 10
+lifetime = 6.0
+visibility_rect = Rect2( 100, -360, 550, 720 )
+process_material = SubResource( 5 )
 
 [node name="MainMenu" type="VBoxContainer" parent="."]
 anchor_right = 1.0
@@ -186,7 +256,7 @@ margin_right = 928.0
 margin_bottom = 688.0
 mouse_filter = 2
 size_flags_vertical = 3
-custom_styles/panel = SubResource( 2 )
+custom_styles/panel = SubResource( 6 )
 tabs_visible = false
 
 [node name="NanogameSelection" parent="SubmenuContext/Submenus" instance=ExtResource( 8 )]
