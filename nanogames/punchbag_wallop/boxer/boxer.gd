@@ -30,12 +30,14 @@ var _is_waiting_hit_status := false
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("nanogame_action") and _can_punch:
-		_can_punch = false
+	if not event.is_action_pressed("nanogame_action") or not _can_punch:
+		return
 
-		var anim_player := $AnimationPlayer as AnimationPlayer
-		anim_player.stop()
-		anim_player.play("punch")
+	_can_punch = false
+
+	var anim_player := $AnimationPlayer as AnimationPlayer
+	anim_player.stop()
+	anim_player.play("punch")
 
 
 func celebrate() -> void:
