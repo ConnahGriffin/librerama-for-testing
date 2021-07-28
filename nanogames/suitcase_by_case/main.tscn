@@ -38,6 +38,7 @@ shader = ExtResource( 8 )
 shader_param/speed = Vector2( 5, 5 )
 shader_param/waves = Vector2( 0, 0 )
 shader_param/strength = Vector2( 12, 12 )
+shader_param/interval = 0.0
 
 [sub_resource type="Animation" id=6]
 resource_name = "thought_transition"

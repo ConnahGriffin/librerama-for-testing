@@ -93,7 +93,7 @@ func _spawn_baggage() -> void:
 func _on_baggage_picked(baggage: Area2D) -> void:
 	var tween := $Tween as Tween
 	# warning-ignore:return_value_discarded
-	tween.stop(baggage)
+	tween.remove(baggage)
 
 	var baggage_position_old: Vector2 = baggage.global_position
 	($Conveyor/Baggages as Control).remove_child(baggage)
@@ -133,6 +133,3 @@ func _on_baggage_picked(baggage: Area2D) -> void:
 		emit_signal("ended", false)
 
 	($Results as AudioStreamPlayer).play()
-
-	# warning-ignore:return_value_discarded
-	tween.start()
