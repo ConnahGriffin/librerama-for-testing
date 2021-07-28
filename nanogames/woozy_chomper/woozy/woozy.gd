@@ -139,7 +139,7 @@ func _die() -> void:
 	# warning-ignore:return_value_discarded
 	_tween.stop_all()
 
-	# Avoid error about flushing queries in physical objects.
+	# Defer it, to avoid error about flushing queries in physical objects.
 	($CollisionShape2D as CollisionShape2D).set_deferred("disabled", true)
 
 	($SegmentsUpdate as Timer).stop()
@@ -177,7 +177,7 @@ func _on_area_entered(area: Area2D) -> void:
 		for i in _segments.get_children():
 			i.bloat()
 	else:
-		# Avoid error about flushing queries in physical objects.
+		# Yield it, to avoid errors about flushing queries in physical objects.
 		yield(get_tree(), "idle_frame")
 		for i in SEGMENT_GAIN * (2 if double_segment_gain else 1):
 			var segment_new: Area2D = Segment.instance()
@@ -204,6 +204,8 @@ func _on_SegmentsUpdate_timeout() -> void:
 		else:
 			segment_previous.remove_meta("teleport")
 
+			# Defer it, so the following segments are teleported properly one
+			# at each update.
 			i.set_deferred("position", segment_previous.position)
 			i.call_deferred("set_meta", "teleport", true)
 

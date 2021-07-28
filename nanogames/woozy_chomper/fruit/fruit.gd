@@ -38,7 +38,7 @@ func burst() -> void:
 
 
 func eat() -> void:
-	# Avoid error about flushing queries in physical objects.
+	# Defer it, to avoid error about flushing queries in physical objects.
 	($CollisionShape2D as CollisionShape2D).set_deferred("disabled", true)
 
 	($AnimationPlayer as AnimationPlayer).play("remove")

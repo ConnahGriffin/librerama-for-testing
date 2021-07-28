@@ -92,6 +92,7 @@ func _on_area_entered(_area: Area2D):
 	($Sprite as Sprite).flip_h = _direction_speed.x < 0\
 			if _direction_speed.x != 0 else randi() % 2 == 0
 
+	# Defer it, to avoid error about flushing queries in physical objects.
 	($CollisionShape2D as CollisionShape2D).set_deferred("disabled", true)
 
 	($AnimationPlayer as AnimationPlayer).play("growl")

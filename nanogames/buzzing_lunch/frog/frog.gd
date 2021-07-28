@@ -131,7 +131,7 @@ func _retreat_tongue() -> void:
 				tween.interpolate_callback($FrogAnimation as AnimationPlayer,
 						animation_length_adjusted, "queue", "lick_lips")
 
-			# Defer emission, so the tweens are set first.
+			# Defer it, so the tweens are set first.
 			call_deferred("emit_signal", "eat")
 
 	if (not last_fly or _fly_caught == null) and not is_fly_bad:
@@ -155,12 +155,13 @@ func _on_FlyHitbox_body_entered(body: KinematicBody2D) -> void:
 	_fly_caught = body
 	_fly_caught.stop()
 
+	# Defer it, to avoid error about flushing queries in physical objects.
 	($Tongue/Anchor/FlyHitbox/CollisionShape2D as CollisionShape2D).\
 			set_deferred("disabled", true)
 
 	_retreat_tongue()
 
-	# Defer nullification, so it syncs with the disabling of the 'FlyHitbox'.
+	# Defer it, so it syncs with the disabling of the 'FlyHitbox'.
 	set_deferred("_fly_caught", null)
 
 

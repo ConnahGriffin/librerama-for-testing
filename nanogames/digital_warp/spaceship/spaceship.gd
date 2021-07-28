@@ -97,6 +97,7 @@ func _update_move_volume(volume: float) -> void:
 func _on_area_entered(_area: Area2D) -> void:
 	_direction_speed = 0
 
+	# Defer it, to avoid error about flushing queries in physical objects.
 	($CollisionShape2D as CollisionShape2D).set_deferred("disabled", true)
 
 	($CollisionShape2D/Trail as Particles2D).emitting = true

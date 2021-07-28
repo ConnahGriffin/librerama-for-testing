@@ -57,6 +57,7 @@ func _physics_process(delta: float) -> void:
 
 
 func disappear() -> void:
+	# Defer it, to avoid error about flushing queries in physical objects.
 	($CollisionShape2D as CollisionShape2D).set_deferred("disabled", true)
 
 	($AnimationPlayer as AnimationPlayer).play_backwards("tilt")
