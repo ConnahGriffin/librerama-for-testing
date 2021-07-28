@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=2]
+[gd_scene load_steps=14 format=2]
 
 [ext_resource path="res://nanogames/rope_hop/main.gd" type="Script" id=1]
 [ext_resource path="res://nanogames/rope_hop/jumper/jumper.tscn" type="PackedScene" id=2]
@@ -15,48 +15,24 @@ extents = Vector2( 480, 8 )
 resource_name = "idle"
 loop = true
 tracks/0/type = "value"
-tracks/0/path = NodePath("Rope:points")
+tracks/0/path = NodePath("Ropeman:offset:y")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/keys = {
-"times": PoolRealArray( 0.2 ),
-"transitions": PoolRealArray( 1 ),
-"update": 3,
-"values": [ PoolVector2Array( -128, 352, -112, 448, -64, 560, 0, 624, 32, 640, 928, 640, 960, 624, 1008, 576, 1040, 528, 1072, 448, 1104, 464 ) ]
-}
-tracks/1/type = "value"
-tracks/1/path = NodePath("RopeCollision/CollisionShape2D:disabled")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/keys = {
-"times": PoolRealArray( 0 ),
-"transitions": PoolRealArray( 1 ),
-"update": 1,
-"values": [ true ]
-}
-tracks/2/type = "value"
-tracks/2/path = NodePath("Ropeman:offset:y")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/keys = {
 "times": PoolRealArray( 0, 0.5 ),
 "transitions": PoolRealArray( 1, 1 ),
 "update": 0,
 "values": [ 0.0, -3.5 ]
 }
-tracks/3/type = "value"
-tracks/3/path = NodePath("Ropeman:scale")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/keys = {
+tracks/1/type = "value"
+tracks/1/path = NodePath("Ropeman:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
 "times": PoolRealArray( 0, 0.5 ),
 "transitions": PoolRealArray( 1, 1 ),
 "update": 0,
@@ -139,6 +115,46 @@ tracks/5/keys = {
 "args": [  ],
 "method": "_make_enemies_jump"
 } ]
+}
+
+[sub_resource type="Animation" id=6]
+resource_name = "pre_idle"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/path = NodePath("Rope:points")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0.2 ),
+"transitions": PoolRealArray( 1 ),
+"update": 3,
+"values": [ PoolVector2Array( -128, 352, -112, 448, -64, 560, 0, 624, 32, 640, 928, 640, 960, 624, 1008, 576, 1040, 528, 1072, 448, 1104, 464 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Ropeman:offset:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0.2 ),
+"transitions": PoolRealArray( 1 ),
+"update": 3,
+"values": [ 0.0 ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Ropeman:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0.2 ),
+"transitions": PoolRealArray( 1 ),
+"update": 3,
+"values": [ Vector2( 1, 1 ) ]
 }
 
 [sub_resource type="Animation" id=4]
@@ -315,6 +331,7 @@ autoplay = "idle"
 playback_process_mode = 0
 anims/idle = SubResource( 2 )
 anims/move = SubResource( 3 )
+anims/pre_idle = SubResource( 6 )
 
 [node name="BoomBoxAnimation" type="AnimationPlayer" parent="."]
 autoplay = "idle"

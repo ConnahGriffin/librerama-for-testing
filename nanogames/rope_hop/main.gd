@@ -84,7 +84,12 @@ func _make_enemies_jump() -> void:
 
 
 func _on_Jumper_hit() -> void:
-	($RopeAnimation as AnimationPlayer).play("idle")
+	# Defer disabling, avoids error about flushing queries in physical objects.
+	($RopeCollision/CollisionShape2D).set_deferred("disabled", true)
+
+	($RopeAnimation as AnimationPlayer).play("pre_idle")
+	($RopeAnimation as AnimationPlayer).queue("idle")
+
 	($BoomBoxAnimation as AnimationPlayer).play("stop")
 
 	emit_signal("ended", false)
