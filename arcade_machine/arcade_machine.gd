@@ -69,7 +69,6 @@ func _ready() -> void:
 	($Tickets/Quantity as Label).text = str(ArcadeManager.tickets)
 
 	_update_play_styleboxes()
-	_update_icon_particles()
 
 	if ArcadeManager.is_statistics_highlighted():
 		# warning-ignore:return_value_discarded
@@ -112,6 +111,10 @@ func _ready() -> void:
 		cannot_save.popup_centered()
 
 	($WIPWarning as SimpleDialog).popup_centered()
+
+	# Prevent first particles abruptly vanishing.
+	yield(get_tree().create_timer(0.2), "timeout")
+	_update_icon_particles()
 
 
 func _notification(what: int) -> void:
