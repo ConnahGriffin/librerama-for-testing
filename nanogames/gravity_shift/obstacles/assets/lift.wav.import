@@ -1,0 +1,21 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/lift.wav-5b53b21c3f8a7fbaacaec04d3dff4655.sample"
+
+[deps]
+
+source_file="res://nanogames/gravity_shift/obstacles/assets/lift.wav"
+dest_files=[ "res://.import/lift.wav-5b53b21c3f8a7fbaacaec04d3dff4655.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop=false
+compress/mode=0
