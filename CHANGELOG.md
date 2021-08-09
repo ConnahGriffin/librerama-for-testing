@@ -13,6 +13,7 @@ and this project adheres to
 - Add nanogames:
   - Digital Warp
   - Garden Thyme
+  - Gravity Shift
 - Add some eye candy to the arcade menu.
 
 ### Changed
