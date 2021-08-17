@@ -59,7 +59,7 @@ free/libre gaming.
 ### Source code
 
 This program is
-[free software](https://www.gnu.org/philosophy/free-sw.it.html): you can
+[free software](https://www.gnu.org/philosophy/free-sw.html): you can
 redistribute it and/or modify it under the terms of the
 [GNU General Public License](https://www.gnu.org/licenses/gpl-3.0.html) as
 published by the Free Software Foundation, either version 3 of the License, or
