@@ -85,4 +85,9 @@ func _spawn_obstacle() -> void:
 
 
 func _on_Robot_hit() -> void:
+	# Make the robot's scrap be shown above the foreground elements.
+	var robot := $Robot as Area2D
+	remove_child(robot)
+	($Foreground/RobotPivot as Control).add_child(robot)
+
 	emit_signal("ended", false)

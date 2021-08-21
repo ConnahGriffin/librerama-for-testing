@@ -28,7 +28,6 @@ __meta__ = {
 
 [node name="Robot" parent="." instance=ExtResource( 2 )]
 position = Vector2( 42, 562 )
-z_index = 1
 
 [node name="ObstaclePosition" type="Position2D" parent="."]
 position = Vector2( 1100, 360 )
@@ -123,5 +122,19 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[connection signal="hit" from="Robot" to="." method="_on_Robot_hit"]
+[node name="RobotPivot" type="Control" parent="Foreground"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -480.0
+margin_top = -360.0
+margin_right = -440.0
+margin_bottom = -320.0
+__meta__ = {
+"_edit_lock_": true,
+"_edit_use_anchors_": false
+}
+
+[connection signal="hit" from="Robot" to="." method="_on_Robot_hit" flags=3]
 [connection signal="timeout" from="ObstacleSpawn" to="." method="_spawn_obstacle"]
