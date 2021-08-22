@@ -158,9 +158,8 @@ func _notification(what: int) -> void:
 			if _is_locale_system_default and _system_locale != OS.get_locale():
 				set_locale_system_default()
 		NOTIFICATION_WM_FOCUS_OUT:
-			if not OS.has_feature("mobile") and\
-					ProjectSettings.get_setting(
-							"game_settings/mute_focus_lost"):
+			if not OS.has_feature("mobile") and ProjectSettings.get_setting(
+					"game_settings/mute_focus_lost"):
 				_was_muted = AudioServer.is_bus_mute(0)
 
 				AudioServer.set_bus_mute(0, true)

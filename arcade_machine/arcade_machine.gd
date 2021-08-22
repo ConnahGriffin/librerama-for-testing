@@ -123,10 +123,8 @@ func _notification(what: int) -> void:
 			if _nanogame_player.is_playing():
 				($MenuNoise as AudioStreamPlayer).play()
 		NOTIFICATION_WM_FOCUS_OUT:
-			if not OS.has_feature("mobile") and\
-					_nanogame_player.is_playing() and\
-					ProjectSettings.get_setting(
-							"game_settings/pause_focus_lost"):
+			if _nanogame_player.is_playing() and ProjectSettings.get_setting(
+					"game_settings/pause_focus_lost"):
 				get_tree().paused = true
 		NOTIFICATION_THEME_CHANGED:
 			if ArcadeManager.has_highlighted_owned_nanogames():

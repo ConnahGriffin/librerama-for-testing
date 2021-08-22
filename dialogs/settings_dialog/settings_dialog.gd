@@ -100,17 +100,18 @@ func _ready() -> void:
 		fullscreen_window.connect(
 				"toggled", self, "_on_fullscreen_window_toggled")
 
-		var pause_focus_lost := CheckBox.new()
-		# translation-extract:"Pause When the Game Loses Focus"
-		pause_focus_lost.text = "Pause When the Game Loses Focus"
-		pause_focus_lost.clip_text = true
-		pause_focus_lost.pressed =\
-				ProjectSettings.get_setting("game_settings/pause_focus_lost")
-		general.add_child(pause_focus_lost)
-		# warning-ignore:return_value_discarded
-		pause_focus_lost.connect(
-				"toggled", self, "_on_pause_focus_lost_toggled")
+	var pause_focus_lost := CheckBox.new()
+	# translation-extract:"Pause When the Game Loses Focus"
+	pause_focus_lost.text = "Pause When the Game Loses Focus"
+	pause_focus_lost.clip_text = true
+	pause_focus_lost.pressed =\
+			ProjectSettings.get_setting("game_settings/pause_focus_lost")
+	general.add_child(pause_focus_lost)
+	# warning-ignore:return_value_discarded
+	pause_focus_lost.connect(
+			"toggled", self, "_on_pause_focus_lost_toggled")
 
+	if not is_mobile:
 		var mute_focus_lost := CheckBox.new()
 		# translation-extract:"Mute When the Game Loses Focus"
 		mute_focus_lost.text = "Mute When the Game Loses Focus"
