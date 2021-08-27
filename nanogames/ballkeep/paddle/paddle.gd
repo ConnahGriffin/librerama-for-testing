@@ -65,22 +65,22 @@ func enable_shorter_mode() -> void:
 	($ArrowLeft as Sprite).rotation /= 1.6
 	($ArrowRight as Sprite).rotation /= 1.6
 
-	var polygons: Array = ($Top as CollisionPolygon2D).polygon
-	polygons.resize(8)
-	polygons.remove(4)
-	polygons.remove(3)
-	($Top as CollisionPolygon2D).polygon = polygons
+	var vertices: Array = ($Top as CollisionPolygon2D).polygon
+	vertices.resize(8)
+	vertices.remove(4)
+	vertices.remove(3)
+	($Top as CollisionPolygon2D).polygon = vertices
 
 	($Top/Sprite as Sprite).frame = 1
 
 	if _is_bottom_disabled:
 		return
 
-	polygons = ($Bottom as CollisionPolygon2D).polygon
-	polygons.resize(8)
-	polygons.remove(4)
-	polygons.remove(3)
-	($Bottom as CollisionPolygon2D).polygon = polygons
+	vertices = ($Bottom as CollisionPolygon2D).polygon
+	vertices.resize(8)
+	vertices.remove(4)
+	vertices.remove(3)
+	($Bottom as CollisionPolygon2D).polygon = vertices
 
 	($Bottom/Sprite as Sprite).frame = 1
 
