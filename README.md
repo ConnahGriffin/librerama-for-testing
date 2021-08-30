@@ -1,7 +1,11 @@
+<div align="center">
+
 ![The Librerama logo.](arcade_machine/assets/logo.svg)
 
 *Libre* (from French, meaning **freedom**); *rama* (end half of *fliperama*,
 from Portuguese, meaning **arcade**).
+
+</div>
 
 # Librerama: A free/libre fast-paced arcade collection of mini-games
 
