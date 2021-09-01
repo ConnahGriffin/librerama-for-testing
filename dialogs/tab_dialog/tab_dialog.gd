@@ -82,7 +82,7 @@ func reset() -> void:
 
 
 func _on_TabContainer_tab_changed(tab: int) -> void:
-	if ($VBoxContainer/Close as Button).is_inside_tree():
+	if visible and ($VBoxContainer/Close as Button).is_inside_tree():
 		($VBoxContainer/Close as Button).grab_focus()
 
 	emit_signal("tab_changed", tab)
