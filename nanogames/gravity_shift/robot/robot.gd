@@ -26,8 +26,6 @@ signal hit
 var _floor_spacing := 0
 var _is_on_floor := true
 
-onready var _tween := $Tween as Tween
-
 
 func _ready() -> void:
 	# warning-ignore:narrowing_conversion
@@ -38,8 +36,10 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed("nanogame_action") or _tween.tell() > 0:
+	if not event.is_action_pressed("nanogame_action"):
 		return
+
+	set_process_unhandled_input(false)
 
 	($ShiftScaler as Node2D).scale.y *= -1
 
@@ -50,14 +50,19 @@ func _unhandled_input(event: InputEvent) -> void:
 	animation_player.queue("land")
 	animation_player.queue("idle")
 
+	var tween := $Tween as Tween
 	# Shift between the floor and ceiling depeding where the player is.
 	# warning-ignore:return_value_discarded
-	_tween.interpolate_property(
+	tween.interpolate_property(
 			self, "position:y", position.y, _floor_spacing if _is_on_floor
 			else int(NanogamePlayer.VIEW_SIZE.y - _floor_spacing),
 			animation_player.get_animation("shift").length)
 	# warning-ignore:return_value_discarded
-	_tween.start()
+	tween.interpolate_callback(
+			self, animation_player.get_animation("shift").length,
+			"set_process_unhandled_input", true)
+	# warning-ignore:return_value_discarded
+	tween.start()
 
 	_is_on_floor = not _is_on_floor
 
