@@ -39,6 +39,12 @@ how to help with translating the game to other languages can be found in the
 repository's internal
 [wiki](https://codeberg.org/Yeldham/librerama/wiki/_pages).
 
+## Community
+
+An official Matrix chat room can be found and entered using this
+[invitation link](https://matrix.to/#/#librerama:matrix.org), where general
+discussion about the game and nanogame-making can happen.
+
 ## Donations
 
 Librerama is not just free as in *freedom*, but also free as in
