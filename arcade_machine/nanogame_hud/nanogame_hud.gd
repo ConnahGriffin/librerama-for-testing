@@ -66,15 +66,63 @@ func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_PAUSED:
 			($PauseScreen as ColorRect).show()
+			($PauseScreen/VBoxContainer/Menu/Continue as Button).grab_focus()
 
-			($PauseScreen/Menu/Continue as Button).grab_focus()
+			if _nanogame == null:
+				return
+
+			### Pause Screen Nanogame Information ###
+
+			($PauseScreen/VBoxContainer/NanogameInfo/Icon as TextureRect).\
+					texture = _nanogame.get_icon()\
+					if _nanogame.get_icon() != null else\
+					preload("res://arcade_machine/assets/unknown.svg")
+
+			($PauseScreen/VBoxContainer/NanogameInfo/Name as Label).text =\
+					_nanogame.get_name() if not _nanogame.get_name().empty()\
+					else "[No Name]"
+			($PauseScreen/VBoxContainer/NanogameInfo/Name as Label).\
+					self_modulate = ColorN("white"
+							if not _nanogame.get_name().empty() else "silver")
+
+			($PauseScreen/VBoxContainer/NanogameInfo/Kickoff as Label).text =\
+					_nanogame.get_kickoff()\
+					if not _nanogame.get_kickoff().empty() else "[No Kickoff]"
+			($PauseScreen/VBoxContainer/NanogameInfo/Kickoff as Label).\
+					self_modulate = ColorN("white"
+							if not _nanogame.get_name().empty() else "silver")
+
+			var input_icon: StreamTexture
+			match _nanogame.get_input():
+				Nanogame.Inputs.NAVIGATION:
+					input_icon = preload("assets/inputs/navigation.svg")
+				Nanogame.Inputs.ACTION:
+					input_icon = preload("assets/inputs/action.svg")
+				Nanogame.Inputs.NAVIGATION_ACTION:
+					input_icon = preload("assets/inputs/navigation_action.svg")
+				Nanogame.Inputs.SCREEN:
+					if OS.has_touchscreen_ui_hint():
+						input_icon = preload("assets/inputs/screen_touch.svg")
+					else:
+						input_icon = preload("assets/inputs/screen_mouse.svg")
+
+			($PauseScreen/VBoxContainer/NanogameInfo/Input as TextureRect).\
+					texture = input_icon
+			# translation-extract:"Input: %s"
+			($PauseScreen/VBoxContainer/NanogameInfo/Input as TextureRect).\
+					hint_tooltip = tr("Input: %s") %\
+					tr(Nanogame.get_input_name(_nanogame.get_input()))
+
+			($PauseScreen/VBoxContainer/ScrollContainer/NanogameDescription\
+					as Label).text = _nanogame.get_description()
 		NOTIFICATION_UNPAUSED:
 			# Check if the touch buttons settings where modified ot not.
 			_update_touch_buttons()
 
 			($PauseScreen as ColorRect).hide()
 		NOTIFICATION_THEME_CHANGED:
-			var continue_button := $PauseScreen/Menu/Continue as Button
+			var continue_button :=\
+					$PauseScreen/VBoxContainer/Menu/Continue as Button
 			continue_button.add_stylebox_override("normal",
 					get_stylebox("normal", "ButtonPositive"))
 			continue_button.add_stylebox_override("hover",
@@ -82,7 +130,7 @@ func _notification(what: int) -> void:
 			continue_button.add_stylebox_override("pressed",
 					get_stylebox("pressed", "ButtonPositive"))
 
-			var stop := $PauseScreen/Menu/Stop as Button
+			var stop := $PauseScreen/VBoxContainer/Menu/Stop as Button
 			stop.add_stylebox_override(
 					"normal", get_stylebox("normal", "ButtonNegative"))
 			stop.add_stylebox_override(
@@ -90,8 +138,21 @@ func _notification(what: int) -> void:
 			stop.add_stylebox_override(
 					"pressed", get_stylebox("pressed", "ButtonNegative"))
 
+			($PauseScreen/VBoxContainer/ScrollContainer as ScrollContainer).\
+					add_stylebox_override("bg", get_stylebox("panel", "Panel"))
+		NOTIFICATION_TRANSLATION_CHANGED:
+			if _nanogame == null:
+				return
 
-func animate_player_start() -> void:
+			# translation-extract:"Input: %s"
+			($PauseScreen/VBoxContainer/NanogameInfo/Input as TextureRect).\
+					hint_tooltip = tr("Input: %s") %\
+					tr(Nanogame.get_input_name(_nanogame.get_input()))
+
+
+func animate_player_start(starting_nanogame: Nanogame) -> void:
+	_nanogame = starting_nanogame
+
 	_set_speed_label(NanogamePlayer.SPEED_MIN)
 	_set_difficulty_label(NanogamePlayer.DIFFICULTY_MIN)
 	_set_energy_label(NanogamePlayer.ENERGY_MAX)
@@ -109,12 +170,12 @@ func animate_player_start() -> void:
 	($GateBottom/VBoxContainer/Message as Label).text =\
 			_messages["start"][randi() % _messages["start"].size()]
 
-	($PauseScreen/Status/DifficultyIcon as TextureRect).self_modulate =\
-			ColorN("white")
-	($PauseScreen/Status/SpeedIcon as TextureRect).self_modulate =\
-			ColorN("white")
-	($PauseScreen/Status/EnergyIcon as TextureRect).self_modulate =\
-			ColorN("gold")
+	($PauseScreen/VBoxContainer/Status/DifficultyIcon as TextureRect).\
+			self_modulate = ColorN("white")
+	($PauseScreen/VBoxContainer/Status/SpeedIcon as TextureRect).\
+			self_modulate = ColorN("white")
+	($PauseScreen/VBoxContainer/Status/EnergyIcon as TextureRect).\
+			self_modulate = ColorN("gold")
 
 	($AnimationPlayer as AnimationPlayer).play("close_gates")
 	($AnimationPlayer as AnimationPlayer).queue("player_start")
@@ -232,8 +293,9 @@ func update_status_labels() -> void:
 				Tween.TRANS_LINEAR, Tween.EASE_IN_OUT,
 				interpolation_speed + STATUS_TWEEN_SPEED_BASE)
 
-		($PauseScreen/Status/DifficultyIcon as TextureRect).self_modulate =\
-				ColorN("white") if _difficulty < NanogamePlayer.DIFFICULTY_MAX\
+		($PauseScreen/VBoxContainer/Status/DifficultyIcon as TextureRect).\
+				self_modulate = ColorN("white")\
+				if _difficulty < NanogamePlayer.DIFFICULTY_MAX\
 				else ColorN("gold")
 
 
@@ -260,7 +322,7 @@ func update_status_labels() -> void:
 				STATUS_TWEEN_SPEED_BASE, Tween.TRANS_LINEAR, Tween.EASE_IN_OUT,
 				interpolation_speed + STATUS_TWEEN_SPEED_BASE)
 
-		($PauseScreen/Status/SpeedIcon as TextureRect).self_modulate =\
+		($PauseScreen/VBoxContainer/Status/SpeedIcon as TextureRect).self_modulate =\
 				ColorN("white") if _speed < NanogamePlayer.SPEED_MAX\
 				else ColorN("gold")
 
@@ -277,7 +339,7 @@ func update_status_labels() -> void:
 					ColorN("purple") if is_speed_max else ColorN("white"),
 					STATUS_TWEEN_SPEED_BASE)
 
-			($PauseScreen/Status/DifficultyIcon as TextureRect).\
+			($PauseScreen/VBoxContainer/Status/DifficultyIcon as TextureRect).\
 					self_modulate = ColorN("purple") if is_speed_max\
 					else ColorN("white")
 
@@ -319,8 +381,8 @@ func update_status_labels() -> void:
 					Tween.TRANS_LINEAR, Tween.EASE_IN_OUT,
 					interpolation_speed + STATUS_TWEEN_SPEED_BASE)
 
-			($PauseScreen/Status/EnergyIcon as TextureRect).self_modulate =\
-					color_end
+			($PauseScreen/VBoxContainer/Status/EnergyIcon as TextureRect).\
+					self_modulate = color_end
 
 
 		### Score ###
@@ -377,9 +439,12 @@ func set_practice_mode(is_enabled: bool) -> void:
 	($GateBottom/VBoxContainer/ScoreLabel as Label).visible = not is_enabled
 	($GateBottom/VBoxContainer/ScoreValue as Label).visible = not is_enabled
 
-	($PauseScreen/Status/EnergyIcon as TextureRect).visible = not is_enabled
-	($PauseScreen/Status/Energy as Label).visible = not is_enabled
-	($PauseScreen/Score as VBoxContainer).visible = not is_enabled
+	($PauseScreen/VBoxContainer/Status/EnergyIcon as TextureRect).visible =\
+			not is_enabled
+	($PauseScreen/VBoxContainer/Status/Energy as Label).visible =\
+			not is_enabled
+	($PauseScreen/VBoxContainer/Score as VBoxContainer).visible =\
+			not is_enabled
 
 
 func set_time(time: float) -> void:
@@ -388,22 +453,22 @@ func set_time(time: float) -> void:
 
 func set_difficulty(value: int) -> void:
 	_difficulty = value
-	($PauseScreen/Status/Difficulty as Label).text = str(value)
+	($PauseScreen/VBoxContainer/Status/Difficulty as Label).text = str(value)
 
 
 func set_speed(value: int) -> void:
 	_speed = value
-	($PauseScreen/Status/Speed as Label).text = str(value)
+	($PauseScreen/VBoxContainer/Status/Speed as Label).text = str(value)
 
 
 func set_energy(value: int) -> void:
 	_energy = value
-	($PauseScreen/Status/Energy as Label).text = str(value)
+	($PauseScreen/VBoxContainer/Status/Energy as Label).text = str(value)
 
 
 func set_score(value: int) -> void:
 	_score = value
-	($PauseScreen/Score/Value as Label).text = "%06d" % value
+	($PauseScreen/VBoxContainer/Score/Value as Label).text = "%06d" % value
 
 
 func _update_touch_buttons() -> void:

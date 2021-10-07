@@ -14,6 +14,7 @@ and this project adheres to
   - Digital Warp
   - Garden Thyme
   - Gravity Shift
+- Add current nanogame summary to the pause screen.
 - Add some eye candy to the arcade menu.
 
 ### Changed

@@ -491,7 +491,7 @@ func _on_Start_pressed() -> void:
 			get_current_tab_control().get_nanogames_selected())
 	_nanogame_player.start()
 
-	_nanogame_hud.animate_player_start()
+	_nanogame_hud.animate_player_start(_nanogame_player.get_current_nanogame())
 
 	yield(_nanogame_hud, "gates_changed")
 
@@ -532,7 +532,7 @@ func _on_NanogameSelection_practice_mode_started(
 	_nanogame_player.start()
 
 	_nanogame_hud.practice_mode = true
-	_nanogame_hud.animate_player_start()
+	_nanogame_hud.animate_player_start(nanogame)
 
 	yield(_nanogame_hud, "gates_changed")
 
