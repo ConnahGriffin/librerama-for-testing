@@ -3,10 +3,10 @@
 [ext_resource path="res://dialogs/tab_dialog/tab_dialog.gd" type="Script" id=1]
 
 [node name="TabDialog" type="PopupDialog"]
-margin_left = 64.0
-margin_top = 64.0
-margin_right = 896.0
-margin_bottom = 656.0
+margin_left = 60.0
+margin_top = 60.0
+margin_right = 900.0
+margin_bottom = 660.0
 script = ExtResource( 1 )
 __meta__ = {
 "_edit_use_anchors_": false
@@ -22,18 +22,18 @@ __meta__ = {
 }
 
 [node name="TabContainer" type="TabContainer" parent="VBoxContainer"]
-margin_right = 832.0
-margin_bottom = 550.0
+margin_right = 840.0
+margin_bottom = 558.0
 size_flags_vertical = 3
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="Close" type="Button" parent="VBoxContainer"]
-margin_left = 291.0
-margin_top = 554.0
-margin_right = 541.0
-margin_bottom = 574.0
+margin_left = 295.0
+margin_top = 562.0
+margin_right = 545.0
+margin_bottom = 582.0
 rect_min_size = Vector2( 250, 0 )
 size_flags_horizontal = 4
 text = "Close"
