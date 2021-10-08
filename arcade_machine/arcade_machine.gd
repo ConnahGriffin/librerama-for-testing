@@ -319,6 +319,8 @@ func _on_NanogamePlayer_stopped() -> void:
 		_was_player_error = false
 
 		_nanogame_hud.force_clear()
+	else:
+		yield(_nanogame_hud, "animation_finished")
 
 	if _nanogame_hud.practice_mode:
 		_nanogame_player.energy_lock = false
