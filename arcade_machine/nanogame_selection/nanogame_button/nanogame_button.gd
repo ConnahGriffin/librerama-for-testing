@@ -113,7 +113,7 @@ func set_nanogame(new_nanogame: Nanogame) -> void:
 	# translation-extract:"Input: %s"
 	($Contents/Information/Extra/Input as TextureRect).hint_tooltip =\
 			tr("Input: %s") %\
-					tr(new_nanogame.get_input_name(new_nanogame.get_input()))
+			tr(Nanogame.get_input_name(new_nanogame.get_input()))
 
 
 	### Timer Icons ###
@@ -132,7 +132,7 @@ func set_nanogame(new_nanogame: Nanogame) -> void:
 	# translation-extract:"Timer: %s"
 	($Contents/Information/Extra/Timer as TextureRect).hint_tooltip =\
 			tr("Timer: %s") %\
-					tr(new_nanogame.get_timer_name(new_nanogame.get_timer()))
+			tr(Nanogame.get_timer_name(new_nanogame.get_timer()))
 
 
 func set_author_visible(is_visible: bool) -> void:

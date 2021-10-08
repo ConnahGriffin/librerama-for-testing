@@ -204,13 +204,13 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 	# translation-extract:"[b]Input:[/b] %s"
 	# warning-ignore:return_value_discarded
 	_about.append_bbcode(tr("[b]Input:[/b] %s") %
-			tr(nanogame.get_input_name(nanogame.get_input())))
+			tr(Nanogame.get_input_name(nanogame.get_input())))
 	_about.newline()
 
 	# translation-extract:"[b]Timer:[/b] %s"
 	# warning-ignore:return_value_discarded
 	_about.append_bbcode(tr("[b]Timer:[/b] %s") %
-			tr(nanogame.get_timer_name(nanogame.get_timer())))
+			tr(Nanogame.get_timer_name(nanogame.get_timer())))
 	_about.newline()
 
 	# translation-extract:"[b]Tags:[/b] %s"
@@ -226,22 +226,22 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 	# translation-extract:"[b]Code License:[/b] %s"
 	# warning-ignore:return_value_discarded
 	_about.append_bbcode(tr("[b]Code License:[/b] %s") % ("[url=%s]%s[/url]" %
-			[nanogame.get_license_link(nanogame.get_license_code()),
-					nanogame.get_license_name(nanogame.get_license_code())]
-			if not nanogame.get_license_link(
+			[Nanogame.get_license_link(nanogame.get_license_code()),
+					Nanogame.get_license_name(nanogame.get_license_code())]
+			if not Nanogame.get_license_link(
 					nanogame.get_license_code()).empty() else
-			nanogame.get_license_name(nanogame.get_license_code())))
+			Nanogame.get_license_name(nanogame.get_license_code())))
 	_about.newline()
 
 	# translation-extract:"[b]Assets License:[/b] %s"
 	# warning-ignore:return_value_discarded
 	_about.append_bbcode(
 			tr("[b]Assets License:[/b] %s") % ("[url=%s]%s[/url]" %
-			[nanogame.get_license_link(nanogame.get_license_assets()),
-					nanogame.get_license_name(nanogame.get_license_assets())]
-			if not nanogame.get_license_link(
+			[Nanogame.get_license_link(nanogame.get_license_assets()),
+					Nanogame.get_license_name(nanogame.get_license_assets())]
+			if not Nanogame.get_license_link(
 					nanogame.get_license_assets()).empty() else
-			nanogame.get_license_name(nanogame.get_license_assets())))
+			Nanogame.get_license_name(nanogame.get_license_assets())))
 
 
 	### Third-party ###
@@ -273,12 +273,12 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 					if not i["author"].empty() else tr("[No Author]"))
 			_thirdparty.newline()
 
-			if not nanogame.get_license_link(i["license"]).empty():
-				_thirdparty.push_meta(nanogame.get_license_link(i["license"]))
-				_thirdparty.add_text(nanogame.get_license_name(i["license"]))
+			if not Nanogame.get_license_link(i["license"]).empty():
+				_thirdparty.push_meta(Nanogame.get_license_link(i["license"]))
+				_thirdparty.add_text(Nanogame.get_license_name(i["license"]))
 				_thirdparty.pop()
 			else:
-				_thirdparty.add_text(nanogame.get_license_name(i["license"]))
+				_thirdparty.add_text(Nanogame.get_license_name(i["license"]))
 			_thirdparty.newline()
 
 			if not i["source"].empty():
