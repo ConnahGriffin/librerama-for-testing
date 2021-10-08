@@ -932,28 +932,28 @@ valign = 1
 [node name="Space" type="Control" parent="PauseScreen/VBoxContainer"]
 margin_top = 68.0
 margin_right = 928.0
-margin_bottom = 133.0
+margin_bottom = 135.0
 size_flags_vertical = 3
 
 [node name="Label" type="Label" parent="PauseScreen/VBoxContainer"]
-margin_top = 137.0
+margin_top = 139.0
 margin_right = 928.0
-margin_bottom = 195.0
+margin_bottom = 197.0
 custom_fonts/font = ExtResource( 10 )
 text = "Paused"
 align = 1
 clip_text = true
 
 [node name="Menu" type="HBoxContainer" parent="PauseScreen/VBoxContainer"]
-margin_top = 199.0
+margin_top = 201.0
 margin_right = 928.0
-margin_bottom = 250.0
+margin_bottom = 252.0
 custom_constants/separation = 40
 alignment = 1
 
 [node name="Settings" type="Button" parent="PauseScreen/VBoxContainer/Menu"]
-margin_left = 85.0
-margin_right = 335.0
+margin_left = 49.0
+margin_right = 299.0
 margin_bottom = 51.0
 rect_min_size = Vector2( 250, 0 )
 text = "Settings"
@@ -968,26 +968,26 @@ text = "Continue"
 expand_icon = true
 
 [node name="Stop" type="Button" parent="PauseScreen/VBoxContainer/Menu"]
-margin_left = 593.0
-margin_right = 843.0
+margin_left = 629.0
+margin_right = 879.0
 margin_bottom = 51.0
 rect_min_size = Vector2( 250, 0 )
 text = "Stop"
 expand_icon = true
 
 [node name="Space2" type="Control" parent="PauseScreen/VBoxContainer"]
-margin_top = 254.0
+margin_top = 256.0
 margin_right = 928.0
-margin_bottom = 319.0
+margin_bottom = 323.0
 size_flags_vertical = 3
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="NanogameInfo" type="HBoxContainer" parent="PauseScreen/VBoxContainer"]
-margin_top = 323.0
+margin_top = 327.0
 margin_right = 928.0
-margin_bottom = 387.0
+margin_bottom = 391.0
 custom_constants/separation = 16
 
 [node name="Icon" type="TextureRect" parent="PauseScreen/VBoxContainer/NanogameInfo"]
@@ -998,9 +998,9 @@ expand = true
 stretch_mode = 5
 
 [node name="Name" type="Label" parent="PauseScreen/VBoxContainer/NanogameInfo"]
-margin_left = 68.0
+margin_left = 80.0
 margin_top = 9.0
-margin_right = 462.0
+margin_right = 456.0
 margin_bottom = 54.0
 size_flags_horizontal = 3
 custom_fonts/font = ExtResource( 4 )
@@ -1008,9 +1008,9 @@ valign = 1
 clip_text = true
 
 [node name="Kickoff" type="Label" parent="PauseScreen/VBoxContainer/NanogameInfo"]
-margin_left = 466.0
+margin_left = 472.0
 margin_top = 9.0
-margin_right = 860.0
+margin_right = 848.0
 margin_bottom = 54.0
 size_flags_horizontal = 3
 custom_fonts/font = ExtResource( 4 )
@@ -1027,22 +1027,22 @@ expand = true
 stretch_mode = 5
 
 [node name="ScrollContainer" type="ScrollContainer" parent="PauseScreen/VBoxContainer"]
-margin_top = 391.0
+margin_top = 395.0
 margin_right = 928.0
-margin_bottom = 551.0
-rect_min_size = Vector2( 0, 150 )
+margin_bottom = 549.0
+rect_min_size = Vector2( 0, 154 )
 size_flags_vertical = 3
 scroll_horizontal_enabled = false
 
 [node name="NanogameDescription" type="Label" parent="PauseScreen/VBoxContainer/ScrollContainer"]
 margin_right = 928.0
-margin_bottom = 160.0
+margin_bottom = 154.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 autowrap = true
 
 [node name="Space3" type="Control" parent="PauseScreen/VBoxContainer"]
-margin_top = 555.0
+margin_top = 553.0
 margin_right = 928.0
 margin_bottom = 621.0
 size_flags_vertical = 3
