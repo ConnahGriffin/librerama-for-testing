@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/navigation.svg-3e1f0a6a3e49124f2dfa2a01b446ea07.stex"
+path="res://.import/navigation.svg-cf815c25446fbdab143e55ed7003109f.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://arcade_machine/nanogame_selection/nanogame_button/assets/inputs/navigation.svg"
-dest_files=[ "res://.import/navigation.svg-3e1f0a6a3e49124f2dfa2a01b446ea07.stex" ]
+source_file="res://arcade_machine/nanogame_hud/assets/inputs_big/navigation.svg"
+dest_files=[ "res://.import/navigation.svg-cf815c25446fbdab143e55ed7003109f.stex" ]
 
 [params]
 
