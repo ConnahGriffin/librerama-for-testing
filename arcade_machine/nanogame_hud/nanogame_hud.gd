@@ -45,9 +45,15 @@ var _speed := 0
 var _energy := 0
 var _score := 0
 
+var _has_joycursor_moved := false
+
 var _messages := {}
 
 var _nanogame: Nanogame
+
+# Stored, as the methods that set their values can be called several times.
+onready var _time = $Timer/HBoxContainer/Time as Label
+onready var _joycursor := $Joycursor as Sprite
 
 
 func _ready() -> void:
@@ -96,20 +102,23 @@ func _notification(what: int) -> void:
 			match _nanogame.get_input():
 				Nanogame.Inputs.NAVIGATION:
 					input_icon = preload("res://arcade_machine/assets/" +\
-							"inputs_small/navigation.svg")
+							"input_types_small/navigation.svg")
 				Nanogame.Inputs.ACTION:
 					input_icon = preload("res://arcade_machine/assets/" +\
-							"inputs_small/action.svg")
+							"input_types_small/action.svg")
 				Nanogame.Inputs.NAVIGATION_ACTION:
 					input_icon = preload("res://arcade_machine/assets/" +\
-							"inputs_small/navigation_action.svg")
+							"input_types_small/navigation_action.svg")
 				Nanogame.Inputs.SCREEN:
 					if OS.has_touchscreen_ui_hint():
 						input_icon = preload("res://arcade_machine/assets/" +\
-								"inputs_small/screen_touch.svg")
+								"input_types_small/screen_touch.svg")
+					elif not Input.get_connected_joypads().empty():
+						input_icon = preload("res://arcade_machine/assets/" +\
+								"input_types_small/screen_joystick.svg")
 					else:
 						input_icon = preload("res://arcade_machine/assets/" +\
-								"inputs_small/screen_mouse.svg")
+								"input_types_small/screen_mouse.svg")
 
 			($PauseScreen/VBoxContainer/NanogameInfo/Input as TextureRect).\
 					texture = input_icon
@@ -122,7 +131,7 @@ func _notification(what: int) -> void:
 					as Label).text = _nanogame.get_description()
 		NOTIFICATION_UNPAUSED:
 			# Check if the touch buttons settings where modified ot not.
-			_update_touch_buttons()
+			_update_input_elements()
 
 			($PauseScreen as ColorRect).hide()
 		NOTIFICATION_THEME_CHANGED:
@@ -182,8 +191,8 @@ func animate_player_start(starting_nanogame: Nanogame) -> void:
 	($PauseScreen/VBoxContainer/Status/EnergyIcon as TextureRect).\
 			self_modulate = ColorN("gold")
 
-	($AnimationPlayer as AnimationPlayer).play("close_gates")
-	($AnimationPlayer as AnimationPlayer).queue("player_start")
+	($HUDAnimations as AnimationPlayer).play("close_gates")
+	($HUDAnimations as AnimationPlayer).queue("player_start")
 
 
 func animate_nanogame_start(nanogame: Nanogame) -> void:
@@ -194,8 +203,8 @@ func animate_nanogame_start(nanogame: Nanogame) -> void:
 
 	_nanogame = nanogame
 
-	($AnimationPlayer as AnimationPlayer).queue("nanogame_start")
-	($AnimationPlayer as AnimationPlayer).queue("open_gates")
+	($HUDAnimations as AnimationPlayer).queue("nanogame_start")
+	($HUDAnimations as AnimationPlayer).queue("open_gates")
 
 
 func animate_nanogame_won(next_nanogame: Nanogame, is_harder:=false) -> void:
@@ -230,8 +239,8 @@ func animate_nanogame_won(next_nanogame: Nanogame, is_harder:=false) -> void:
 				($Music as AudioStreamPlayer).stream =\
 						preload("assets/difficulty_increased_2.ogg")
 
-	($AnimationPlayer as AnimationPlayer).play("close_gates")
-	($AnimationPlayer as AnimationPlayer).queue("nanogame_result")
+	($HUDAnimations as AnimationPlayer).play("close_gates")
+	($HUDAnimations as AnimationPlayer).queue("nanogame_result")
 
 	animate_nanogame_start(next_nanogame)
 
@@ -255,18 +264,18 @@ func animate_nanogame_lost(next_nanogame: Nanogame) -> void:
 			($Music as AudioStreamPlayer).stream =\
 					preload("assets/nanogame_lost_3.ogg")
 
-	($AnimationPlayer as AnimationPlayer).play("close_gates")
-	($AnimationPlayer as AnimationPlayer).queue("nanogame_result")
+	($HUDAnimations as AnimationPlayer).play("close_gates")
+	($HUDAnimations as AnimationPlayer).queue("nanogame_result")
 
 	if next_nanogame != null:
 		animate_nanogame_start(next_nanogame)
 	else:
-		($AnimationPlayer as AnimationPlayer).queue("player_stop")
-		($AnimationPlayer as AnimationPlayer).queue("open_gates")
+		($HUDAnimations as AnimationPlayer).queue("player_stop")
+		($HUDAnimations as AnimationPlayer).queue("open_gates")
 
 
 func hide_kickoff() -> void:
-	($AnimationPlayer as AnimationPlayer).play("hide_kickoff")
+	($HUDAnimations as AnimationPlayer).play("hide_kickoff")
 
 
 func update_status_labels() -> void:
@@ -453,7 +462,7 @@ func set_practice_mode(is_enabled: bool) -> void:
 
 
 func set_time(time: float) -> void:
-	($Timer/HBoxContainer/Time as Label).text = "%1.1f" % time
+	_time.text = "%1.1f" % time
 
 
 func set_difficulty(value: int) -> void:
@@ -476,7 +485,16 @@ func set_score(value: int) -> void:
 	($PauseScreen/VBoxContainer/Score/Value as Label).text = "%06d" % value
 
 
-func _update_touch_buttons() -> void:
+func set_joycursor_position(position: Vector2) -> void:
+	if not _has_joycursor_moved:
+		_has_joycursor_moved = true
+
+		($JoycursorBlink as AnimationPlayer).play("stop")
+
+	_joycursor.position = position
+
+
+func _update_input_elements() -> void:
 	if _nanogame == null:
 		return
 
@@ -485,10 +503,18 @@ func _update_touch_buttons() -> void:
 	var touch_action := $TouchAction as Control
 	touch_action.hide()
 
+	_joycursor.visible = not Input.get_connected_joypads().empty() and\
+			not OS.has_feature("mobile")
+	if _joycursor.visible:
+		_has_joycursor_moved = false
+
+		($JoycursorBlink as AnimationPlayer).play("blink")
+	else:
+		($JoycursorBlink as AnimationPlayer).stop()
+
 	if not ProjectSettings.get_setting(
 			"game_settings/force_touch_controls") and\
-			not (OS.has_touchscreen_ui_hint() and
-					Input.get_connected_joypads().empty()):
+			not (OS.has_touchscreen_ui_hint() and not _joycursor.visible):
 		return
 
 	if ProjectSettings.get_setting("game_settings/switch_touch_controls"):
@@ -521,17 +547,17 @@ func _update_touch_buttons() -> void:
 		match _nanogame.get_input_modifier():
 			Nanogame.InputModifiers.NONE:
 				touch_navigation.texture =\
-						preload("assets/touch_buttons/navigation_full.svg")
+						preload("assets/input_elements/navigation_full.svg")
 			Nanogame.InputModifiers.HORIZONTAL:
 				touch_navigation.texture = preload(\
-						"assets/touch_buttons/navigation_horizontal.svg")
+						"assets/input_elements/navigation_horizontal.svg")
 			Nanogame.InputModifiers.VERTICAL:
-				touch_navigation.texture =\
-						preload("assets/touch_buttons/navigation_vertical.svg")
+				touch_navigation.texture = preload(\
+						"assets/input_elements/navigation_vertical.svg")
 
 
 func _prepare_nanogame_start() -> void:
-	_update_touch_buttons()
+	_update_input_elements()
 
 	### Main Information ###
 
@@ -556,16 +582,20 @@ func _prepare_nanogame_start() -> void:
 	var input_icon: StreamTexture
 	match _nanogame.get_input():
 		Nanogame.Inputs.NAVIGATION:
-			input_icon = preload("assets/inputs_big/navigation.svg")
+			input_icon = preload("assets/input_types_big/navigation.svg")
 		Nanogame.Inputs.ACTION:
-			input_icon = preload("assets/inputs_big/action.svg")
+			input_icon = preload("assets/input_types_big/action.svg")
 		Nanogame.Inputs.NAVIGATION_ACTION:
-			input_icon = preload("assets/inputs_big/navigation_action.svg")
+			input_icon =\
+					preload("assets/input_types_big/navigation_action.svg")
 		Nanogame.Inputs.SCREEN:
 			if OS.has_touchscreen_ui_hint():
-				input_icon = preload("assets/inputs_big/screen_touch.svg")
+				input_icon = preload("assets/input_types_big/screen_touch.svg")
+			elif not Input.get_connected_joypads().empty():
+				input_icon =\
+						preload("assets/input_types_big/screen_joystick.svg")
 			else:
-				input_icon = preload("assets/inputs_big/screen_mouse.svg")
+				input_icon = preload("assets/input_types_big/screen_mouse.svg")
 	($KickoffScreen/VBoxContainer/Input as TextureRect).texture = input_icon
 
 	# translation-extract:"[No Kickoff]"
@@ -661,15 +691,15 @@ func _on_Stop_pressed() -> void:
 
 	($KickoffScreen as ColorRect).modulate.a = 0
 
-	($AnimationPlayer as AnimationPlayer).play("player_stop")
-	($AnimationPlayer as AnimationPlayer).queue("open_gates")
+	($HUDAnimations as AnimationPlayer).play("player_stop")
+	($HUDAnimations as AnimationPlayer).queue("open_gates")
 
 	emit_signal("stop_requested")
 
 
-func _on_AnimationPlayer_animation_finished(_anim_name: String) -> void:
+func _on_HUDAnimations_animation_finished(_anim_name: String) -> void:
 	emit_signal("animation_finished")
 
 
 func _on_Input_joy_connection_changed(_device: int, _connected: bool) -> void:
-	_update_touch_buttons()
+	_update_input_elements()

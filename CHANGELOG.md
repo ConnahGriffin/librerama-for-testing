@@ -10,6 +10,8 @@ and this project adheres to
 
 ### Added
 
+- Add joypad support for "Screen" nanogames, now making the game fully
+playable through a controller!
 - Add nanogames:
   - Digital Warp
   - Garden Thyme

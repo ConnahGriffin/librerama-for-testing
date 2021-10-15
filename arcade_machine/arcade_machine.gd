@@ -47,6 +47,9 @@ var _is_player_starting := false
 
 var _button_focus_last: Control
 
+var _is_joypad_connected := false
+var _joycursor_position_old := Vector2()
+
 onready var _nanogame_player := $NanogamePlayer as NanogamePlayer
 onready var _nanogame_hud := $NanogameHUD as Control
 
@@ -168,6 +171,15 @@ func _process(_delta: float) -> void:
 		_time_left = time_adjusted
 
 		_nanogame_hud.set_time(time_adjusted)
+
+	if not _is_joypad_connected:
+		return
+
+	var joycursor_position = _nanogame_player.get_joycursor_position()
+	if _joycursor_position_old != joycursor_position:
+		_joycursor_position_old = joycursor_position
+
+		_nanogame_hud.set_joycursor_position(joycursor_position)
 
 
 func _show_submenu(index: int, title: String, is_showing_start: bool) -> void:
@@ -418,7 +430,10 @@ func _on_NanogamePlayer_next_nanogame_yielded() -> void:
 		_nanogame_hud.set_energy(_nanogame_player.energy)
 		_nanogame_hud.set_score(_score)
 
-	# Avoid clashing with the starting animation.
+	_joycursor_position_old = _nanogame_player.get_joycursor_position()
+	_nanogame_hud.set_joycursor_position(_joycursor_position_old)
+
+	# Avoid clashing with the player starting animation.
 	if _is_player_starting:
 		return
 
@@ -603,11 +618,15 @@ func _on_NanogameError_meta_clicked(meta: String) -> void:
 
 func _on_Input_joy_connection_changed(_device: int, _connected: bool) -> void:
 	if Input.get_connected_joypads().empty():
+		_is_joypad_connected = false
+
 		var style_empty := StyleBoxEmpty.new()
 		theme.set_stylebox("focus", "Button", style_empty)
 		theme.set_stylebox("focus", "LineEdit", style_empty)
 
 		return
+
+	_is_joypad_connected = true
 
 	theme.set_stylebox("focus", "Button", STYLE_FOCUS)
 	theme.set_stylebox("focus", "LineEdit", STYLE_FOCUS)

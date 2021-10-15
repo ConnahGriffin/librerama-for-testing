@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/screen_mouse.svg-e361e13a8e7313ddb93fef27eed10d24.stex"
+path="res://.import/joycursor.svg-22cdc56643d71fb7043e3e796107d392.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://arcade_machine/nanogame_hud/assets/inputs_big/screen_mouse.svg"
-dest_files=[ "res://.import/screen_mouse.svg-e361e13a8e7313ddb93fef27eed10d24.stex" ]
+source_file="res://arcade_machine/nanogame_hud/assets/input_elements/joycursor.svg"
+dest_files=[ "res://.import/joycursor.svg-22cdc56643d71fb7043e3e796107d392.stex" ]
 
 [params]
 

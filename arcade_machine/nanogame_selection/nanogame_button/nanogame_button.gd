@@ -97,21 +97,24 @@ func set_nanogame(new_nanogame: Nanogame) -> void:
 	var input_icon: StreamTexture
 	match new_nanogame.get_input():
 		Nanogame.Inputs.NAVIGATION:
-			input_icon = preload(\
-					"res://arcade_machine/assets/inputs_small/navigation.svg")
+			input_icon = preload("res://arcade_machine/assets/" +\
+					"input_types_small/navigation.svg")
 		Nanogame.Inputs.ACTION:
-			input_icon = preload("res://arcade_machine/assets/inputs_small/" +\
-					"action.svg")
+			input_icon = preload("res://arcade_machine/assets/" +\
+					"input_types_small/action.svg")
 		Nanogame.Inputs.NAVIGATION_ACTION:
-			input_icon = preload("res://arcade_machine/assets/inputs_small/" +\
-					"navigation_action.svg")
+			input_icon = preload("res://arcade_machine/assets/" +\
+					"input_types_small/navigation_action.svg")
 		Nanogame.Inputs.SCREEN:
 			if OS.has_touchscreen_ui_hint():
 				input_icon = preload("res://arcade_machine/assets/" +\
-						"inputs_small/screen_touch.svg")
+						"input_types_small/screen_touch.svg")
+			elif not Input.get_connected_joypads().empty():
+				input_icon = preload("res://arcade_machine/assets/" +\
+						"input_types_small/screen_joystick.svg")
 			else:
 				input_icon = preload("res://arcade_machine/assets/" +\
-						"inputs_small/screen_mouse.svg")
+						"input_types_small/screen_mouse.svg")
 
 	($Contents/Information/Extra/Input as TextureRect).texture =\
 			input_icon

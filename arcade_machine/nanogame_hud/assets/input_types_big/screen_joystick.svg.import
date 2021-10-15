@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/navigation_action.svg-95cc1c3ce654306e959ca023a3a662c8.stex"
+path="res://.import/screen_joystick.svg-71408faa0183b5e3be46e185b53e0deb.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://arcade_machine/nanogame_hud/assets/inputs_big/navigation_action.svg"
-dest_files=[ "res://.import/navigation_action.svg-95cc1c3ce654306e959ca023a3a662c8.stex" ]
+source_file="res://arcade_machine/nanogame_hud/assets/input_types_big/screen_joystick.svg"
+dest_files=[ "res://.import/screen_joystick.svg-71408faa0183b5e3be46e185b53e0deb.stex" ]
 
 [params]
 

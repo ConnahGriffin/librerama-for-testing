@@ -51,6 +51,9 @@ const ENERGY_LOSS = 4
 
 const VIEW_SIZE = Vector2(960, 720)
 
+const JOYSTICK_DEADZONE = 0.1
+const JOYMOUSE_SPEED = 750
+
 const AUDIO_SCALE_DIVISOR = 1.7
 
 var difficulty: int = DIFFICULTY_MIN setget set_difficulty
@@ -74,6 +77,12 @@ var _nanogame_scene: Node
 var _nanogame_timer: int
 var _nanogame_translation: Translation
 
+var _is_joypad_connected := false
+var _joycursor_position := Vector2()
+var _joystick_direction := Vector2()
+
+var _intersected_objects_2d := []
+
 var _yield: GDScriptFunctionState
 
 export var reset_status_on_stop := true
@@ -86,13 +95,23 @@ onready var _nanogame_viewport := $NanogameViewport as Viewport
 # the interfaces.
 onready var _goal_timer := $Goal as Timer
 
+onready var _direct_space_state_2d: Physics2DDirectSpaceState =\
+		_nanogame_viewport.world_2d.direct_space_state
+
 
 func _ready() -> void:
 	set_process_unhandled_input(false)
+	set_physics_process(false)
+
+	_is_joypad_connected = not Input.get_connected_joypads().empty()
 
 	_nanogame_viewport.msaa = get_tree().root.msaa
 	_nanogame_viewport.usage = get_tree().root.usage
 	_nanogame_viewport.shadow_atlas_size = get_tree().root.shadow_atlas_size
+
+	# warning-ignore:return_value_discarded
+	Input.connect(
+			"joy_connection_changed", self, "_on_Input_joy_connection_changed")
 
 	# warning-ignore:return_value_discarded
 	get_tree().connect("screen_resized", self, "_on_SceneTree_screen_resized")
@@ -108,6 +127,8 @@ func _notification(what: int) -> void:
 
 	match what:
 		NOTIFICATION_PAUSED:
+			_joystick_direction = Vector2.ZERO
+
 			Engine.time_scale = 1
 			AudioServer.global_rate_scale = 1
 		NOTIFICATION_UNPAUSED:
@@ -170,9 +191,60 @@ func _unhandled_input(event: InputEvent) -> void:
 							not event.is_action("nanogame_action"):
 						return
 		Nanogame.Inputs.SCREEN:
-			if not event is InputEventMouse:
-				return
+			if not _is_joypad_connected:
+				if not event is InputEventMouse:
+					return
+			else:
+				if not event is InputEventJoypadMotion and\
+						not (event is InputEventJoypadButton and
+								event.is_action("nanogame_action")):
+					return
 
+				# Transform the joypad event into a mouse event.
+				if event is InputEventJoypadButton:
+					var is_pressed = event.pressed
+					event = InputEventMouseButton.new()
+					if is_pressed:
+						event.button_mask = BUTTON_LEFT
+					event.pressed = is_pressed
+					event.position = _joycursor_position
+					event.global_position = _joycursor_position
+				elif event is InputEventJoypadMotion:
+					match event.axis:
+						JOY_AXIS_0: # Horizontal.
+							_joystick_direction.x = event.axis_value *\
+									JOYMOUSE_SPEED if abs(event.axis_value) >\
+									JOYSTICK_DEADZONE else 0
+						JOY_AXIS_1: # Vertical.
+							_joystick_direction.y = event.axis_value *\
+									JOYMOUSE_SPEED if abs(event.axis_value) >\
+									JOYSTICK_DEADZONE else 0
+
+					if _joystick_direction != Vector2.ZERO:
+						set_physics_process(true)
+					else:
+						# Turn the processing off deferred, so it can process
+						# the last '(0, 0)' value.
+						call_deferred("set_physics_process", false)
+
+					return
+
+	_nanogame_viewport.unhandled_input(event)
+
+
+func _physics_process(delta: float) -> void:
+	_joycursor_position += _joystick_direction * delta
+
+	# Keep the joycursor inside the screen.
+	_joycursor_position.x = clamp(_joycursor_position.x, 0, rect_size.x)
+	_joycursor_position.y = clamp(_joycursor_position.y, 0, VIEW_SIZE.y)
+
+	var event := InputEventMouseMotion.new()
+	if Input.is_action_pressed("nanogame_action"):
+		event.button_mask = BUTTON_LEFT
+
+	event.position = _joycursor_position
+	event.global_position = _joycursor_position
 	_nanogame_viewport.unhandled_input(event)
 
 
@@ -204,6 +276,7 @@ func stop() -> void:
 
 	if _nanogame_current != null:
 		set_process_unhandled_input(false)
+		set_physics_process(false)
 
 		# Avoid crashing in case the nanogame has something that triggers the
 		# signal when offscreen (e.g. 'VisibilityNotifier2D/3D').
@@ -367,6 +440,10 @@ func get_next_nanogame() -> Nanogame:
 	return _nanogames.front()
 
 
+func get_joycursor_position() -> Vector2:
+	return _joycursor_position
+
+
 func _next_nanogame() -> void:
 	_nanogame_current = _nanogames.front()
 	_nanogames.append(_nanogames.pop_front())
@@ -376,6 +453,9 @@ func _next_nanogame() -> void:
 	_nanogame_translation = _nanogame_current.get_current_translation()
 	if _nanogame_translation != null:
 		TranslationServer.add_translation(_nanogame_translation)
+
+	# Place the 'Joycursor' in the center of the screen.
+	_joycursor_position = rect_size / 2
 
 	if yield_nanogame_swapping:
 		# warning-ignore:function_may_yield
@@ -418,7 +498,6 @@ func _next_nanogame() -> void:
 			_nanogame_current.get_input() == Nanogame.Inputs.SCREEN
 
 	_nanogame_viewport.add_child(_nanogame_scene)
-
 	_nanogame_scene.nanogame_prepare(difficulty, debug_code)
 
 	($Kickoff as Timer).start()
@@ -438,6 +517,8 @@ func _free_nanogame() -> void:
 		TranslationServer.remove_translation(_nanogame_translation)
 		_nanogame_translation = null
 
+	_intersected_objects_2d.clear()
+
 
 func _end_nanogame(has_won: bool) -> void:
 	if has_won and not _goal_timer.is_stopped() and\
@@ -450,6 +531,7 @@ func _end_nanogame(has_won: bool) -> void:
 		return
 
 	set_process_unhandled_input(false)
+	set_physics_process(false)
 
 	_nanogame_scene.disconnect("ended", self, "_end_nanogame")
 
@@ -576,6 +658,15 @@ func _on_Kickoff_timeout() -> void:
 
 func _on_Goal_timeout() -> void:
 	_end_nanogame(_nanogame_timer == Nanogame.Timers.SURVIVAL)
+
+
+func _on_Input_joy_connection_changed(_device: int, _connected: bool) -> void:
+	_is_joypad_connected = not Input.get_connected_joypads().empty()
+	if _is_joypad_connected:
+		# Place the 'Joycursor' in the center of the screen.
+		_joycursor_position = rect_size / 2
+
+	set_physics_process(is_processing_unhandled_input())
 
 
 # Adjusts the nanogame viewport to have the same resolution as the game's
