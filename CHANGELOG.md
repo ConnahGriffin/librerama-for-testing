@@ -10,8 +10,8 @@ and this project adheres to
 
 ### Added
 
-- Add joypad support for "Screen" nanogames, now making the game fully
-playable through a controller!
+- Add joypad support for nanogames with the input type "Screen" (now called
+"Drag and Drop"), making the game fully playable through a controller!
 - Add nanogames:
   - Digital Warp
   - Garden Thyme
@@ -21,6 +21,7 @@ playable through a controller!
 
 ### Changed
 
+- Rename the "Screen" input type for nanogames to "Drag and Drop".
 - Keep pause button visible during nanogame intermissions.
 - Nanogames:
   - Countin' Candy: Slightly decrease max possible quantity of candy.

@@ -3,7 +3,7 @@
     "kickoff": "COUNT!",
     "description": "Oh, the horror! Look at all those sweets being dumped right into the floor! HOW MANY DELICIOUS TREATS WERE MERCILESSLY WASTED?! Well, that's up to you to answer.",
     "author": "Librerama",
-    "input": "SCREEN",
+    "input": "DRAG_DROP",
     "inputModifier": "NONE",
     "timer": "OBJECTIVE",
     "tags": "Counting,Numbers,Sweet",
@@ -11,7 +11,7 @@
     "licenseAssets": "CC_BY_SA_4",
     "source": "https://codeberg.org/Yeldham/librerama/src/master/nanogames/countin_candy",
     "thirdParty": [
-    	{
+        {
             "name": "Eat_Crunchy",
             "author": "schoman3",
             "license": "CC0",

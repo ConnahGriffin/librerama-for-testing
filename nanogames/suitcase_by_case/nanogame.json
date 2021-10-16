@@ -3,7 +3,7 @@
     "kickoff": "FIND!",
     "description": "Now, where is that baggage? It was certainly blue, or maybe red? It was a briefcase, or was it actually a backpack?! It seems that your memory looks as good as the chances that your luggage was treated carefully.",
     "author": "Librerama",
-    "input": "SCREEN",
+    "input": "DRAG_DROP",
     "inputModifier": "NONE",
     "timer": "OBJECTIVE",
     "tags": "Attention,Baggage,Memory",

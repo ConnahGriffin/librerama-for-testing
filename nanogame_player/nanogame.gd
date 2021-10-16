@@ -26,7 +26,7 @@ enum Inputs {
 	NAVIGATION,
 	ACTION,
 	NAVIGATION_ACTION,
-	SCREEN,
+	DRAG_DROP,
 }
 
 enum InputModifiers {
@@ -429,9 +429,9 @@ static func get_input_name(input: int) -> String:
 		Inputs.NAVIGATION_ACTION:
 			# translation-extract:"Navigation and Action"
 			return "Navigation and Action"
-		Inputs.SCREEN:
-			# translation-extract:"Screen"
-			return "Screen"
+		Inputs.DRAG_DROP:
+			# translation-extract:"Drag and Drop"
+			return "Drag and Drop"
 		_:
 			return ""
 

@@ -3,7 +3,7 @@
     "kickoff": "HIT!",
     "description": "The carnival has come to town, and with it, the skill and completely not rigged game of hitting the targets! Sharp your aim and go for the good ones, while avoiding the bad.",
     "author": "Librerama",
-    "input": "SCREEN",
+    "input": "DRAG_DROP",
     "inputModifier": "NONE",
     "timer": "OBJECTIVE",
     "tags": "Target",

@@ -3,7 +3,7 @@
     "kickoff": "VALIDATE!",
     "description": "The thing is, things let's us do all sort of things. Our thing is to make things, so help eliminate the wrong things, because correctness is our kind of thing.",
     "author": "Librerama",
-    "input": "SCREEN",
+    "input": "DRAG_DROP",
     "inputModifier": "NONE",
     "timer": "SURVIVAL",
     "tags": "Attention,Conveyor",

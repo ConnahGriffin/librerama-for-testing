@@ -3,7 +3,7 @@
     "kickoff": "CUTOUT!",
     "description": "How about letting your inner child artist express themselves by cutting a piece of paper into something barely recognizable? So grab a pair of scissors and get crafty! Just try to avoid running with them, alright?",
     "author": "Librerama",
-    "input": "SCREEN",
+    "input": "DRAG_DROP",
     "inputModifier": "NONE",
     "timer": "OBJECTIVE",
     "tags": "Crafts,Precision",

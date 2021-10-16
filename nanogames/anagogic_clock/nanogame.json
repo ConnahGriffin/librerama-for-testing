@@ -3,7 +3,7 @@
     "kickoff": "ADJUST!",
     "description": "This peculiar clock seems broken, but its center panel can help you put the hands where they should be, as long as you know how analog clocks work. You DO know, right?",
     "author": "Librerama",
-    "input": "SCREEN",
+    "input": "DRAG_DROP",
     "inputModifier": "NONE",
     "timer": "OBJECTIVE",
     "tags": "Analog,Time",

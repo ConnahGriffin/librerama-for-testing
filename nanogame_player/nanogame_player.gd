@@ -190,7 +190,7 @@ func _unhandled_input(event: InputEvent) -> void:
 							not event.is_action("nanogame_down") and\
 							not event.is_action("nanogame_action"):
 						return
-		Nanogame.Inputs.SCREEN:
+		Nanogame.Inputs.DRAG_DROP:
 			if not _is_joypad_connected:
 				if not event is InputEventMouse:
 					return
@@ -495,7 +495,7 @@ func _next_nanogame() -> void:
 		return
 
 	_nanogame_viewport.physics_object_picking =\
-			_nanogame_current.get_input() == Nanogame.Inputs.SCREEN
+			_nanogame_current.get_input() == Nanogame.Inputs.DRAG_DROP
 
 	_nanogame_viewport.add_child(_nanogame_scene)
 	_nanogame_scene.nanogame_prepare(difficulty, debug_code)

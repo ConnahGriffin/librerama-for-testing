@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/screen_joystick.svg-71408faa0183b5e3be46e185b53e0deb.stex"
+path="res://.import/drag_drop_mouse.svg-de2aa3524605fef5666f0d80e3b3ba6b.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://arcade_machine/nanogame_hud/assets/input_types_big/screen_joystick.svg"
-dest_files=[ "res://.import/screen_joystick.svg-71408faa0183b5e3be46e185b53e0deb.stex" ]
+source_file="res://arcade_machine/assets/input_types_small/drag_drop_mouse.svg"
+dest_files=[ "res://.import/drag_drop_mouse.svg-de2aa3524605fef5666f0d80e3b3ba6b.stex" ]
 
 [params]
 
