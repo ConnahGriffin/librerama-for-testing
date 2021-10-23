@@ -1,8 +1,8 @@
 [gd_scene load_steps=12 format=2]
 
 [ext_resource path="res://nanogames/buzzing_lunch/flies/fly_poison/fly_poison.gd" type="Script" id=1]
-[ext_resource path="res://nanogames/buzzing_lunch/flies/resources/lean_right.anim" type="Animation" id=2]
-[ext_resource path="res://nanogames/buzzing_lunch/flies/resources/lean_left.anim" type="Animation" id=3]
+[ext_resource path="res://nanogames/buzzing_lunch/flies/resources/lean_right.tres" type="Animation" id=2]
+[ext_resource path="res://nanogames/buzzing_lunch/flies/resources/lean_left.tres" type="Animation" id=3]
 [ext_resource path="res://nanogames/buzzing_lunch/flies/fly_poison/assets/fly_poison.png" type="Texture" id=4]
 [ext_resource path="res://nanogames/buzzing_lunch/flies/fly_poison/assets/wings.png" type="Texture" id=5]
 

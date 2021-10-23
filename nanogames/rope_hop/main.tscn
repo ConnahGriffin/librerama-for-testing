@@ -117,7 +117,7 @@ tracks/5/keys = {
 } ]
 }
 
-[sub_resource type="Animation" id=6]
+[sub_resource type="Animation" id=4]
 resource_name = "pre_idle"
 length = 0.2
 tracks/0/type = "value"
@@ -157,7 +157,7 @@ tracks/2/keys = {
 "values": [ Vector2( 1, 1 ) ]
 }
 
-[sub_resource type="Animation" id=4]
+[sub_resource type="Animation" id=5]
 length = 0.6
 loop = true
 tracks/0/type = "value"
@@ -185,7 +185,7 @@ tracks/1/keys = {
 "values": [ Vector2( 1, 1 ), Vector2( 1.05, 0.95 ) ]
 }
 
-[sub_resource type="Animation" id=5]
+[sub_resource type="Animation" id=6]
 tracks/0/type = "value"
 tracks/0/path = NodePath("BoomBox:offset:y")
 tracks/0/interp = 1
@@ -331,11 +331,11 @@ autoplay = "idle"
 playback_process_mode = 0
 anims/idle = SubResource( 2 )
 anims/move = SubResource( 3 )
-anims/pre_idle = SubResource( 6 )
+anims/pre_idle = SubResource( 4 )
 
 [node name="BoomBoxAnimation" type="AnimationPlayer" parent="."]
 autoplay = "idle"
-anims/idle = SubResource( 4 )
-anims/stop = SubResource( 5 )
+anims/idle = SubResource( 5 )
+anims/stop = SubResource( 6 )
 
 [connection signal="hit" from="Jumper" to="." method="_on_Jumper_hit"]
