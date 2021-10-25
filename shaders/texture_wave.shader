@@ -20,6 +20,7 @@
 
 shader_type canvas_item;
 
+const float MODULUS = 1000.0;
 const float PI = 3.141592;
 
 uniform vec2 speed;
@@ -33,6 +34,9 @@ void fragment() {
 	if (interval > 0.0) {
 		time = floor(time / interval);
 	}
+
+	// Use modulo to lower the total value and avoid precision errors.
+	time = mod(time, MODULUS);
 
 	vec2 distortion;
 	distortion.x = sin(time * speed.y + UV.y * waves.y * PI) * strength.y;
