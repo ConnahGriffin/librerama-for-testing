@@ -16,6 +16,7 @@ and this project adheres to
   - Digital Warp
   - Garden Thyme
   - Gravity Shift
+  - Hop for Love
 - Add current nanogame summary to the pause screen.
 - Add some eye candy to the arcade menu.
 

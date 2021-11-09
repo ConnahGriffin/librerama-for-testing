@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/music.ogg-b12d3e86c6d34661b778b3a62c8ff15b.oggstr"
+
+[deps]
+
+source_file="res://nanogames/hop_for_love/assets/music.ogg"
+dest_files=[ "res://.import/music.ogg-b12d3e86c6d34661b778b3a62c8ff15b.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0
