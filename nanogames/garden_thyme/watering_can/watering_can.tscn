@@ -2,7 +2,7 @@
 
 [ext_resource path="res://nanogames/garden_thyme/watering_can/watering_can.gd" type="Script" id=1]
 [ext_resource path="res://nanogames/garden_thyme/watering_can/assets/watering_can.png" type="Texture" id=2]
-[ext_resource path="res://shaders/texture_wave.shader" type="Shader" id=3]
+[ext_resource path="res://shaders/texture_wave.gdshader" type="Shader" id=3]
 [ext_resource path="res://nanogames/garden_thyme/watering_can/assets/water.png" type="Texture" id=4]
 [ext_resource path="res://nanogames/garden_thyme/watering_can/assets/shadow.png" type="Texture" id=5]
 

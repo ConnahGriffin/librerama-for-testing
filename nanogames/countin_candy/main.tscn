@@ -2,7 +2,7 @@
 
 [ext_resource path="res://nanogames/countin_candy/main.gd" type="Script" id=1]
 [ext_resource path="res://nanogames/countin_candy/assets/jar.png" type="Texture" id=2]
-[ext_resource path="res://shaders/texture_scroll.shader" type="Shader" id=3]
+[ext_resource path="res://shaders/texture_scroll.gdshader" type="Shader" id=3]
 [ext_resource path="res://nanogames/countin_candy/assets/lid.png" type="Texture" id=4]
 [ext_resource path="res://fonts/font_regular_huge.tres" type="DynamicFont" id=5]
 [ext_resource path="res://nanogames/countin_candy/assets/music.ogg" type="AudioStream" id=6]

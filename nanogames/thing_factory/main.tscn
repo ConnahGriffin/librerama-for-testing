@@ -6,7 +6,7 @@
 [ext_resource path="res://nanogames/thing_factory/assets/background.svg" type="Texture" id=4]
 [ext_resource path="res://nanogames/thing_factory/assets/music.ogg" type="AudioStream" id=5]
 [ext_resource path="res://nanogames/thing_factory/assets/alarm.wav" type="AudioStream" id=6]
-[ext_resource path="res://shaders/texture_scroll_zigzag.shader" type="Shader" id=7]
+[ext_resource path="res://shaders/texture_scroll_zigzag.gdshader" type="Shader" id=7]
 [ext_resource path="res://nanogames/thing_factory/thing/thing.tscn" type="PackedScene" id=8]
 
 [sub_resource type="ShaderMaterial" id=1]

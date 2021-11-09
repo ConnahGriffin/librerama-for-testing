@@ -12,7 +12,7 @@
 [ext_resource path="res://fonts/font_bold_big.tres" type="DynamicFont" id=10]
 [ext_resource path="res://arcade_machine/nanogame_hud/assets/input_elements/joycursor.svg" type="Texture" id=11]
 [ext_resource path="res://arcade_machine/nanogame_hud/assets/input_elements/action.svg" type="Texture" id=19]
-[ext_resource path="res://shaders/texture_scroll.shader" type="Shader" id=20]
+[ext_resource path="res://shaders/texture_scroll.gdshader" type="Shader" id=20]
 [ext_resource path="res://arcade_machine/nanogame_hud/assets/gate.svg" type="Texture" id=24]
 
 [sub_resource type="ConvexPolygonShape2D" id=1]

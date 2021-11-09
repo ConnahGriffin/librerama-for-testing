@@ -1,13 +1,13 @@
 [gd_scene load_steps=16 format=2]
 
 [ext_resource path="res://nanogames/suitcase_by_case/main.gd" type="Script" id=1]
-[ext_resource path="res://shaders/texture_scroll.shader" type="Shader" id=2]
+[ext_resource path="res://shaders/texture_scroll.gdshader" type="Shader" id=2]
 [ext_resource path="res://nanogames/suitcase_by_case/assets/conveyor.png" type="Texture" id=3]
 [ext_resource path="res://nanogames/suitcase_by_case/baggage/baggage.tscn" type="PackedScene" id=4]
 [ext_resource path="res://nanogames/suitcase_by_case/assets/door.png" type="Texture" id=5]
 [ext_resource path="res://nanogames/suitcase_by_case/assets/base.png" type="Texture" id=6]
 [ext_resource path="res://nanogames/suitcase_by_case/assets/tought_particle.png" type="Texture" id=7]
-[ext_resource path="res://shaders/texture_wave.shader" type="Shader" id=8]
+[ext_resource path="res://shaders/texture_wave.gdshader" type="Shader" id=8]
 [ext_resource path="res://nanogames/suitcase_by_case/assets/music.ogg" type="AudioStream" id=9]
 
 [sub_resource type="ShaderMaterial" id=1]
