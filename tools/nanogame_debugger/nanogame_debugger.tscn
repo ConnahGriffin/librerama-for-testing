@@ -336,6 +336,7 @@ toggle_mode = true
 [node name="OpenNanogame" type="FileDialog" parent="."]
 margin_right = 500.0
 margin_bottom = 350.0
+rect_min_size = Vector2( 150, 52.5 )
 window_title = "Open a Nanogame File"
 mode_overrides_title = false
 mode = 0
