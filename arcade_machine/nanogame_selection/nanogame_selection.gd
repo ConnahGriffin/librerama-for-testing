@@ -227,7 +227,7 @@ func _update_filtered_nanogames() -> void:
 							nanogame.get_kickoff(true).to_lower()
 					var tags_lower: String = nanogame.get_tags(
 							ArcadeManager.community_mode or TranslationServer.\
-							get_locale() != "en_US").to_lower()
+							get_locale() != "en").to_lower()
 					var author_lower: String = nanogame.get_author().to_lower()
 
 					for j in search_list:

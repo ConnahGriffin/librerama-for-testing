@@ -218,7 +218,7 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 	# warning-ignore:return_value_discarded
 	_about.append_bbcode(tr("[b]Tags:[/b] %s") %
 			(nanogame.get_tags(ArcadeManager.community_mode or
-							TranslationServer.get_locale() != "en_US")
+							TranslationServer.get_locale() != "en")
 					if not nanogame.get_tags().empty() else
 					("[color=silver]" + tr("[None]") + "[/color]")))
 	_about.newline()
