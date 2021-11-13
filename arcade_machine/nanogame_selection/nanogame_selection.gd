@@ -94,6 +94,7 @@ func _notification(what: int) -> void:
 							ArcadeManager.get_community_nanogames().size(),
 							_start_quantity))
 		NOTIFICATION_TRANSLATION_CHANGED:
+			_update_filtered_nanogames()
 			_update_nanogame_available_buttons()
 
 

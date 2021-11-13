@@ -38,6 +38,8 @@ and this project adheres to
 
 - Fix weird resolution in nanogames while in windowed mode if the window size
 is never changed.
+- Fix nanogame buttons in the selection screen not being reorganized on
+language change.
 
 ## [0.4.1] - 2021-04-26
 
