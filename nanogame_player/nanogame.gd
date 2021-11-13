@@ -339,31 +339,36 @@ func get_timer() -> int:
 
 
 func get_tags(is_translated:=false) -> String:
-	if is_translated:
-		var tags: Array = _tags.split(",")
-		var translation := ""
-		if is_official():
-			for i in tags.size():
-				tags[i] = tr(tags[i])
-			tags.sort()
+	if not is_translated:
+		return _tags
 
-			translation = str(tags)
-		elif get_current_translation() != null:
-			for i in tags.size():
-				tags[i] = get_current_translation().get_message(tags[i])
-			tags.sort()
+	var tags := Array(_tags.split(","))
+	var tags_translated := []
 
-			# translation-extract:"%s, %s"
-			translation =\
-					str(tags).replace(", ", tr("%s, %s").replace("%s", ""))
+	var is_translation_internal: bool =\
+			is_official() or get_current_translation() == null
+	var current_translation: Translation
+	if not is_translation_internal:
+		current_translation = get_current_translation()
 
-		if not translation.empty():
-			translation.erase(0, 1)
-			translation.erase(translation.length() - 1, 1)
+	for i in tags:
+		var tag: String = tr(i) if is_translation_internal\
+				else current_translation.get_message(i)
+		# Check for repeats, as different tags can have the same translation
+		# depending on the language.
+		if not tags_translated.has(tag):
+			tags_translated.append(tag)
 
-			return translation
+	tags_translated.sort()
 
-	return _tags
+	# translation-extract:"%s, %s"
+	var translation: String =\
+			str(tags_translated).replace(", ", tr("%s, %s").replace("%s", ""))
+
+	translation.erase(0, 1)
+	translation.erase(translation.length() - 1, 1)
+
+	return translation
 
 
 func get_license_code() -> int:
