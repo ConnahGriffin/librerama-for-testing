@@ -102,7 +102,6 @@ __meta__ = {
 material = SubResource( 2 )
 position = Vector2( -100, 0 )
 emitting = false
-amount = 10
 lifetime = 6.0
 visibility_rect = Rect2( 100, -360, 550, 720 )
 process_material = SubResource( 5 )
@@ -121,7 +120,6 @@ material = SubResource( 2 )
 position = Vector2( 100, 0 )
 rotation = 3.14159
 emitting = false
-amount = 10
 lifetime = 6.0
 visibility_rect = Rect2( 100, -360, 550, 720 )
 process_material = SubResource( 5 )
@@ -296,8 +294,8 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 margin_bottom = 45.0
-custom_fonts/font = ExtResource( 13 )
 custom_colors/font_color = Color( 0.2, 0.8, 0.2, 1 )
+custom_fonts/font = ExtResource( 13 )
 __meta__ = {
 "_edit_use_anchors_": false
 }

@@ -28,7 +28,11 @@ const SCORE_BASE = 100
 const TWEEN_SPEED_TRANSITION = 0.25
 const TWEEN_SPEED_INTERPOLATION = 2
 
-const ICON_PARTICLES_MAX = 20
+const ICON_PARTICLES_COLUMN_MAX = 16
+const ICON_PARTICLES_NANOGAME_MAX = ICON_PARTICLES_COLUMN_MAX * 2.0
+const ICON_PARTICLES_AMOUNT_MAX = 12
+const ICON_PARTICLES_AMOUNT_INCREASE =\
+		ICON_PARTICLES_NANOGAME_MAX / ICON_PARTICLES_AMOUNT_MAX
 
 const ISSUE_TRACKER_LINK = GameManager.REPOSITORY_LINK + "/issues"
 
@@ -257,22 +261,35 @@ func _update_statistics_styleboxes(is_clearing := false) -> void:
 
 
 func _update_icon_particles() -> void:
-	var nanogames: Array = ArcadeManager.get_official_nanogames()\
-			if not ArcadeManager.community_mode else\
-			ArcadeManager.get_community_nanogames()
-	nanogames.shuffle()
-
 	var particles_left := $IconParticles/Left as Particles2D
 	particles_left.hide() # Prevent the particles from flickering.
 	particles_left.restart()
 	particles_left.show()
-
 	var particles_right := $IconParticles/Anchor/Right as Particles2D
 	particles_right.hide() # Same as above.
 	particles_right.restart()
 	particles_right.show()
 
-	var columns := int(min(nanogames.size(), ICON_PARTICLES_MAX))
+	var nanogames: Array = ArcadeManager.get_official_nanogames()\
+			if not ArcadeManager.community_mode else\
+			ArcadeManager.get_community_nanogames()
+	nanogames.shuffle()
+
+	var nanogames_size_max :=\
+			int(min(nanogames.size(), ICON_PARTICLES_NANOGAME_MAX))
+	if nanogames_size_max % 2 != 0 or nanogames_size_max % 3 != 0:
+		nanogames_size_max -= 1
+
+	var rows: int
+	var columns: int
+	if nanogames_size_max <= ICON_PARTICLES_COLUMN_MAX:
+		rows = 1
+		columns = nanogames_size_max
+	else:
+		rows = 2 if nanogames_size_max % 2 == 0 else 3
+		# warning-ignore:integer_division
+		columns = nanogames_size_max / rows
+
 	if columns == 0:
 		particles_left.emitting = false
 		particles_right.emitting = false
@@ -283,24 +300,35 @@ func _update_icon_particles() -> void:
 	var sheet_image := Image.new()
 	# warning-ignore:narrowing_conversion
 	# warning-ignore:narrowing_conversion
-	sheet_image.create(Nanogame.ICON_SIZE.x * columns, Nanogame.ICON_SIZE.y,
-			false, Image.FORMAT_RGBA8)
+	sheet_image.create(Nanogame.ICON_SIZE.x * columns,
+			Nanogame.ICON_SIZE.y * rows, false, Image.FORMAT_RGBA8)
 
 	var offset := Vector2()
-	for i in nanogames:
-		var icon: Image = (i.get_icon() if i.get_icon() != null else\
+	var sheet_width_limit :=\
+			int(Nanogame.ICON_SIZE.x * columns - Nanogame.ICON_SIZE.x)
+	for i in nanogames_size_max:
+		var icon: Image = (nanogames[i].get_icon()
+				if nanogames[i].get_icon() != null else
 				preload("res://arcade_machine/assets/unknown.svg")).get_data()
 		sheet_image.blit_rect(
 				icon, Rect2(Vector2(), Nanogame.ICON_SIZE), offset)
 
-		offset.x += Nanogame.ICON_SIZE.x
+		if offset.x < sheet_width_limit:
+			offset.x += Nanogame.ICON_SIZE.x
+		else:
+			offset.x = 0
+			offset.y += Nanogame.ICON_SIZE.y
 
 	sheet_texture.create_from_image(sheet_image)
 
 	particles_left.texture = sheet_texture
 	particles_left.material.particles_anim_h_frames = columns
+	particles_left.material.particles_anim_v_frames = rows
+	# warning-ignore:narrowing_conversion
+	particles_left.amount = nanogames_size_max / ICON_PARTICLES_AMOUNT_INCREASE
 	particles_left.emitting = true
 	particles_right.texture = sheet_texture
+	particles_right.amount = particles_left.amount
 	particles_right.emitting = true
 
 
