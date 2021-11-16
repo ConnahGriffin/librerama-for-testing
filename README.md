@@ -2,8 +2,8 @@
 
 ![The Librerama logo.](arcade_machine/assets/logo.svg)
 
-*Libre* (from French, meaning **freedom**); *rama* (end half of *fliperama*,
-from Portuguese, meaning **arcade**).
+*Libre* (from French, meaning **free**); *rama* (part of *fliperama*, from
+Portuguese, meaning **arcade**).
 
 </div>
 
@@ -11,12 +11,13 @@ from Portuguese, meaning **arcade**).
 
 ## Overview
 
-**Librerama** is an arcade compilation of small, fast-paced games, with the
-overall objective being to play a series of mini-games (here referred as
-"nanogames") which progressively increase in speed and difficulty.
+**Librerama** is an arcade compilation of very small, fast-paced mini-games
+(nicknamed "nanogames"), with the main objective being to rack up the highest
+score possible by winning the most nanogames you can before getting a game
+over, while they progressively increase in both speed and difficulty.
 
 While the game itself comes with its own collection of nanogames, custom ones
-can also be played.
+can also be made and played.
 
 **This game is a work-in-progress!** Which means that a lot of things are
 missing, and what is present can change at any moment.
