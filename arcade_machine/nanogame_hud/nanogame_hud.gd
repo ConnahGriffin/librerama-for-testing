@@ -503,7 +503,10 @@ func _update_input_elements() -> void:
 	var touch_action := $TouchAction as Control
 	touch_action.hide()
 
-	_joycursor.visible = not Input.get_connected_joypads().empty() and\
+	var nanogame_input: int = _nanogame.get_input()
+
+	_joycursor.visible = nanogame_input == Nanogame.Inputs.DRAG_DROP and\
+			not Input.get_connected_joypads().empty() and\
 			not OS.has_feature("mobile")
 	if _joycursor.visible:
 		_has_joycursor_moved = false
@@ -532,7 +535,6 @@ func _update_input_elements() -> void:
 		touch_action.margin_left = -TOUCH_CONTROLS_MARGIN -\
 				($TouchAction/Action as TouchScreenButton).normal.get_width()
 
-	var nanogame_input: int = _nanogame.get_input()
 	match nanogame_input:
 		Nanogame.Inputs.NAVIGATION:
 			touch_navigation.show()
