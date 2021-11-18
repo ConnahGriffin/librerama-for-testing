@@ -63,7 +63,7 @@ func _input(event: InputEvent) -> void:
 	elif event.is_action_pressed("menu_tab_right"):
 		tab_direction += 1
 
-	if tab_direction == 0:
+	if tab_direction == 0 or get_viewport().get_modal_stack_top() != self:
 		return
 
 	var tab_container := $VBoxContainer/TabContainer as TabContainer

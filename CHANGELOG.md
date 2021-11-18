@@ -38,6 +38,8 @@ and this project adheres to
 
 - Fix weird resolution in nanogames while in windowed mode if the window size
 is never changed.
+- Fix crash when using the joypad triggers while changing the controls in the
+settings dialog.
 - Fix nanogame buttons in the selection screen not being reorganized on
 language change.
 
