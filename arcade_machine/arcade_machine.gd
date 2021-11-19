@@ -37,6 +37,8 @@ const ICON_PARTICLES_AMOUNT_INCREASE =\
 const ISSUE_TRACKER_LINK = GameManager.REPOSITORY_LINK + "/issues"
 
 const STYLE_FOCUS = preload("res://arcade_machine/resources/style_focus.tres")
+const STYLE_FOCUS_JOYPAD =\
+		preload("res://arcade_machine/resources/style_focus_joypad.tres")
 
 var _was_nanogame_won := false
 
@@ -645,16 +647,15 @@ func _on_NanogameError_meta_clicked(meta: String) -> void:
 
 
 func _on_Input_joy_connection_changed(_device: int, _connected: bool) -> void:
-	if Input.get_connected_joypads().empty():
-		_is_joypad_connected = false
+	_is_joypad_connected = not Input.get_connected_joypads().empty()
 
-		var style_empty := StyleBoxEmpty.new()
-		theme.set_stylebox("focus", "Button", style_empty)
-		theme.set_stylebox("focus", "LineEdit", style_empty)
+	if _is_joypad_connected:
+		theme.set_stylebox("focus", "Button", STYLE_FOCUS_JOYPAD)
+		theme.set_stylebox("focus", "LineEdit", STYLE_FOCUS_JOYPAD)
+	else:
+		theme.set_stylebox("focus", "Button", STYLE_FOCUS)
 
-		return
-
-	_is_joypad_connected = true
-
-	theme.set_stylebox("focus", "Button", STYLE_FOCUS)
-	theme.set_stylebox("focus", "LineEdit", STYLE_FOCUS)
+		if theme.has_stylebox("focus", "LineEdit"):
+			# Remove the styling, as the blinking caret is enough to indicate
+			# focus.
+			theme.clear_stylebox("focus", "LineEdit")
