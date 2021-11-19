@@ -33,6 +33,7 @@ and this project adheres to
   difficulty levels work. Also increase hits needed from 5 to 6 for the
   difficulty 3 bag.
   - Thing Factory: Change some visuals to better indicate the objective.
+- Allow wrapping around when switching tabs with the joypad triggers.
 
 ### Fixed
 

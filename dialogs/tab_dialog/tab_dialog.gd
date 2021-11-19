@@ -67,8 +67,8 @@ func _input(event: InputEvent) -> void:
 		return
 
 	var tab_container := $VBoxContainer/TabContainer as TabContainer
-	tab_container.current_tab = int(clamp(tab_container.current_tab +
-			tab_direction, 0, tab_container.get_tab_count() - 1))
+	tab_container.current_tab = wrapi(tab_container.current_tab +
+			tab_direction, 0, tab_container.get_tab_count())
 
 
 func add_tab(tab_name: String, control: Control) -> void:
