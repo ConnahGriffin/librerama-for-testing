@@ -652,9 +652,13 @@ func _on_Input_joy_connection_changed(_device: int, _connected: bool) -> void:
 		theme.set_stylebox("focus", "Button", STYLE_FOCUS_JOYPAD)
 		theme.set_stylebox("focus", "LineEdit", STYLE_FOCUS_JOYPAD)
 	else:
-		theme.set_stylebox("focus", "Button", STYLE_FOCUS)
+		if not OS.has_feature("mobile"):
+			theme.set_stylebox("focus", "Button", STYLE_FOCUS)
+		elif theme.has_stylebox("focus", "Button"):
+			theme.clear_stylebox("focus", "Button")
+
 
 		if theme.has_stylebox("focus", "LineEdit"):
 			# Remove the styling, as the blinking caret is enough to indicate
-			# focus.
+			# that it's focused.
 			theme.clear_stylebox("focus", "LineEdit")
