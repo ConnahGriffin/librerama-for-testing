@@ -304,9 +304,6 @@ func _update_filtered_nanogames() -> void:
 		return
 
 	empty_message.rect_min_size.y = 0
-	# Re-center it manually, as it's not done automatically.
-	empty_message.set_anchors_and_margins_preset(PRESET_HCENTER_WIDE)
-
 	empty_message.clear()
 
 	empty_message.push_align(RichTextLabel.ALIGN_CENTER)
@@ -335,6 +332,9 @@ func _update_filtered_nanogames() -> void:
 
 	empty_message.rect_min_size.y = get_font("font").get_height() *\
 			empty_message.text.split("\n").size() + 1
+
+	# Re-center it manually, as it's not done automatically.
+	empty_message.set_anchors_and_margins_preset(PRESET_HCENTER_WIDE)
 
 
 func _update_nanogame_available_buttons() -> void:
