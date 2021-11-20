@@ -21,6 +21,7 @@
 extends TabDialog
 
 
+const LIBRERAMA_LINK = "https://librerama.codeberg.page/"
 const PERSONAL_WEBSITE_LINK = "https://yeldham.codeberg.page/"
 
 const DONATE_LINK = "https://liberapay.com/Yeldham/donate"
@@ -86,7 +87,8 @@ func _update_texts() -> void:
 	_about.push_align(RichTextLabel.ALIGN_CENTER)
 
 	_about.push_bold()
-	_about.add_text("Librerama")
+	# warning-ignore:return_value_discarded
+	_about.append_bbcode("[url=%s]Librerama[/url]" % LIBRERAMA_LINK)
 	_about.pop()
 	_about.add_text(" v" + GameManager.VERSION)
 	_about.newline()
