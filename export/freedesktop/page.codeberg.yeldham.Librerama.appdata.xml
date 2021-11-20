@@ -33,6 +33,38 @@
     <url type="translate">https://codeberg.org/Librerama/librerama/wiki/Translating-Librerama-to-Other-Languages</url>
     <launchable type="desktop-id">page.codeberg.yeldham.Librerama.desktop</launchable>
     <releases>
+        <release version="0.5.0" date="2021-11-20">
+            <description>
+                <p><em>Added</em></p>
+                <ul>
+                    <li>Add joypad support for nanogames with the input type "Screen" (now called "Drag and Drop"), making the game fully playable through a controller!</li>
+                    <li>Add nanogames:</li>
+                    <li>- Digital Warp</li>
+                    <li>- Garden Thyme</li>
+                    <li>- Gravity Shift</li>
+                    <li>- Hop for Love</li>
+                    <li>Add current nanogame summary to the pause screen.</li>
+                    <li>Add some eye candy to the arcade menu.</li>
+                </ul>
+                <p><em>Changed</em></p>
+                <ul>
+                    <li>Rename the "Screen" input type for nanogames to "Drag and Drop".</li>
+                    <li>Keep pause button visible during nanogame intermissions.</li>
+                    <li>Nanogames:</li>
+                    <li>- Countin' Candy: Slightly decrease max possible quantity of candy.</li>
+                    <li>- Gadget Inspection: Tone down target area size decrease on later difficulty levels.</li>
+                    <li>- Punchbag Wallop: Make difficulty 1 punching bag swing away after 3 hits and decrease punches needed from 12 to 9, to better exemplify how later difficulty levels work. Also increase hits needed from 5 to 6 for the difficulty 3 bag.</li>
+                    <li>- Thing Factory: Change some visuals to better indicate the objective.</li>
+                    <li>Allow wrapping around when switching tabs with the joypad triggers.</li>
+                </ul>
+                <p><em>Fixed</em></p>
+                <ul>
+                    <li>Fix weird resolution in nanogames while in windowed mode if the window size is never changed.</li>
+                    <li>Fix crash when using the joypad triggers while changing the controls in the settings dialog.</li>
+                    <li>Fix nanogame buttons in the selection screen not being reorganized on language change.</li>
+                </ul>
+            </description>
+        </release>
         <release version="0.4.1" date="2021-04-26">
             <description>
                 <p><em>Changed</em></p>
