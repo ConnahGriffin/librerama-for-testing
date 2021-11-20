@@ -9,7 +9,7 @@
     "tags": "Crafts,Precision",
     "licenseCode": "GPL_3_LATER",
     "licenseAssets": "CC_BY_SA_4",
-    "source": "https://codeberg.org/Yeldham/librerama/src/master/nanogames/papercuts",
+    "source": "https://codeberg.org/Librerama/librerama/src/master/nanogames/papercuts",
     "thirdParty": [
         {
             "name": "014-bad_news",

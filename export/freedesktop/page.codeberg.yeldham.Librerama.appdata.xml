@@ -27,10 +27,10 @@
         <category>Game</category>
         <category>ArcadeGame</category>
     ​</categories>
-    <url type="bugtracker">https://codeberg.org/Yeldham/librerama/issues</url>
+    <url type="bugtracker">https://codeberg.org/Librerama/librerama/issues</url>
     <url type="donation">https://liberapay.com/Yeldham</url>
-    <url type="help">https://codeberg.org/Yeldham/librerama/wiki</url>
-    <url type="translate">https://codeberg.org/Yeldham/librerama/wiki/Translating-Librerama-to-Other-Languages</url>
+    <url type="help">https://codeberg.org/Librerama/librerama/wiki</url>
+    <url type="translate">https://codeberg.org/Librerama/librerama/wiki/Translating-Librerama-to-Other-Languages</url>
     <launchable type="desktop-id">page.codeberg.yeldham.Librerama.desktop</launchable>
     <releases>
         <release version="0.4.1" date="2021-04-26">
@@ -191,37 +191,37 @@
     </recommends>
     <screenshots>
         <screenshot type="default" width="1024" height="600">
-            <image type="source">https://codeberg.org/Yeldham/librerama/raw/branch/master/export/screenshots/punchbag_wallop.png</image>
+            <image type="source">https://codeberg.org/Librerama/librerama/raw/branch/master/export/screenshots/punchbag_wallop.png</image>
             <caption>The nanogame "Punchbag Wallop"</caption>
             <caption xml:lang="de">Das Nanospiel „Sandsackrüpel“</caption>
             <caption xml:lang="pt_BR">O nanojogo "Saco de Pancadaria"</caption>
         </screenshot>
         <screenshot type="default" width="1024" height="600">
-            <image type="source">https://codeberg.org/Yeldham/librerama/raw/branch/master/export/screenshots/carnival_shootout.png</image>
+            <image type="source">https://codeberg.org/Librerama/librerama/raw/branch/master/export/screenshots/carnival_shootout.png</image>
             <caption>The nanogame "Carnival Shootout"</caption>
             <caption xml:lang="de">Das Nanospiel „Kirmes-Schießbude“</caption>
             <caption xml:lang="pt_BR">O nanojogo "Tiro ao Alvo no Festival"</caption>
         </screenshot>
         <screenshot type="default" width="1024" height="600">
-            <image type="source">https://codeberg.org/Yeldham/librerama/raw/branch/master/export/screenshots/rope_hop.png</image>
+            <image type="source">https://codeberg.org/Librerama/librerama/raw/branch/master/export/screenshots/rope_hop.png</image>
             <caption>The nanogame "Rope Hop"</caption>
             <caption xml:lang="de">Das Nanospiel „Seilhüpfen“</caption>
             <caption xml:lang="pt_BR">O nanojogo "Pulo Hop"</caption>
         </screenshot>
         <screenshot type="default" width="1024" height="600">
-            <image type="source">https://codeberg.org/Yeldham/librerama/raw/branch/master/export/screenshots/neo_highway.png</image>
+            <image type="source">https://codeberg.org/Librerama/librerama/raw/branch/master/export/screenshots/neo_highway.png</image>
             <caption>The nanogame "Neo Highway"</caption>
             <caption xml:lang="de">Das Nanospiel „Neoautobahn“</caption>
             <caption xml:lang="pt_BR">O nanojogo "Neo Rodovia"</caption>
         </screenshot>
         <screenshot type="default" width="1024" height="600">
-            <image type="source">https://codeberg.org/Yeldham/librerama/raw/branch/master/export/screenshots/anagogic_clock.png</image>
+            <image type="source">https://codeberg.org/Librerama/librerama/raw/branch/master/export/screenshots/anagogic_clock.png</image>
             <caption>The nanogame "Anagogic Clock"</caption>
             <caption xml:lang="de">Das Nanospiel „Anagoguhr“</caption>
             <caption xml:lang="pt_BR">O nanojogo "Relógio Anagógico.</caption>
         </screenshot>
         <screenshot type="default" width="1024" height="600">
-            <image type="source">https://codeberg.org/Yeldham/librerama/raw/branch/master/export/screenshots/void_avoider.png</image>
+            <image type="source">https://codeberg.org/Librerama/librerama/raw/branch/master/export/screenshots/void_avoider.png</image>
             <caption>The nanogame "Void Avoider"</caption>
             <caption xml:lang="de">Das Nanospiel „Leerenausweicher“</caption>
             <caption xml:lang="pt_BR">O nanojogo "Desvio no Vazio"</caption>

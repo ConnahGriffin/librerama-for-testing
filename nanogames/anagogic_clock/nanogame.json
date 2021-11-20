@@ -9,7 +9,7 @@
     "tags": "Analog,Time",
     "licenseCode": "GPL_3_LATER",
     "licenseAssets": "CC_BY_SA_4",
-    "source": "https://codeberg.org/Yeldham/librerama/src/master/nanogames/anagogic_clock",
+    "source": "https://codeberg.org/Librerama/librerama/src/master/nanogames/anagogic_clock",
     "thirdParty": [
         {
             "name": "Gong 001",

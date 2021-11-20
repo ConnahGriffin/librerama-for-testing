@@ -9,7 +9,7 @@
     "tags": "Bunny,Rabbit,Water",
     "licenseCode": "GPL_3_LATER",
     "licenseAssets": "CC_BY_SA_4",
-    "source": "https://codeberg.org/Yeldham/librerama/src/master/nanogames/hop_for_love",
+    "source": "https://codeberg.org/Librerama/librerama/src/master/nanogames/hop_for_love",
     "thirdParty": [
 		{
             "name": "harp flourish",

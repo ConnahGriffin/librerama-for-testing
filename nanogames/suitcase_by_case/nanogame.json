@@ -9,7 +9,7 @@
     "tags": "Attention,Baggage,Memory",
     "licenseCode": "GPL_3_LATER",
     "licenseAssets": "CC_BY_SA_4",
-    "source": "https://codeberg.org/Yeldham/librerama/src/master/nanogames/suitcase_by_case",
+    "source": "https://codeberg.org/Librerama/librerama/src/master/nanogames/suitcase_by_case",
     "thirdParty": [
         {
             "name": "Bossa Nova",

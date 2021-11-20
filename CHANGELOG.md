@@ -207,9 +207,9 @@ This error is very easy to encounter on Android.
 - Fix some areas not updating their texts when changing the language.
 - Fix incorrect source link in "Anagogic Clock" nanogame.
 
-[Unreleased]: https://codeberg.org/Yeldham/librerama/compare/v0.4.0...master
-[0.4.1]: https://codeberg.org/Yeldham/librerama/compare/v0.4.0...v0.4.1
-[0.4.0]: https://codeberg.org/Yeldham/librerama/compare/v0.3.0...v0.4.0
-[0.3.0]: https://codeberg.org/Yeldham/librerama/compare/v0.2.0...v0.3.0
-[0.2.0]: https://codeberg.org/Yeldham/librerama/compare/v0.1.1...v0.2.0
-[0.1.1]: https://codeberg.org/Yeldham/librerama/compare/v0.1.0...v0.1.1
+[Unreleased]: https://codeberg.org/Librerama/librerama/compare/v0.4.1...master
+[0.4.1]: https://codeberg.org/Librerama/librerama/compare/v0.4.0...v0.4.1
+[0.4.0]: https://codeberg.org/Librerama/librerama/compare/v0.3.0...v0.4.0
+[0.3.0]: https://codeberg.org/Librerama/librerama/compare/v0.2.0...v0.3.0
+[0.2.0]: https://codeberg.org/Librerama/librerama/compare/v0.1.1...v0.2.0
+[0.1.1]: https://codeberg.org/Librerama/librerama/compare/v0.1.0...v0.1.1

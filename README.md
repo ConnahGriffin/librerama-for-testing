@@ -38,7 +38,7 @@ use the latest **3.4.\*** version if possible.
 Information on how to make custom nanogames (including some designing tips) and
 how to help with translating the game to other languages can be found in the
 repository's internal
-[wiki](https://codeberg.org/Yeldham/librerama/wiki/_pages).
+[wiki](https://codeberg.org/Librerama/librerama/wiki/_pages).
 
 ## Community
 

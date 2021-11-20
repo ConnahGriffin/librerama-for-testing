@@ -9,7 +9,7 @@
     "tags": "Flies,Frog,Swamp",
     "licenseCode": "GPL_3_LATER",
     "licenseAssets": "CC_BY_SA_4",
-    "source": "https://codeberg.org/Yeldham/librerama/src/master/nanogames/buzzing_lunch",
+    "source": "https://codeberg.org/Librerama/librerama/src/master/nanogames/buzzing_lunch",
     "thirdParty": [
         {
             "name": "Lick",

@@ -9,7 +9,7 @@
     "tags": "Attention,Conveyor",
     "licenseCode": "GPL_3_LATER",
     "licenseAssets": "CC_BY_SA_4",
-    "source": "https://codeberg.org/Yeldham/librerama/src/master/nanogames/thing_factory",
+    "source": "https://codeberg.org/Librerama/librerama/src/master/nanogames/thing_factory",
     "thirdParty": [
         {
             "name": "Beep1: Resonant Error Beep",

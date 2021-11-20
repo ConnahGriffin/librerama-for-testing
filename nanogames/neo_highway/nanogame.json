@@ -9,7 +9,7 @@
     "tags": "Car,City,Future",
     "licenseCode": "GPL_3_LATER",
     "licenseAssets": "CC_BY_SA_4",
-    "source": "https://codeberg.org/Yeldham/librerama/src/master/nanogames/neo_highway",
+    "source": "https://codeberg.org/Librerama/librerama/src/master/nanogames/neo_highway",
     "thirdParty": [
         {
             "name": "On My Way",

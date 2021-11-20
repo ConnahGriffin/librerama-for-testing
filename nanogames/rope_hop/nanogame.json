@@ -9,7 +9,7 @@
     "tags": "Hip Hop,Jump Rope",
     "licenseCode": "GPL_3_LATER",
     "licenseAssets": "CC_BY_SA_4",
-    "source": "https://codeberg.org/Yeldham/librerama/src/master/nanogames/rope_hop",
+    "source": "https://codeberg.org/Librerama/librerama/src/master/nanogames/rope_hop",
     "thirdParty": [
         {
             "name": "Itchy",

@@ -9,7 +9,7 @@
     "tags": "Alien,Black Hole,Dodge,Space",
     "licenseCode": "GPL_3_LATER",
     "licenseAssets": "CC_BY_SA_4",
-    "source": "https://codeberg.org/Yeldham/librerama/src/master/nanogames/avoid_enemies",
+    "source": "https://codeberg.org/Librerama/librerama/src/master/nanogames/avoid_enemies",
     "thirdParty": [
         {
             "name": "MaevaDosimont_2012_03",

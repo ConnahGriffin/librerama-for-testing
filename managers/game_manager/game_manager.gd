@@ -28,7 +28,7 @@ const VERSION = "0.5.0"
 
 const SETTINGS_PATH = "user://settings.ini"
 
-const REPOSITORY_LINK = "https://codeberg.org/Yeldham/librerama"
+const REPOSITORY_LINK = "https://codeberg.org/Librerama/librerama"
 
 const FADE_SPEED = 0.25
 

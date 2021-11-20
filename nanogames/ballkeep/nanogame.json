@@ -9,7 +9,7 @@
     "tags": "Paddle",
     "licenseCode": "GPL_3_LATER",
     "licenseAssets": "CC_BY_SA_4",
-    "source": "https://codeberg.org/Yeldham/librerama/src/master/nanogames/ballkeep",
+    "source": "https://codeberg.org/Librerama/librerama/src/master/nanogames/ballkeep",
     "thirdParty": [
         {
             "name": "Alarm Siren",

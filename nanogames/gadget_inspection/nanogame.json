@@ -9,7 +9,7 @@
     "tags": "Machine,Timing",
     "licenseCode": "GPL_3_LATER",
     "licenseAssets": "CC_BY_SA_4",
-    "source": "https://codeberg.org/Yeldham/librerama/src/master/nanogames/gadget_inspection",
+    "source": "https://codeberg.org/Librerama/librerama/src/master/nanogames/gadget_inspection",
     "thirdParty": [
         {
             "name": "Glitchy Battle",
