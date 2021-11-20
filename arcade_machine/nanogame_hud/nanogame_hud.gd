@@ -128,7 +128,13 @@ func _notification(what: int) -> void:
 					tr(Nanogame.get_input_name(_nanogame.get_input()))
 
 			($PauseScreen/VBoxContainer/ScrollContainer/NanogameDescription\
-					as Label).text = _nanogame.get_description()
+					as Label).text = _nanogame.get_description()\
+					if not _nanogame.get_description().empty() else\
+					"[No Description]"
+			($PauseScreen/VBoxContainer/ScrollContainer/NanogameDescription\
+					as Label). self_modulate = ColorN("white"
+							if not _nanogame.get_description().empty() else
+							"silver")
 		NOTIFICATION_UNPAUSED:
 			# Check if the touch buttons settings where modified ot not.
 			_update_input_elements()
