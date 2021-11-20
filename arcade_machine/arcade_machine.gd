@@ -361,8 +361,8 @@ func _on_NanogamePlayer_stopped() -> void:
 		_was_player_error = false
 
 		_nanogame_hud.force_clear()
-	else:
-		yield(_nanogame_hud, "animation_finished")
+
+	yield(_nanogame_hud, "animation_finished")
 
 	if _nanogame_hud.practice_mode:
 		_nanogame_player.energy_lock = false
@@ -408,7 +408,6 @@ func _on_NanogamePlayer_stopped() -> void:
 	if ArcadeManager.tickets == tickets_old:
 		return
 
-	yield(_nanogame_hud, "animation_finished")
 	var tween := $Tween as Tween
 
 	# warning-ignore:return_value_discarded
