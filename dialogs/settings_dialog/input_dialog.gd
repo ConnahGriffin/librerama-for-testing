@@ -23,7 +23,8 @@ extends SimpleDialog
 
 var _has_joypads := false
 
-var _input_index := -1
+var _input_name := ""
+var _event: InputEvent
 
 
 func _ready() -> void:
@@ -41,7 +42,8 @@ func _notification(what: int) -> void:
 		NOTIFICATION_POST_POPUP:
 			_has_joypads = not Input.get_connected_joypads().empty()
 
-			_input_index = -1
+			_input_name = ""
+			_event = null
 
 			_update_text()
 
@@ -56,19 +58,23 @@ func _notification(what: int) -> void:
 
 func _input(event: InputEvent) -> void:
 	if _has_joypads:
-		if not event is InputEventJoypadButton:
+		if not event is InputEventJoypadButton and\
+				not event is InputEventJoypadMotion:
 			return
 	elif not event is InputEventKey:
 		return
 
-	# Don't allow binding inputs that are already being used.
-	for i in GameManager.get_nanogame_input_actions() + ["pause", "ui_cancel"]:
-		if event.is_action(i):
-			_update_text(true)
+	if event.is_action("pause") or event.is_action("ui_cancel"):
+		_update_text(true)
 
-			return
+		return
 
-	_input_index = event.button_index if _has_joypads else event.scancode
+	if event is InputEventJoypadMotion:
+		event.axis_value = -1 if event.axis_value < 0 else 1
+	else:
+		event.pressed = true
+
+	_event = event
 	accept_event()
 
 	_update_text()
@@ -81,9 +87,9 @@ func _input(event: InputEvent) -> void:
 func _update_text(is_invalid:=false) -> void:
 	var instructions := ""
 	if is_invalid:
-		# translation-extract:"Invalid or already in use, try another."
-		instructions = "Invalid or already in use, try another."
-	elif _input_index == -1:
+		# translation-extract:"Invalid input, try another."
+		instructions = "Invalid input, try another."
+	elif _event == null:
 		# translation-extract:"Press the desired new input in your joypad."
 		# translation-extract:"Press the desired new input in your keyboard."
 		instructions = "Press the desired new input in your joypad."\
@@ -97,16 +103,26 @@ func _update_text(is_invalid:=false) -> void:
 		# translation-extract:"[Invalid Input]"
 		input_status = "[color=#" + ColorN("tomato").to_html() + "]" +\
 				tr("[Invalid Input]") + "[/color]"
-	elif _input_index == -1:
+	elif _event == null:
 		# translation-extract:"[None Selected]"
 		input_status = "[color=silver]" + tr("[None Selected]") + "[/color]"
 	else:
-		input_status = Input.get_joy_button_string(_input_index)\
-				if _has_joypads else OS.get_scancode_string(_input_index)
+		if _event is InputEventJoypadButton:
+			input_status = Input.get_joy_button_string(_event.button_index)
+		elif _event is InputEventJoypadMotion:
+			input_status = GameManager.get_joystick_name(_event)
+		else:
+			input_status = OS.get_scancode_string(_event.scancode)
+
+		_input_name = input_status
 
 	set_bbcode_text("[center]" + tr(instructions) + "\n\n[b]" + input_status +
 			"[/b][/center]")
 
 
-func get_input_index() -> int:
-	return _input_index
+func get_input() -> InputEvent:
+	return _event
+
+
+func get_input_name() -> String:
+	return _input_name

@@ -103,21 +103,23 @@ func _ready() -> void:
 			var value = config.get_value("controls", i + "_keyboard", null)
 			if value != null and value is int and\
 					OS.get_scancode_string(value) != "":
-				for j in input_events:
-					if j is InputEventKey:
-						j.scancode = value
-
-						break
+				input_events[0].scancode = value
 
 		if config.has_section_key("controls", i + "_joypad"):
 			var value = config.get_value("controls", i + "_joypad", null)
-			if value != null and value is int and value >= 0 and\
-					value <= JOY_BUTTON_MAX:
-				for j in input_events:
-					if j is InputEventJoypadButton:
-						j.button_index = value
+			if value != null and ((value is int and value >= 0 and
+					value <= JOY_BUTTON_MAX) or (value is Vector2 and
+							value.x >= 0 and value.x < JOY_AXIS_MAX and
+							value.y == -1 or value.y == 1)):
+				if value is int:
+					input_events[1].button_index = value
+				else:
+					InputMap.action_erase_event(i, input_events[1])
 
-						break
+					var input := InputEventJoypadMotion.new()
+					input.axis = value.x
+					input.axis_value = value.y
+					InputMap.action_add_event(i, input)
 
 	for i in ["force_touch_controls", "switch_touch_controls"]:
 		if config.has_section_key("controls", i):
@@ -212,18 +214,11 @@ func save_settings() -> void:
 
 	for i in _NANOGAME_INPUT_ACTIONS:
 		var input_events: Array = InputMap.get_action_list(i)
-
-		for j in input_events:
-			if j is InputEventKey:
-				config.set_value("controls", i + "_keyboard", j.scancode)
-
-				break
-
-		for j in input_events:
-			if j is InputEventJoypadButton:
-				config.set_value("controls", i + "_joypad", j.button_index)
-
-				break
+		config.set_value("controls", i + "_keyboard", input_events[0].scancode)
+		config.set_value(
+				"controls", i + "_joypad", input_events[1].button_index
+				if input_events[1] is InputEventJoypadButton else
+				Vector2(input_events[1].axis, input_events[1].axis_value))
 
 	for i in ["force_touch_controls", "switch_touch_controls"]:
 		config.set_value("controls", i,
@@ -282,3 +277,17 @@ func is_locale_system_default() -> bool:
 
 func get_nanogame_input_actions() -> Array:
 	return _NANOGAME_INPUT_ACTIONS.duplicate()
+
+
+func get_joystick_name(joystick: InputEventJoypadMotion) -> String:
+	var joystick_name: String = Input.get_joy_axis_string(joystick.axis)
+	# Remove the "X"/"Y".
+	joystick_name = joystick_name.left(joystick_name.length() - 1)
+
+	match joystick.axis:
+		JOY_ANALOG_LX, JOY_ANALOG_RX:
+			joystick_name += "Left" if joystick.axis_value < 0 else "Right"
+		JOY_ANALOG_LY, JOY_ANALOG_RY:
+			joystick_name += "Up" if joystick.axis_value < 0 else "Down"
+
+	return joystick_name
