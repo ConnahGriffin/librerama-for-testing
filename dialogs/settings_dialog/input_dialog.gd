@@ -112,6 +112,11 @@ func _update_text(is_invalid:=false) -> void:
 		elif _event is InputEventJoypadMotion:
 			input_status = GameManager.get_joystick_name(_event)
 		else:
+			# translation-extract:"Up"
+			# translation-extract:"Down"
+			# translation-extract:"Left"
+			# translation-extract:"Right"
+			# translation-extract:"Space"
 			input_status = OS.get_scancode_string(_event.scancode)
 
 		_input_name = input_status

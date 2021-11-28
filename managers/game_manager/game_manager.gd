@@ -280,6 +280,22 @@ func get_nanogame_input_actions() -> Array:
 
 
 func get_joystick_name(joystick: InputEventJoypadMotion) -> String:
+	# translation-extract:"Left Stick Up"
+	# translation-extract:"Left Stick Down"
+	# translation-extract:"Left Stick Left"
+	# translation-extract:"Left Stick Right"
+	# translation-extract:"Right Stick Up"
+	# translation-extract:"Right Stick Down"
+	# translation-extract:"Right Stick Left"
+	# translation-extract:"Right Stick Right"
+	# translation-extract:"DPAD Up"
+	# translation-extract:"DPAD Down"
+	# translation-extract:"DPAD Left"
+	# translation-extract:"DPAD Right"
+	# translation-extract:"Face Button Top"
+	# translation-extract:"Face Button Left"
+	# translation-extract:"Face Button Bottom"
+
 	var joystick_name: String = Input.get_joy_axis_string(joystick.axis)
 	# Remove the "X"/"Y".
 	joystick_name = joystick_name.left(joystick_name.length() - 1)
