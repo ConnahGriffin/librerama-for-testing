@@ -29,7 +29,7 @@ const TWEEN_SPEED_TRANSITION = 0.25
 const TWEEN_SPEED_INTERPOLATION = 2
 
 const ICON_PARTICLES_COLUMN_MAX = 16
-const ICON_PARTICLES_NANOGAME_MAX = ICON_PARTICLES_COLUMN_MAX * 2.0
+const ICON_PARTICLES_NANOGAME_MAX = ICON_PARTICLES_COLUMN_MAX * 2
 const ICON_PARTICLES_AMOUNT_MAX = 12
 const ICON_PARTICLES_AMOUNT_INCREASE =\
 		ICON_PARTICLES_NANOGAME_MAX / ICON_PARTICLES_AMOUNT_MAX
@@ -279,7 +279,8 @@ func _update_icon_particles() -> void:
 
 	var nanogames_size_max :=\
 			int(min(nanogames.size(), ICON_PARTICLES_NANOGAME_MAX))
-	if nanogames_size_max % 2 != 0 or nanogames_size_max % 3 != 0:
+	if nanogames_size_max > 1 and\
+			(nanogames_size_max % 2 != 0 or nanogames_size_max % 3 != 0):
 		nanogames_size_max -= 1
 
 	var rows: int
@@ -326,8 +327,9 @@ func _update_icon_particles() -> void:
 	particles_left.texture = sheet_texture
 	particles_left.material.particles_anim_h_frames = columns
 	particles_left.material.particles_anim_v_frames = rows
-	# warning-ignore:narrowing_conversion
-	particles_left.amount = nanogames_size_max / ICON_PARTICLES_AMOUNT_INCREASE
+	# warning-ignore:integer_division
+	particles_left.amount =\
+			int(max(1, nanogames_size_max / ICON_PARTICLES_AMOUNT_INCREASE))
 	particles_left.emitting = true
 	particles_right.texture = sheet_texture
 	particles_right.amount = particles_left.amount
