@@ -44,18 +44,21 @@ func _ready() -> void:
 	### Tab Creation ###
 
 	_about.bbcode_enabled = true
+	_about.focus_mode = Control.FOCUS_ALL
 	# translation-extract:"About"
 	add_tab("About", _about)
 	# warning-ignore:return_value_discarded
 	_about.connect("meta_clicked", self, "_on_rich_text_label_meta_clicked")
 
 	_donate.bbcode_enabled = true
+	_donate.focus_mode = Control.FOCUS_ALL
 	# translation-extract:"Donate"
 	add_tab("Donate", _donate)
 	# warning-ignore:return_value_discarded
 	_donate.connect("meta_clicked", self, "_on_rich_text_label_meta_clicked")
 
 	_contributors.bbcode_enabled = true
+	_contributors.focus_mode = Control.FOCUS_ALL
 	# translation-extract:"Contributors"
 	add_tab("Contributors", _contributors)
 	# warning-ignore:return_value_discarded
@@ -63,6 +66,7 @@ func _ready() -> void:
 			"meta_clicked", self, "_on_rich_text_label_meta_clicked")
 
 	_thirdparty.bbcode_enabled = true
+	_thirdparty.focus_mode = Control.FOCUS_ALL
 	# translation-extract:"Third-party"
 	add_tab("Third-party", _thirdparty)
 	# warning-ignore:return_value_discarded
@@ -71,6 +75,9 @@ func _ready() -> void:
 
 
 	_update_texts()
+
+	# warning-ignore:return_value_discarded
+	connect("tab_changed", self, "_on_tab_changed")
 
 
 func _notification(what: int) -> void:
@@ -312,6 +319,18 @@ func _update_texts() -> void:
 	_thirdparty.add_text(tr("For the licenses of the third-party " +\
 			"components used by the nanogames themselves, check their " +\
 			"respective \"About\" information."))
+
+
+func _on_tab_changed(tab: int) -> void:
+	match tab:
+		0:
+			_about.grab_focus()
+		1:
+			_donate.grab_focus()
+		2:
+			_contributors.grab_focus()
+		3:
+			_thirdparty.grab_focus()
 
 
 func _on_rich_text_label_meta_clicked(meta: String) -> void:

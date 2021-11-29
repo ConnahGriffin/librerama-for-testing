@@ -35,6 +35,7 @@ func _ready() -> void:
 	### About ###
 
 	_about.bbcode_enabled = true
+	_about.focus_mode = Control.FOCUS_ALL
 
 	# translation-extract:"About"
 	add_tab("About", _about)
@@ -87,6 +88,7 @@ func _ready() -> void:
 	### Third-party ###
 
 	_thirdparty.bbcode_enabled = true
+	_thirdparty.focus_mode = Control.FOCUS_ALL
 
 	# translation-extract:"Third-party"
 	add_tab("Third-party", _thirdparty)
@@ -322,8 +324,13 @@ func _update_practice_menu() -> void:
 
 
 func _on_tab_changed(tab: int) -> void:
-	if tab == 1: # "Practice Mode".
-		_practice_button.grab_focus()
+	match tab:
+		0:
+			_about.grab_focus()
+		1: # "Practice Mode".
+			_practice_button.grab_focus()
+		2:
+			_thirdparty.grab_focus()
 
 
 func _on_rich_text_label_meta_clicked(meta: String) -> void:

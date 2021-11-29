@@ -26,6 +26,7 @@ __meta__ = {
 [node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer"]
 margin_right = 808.0
 margin_bottom = 658.0
+focus_mode = 2
 size_flags_vertical = 3
 bbcode_enabled = true
 __meta__ = {

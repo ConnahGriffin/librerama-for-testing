@@ -651,6 +651,7 @@ func _on_Input_joy_connection_changed(_device: int, _connected: bool) -> void:
 	if _is_joypad_connected:
 		theme.set_stylebox("focus", "Button", STYLE_FOCUS_JOYPAD)
 		theme.set_stylebox("focus", "LineEdit", STYLE_FOCUS_JOYPAD)
+		theme.set_stylebox("focus", "RichTextLabel", STYLE_FOCUS_JOYPAD)
 	else:
 		var style_empty := StyleBoxEmpty.new()
 
@@ -662,3 +663,5 @@ func _on_Input_joy_connection_changed(_device: int, _connected: bool) -> void:
 		# Use the empty style, as the blinking caret is enough to indicate that
 		# it's focused.
 		theme.set_stylebox("focus", "LineEdit", style_empty)
+
+		theme.set_stylebox("focus", "RichTextLabel", style_empty)

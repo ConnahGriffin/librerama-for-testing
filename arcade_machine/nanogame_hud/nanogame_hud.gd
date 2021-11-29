@@ -127,14 +127,14 @@ func _notification(what: int) -> void:
 					hint_tooltip = tr("Input: %s") %\
 					tr(Nanogame.get_input_name(_nanogame.get_input()))
 
-			($PauseScreen/VBoxContainer/ScrollContainer/NanogameDescription\
-					as Label).text = _nanogame.get_description()\
+			($PauseScreen/VBoxContainer/NanogameDescription as RichTextLabel).\
+					text = _nanogame.get_description()\
 					if not _nanogame.get_description().empty() else\
 					"[No Description]"
-			($PauseScreen/VBoxContainer/ScrollContainer/NanogameDescription\
-					as Label). self_modulate = ColorN("white"
-							if not _nanogame.get_description().empty() else
-							"silver")
+			($PauseScreen/VBoxContainer/NanogameDescription as RichTextLabel).\
+					self_modulate = ColorN(
+							"white" if not _nanogame.get_description().empty()
+							else "silver")
 		NOTIFICATION_UNPAUSED:
 			# Check if the touch buttons settings where modified ot not.
 			_update_input_elements()
@@ -157,9 +157,6 @@ func _notification(what: int) -> void:
 					"hover", get_stylebox("hover", "ButtonNegative"))
 			stop.add_stylebox_override(
 					"pressed", get_stylebox("pressed", "ButtonNegative"))
-
-			($PauseScreen/VBoxContainer/ScrollContainer as ScrollContainer).\
-					add_stylebox_override("bg", get_stylebox("panel", "Panel"))
 		NOTIFICATION_TRANSLATION_CHANGED:
 			if _nanogame == null:
 				return

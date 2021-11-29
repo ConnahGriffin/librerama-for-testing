@@ -40,6 +40,8 @@ const _NANOGAME_INPUT_ACTIONS = [
 	"nanogame_action"
 ]
 
+const JOYSTICK_SCROLL_SPEED = 500
+
 var dim := false setget set_dim
 
 var _is_switching_scene := false
@@ -51,8 +53,12 @@ var _is_turning_locale_system_default := false
 
 var _was_muted := false
 
+var _rtl_focused: RichTextLabel
+
 
 func _ready() -> void:
+	set_process(false)
+
 	OS.min_window_size = Vector2(133, 100)
 
 	AudioServer.set_bus_volume_db(0, linear2db(0.5))
@@ -148,6 +154,15 @@ func _ready() -> void:
 
 	save_settings()
 
+	# warning-ignore:return_value_discarded
+	get_viewport().connect(
+			"gui_focus_changed", self, "_on_viewport_gui_focus_changed")
+
+	# warning-ignore:return_value_discarded
+	Input.connect(
+			"joy_connection_changed", self, "_on_Input_joy_connection_changed")
+	_on_Input_joy_connection_changed(0, false)
+
 
 func _notification(what: int) -> void:
 	match what:
@@ -168,6 +183,18 @@ func _notification(what: int) -> void:
 		NOTIFICATION_TRANSLATION_CHANGED:
 			if not _is_turning_locale_system_default:
 				_is_locale_system_default = false
+
+
+func _process(delta: float) -> void:
+	if _rtl_focused == null:
+		return
+
+	if Input.is_action_pressed("menu_scroll_up"):
+		_rtl_focused.get_v_scroll().value -= JOYSTICK_SCROLL_SPEED *\
+				Input.get_action_strength("menu_scroll_up") * delta
+	elif Input.is_action_pressed("menu_scroll_down"):
+		_rtl_focused.get_v_scroll().value += JOYSTICK_SCROLL_SPEED *\
+				Input.get_action_strength("menu_scroll_down") * delta
 
 
 func switch_main_scene(
@@ -307,3 +334,11 @@ func get_joystick_name(joystick: InputEventJoypadMotion) -> String:
 			joystick_name += "Up" if joystick.axis_value < 0 else "Down"
 
 	return joystick_name
+
+
+func _on_viewport_gui_focus_changed(node: Control) -> void:
+	_rtl_focused = node if node is RichTextLabel else null
+
+
+func _on_Input_joy_connection_changed(_device: int, _connected: bool) -> void:
+	set_process(not Input.get_connected_joypads().empty())

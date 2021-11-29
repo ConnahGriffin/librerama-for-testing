@@ -1010,22 +1010,22 @@ valign = 1
 [node name="Space" type="Control" parent="PauseScreen/VBoxContainer"]
 margin_top = 68.0
 margin_right = 928.0
-margin_bottom = 134.0
+margin_bottom = 140.0
 size_flags_vertical = 3
 
 [node name="Label" type="Label" parent="PauseScreen/VBoxContainer"]
-margin_top = 138.0
+margin_top = 144.0
 margin_right = 928.0
-margin_bottom = 196.0
+margin_bottom = 202.0
 custom_fonts/font = ExtResource( 10 )
 text = "Paused"
 align = 1
 clip_text = true
 
 [node name="Menu" type="HBoxContainer" parent="PauseScreen/VBoxContainer"]
-margin_top = 200.0
+margin_top = 206.0
 margin_right = 928.0
-margin_bottom = 251.0
+margin_bottom = 257.0
 custom_constants/separation = 40
 alignment = 1
 
@@ -1054,18 +1054,18 @@ text = "Stop"
 expand_icon = true
 
 [node name="Space2" type="Control" parent="PauseScreen/VBoxContainer"]
-margin_top = 255.0
+margin_top = 261.0
 margin_right = 928.0
-margin_bottom = 321.0
+margin_bottom = 333.0
 size_flags_vertical = 3
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="NanogameInfo" type="HBoxContainer" parent="PauseScreen/VBoxContainer"]
-margin_top = 325.0
+margin_top = 337.0
 margin_right = 928.0
-margin_bottom = 389.0
+margin_bottom = 401.0
 custom_constants/separation = 16
 
 [node name="Icon" type="TextureRect" parent="PauseScreen/VBoxContainer/NanogameInfo"]
@@ -1104,23 +1104,18 @@ rect_min_size = Vector2( 64, 64 )
 expand = true
 stretch_mode = 5
 
-[node name="ScrollContainer" type="ScrollContainer" parent="PauseScreen/VBoxContainer"]
-margin_top = 393.0
+[node name="NanogameDescription" type="RichTextLabel" parent="PauseScreen/VBoxContainer"]
+margin_top = 405.0
 margin_right = 928.0
-margin_bottom = 551.0
-rect_min_size = Vector2( 0, 158 )
-size_flags_vertical = 3
-scroll_horizontal_enabled = false
-
-[node name="NanogameDescription" type="Label" parent="PauseScreen/VBoxContainer/ScrollContainer"]
-margin_right = 928.0
-margin_bottom = 158.0
-size_flags_horizontal = 3
-size_flags_vertical = 3
-autowrap = true
+margin_bottom = 545.0
+rect_min_size = Vector2( 0, 140 )
+focus_mode = 2
+__meta__ = {
+"_edit_use_anchors_": false
+}
 
 [node name="Space3" type="Control" parent="PauseScreen/VBoxContainer"]
-margin_top = 555.0
+margin_top = 549.0
 margin_right = 928.0
 margin_bottom = 621.0
 size_flags_vertical = 3
