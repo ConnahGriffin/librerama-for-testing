@@ -294,7 +294,8 @@ func _update_filtered_nanogames() -> void:
 		if page_max > 0:
 			_page_current -= 1
 
-	_update_nanogame_available_buttons()
+	# Defer it, to avoid wrong button handling when typing too fast.
+	call_deferred("_update_nanogame_available_buttons")
 
 	### Empty State ###
 
