@@ -209,7 +209,7 @@ func _update_filtered_nanogames() -> void:
 			if not _is_filter_checked(Nanogame.Timers, i):
 				are_timers_all_checked = false
 
-		var search_list: PoolStringArray =\
+		var search_list: Array =\
 				($HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Search\
 						as LineEdit).text.to_lower().split(",", false)
 		if not search_list.empty() or not are_inputs_all_checked or\
@@ -221,6 +221,7 @@ func _update_filtered_nanogames() -> void:
 				var negative_unmatch_count := 0
 				var is_full_match_obligatory := false
 
+				var empty_entries := 0
 				if not search_list.empty():
 					var name_lower: String = nanogame.get_name(true).to_lower()
 					var kickoff_lower: String =\
@@ -235,6 +236,10 @@ func _update_filtered_nanogames() -> void:
 						var is_filter_obligatory: bool = j.begins_with("*")
 						if is_filter_negative or is_filter_obligatory:
 							j.erase(0, 1)
+							if j.empty():
+								empty_entries += 1
+
+								continue
 
 						# Find if anything matches.
 						if name_lower.find(j) != -1 or\
@@ -255,16 +260,20 @@ func _update_filtered_nanogames() -> void:
 						elif is_filter_negative:
 							negative_unmatch_count += 1
 
+				var search_list_size_adjusted: int =\
+						search_list.size() - empty_entries
+
 				# Allow for the nanogame to be present if the search terms
 				# where all negatives and none matched.
 				if match_count == 0 and\
-						negative_unmatch_count == search_list.size():
-					match_count = search_list.size()
+						negative_unmatch_count == search_list_size_adjusted:
+					match_count = search_list_size_adjusted
 
 				if ((is_full_match_obligatory and
-						match_count == search_list.size()) or
+						match_count == search_list_size_adjusted) or
 						(not is_full_match_obligatory and
-								(search_list.empty() or match_count > 0))) and\
+								(search_list_size_adjusted == 0 or
+										match_count > 0))) and\
 						_is_filter_checked(Nanogame.Inputs,
 								nanogame.get_input()) and _is_filter_checked(
 										Nanogame.Timers, nanogame.get_timer()):
