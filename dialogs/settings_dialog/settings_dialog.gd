@@ -160,14 +160,10 @@ func _ready() -> void:
 	_control_type_button.add_separator()
 	# translation-extract:"Touchscreen"
 	_control_type_button.add_item("Touchscreen")
-
-	if is_not_mobile:
-		# translation-extract:"Joypad"
-		_control_type_button.add_item("Joypad")
-
+	# translation-extract:"Joypad"
+	_control_type_button.add_item("Joypad")
 	# translation-extract:"Joypad and Touchscreen"
 	_control_type_button.add_item("Joypad and Touchscreen")
-
 	if is_not_mobile:
 		# translation-extract:"Keyboard and Mouse"
 		_control_type_button.add_item("Keyboard and Mouse")
