@@ -72,7 +72,6 @@ import/open_asset_import/use_fbx=false
 pause_focus_lost=true
 mute_focus_lost=false
 show_community_warning=true
-force_touch_controls=false
 switch_touch_controls=false
 
 [importer_defaults]

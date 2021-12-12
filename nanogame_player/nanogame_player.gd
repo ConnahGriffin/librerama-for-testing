@@ -77,7 +77,7 @@ var _nanogame_scene: Node
 var _nanogame_timer: int
 var _nanogame_translation: Translation
 
-var _is_joypad_connected := false
+var _has_joypad_only := false
 var _joycursor_position := Vector2()
 var _joystick_direction := Vector2()
 
@@ -103,15 +103,16 @@ func _ready() -> void:
 	set_process_unhandled_input(false)
 	set_physics_process(false)
 
-	_is_joypad_connected = not Input.get_connected_joypads().empty()
+	_has_joypad_only =\
+			GameManager.get_control_type() == GameManager.ControlTypes.JOYPAD
 
 	_nanogame_viewport.msaa = get_tree().root.msaa
 	_nanogame_viewport.usage = get_tree().root.usage
 	_nanogame_viewport.shadow_atlas_size = get_tree().root.shadow_atlas_size
 
 	# warning-ignore:return_value_discarded
-	Input.connect(
-			"joy_connection_changed", self, "_on_Input_joy_connection_changed")
+	GameManager.connect("control_type_changed", self,
+			"_on_GameManager_control_type_changed")
 
 	# warning-ignore:return_value_discarded
 	get_tree().connect("screen_resized", self, "_on_SceneTree_screen_resized")
@@ -193,7 +194,7 @@ func _unhandled_input(event: InputEvent) -> void:
 							not event.is_action("nanogame_action"):
 						return
 		Nanogame.Inputs.DRAG_DROP:
-			if not _is_joypad_connected:
+			if not _has_joypad_only:
 				if not event is InputEventMouse:
 					return
 			else:
@@ -672,15 +673,6 @@ func _on_Goal_timeout() -> void:
 	_end_nanogame(_nanogame_timer == Nanogame.Timers.SURVIVAL)
 
 
-func _on_Input_joy_connection_changed(_device: int, _connected: bool) -> void:
-	_is_joypad_connected = not Input.get_connected_joypads().empty()
-	if _is_joypad_connected:
-		# Place the 'Joycursor' in the center of the screen.
-		_joycursor_position = rect_size / 2
-
-	set_physics_process(is_processing_unhandled_input())
-
-
 # Adjusts the nanogame viewport to have the same resolution as the game's
 # window, while making it obey the fixed height.
 func _on_SceneTree_screen_resized() -> void:
@@ -691,3 +683,13 @@ func _on_SceneTree_screen_resized() -> void:
 	if rect_size.y > 0:
 		_nanogame_viewport.set_size_override(true, Vector2(rect_size.x *
 				(VIEW_SIZE.y / rect_size.y), VIEW_SIZE.y))
+
+
+func _on_GameManager_control_type_changed() -> void:
+	_has_joypad_only = GameManager.get_control_type() ==\
+			GameManager.ControlTypes.JOYPAD
+	if _has_joypad_only:
+		# Place the 'Joycursor' in the center of the screen.
+		_joycursor_position = rect_size / 2
+
+	set_physics_process(is_processing_unhandled_input())

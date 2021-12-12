@@ -186,6 +186,18 @@ content_margin_right = 4.0
 content_margin_top = 4.0
 content_margin_bottom = 4.0
 
+[sub_resource type="StyleBoxFlat" id=30]
+content_margin_left = 2.0
+content_margin_right = 2.0
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+bg_color = Color( 1, 1, 1, 1 )
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color( 0.0627451, 0.0588235, 0.0588235, 0.490196 )
+
 [sub_resource type="ImageTexture" id=19]
 
 [sub_resource type="StyleBoxFlat" id=20]
@@ -264,18 +276,6 @@ expand_margin_left = 4.0
 expand_margin_right = 4.0
 
 [sub_resource type="StyleBoxEmpty" id=29]
-
-[sub_resource type="StyleBoxFlat" id=30]
-content_margin_left = 2.0
-content_margin_right = 2.0
-content_margin_top = 2.0
-content_margin_bottom = 2.0
-bg_color = Color( 1, 1, 1, 1 )
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color( 0.0627451, 0.0588235, 0.0588235, 0.490196 )
 
 [sub_resource type="StyleBoxFlat" id=31]
 bg_color = Color( 0.576471, 0.831373, 0.694118, 1 )
@@ -423,6 +423,7 @@ CheckButton/styles/pressed = SubResource( 18 )
 GridContainer/constants/hseparation = 8
 GridContainer/constants/vseparation = 8
 HBoxContainer/constants/separation = 8
+HSeparator/styles/separator = SubResource( 30 )
 HSlider/icons/grabber = SubResource( 19 )
 HSlider/icons/grabber_highlight = SubResource( 19 )
 HSlider/styles/grabber_area = SubResource( 20 )

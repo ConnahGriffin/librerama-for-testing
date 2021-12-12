@@ -72,7 +72,7 @@ func _ready() -> void:
 
 	# warning-ignore:return_value_discarded
 	ArcadeManager.connect("community_mode_changed", self,
-			"_on_arcade_manager_community_mode_changed")
+			"_on_ArcadeManager_community_mode_changed")
 
 
 func _notification(what: int) -> void:
@@ -83,9 +83,7 @@ func _notification(what: int) -> void:
 
 			_update_column_quantity()
 
-			if not OS.has_feature("mobile"):
-				($HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Search\
-						as LineEdit).grab_focus()
+			_focus_correct_ui_element()
 
 			emit_signal("start_status_changed", _nanogames_selected.empty() or\
 					_nanogames_selected.size() < min(
@@ -190,6 +188,16 @@ func _add_nanogame_selected(nanogame: Nanogame) -> void:
 
 	_update_nanogame_spots()
 	_update_start_ready_status()
+
+
+func _focus_correct_ui_element() -> void:
+	if GameManager.get_control_type() == GameManager.ControlTypes.KEYBOARD:
+		($HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Search\
+					as LineEdit).grab_focus()
+	elif ($HBoxContainer/NanogameSelector/VBoxContainer/Panel/\
+			NanogamesAvailable as GridContainer).get_child_count() > 0:
+		($HBoxContainer/NanogameSelector/VBoxContainer/Panel/\
+				NanogamesAvailable as GridContainer).get_child(0).grab_focus()
 
 
 func _update_filtered_nanogames() -> void:
@@ -352,13 +360,19 @@ func _update_nanogame_available_buttons() -> void:
 	if _is_updating_nanogame_buttons:
 		return
 
+	var _had_focus := false
+
 	for i in ($HBoxContainer/NanogameSelector/VBoxContainer/\
 			Panel/NanogamesAvailable as GridContainer).get_children():
+		if i.has_focus():
+			_had_focus = true
+
 		i.queue_free()
 
 	_is_updating_nanogame_buttons = true
 
-	yield(get_tree(), "idle_frame") # Wait for the buttons to be freed.
+	# Wait for the buttons to be freed.
+	yield(get_tree(), "idle_frame")
 
 	_is_updating_nanogame_buttons = false
 
@@ -386,6 +400,9 @@ func _update_nanogame_available_buttons() -> void:
 			else _page_current) + " / " + str(page_max)
 
 	if _nanogames_filtered.empty():
+		if _had_focus:
+			_focus_correct_ui_element()
+
 		return
 
 	var nanogame_index: int = _page_current * page_quantity
@@ -429,6 +446,9 @@ func _update_nanogame_available_buttons() -> void:
 		space.size_flags_horizontal = SIZE_EXPAND_FILL
 		space.size_flags_vertical = SIZE_EXPAND_FILL
 		nanogames_available.add_child(space)
+
+	if _had_focus:
+		_focus_correct_ui_element()
 
 
 func _update_column_quantity() -> void:
@@ -512,19 +532,6 @@ func _is_filter_checked(type: Dictionary, index: int) -> bool:
 			return false
 
 
-func _on_arcade_manager_community_mode_changed() -> void:
-	_nanogames_selected.clear()
-
-	_page_current = 0
-
-	for i in ($HBoxContainer/NanogamesSelected/Panel/NanogamesActive\
-			as VBoxContainer).get_children():
-		i.queue_free()
-
-	_update_filtered_nanogames()
-	_update_nanogame_spots()
-
-
 func _on_nanogame_available_button_pressed(nanogame_button: Button) -> void:
 	if nanogame_button.pressed:
 		_add_nanogame_selected(nanogame_button.nanogame)
@@ -557,33 +564,17 @@ func _on_nanogame_selected_button_pressed(button: TextureButton) -> void:
 
 	_nanogames_selected.remove(nanogame_index)
 
-	var button_index: int = button.get_index()
-
 	button.queue_free()
 	yield(get_tree(), "idle_frame") # Wait for the button to be freed.
 
-	# Pass the focus to another UI element according with the context.
-	if not Input.get_connected_joypads().empty() and\
-			not _nanogames_selected.empty():
-		if button_index < _nanogames_selected.size():
-			($HBoxContainer/NanogamesSelected/Panel/NanogamesActive\
-					as VBoxContainer).get_child(button_index).grab_focus()
-		else:
-			($HBoxContainer/NanogamesSelected/Panel/NanogamesActive\
-					as VBoxContainer).get_child(
-							_nanogames_selected.size() - 1).grab_focus()
+	if nanogame_index <= _nanogames_selected.size() - 1:
+		($HBoxContainer/NanogamesSelected/Panel/NanogamesActive\
+				as VBoxContainer).get_child(nanogame_index).grab_focus()
+	elif nanogame_index > 0:
+		($HBoxContainer/NanogamesSelected/Panel/NanogamesActive\
+				as VBoxContainer).get_child(nanogame_index - 1).grab_focus()
 	else:
-		if ($HBoxContainer/NanogameSelector/VBoxContainer/Panel/\
-				NanogamesAvailable as GridContainer).get_child_count() > 0:
-			($HBoxContainer/NanogameSelector/VBoxContainer/Panel/\
-					NanogamesAvailable as GridContainer).\
-					get_child(0).grab_focus()
-		elif not OS.has_feature("mobile"):
-			($HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Search\
-					as LineEdit).grab_focus()
-		else:
-			($HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Filter\
-					as MenuButton).grab_focus()
+		_focus_correct_ui_element()
 
 	_update_nanogame_spots()
 	_update_start_ready_status()
@@ -694,3 +685,16 @@ func _on_Last_pressed() -> void:
 func _on_AboutNanogameDialog_practice_mode_started(
 		nanogame: Nanogame, difficulty: int) -> void:
 	emit_signal("practice_mode_started", nanogame, difficulty)
+
+
+func _on_ArcadeManager_community_mode_changed() -> void:
+	_nanogames_selected.clear()
+
+	_page_current = 0
+
+	for i in ($HBoxContainer/NanogamesSelected/Panel/NanogamesActive\
+			as VBoxContainer).get_children():
+		i.queue_free()
+
+	_update_filtered_nanogames()
+	_update_nanogame_spots()

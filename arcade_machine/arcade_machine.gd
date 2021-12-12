@@ -53,7 +53,7 @@ var _is_player_starting := false
 
 var _button_focus_last: Control
 
-var _is_joypad_connected := false
+var _has_joypad := false
 var _joycursor_position_old := Vector2()
 
 onready var _nanogame_player := $NanogamePlayer as NanogamePlayer
@@ -88,9 +88,9 @@ func _ready() -> void:
 	GameManager.connect("dim_changed", $MenuNoise as AudioStreamPlayer, "play")
 
 	# warning-ignore:return_value_discarded
-	Input.connect(
-			"joy_connection_changed", self, "_on_Input_joy_connection_changed")
-	_on_Input_joy_connection_changed(0, false)
+	GameManager.connect("control_type_changed", self,
+			"_on_GameManager_control_type_changed")
+	_on_GameManager_control_type_changed()
 
 	# TODO: Remove/move all of the below once the proper arcade is made.
 
@@ -178,7 +178,7 @@ func _process(_delta: float) -> void:
 
 		_nanogame_hud.set_time(time_adjusted)
 
-	if not _is_joypad_connected:
+	if not _has_joypad:
 		return
 
 	var joycursor_position = _nanogame_player.get_joycursor_position()
@@ -647,10 +647,13 @@ func _on_NanogameError_meta_clicked(meta: String) -> void:
 	OS.shell_open(meta)
 
 
-func _on_Input_joy_connection_changed(_device: int, _connected: bool) -> void:
-	_is_joypad_connected = not Input.get_connected_joypads().empty()
+func _on_GameManager_control_type_changed() -> void:
+	_has_joypad = GameManager.get_control_type() ==\
+			GameManager.ControlTypes.JOYPAD or\
+			GameManager.get_control_type() ==\
+			GameManager.ControlTypes.JOYPAD_TOUCH
 
-	if _is_joypad_connected:
+	if _has_joypad:
 		theme.set_stylebox("focus", "Button", STYLE_FOCUS_JOYPAD)
 		theme.set_stylebox("focus", "LineEdit", STYLE_FOCUS_JOYPAD)
 		theme.set_stylebox("focus", "RichTextLabel", STYLE_FOCUS_JOYPAD)

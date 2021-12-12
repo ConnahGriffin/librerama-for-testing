@@ -106,15 +106,8 @@ func set_nanogame(new_nanogame: Nanogame) -> void:
 			input_icon = preload("res://arcade_machine/assets/" +\
 					"input_types_small/navigation_action.svg")
 		Nanogame.Inputs.DRAG_DROP:
-			if OS.has_touchscreen_ui_hint():
-				input_icon = preload("res://arcade_machine/assets/" +\
-						"input_types_small/drag_drop_touch.svg")
-			elif not Input.get_connected_joypads().empty():
-				input_icon = preload("res://arcade_machine/assets/" +\
-						"input_types_small/drag_drop_joystick.svg")
-			else:
-				input_icon = preload("res://arcade_machine/assets/" +\
-						"input_types_small/drag_drop_mouse.svg")
+			input_icon = preload("res://arcade_machine/assets/" +\
+					"input_types_small/drag_drop.svg")
 
 	($Contents/Information/Extra/Input as TextureRect).texture =\
 			input_icon

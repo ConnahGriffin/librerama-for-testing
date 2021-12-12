@@ -21,7 +21,17 @@
 extends CanvasLayer
 
 
+signal control_type_changed
+
 signal dim_changed
+
+enum ControlTypes {
+	AUTOMATIC,
+	TOUCH,
+	JOYPAD,
+	JOYPAD_TOUCH,
+	KEYBOARD
+}
 
 # TODO: Use global project version in Godot 4.0.
 const VERSION = "0.5.0"
@@ -41,6 +51,8 @@ const _NANOGAME_INPUT_ACTIONS = [
 ]
 
 const JOYSTICK_SCROLL_SPEED = 500
+
+var main_control: int = ControlTypes.AUTOMATIC setget set_main_control
 
 var dim := false setget set_dim
 
@@ -102,6 +114,12 @@ func _ready() -> void:
 			if value != null and value is bool:
 				ProjectSettings.set_setting("game_settings/" + i, value)
 
+	if config.has_section_key("controls", "main_control"):
+		var value = config.get_value("controls", "main_control", null)
+		if value != null and value is int and value >= 0 and\
+				value < ControlTypes.size():
+			set_main_control(value)
+
 	for i in _NANOGAME_INPUT_ACTIONS:
 		var input_events: Array = InputMap.get_action_list(i)
 
@@ -127,11 +145,11 @@ func _ready() -> void:
 					input.axis_value = value.y
 					InputMap.action_add_event(i, input)
 
-	for i in ["force_touch_controls", "switch_touch_controls"]:
-		if config.has_section_key("controls", i):
-			var value = config.get_value("controls", i, null)
-			if value != null and value is bool:
-				ProjectSettings.set_setting("game_settings/" + i, value)
+	if config.has_section_key("controls", "switch_touch_controls"):
+		var value = config.get_value("controls", "switch_touch_controls", null)
+		if value != null and value is bool:
+			ProjectSettings.set_setting(
+					"game_settings/switch_touch_controls", value)
 
 	for i in AudioServer.bus_count:
 		var bus_name: String = AudioServer.get_bus_name(i).to_lower()
@@ -161,7 +179,6 @@ func _ready() -> void:
 	# warning-ignore:return_value_discarded
 	Input.connect(
 			"joy_connection_changed", self, "_on_Input_joy_connection_changed")
-	_on_Input_joy_connection_changed(0, false)
 
 
 func _notification(what: int) -> void:
@@ -239,6 +256,8 @@ func save_settings() -> void:
 		config.set_value("general", i,
 				ProjectSettings.get_setting("game_settings/" + i))
 
+	config.set_value("controls", "main_control", main_control)
+
 	for i in _NANOGAME_INPUT_ACTIONS:
 		var input_events: Array = InputMap.get_action_list(i)
 		config.set_value("controls", i + "_keyboard", input_events[0].scancode)
@@ -247,9 +266,8 @@ func save_settings() -> void:
 				if input_events[1] is InputEventJoypadButton else
 				Vector2(input_events[1].axis, input_events[1].axis_value))
 
-	for i in ["force_touch_controls", "switch_touch_controls"]:
-		config.set_value("controls", i,
-				ProjectSettings.get_setting("game_settings/" + i))
+	config.set_value("controls", "switch_touch_controls",
+			ProjectSettings.get_setting("game_settings/switch_touch_controls"))
 
 	for i in AudioServer.bus_count:
 		var bus_name: String = AudioServer.get_bus_name(i).to_lower()
@@ -262,6 +280,21 @@ func save_settings() -> void:
 	if error_code != OK:
 		push_error("Unable to save settings data. Error code: " +
 				str(error_code))
+
+
+func set_main_control(control: int) -> void:
+	if control < 0 or control >= ControlTypes.size():
+		push_error("Invalid control type of index \"" + str(control) + "\".")
+
+	if control == main_control:
+		return
+
+	var control_type = get_control_type()
+
+	main_control = control
+
+	if control_type != get_control_type():
+		emit_signal("control_type_changed")
 
 
 func set_dim(is_visible: bool) -> void:
@@ -302,8 +335,26 @@ func is_locale_system_default() -> bool:
 	return _is_locale_system_default
 
 
+func is_using_joypad() -> void:
+	pass
+
+
 func get_nanogame_input_actions() -> Array:
 	return _NANOGAME_INPUT_ACTIONS.duplicate()
+
+
+func get_control_type() -> int:
+	if main_control != ControlTypes.AUTOMATIC:
+		return main_control
+
+	if Input.get_connected_joypads().empty() and OS.has_touchscreen_ui_hint():
+		return ControlTypes.TOUCH
+
+	if not Input.get_connected_joypads().empty():
+		return ControlTypes.JOYPAD_TOUCH if OS.has_touchscreen_ui_hint()\
+				else ControlTypes.JOYPAD
+
+	return ControlTypes.KEYBOARD
 
 
 func get_joystick_name(joystick: InputEventJoypadMotion) -> String:
@@ -341,4 +392,7 @@ func _on_viewport_gui_focus_changed(node: Control) -> void:
 
 
 func _on_Input_joy_connection_changed(_device: int, _connected: bool) -> void:
-	set_process(not Input.get_connected_joypads().empty())
+	if main_control != ControlTypes.AUTOMATIC:
+		return
+
+	emit_signal("control_type_changed")

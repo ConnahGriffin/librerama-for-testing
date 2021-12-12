@@ -64,8 +64,7 @@ func _ready() -> void:
 	file.close()
 
 	# warning-ignore:return_value_discarded
-	Input.connect(
-			"joy_connection_changed", self, "_on_Input_joy_connection_changed")
+	GameManager.connect("control_type_changed", self, "_update_input_elements")
 
 
 func _notification(what: int) -> void:
@@ -110,15 +109,8 @@ func _notification(what: int) -> void:
 					input_icon = preload("res://arcade_machine/assets/" +\
 							"input_types_small/navigation_action.svg")
 				Nanogame.Inputs.DRAG_DROP:
-					if OS.has_touchscreen_ui_hint():
-						input_icon = preload("res://arcade_machine/assets/" +\
-								"input_types_small/drag_drop_touch.svg")
-					elif not Input.get_connected_joypads().empty():
-						input_icon = preload("res://arcade_machine/assets/" +\
-								"input_types_small/drag_drop_joystick.svg")
-					else:
-						input_icon = preload("res://arcade_machine/assets/" +\
-								"input_types_small/drag_drop_mouse.svg")
+					input_icon = preload("res://arcade_machine/assets/" +\
+							"input_types_small/drag_drop.svg")
 
 			($PauseScreen/VBoxContainer/NanogameInfo/Input as TextureRect).\
 					texture = input_icon
@@ -339,9 +331,9 @@ func update_status_labels() -> void:
 				STATUS_TWEEN_SPEED_BASE, Tween.TRANS_LINEAR, Tween.EASE_IN_OUT,
 				interpolation_speed + STATUS_TWEEN_SPEED_BASE)
 
-		($PauseScreen/VBoxContainer/Status/SpeedIcon as TextureRect).self_modulate =\
-				ColorN("white") if _speed < NanogamePlayer.SPEED_MAX\
-				else ColorN("gold")
+		($PauseScreen/VBoxContainer/Status/SpeedIcon as TextureRect).\
+				self_modulate = ColorN("white")\
+				if _speed < NanogamePlayer.SPEED_MAX else ColorN("gold")
 
 		var is_speed_max: bool = _speed == NanogamePlayer.SPEED_MAX
 		# Visually notify that the difficulty can increase if speed is at max
@@ -509,8 +501,7 @@ func _update_input_elements() -> void:
 	var nanogame_input: int = _nanogame.get_input()
 
 	_joycursor.visible = nanogame_input == Nanogame.Inputs.DRAG_DROP and\
-			not Input.get_connected_joypads().empty() and\
-			not OS.has_feature("mobile")
+			GameManager.get_control_type() == GameManager.ControlTypes.JOYPAD
 	if _joycursor.visible:
 		_has_joycursor_moved = false
 
@@ -518,9 +509,8 @@ func _update_input_elements() -> void:
 	else:
 		($JoycursorBlink as AnimationPlayer).stop()
 
-	if not ProjectSettings.get_setting(
-			"game_settings/force_touch_controls") and\
-			not (OS.has_touchscreen_ui_hint() and not _joycursor.visible):
+	if nanogame_input == Nanogame.Inputs.DRAG_DROP or\
+			GameManager.get_control_type() != GameManager.ControlTypes.TOUCH:
 		return
 
 	if ProjectSettings.get_setting("game_settings/switch_touch_controls"):
@@ -594,15 +584,7 @@ func _prepare_nanogame_start() -> void:
 			input_icon =\
 					preload("assets/input_types_big/navigation_action.svg")
 		Nanogame.Inputs.DRAG_DROP:
-			if OS.has_touchscreen_ui_hint():
-				input_icon =\
-						preload("assets/input_types_big/drag_drop_touch.svg")
-			elif not Input.get_connected_joypads().empty():
-				input_icon = preload(\
-						"assets/input_types_big/drag_drop_joystick.svg")
-			else:
-				input_icon =\
-						preload("assets/input_types_big/drag_drop_mouse.svg")
+			input_icon = preload("assets/input_types_big/drag_drop.svg")
 	($KickoffScreen/VBoxContainer/Input as TextureRect).texture = input_icon
 
 	# translation-extract:"[No Kickoff]"
@@ -706,7 +688,3 @@ func _on_Stop_pressed() -> void:
 
 func _on_HUDAnimations_animation_finished(_anim_name: String) -> void:
 	emit_signal("animation_finished")
-
-
-func _on_Input_joy_connection_changed(_device: int, _connected: bool) -> void:
-	_update_input_elements()
