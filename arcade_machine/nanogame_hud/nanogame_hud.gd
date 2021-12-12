@@ -57,6 +57,9 @@ onready var _joycursor := $Joycursor as Sprite
 
 
 func _ready() -> void:
+	if GameManager.get_control_type() == GameManager.ControlTypes.JOYPAD:
+		($Pause as Button).hide()
+
 	var file := File.new()
 	# warning-ignore:return_value_discarded
 	file.open("res://arcade_machine/nanogame_hud/messages.json", File.READ)
@@ -490,6 +493,11 @@ func set_joycursor_position(position: Vector2) -> void:
 
 
 func _update_input_elements() -> void:
+	var control_type: int = GameManager.get_control_type()
+
+	($Pause as Button).visible =\
+			control_type != GameManager.ControlTypes.JOYPAD
+
 	if _nanogame == null:
 		return
 
@@ -501,7 +509,7 @@ func _update_input_elements() -> void:
 	var nanogame_input: int = _nanogame.get_input()
 
 	_joycursor.visible = nanogame_input == Nanogame.Inputs.DRAG_DROP and\
-			GameManager.get_control_type() == GameManager.ControlTypes.JOYPAD
+			control_type == GameManager.ControlTypes.JOYPAD
 	if _joycursor.visible:
 		_has_joycursor_moved = false
 
@@ -510,7 +518,7 @@ func _update_input_elements() -> void:
 		($JoycursorBlink as AnimationPlayer).stop()
 
 	if nanogame_input == Nanogame.Inputs.DRAG_DROP or\
-			GameManager.get_control_type() != GameManager.ControlTypes.TOUCH:
+			control_type != GameManager.ControlTypes.TOUCH:
 		return
 
 	if ProjectSettings.get_setting("game_settings/switch_touch_controls"):
