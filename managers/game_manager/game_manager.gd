@@ -131,18 +131,16 @@ func _ready() -> void:
 
 		if config.has_section_key("controls", i + "_joypad"):
 			var value = config.get_value("controls", i + "_joypad", null)
-			if value != null and ((value is int and value >= 0 and
-					value <= JOY_BUTTON_MAX) or (value is Vector2 and
-							value.x >= 0 and value.x < JOY_AXIS_MAX and
-							value.y == -1 or value.y == 1)):
-				if value is int:
-					input_events[1].button_index = value
-				else:
+			if value != null:
+				if value is Vector2 and value.x >= 0 and value.x <\
+						JOY_AXIS_MAX and (value.y == -1 or value.y == 1):
+					input_events[1].axis = value.x
+					input_events[1].axis_value = value.y
+				elif value is int and value >= 0 and value <= JOY_BUTTON_MAX:
 					InputMap.action_erase_event(i, input_events[1])
 
-					var input := InputEventJoypadMotion.new()
-					input.axis = value.x
-					input.axis_value = value.y
+					var input := InputEventJoypadButton.new()
+					input.button_index = value
 					InputMap.action_add_event(i, input)
 
 	if config.has_section_key("controls", "switch_touch_controls"):
