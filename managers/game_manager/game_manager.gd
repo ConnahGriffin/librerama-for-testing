@@ -30,7 +30,7 @@ enum ControlTypes {
 	TOUCH,
 	JOYPAD,
 	JOYPAD_TOUCH,
-	KEYBOARD
+	KEYBOARD,
 }
 
 const VERSION = "0.6.0"

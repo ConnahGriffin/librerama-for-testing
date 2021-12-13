@@ -26,19 +26,19 @@ signal picked(baggage)
 const _COLORS = [
 	Color(0.78, 0.21, 0.21),
 	Color(0, 0.66, 0.49),
-	Color(0.22, 0.54, 0.71)
+	Color(0.22, 0.54, 0.71),
 ]
 
 const _MASKS = [
 	preload("assets/masks/mask_1.png"),
 	preload("assets/masks/mask_2.png"),
-	preload("assets/masks/mask_3.png")
+	preload("assets/masks/mask_3.png"),
 ]
 
 const _PATTERNS = [
 	preload("assets/patterns/pattern_1.png"),
 	preload("assets/patterns/pattern_2.png"),
-	preload("assets/patterns/pattern_3.png")
+	preload("assets/patterns/pattern_3.png"),
 ]
 
 const LOOKS_TYPE_SIZE = 4
