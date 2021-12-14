@@ -281,7 +281,7 @@ func save_settings() -> void:
 
 func set_main_control(control: int) -> void:
 	if control < 0 or control >= ControlTypes.size():
-		push_error("Invalid control type of index \"" + str(control) + "\".")
+		push_error('Invalid control type of index "' + str(control) + '".')
 
 	if control == main_control:
 		return

@@ -28,11 +28,11 @@ const DIRECTION_WEIGHT_MAX = 2
 const _OBSTACLE_EASY := preload("obstacles/easy/obstacle.tscn")
 const _OBSTACLES_MEDIUM := [
 	preload("obstacles/medium/obstacle_1.tscn"),
-	preload("obstacles/medium/obstacle_2.tscn")
+	preload("obstacles/medium/obstacle_2.tscn"),
 ]
 const _OBSTACLES_HARD := [
 	preload("obstacles/hard/obstacle_1.tscn"),
-	preload("obstacles/hard/obstacle_2.tscn")
+	preload("obstacles/hard/obstacle_2.tscn"),
 ]
 
 var _direction_weight := 0

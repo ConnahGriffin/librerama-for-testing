@@ -72,10 +72,10 @@ func set_nanogame(new_nanogame: Nanogame) -> void:
 	($Contents/Information/Main/Text/Name as HBoxContainer).modulate = ColorN(
 			"white" if not new_nanogame.get_name().empty() else "silver")
 
-	# translation-extract:"\"%s\""
+	# translation-extract:'"%s"'
 	# translation-extract:"[No Kickoff]"
 	($Contents/Information/Main/Text/Kickoff/Label as Label).text =\
-			tr("\"%s\"") % tr(new_nanogame.get_kickoff(true))\
+			tr('"%s"') % tr(new_nanogame.get_kickoff(true))\
 			if not new_nanogame.get_kickoff().empty() else "[No Kickoff]"
 	($Contents/Information/Main/Text/Kickoff as HBoxContainer).modulate =\
 			ColorN("white" if not new_nanogame.get_kickoff().empty()

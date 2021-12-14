@@ -109,8 +109,8 @@ func load_data(path: String, is_official:=false) -> int:
 	var file := File.new()
 	var error_code: int = file.open(path.plus_file("nanogame.json"), File.READ)
 	if error_code != OK:
-		push_error("Unable to load nanogame data at path \"" + path +
-				"\". Error code: " + str(error_code))
+		push_error('Unable to load nanogame data at path "' + path +
+				'". Error code: ' + str(error_code))
 
 		return error_code
 
@@ -120,31 +120,31 @@ func load_data(path: String, is_official:=false) -> int:
 	### File Validation ###
 
 	if not validate_json(info_text).empty():
-		push_error("Unable to load nanogame data at path \"" + path +
+		push_error('Unable to load nanogame data at path "' + path +
 				"\". Nanogame file doesn't contain valid JSON.")
 
 		return ERR_PARSE_ERROR
 	var info_json = parse_json(info_text)
 	if not info_json is Dictionary:
-		push_error("Unable to load nanogame data at path \"" + path +
+		push_error('Unable to load nanogame data at path "' + path +
 				"\". JSON contents aren't in a dictionary format.")
 
 		return ERR_INVALID_DATA
 
 	if not file.file_exists(path.plus_file("main.tscn")):
-		push_error("Unable to load nanogame data at path \"" + path +
-				"\". Main scene file is missing.")
+		push_error('Unable to load nanogame data at path "' + path +
+				'". Main scene file is missing.')
 
 		return ERR_FILE_NOT_FOUND
 
 	var nanogame_scene = load(path.plus_file("main.tscn"))
 	if nanogame_scene == null:
-		push_error("Unable to load nanogame data at path \"" + path +
-				"\". Unable to load main scene file.")
+		push_error('Unable to load nanogame data at path "' + path +
+				'". Unable to load main scene file.')
 
 		return ERR_FILE_CANT_OPEN
 	if not nanogame_scene is PackedScene:
-		push_error("Unable to load nanogame data at path \"" + path +
+		push_error('Unable to load nanogame data at path "' + path +
 				"\". Main scene file doesn't contain a valid scene.")
 
 		return ERR_INVALID_DATA
@@ -168,13 +168,13 @@ func load_data(path: String, is_official:=false) -> int:
 
 	if has_icon:
 		if icon == null:
-			push_error("Unable to load icon file for nanogame at path \"" +
-					path + "\".")
+			push_error('Unable to load icon file for nanogame at path "' +
+					path + '".')
 		else:
 			if icon.get_size() != ICON_SIZE:
 				_icon = null
 
-				push_error("Unable to load icon file for nanogame at path \"" +
+				push_error('Unable to load icon file for nanogame at path "' +
 					path + "\". Image size resolution must be '" +
 					str(ICON_SIZE.x) + "x" + str(ICON_SIZE.y) + "'.")
 			else:
@@ -194,7 +194,7 @@ func load_data(path: String, is_official:=false) -> int:
 			not _validate_key(
 					info_json, "licenseAssets", TYPE_STRING, Licenses) or\
 			not _validate_key(info_json, "source", TYPE_STRING):
-		push_error("Unable to load nanogame data at path \"" + path +
+		push_error('Unable to load nanogame data at path "' + path +
 				"\". Nanogame file doesn't have all properties necessary, " +
 				"or their values are incorrect.")
 
@@ -236,7 +236,7 @@ func load_data(path: String, is_official:=false) -> int:
 					not _validate_key(i, "license", TYPE_STRING, Licenses) or\
 					not _validate_key(i, "source", TYPE_STRING):
 				push_error("Invalid third-party information in nanogame " +
-						"file at path \"" + path + "\". " +
+						'file at path "' + path + '". ' +
 						"It either doesn't have all properties necessary, " +
 						"or their values are incorrect.")
 
@@ -268,8 +268,9 @@ func load_data(path: String, is_official:=false) -> int:
 						get_locale_name(translation.get_locale()).empty():
 					_translations[translation.locale] = translation
 				else:
-					push_error("Unable to load translation file \"" + file_name +
-							"\" of nanogame at path \"" + path + "\".")
+					push_error('Unable to load translation file "' +
+							file_name + '" of nanogame at path "' + path +
+							'".')
 
 			file_name = directory.get_next()
 

@@ -102,8 +102,8 @@ func _ready() -> void:
 		while not file_name.empty():
 			if not ProjectSettings.load_resource_pack(
 					COMMUNITY_NANOGAMES_PATH_USER.plus_file(file_name), false):
-				push_error("Unable to load resource package \"" + file_name +
-						"\".")
+				push_error(
+						'Unable to load resource package "' + file_name + '".')
 			else:
 				print("Resource pack (nanogame) loaded: " + file_name)
 

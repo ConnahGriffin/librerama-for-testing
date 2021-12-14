@@ -335,11 +335,11 @@ func _update_filtered_nanogames() -> void:
 		empty_message.newline()
 
 		if ArcadeManager.community_mode and OS.has_feature("pc"):
-			# translation-extract:"Place them in the \"[url=%s]%s[/url]\"
-			# directory,\nthen restart the game."
+			# translation-extract:'Place them in the "[url=%s]%s[/url]"
+			# directory,\nthen restart the game.'
 			# warning-ignore:return_value_discarded
 			empty_message.append_bbcode(tr(
-					"Place them in the \"[url=%s]%s[/url]\" directory," +
+					'Place them in the "[url=%s]%s[/url]" directory,' +
 					"\nthen restart the game.") % [
 							ProjectSettings.globalize_path(ArcadeManager.\
 									COMMUNITY_NANOGAMES_PATH_USER),

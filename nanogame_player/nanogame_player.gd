@@ -324,20 +324,20 @@ func add_nanogames(nanogames: Array) -> void:
 	var nanogames_valid := []
 	for i in nanogames:
 		if not i is Nanogame:
-			push_error("Object \"" + str(i) +
+			push_error('Object "' + str(i) +
 					"\" can't be added to the nanogame player. " +
 					"Only nanogames are allowed.")
 
 			continue
 
 		if not i.has_data():
-			push_error("Unable to add nanogame \"" + i.get_name() +
+			push_error('Unable to add nanogame "' + i.get_name() +
 					"\" to nanogame player. It doesn't contain valid data.")
 
 			continue
 
 		if _nanogames.has(i) or nanogames_valid.has(i):
-			push_warning("Nanogame \"" + i.get_name() + "\" is already " +
+			push_warning('Nanogame "' + i.get_name() + '" is already ' +
 					"present in the nanogame player or in the given list. " +
 					"Skipped.")
 
@@ -478,8 +478,8 @@ func _next_nanogame() -> void:
 	_nanogame_scene = _nanogame_current.get_scene().instance() as Node
 
 	if not _nanogame_scene.has_method("nanogame_prepare"):
-		push_error("The nanogame \"" + _nanogame_current.get_name() +
-				"\" at path \"" + _nanogame_current.get_directory_path() +
+		push_error('The nanogame "' + _nanogame_current.get_name() +
+				'" at path "' + _nanogame_current.get_directory_path() +
 				"\" lacks the 'nanogame_prepare()' method. " +
 				"The nanogame player has been stopped.")
 
@@ -490,8 +490,8 @@ func _next_nanogame() -> void:
 		return
 
 	if not _nanogame_scene.has_signal("ended"):
-		push_error("The nanogame \"" + _nanogame_current.get_name() +
-				"\" at path \"" + _nanogame_current.get_directory_path() +
+		push_error('The nanogame "' + _nanogame_current.get_name() +
+				'" at path "' + _nanogame_current.get_directory_path() +
 				"\" lacks the 'ended' signal. " +
 				"The nanogame player has been stopped.")
 

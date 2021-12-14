@@ -502,11 +502,11 @@ func _on_NanogamePlayer_error_occured() -> void:
 	_was_player_error = true
 
 	var _nanogame_error := $NanogameError as SimpleDialog
-	# translation-extract:"
-	#An error occured while atempting to load the nanogame \"%s\",
-	# likely caused by it not being properly configured."
+	# translation-extract:'
+	#An error occured while atempting to load the nanogame "%s",
+	# likely caused by it not being properly configured.'
 	_nanogame_error.bbcode_text = tr(
-			"An error occured while atempting to load the nanogame \"%s\", " +
+			'An error occured while atempting to load the nanogame "%s", ' +
 			"likely caused by it not being properly configured.") %\
 			_nanogame_player.get_current_nanogame().get_name(true)
 
@@ -516,14 +516,14 @@ func _on_NanogamePlayer_error_occured() -> void:
 		_nanogame_error.bbcode_text += tr("\n\nPlease open a bug report in " +
 				"the [url=%s]issue tracker[/url].") % ISSUE_TRACKER_LINK
 	else:
-		# translation-extract:"\n\n[b]Do not open a bug report
+		# translation-extract:'\n\n[b]Do not open a bug report
 		# in the issue tracker[/b], this is a community nanogame,
 		# so the bug should be reported to its creator(s).
-		# Check the nanogame's \"About\" information."
+		# Check the nanogame's "About" information.'
 		_nanogame_error.bbcode_text += tr("\n\n[b]Do not open a bug report " +
 				"in the issue tracker[/b], this is a community nanogame, " +
 				"so the bug should be reported to its creator(s). " +
-				"Check the nanogame's \"About\" information.")
+				'Check the nanogame\'s "About" information.')
 
 	_nanogame_error.popup_centered()
 

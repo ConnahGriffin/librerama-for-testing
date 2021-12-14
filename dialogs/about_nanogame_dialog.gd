@@ -159,9 +159,9 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 	_about.push_color(ColorN(
 			"white" if not nanogame.get_kickoff().empty() else "silver"))
 	_about.push_italics()
-	# translation-extract:"\"%s\""
+	# translation-extract:'"%s"'
 	# translation-extract:"[No Kickoff]"
-	_about.add_text(tr("\"%s\"") % nanogame.get_kickoff(true)
+	_about.add_text(tr('"%s"') % nanogame.get_kickoff(true)
 			if not nanogame.get_kickoff().empty() else tr("[No Kickoff]"))
 	_about.pop()
 	_about.pop()

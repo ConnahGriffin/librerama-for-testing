@@ -42,7 +42,7 @@ func _input_event(
 
 func set_thing_index(index: int) -> void:
 	if index < 0 or index >= ($Sprite as Sprite).hframes:
-		push_error("Invalid thing of index \"" + str(thing_index) + "\".")
+		push_error('Invalid thing of index "' + str(thing_index) + '".')
 
 		return
 

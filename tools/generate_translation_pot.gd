@@ -36,6 +36,8 @@ var _is_extraction_aborting := false
 
 var _translatable_strings := {}
 
+var _quote_end := ""
+
 
 func _run() -> void:
 	_extract_strings_from()
@@ -97,8 +99,8 @@ func _extract_strings_from(path := "") -> void:
 
 			directory.list_dir_end()
 
-			push_error("Unable to load path \"" + path + file_name +
-					"\". Translation extraction aborted. Error code: " +
+			push_error('Unable to load path "' + path + file_name +
+					'". Translation extraction aborted. Error code: ' +
 					str(error_code))
 
 			return
@@ -115,42 +117,55 @@ func _extract_strings_from(path := "") -> void:
 			if not is_extracting:
 				match file_extension:
 					"gd":
-						if line.begins_with("# translation-extract:\""):
+						if line.begins_with('# translation-extract:"'):
 							is_extracting = true
 							has_extraction_began = true
 
-							line = line.trim_prefix("# translation-extract:\"")
+							line = line.trim_prefix('# translation-extract:"')
+
+							_quote_end = '"'
+						elif line.begins_with("# translation-extract:'"):
+							is_extracting = true
+							has_extraction_began = true
+
+							line = line.trim_prefix("# translation-extract:'")
+
+							_quote_end = "'"
 					"tscn":
 						for i in _KEY_WORDS_TSCN:
-							if line.begins_with(i + " = \""):
+							if line.begins_with(i + ' = "'):
 								is_extracting = true
 								has_extraction_began = true
 
-								line = line.trim_prefix(i + " = \"")
+								line = line.trim_prefix(i + ' = "')
+
+								_quote_end = '"'
 
 								break
 					"json":
 						if file_name == "nanogame.json":
 							for i in _KEY_WORDS_NANOGAME:
-								if line.begins_with("\"" + i + "\": \""):
+								if line.begins_with('"' + i + '": "'):
 									is_extracting = true
 									has_extraction_began = true
 
 									line = line.trim_prefix(
-											"\"" + i + "\": \"")
+											'"' + i + '": "')
 
 									if i == "tags":
 										string_group_size =\
 												line.split(",", false).size()
 
 									break
-						elif line.begins_with("\"") and\
-								(line.find("\"", 1) >= line.length() - 2 or\
-								line.find("\",", 1) == line.length() - 1):
+						elif line.begins_with('"') and\
+								(line.find('"', 1) >= line.length() - 2 or\
+								line.find('",', 1) == line.length() - 1):
 							is_extracting = true
 							has_extraction_began = true
 
-							line = line.trim_prefix("\"")
+							line = line.trim_prefix('"')
+
+						_quote_end = '"'
 
 			if is_extracting:
 				if has_extraction_began:
@@ -169,8 +184,8 @@ func _extract_strings_from(path := "") -> void:
 						directory.list_dir_end()
 
 						push_error("Incorrectly formated translation " +
-								"request in path \"" + path + file_name +
-								"\" at line " + str(row_current) +
+								'request in path "' + path + file_name +
+								'" at line ' + str(row_current) +
 								". Translation extraction aborted.")
 
 						return
@@ -179,11 +194,11 @@ func _extract_strings_from(path := "") -> void:
 
 				string_current += line
 
-				if file_extension == "json" or line.ends_with("\""):
+				if file_extension == "json" or line.ends_with(_quote_end):
 					if file_extension == "json" or\
-							line[line.length() - 2] != "\\":
-						string_current = string_current.trim_suffix(
-								"\"" if line.ends_with("\"") else "\",")
+							line[line.length() - 2] != _quote_end:
+						string_current = string_current.trim_suffix(_quote_end
+								if line.ends_with(_quote_end) else '",')
 
 						is_extracting = false
 
@@ -239,11 +254,11 @@ func _format_translation_pot() -> void:
 	var file := File.new()
 	# warning-ignore:return_value_discarded
 	file.open("res://translations/translation.pot", File.WRITE)
-	file.store_string("msgid \"\"\nmsgstr \"\"\n" +
-			"\"Project-Id-Version: Librerama\\n\"\n" +
-			"\"MIME-Version: 1.0\\n\"\n" +
-			"\"Content-Type: text/plain; charset=UTF-8\\n\"\n"+
-			"\"Content-Transfer-Encoding: 8bit\\n\"\n")
+	file.store_string('msgid ""\nmsgstr ""\n' +
+			'"Project-Id-Version: Librerama\\n"\n' +
+			'"MIME-Version: 1.0\\n"\n' +
+			'"Content-Type: text/plain; charset=UTF-8\\n"\n'+
+			'"Content-Transfer-Encoding: 8bit\\n"\n')
 
 	var files: Array = _translatable_strings.keys()
 	var file_index := 0
@@ -255,8 +270,8 @@ func _format_translation_pot() -> void:
 
 			if j.empty():
 				if not i.empty():
-					push_warning("Empty translation string found in path \"" +
-							i + "\" at line " +
+					push_warning('Empty translation string found in path "' +
+							i + '" at line ' +
 							str(_translatable_strings[i][1][row_index]) +\
 							". String discarded.")
 				else:
@@ -348,12 +363,12 @@ func _format_translation_pot() -> void:
 			# Make the first string in "msgid" empty when there's multiple
 			# lines, or the single line goes past the guideline.
 			if strings.size() > 1 or strings.front().length() + 9 > 80:
-				file.store_string("\"\"\n")
+				file.store_string('""\n')
 
 			for k in strings:
-				file.store_string("\"" + k + "\"\n")
+				file.store_string('"' + k + '"\n')
 
-			file.store_string("msgstr \"\"\n")
+			file.store_string('msgstr ""\n')
 
 			row_index += 1
 

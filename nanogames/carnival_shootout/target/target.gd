@@ -40,7 +40,7 @@ var _type: int = Types.NONE
 
 func renew_target(type: int) -> void:
 	if type >= Types.size():
-		push_error("Invalid target type of index \"" + str(type) + "\".")
+		push_error('Invalid target type of index "' + str(type) + '".')
 
 		return
 

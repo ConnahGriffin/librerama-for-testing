@@ -312,13 +312,13 @@ func _update_texts() -> void:
 	_thirdparty.pop()
 	_thirdparty.newline()
 
-	# translation-extract:"
+	# translation-extract:'
 	#For the licenses of the third-party
 	# components used by the nanogames themselves, check their
-	# respective \"About\" information."
+	# respective "About" information.'
 	_thirdparty.add_text(tr("For the licenses of the third-party " +\
 			"components used by the nanogames themselves, check their " +\
-			"respective \"About\" information."))
+			'respective "About" information.'))
 
 
 func _on_tab_changed(tab: int) -> void:
