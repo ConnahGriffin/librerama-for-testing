@@ -51,7 +51,6 @@ func _ready() -> void:
 	# translation-extract:"Language:"
 	language_label.text = "Language:"
 	language_label.valign = Label.VALIGN_CENTER
-	language_label.autowrap = true
 	language_label.clip_text = true
 	language_label.size_flags_horizontal = SIZE_EXPAND_FILL
 	language_label.size_flags_vertical = SIZE_FILL
