@@ -12,3 +12,4 @@ Icon=librerama
 Terminal=false
 Categories=Game;ArcadeGame;
 PrefersNonDefaultGPU=true
+SingleMainWindow=true
