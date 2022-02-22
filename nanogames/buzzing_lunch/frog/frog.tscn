@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=2]
+[gd_scene load_steps=22 format=2]
 
 [ext_resource path="res://nanogames/buzzing_lunch/frog/frog.gd" type="Script" id=1]
 [ext_resource path="res://nanogames/buzzing_lunch/frog/assets/tongue.png" type="Texture" id=2]
@@ -22,6 +22,70 @@ radius = 40.0
 
 [sub_resource type="AudioStreamRandomPitch" id=3]
 audio_stream = ExtResource( 8 )
+
+[sub_resource type="Animation" id=10]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("Body:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 240.0 ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Body:scale:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 1.0 ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Body:self_modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 1 ) ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("Tongue:rect_size:y")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 185.0 ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("Tongue:rect_rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 180.0 ]
+}
 
 [sub_resource type="Animation" id=4]
 length = 0.8
@@ -219,6 +283,22 @@ tracks/3/keys = {
 "times": PoolRealArray( 0.1 )
 }
 
+[sub_resource type="Animation" id=11]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("Tongue/TongueIndicator:self_modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 0.0 ]
+}
+
 [sub_resource type="Animation" id=8]
 length = 0.2
 tracks/0/type = "value"
@@ -337,12 +417,14 @@ playback_process_mode = 0
 
 [node name="FrogAnimation" type="AnimationPlayer" parent="."]
 autoplay = "appear"
+anims/RESET = SubResource( 10 )
 anims/appear = SubResource( 4 )
 anims/gulp = SubResource( 5 )
 anims/lick_lips = SubResource( 6 )
 anims/sicken = SubResource( 7 )
 
 [node name="IndicatorAnimation" type="AnimationPlayer" parent="."]
+anims/RESET = SubResource( 11 )
 anims/fade_in = SubResource( 8 )
 anims/fade_out = SubResource( 9 )
 

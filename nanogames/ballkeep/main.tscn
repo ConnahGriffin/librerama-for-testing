@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=2]
+[gd_scene load_steps=11 format=2]
 
 [ext_resource path="res://nanogames/ballkeep/main.gd" type="Script" id=1]
 [ext_resource path="res://nanogames/ballkeep/paddle/paddle.tscn" type="PackedScene" id=2]
@@ -10,6 +10,22 @@
 
 [sub_resource type="CircleShape2D" id=1]
 radius = 310.0
+
+[sub_resource type="Animation" id=3]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("Light/ColorRect:color:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 0.0 ]
+}
 
 [sub_resource type="Animation" id=2]
 resource_name = "alarm"
@@ -91,6 +107,7 @@ __meta__ = {
 }
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+anims/RESET = SubResource( 3 )
 anims/alarm = SubResource( 2 )
 
 [connection signal="body_exited" from="Stay" to="." method="_on_Stay_body_exited"]

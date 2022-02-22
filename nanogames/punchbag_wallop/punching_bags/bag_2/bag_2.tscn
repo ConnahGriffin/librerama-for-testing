@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=2]
+[gd_scene load_steps=11 format=2]
 
 [ext_resource path="res://nanogames/punchbag_wallop/punching_bags/bag_2/bag_2.gd" type="Script" id=1]
 [ext_resource path="res://nanogames/punchbag_wallop/punching_bags/assets/hit.wav" type="AudioStream" id=2]
@@ -6,6 +6,82 @@
 [ext_resource path="res://nanogames/punchbag_wallop/punching_bags/assets/rip_effect.png" type="Texture" id=4]
 [ext_resource path="res://nanogames/punchbag_wallop/punching_bags/bag_2/assets/punching_bag.png" type="Texture" id=5]
 [ext_resource path="res://nanogames/punchbag_wallop/punching_bags/assets/flinch_away.wav" type="AudioStream" id=6]
+
+[sub_resource type="Animation" id=4]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("PunchingBag:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 0, 355 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("PunchingBag:region_rect")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Rect2( 16, 16, 232, 744 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("PunchingBag:rotation_degrees")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 0.0 ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("PunchingBag:self_modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 1.0 ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("BrokenHalf:position:y")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 1020.0 ]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath("RipEffect:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ false ]
+}
 
 [sub_resource type="Animation" id=1]
 resource_name = "break"
@@ -240,6 +316,7 @@ stream = ExtResource( 2 )
 bus = "Effects"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+anims/RESET = SubResource( 4 )
 anims/break = SubResource( 1 )
 anims/flinch = SubResource( 2 )
 anims/flinch_away = SubResource( 3 )

@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=2]
+[gd_scene load_steps=7 format=2]
 
 [ext_resource path="res://nanogames/gravity_shift/obstacles/obstacle.gd" type="Script" id=1]
 [ext_resource path="res://nanogames/gravity_shift/obstacles/assets/obstacle.png" type="Texture" id=2]
@@ -6,6 +6,34 @@
 
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 50, 170 )
+
+[sub_resource type="Animation" id=3]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("CollisionShape2D/NinePatchRect:rect_position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 170.0 ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("CollisionShape2D2/NinePatchRect:rect_position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 170.0 ]
+}
 
 [sub_resource type="Animation" id=2]
 resource_name = "activate"
@@ -98,6 +126,7 @@ __meta__ = {
 }
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+anims/RESET = SubResource( 3 )
 anims/activate = SubResource( 2 )
 
 [connection signal="screen_exited" from="VisibilityNotifier2D" to="." method="queue_free"]
