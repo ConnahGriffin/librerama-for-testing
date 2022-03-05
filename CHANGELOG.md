@@ -11,6 +11,7 @@ and this project adheres to
 ### Added
 
 - Add option to pick a specific control type in the control settings.
+- Add fade transition when opening and exiting the game.
 
 ### Changed
 

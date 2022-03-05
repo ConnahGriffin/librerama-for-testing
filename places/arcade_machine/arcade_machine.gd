@@ -95,6 +95,9 @@ func _ready() -> void:
 
 	# TODO: Remove/move all of the below once the proper arcade is made.
 
+	AudioServer.set_bus_volume_db(0, linear2db(0))
+	GameManager.fade_out()
+
 	if OS.has_feature("web"):
 		($MainMenu/Exit as Button).hide()
 
@@ -531,6 +534,9 @@ func _on_NanogamePlayer_error_occured() -> void:
 
 
 func _on_Exit_pressed() -> void:
+	GameManager.fade_in()
+
+	yield(GameManager, "faded_in")
 	get_tree().quit()
 
 

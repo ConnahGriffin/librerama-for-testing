@@ -25,6 +25,13 @@ signal control_type_changed
 
 signal dim_changed
 
+# Emitted in 'fade_in()'.
+# warning-ignore:unused_signal
+signal faded_in
+# Emitted in 'fade_out()'.
+# warning-ignore:unused_signal
+signal faded_out
+
 enum ControlTypes {
 	AUTOMATIC,
 	TOUCH,
@@ -39,7 +46,7 @@ const SETTINGS_PATH = "user://settings.ini"
 
 const REPOSITORY_LINK = "https://codeberg.org/Librerama/librerama"
 
-const FADE_SPEED = 0.25
+const FADE_SPEED = 1.0
 
 const _NANOGAME_INPUT_ACTIONS = [
 	"nanogame_up",
@@ -204,35 +211,23 @@ func _process(delta: float) -> void:
 				Input.get_action_strength("menu_scroll_down") * delta
 
 
-func switch_main_scene(
-		to_scene: PackedScene, fade_color := ColorN("black")) -> void:
+func switch_main_scene(to_scene: PackedScene) -> void:
 	if _is_switching_scene:
 		push_error("The game manager is already switching the main scene.")
 
 		return
 
+	fade_in()
+
 	_is_switching_scene = true
 
-	fade_color.a = 0
-	var fade := $Fade as ColorRect
-	fade.color = fade_color
-
-	var tween := $Tween as Tween
-	# warning-ignore:return_value_discarded
-	tween.interpolate_property(fade, "color:a", 0, 1, FADE_SPEED)
-	# warning-ignore:return_value_discarded
-	tween.start()
-
-	yield(tween, "tween_all_completed")
+	yield(self, "faded_in")
 	# warning-ignore:return_value_discarded
 	get_tree().change_scene_to(to_scene)
 
 	_is_switching_scene = false
 
-	# warning-ignore:return_value_discarded
-	tween.interpolate_property(fade, "color:a", 1, 0, FADE_SPEED)
-	# warning-ignore:return_value_discarded
-	tween.start()
+	fade_out()
 
 
 func save_settings() -> void:
@@ -273,6 +268,56 @@ func save_settings() -> void:
 	if error_code != OK:
 		push_error("Unable to save settings data. Error code: " +
 				str(error_code))
+
+
+func fade_in() -> void:
+	if _is_switching_scene:
+		push_warning("The game manager has fading priority when switching " +\
+				"the main scene.")
+
+		return
+
+	var fade := $Fade as ColorRect
+
+	# Avoid UI interaction while the player is being blinded.
+	fade.mouse_filter = fade.MOUSE_FILTER_STOP
+	if fade.get_focus_owner() != null:
+		fade.get_focus_owner().release_focus();
+
+	var tween := $Tween as Tween
+	# warning-ignore:return_value_discarded
+	tween.remove_all()
+	# warning-ignore:return_value_discarded
+	tween.interpolate_property(fade, "color:a", 0, 1, FADE_SPEED)
+	# warning-ignore:return_value_discarded
+	tween.interpolate_method(self, "_update_volume_fade", 1, 0, FADE_SPEED)
+	# warning-ignore:return_value_discarded
+	tween.interpolate_callback(
+			fade, FADE_SPEED, "set_mouse_filter", fade.MOUSE_FILTER_IGNORE)
+	# warning-ignore:return_value_discarded
+	tween.interpolate_callback(self, FADE_SPEED, "emit_signal", "faded_in")
+	# warning-ignore:return_value_discarded
+	tween.start()
+
+
+func fade_out() -> void:
+	if _is_switching_scene:
+		push_warning("The game manager has fading priority when switching " +\
+				"the main scene.")
+
+		return
+
+	var tween := $Tween as Tween
+	# warning-ignore:return_value_discarded
+	tween.remove_all()
+	# warning-ignore:return_value_discarded
+	tween.interpolate_property($Fade as ColorRect, "color:a", 1, 0, FADE_SPEED)
+	# warning-ignore:return_value_discarded
+	tween.interpolate_method(self, "_update_volume_fade", 0, 1, FADE_SPEED)
+	# warning-ignore:return_value_discarded
+	tween.interpolate_callback(self, FADE_SPEED, "emit_signal", "faded_out")
+	# warning-ignore:return_value_discarded
+	tween.start()
 
 
 func set_main_control(control: int) -> void:
@@ -378,6 +423,10 @@ func get_joystick_name(joystick: InputEventJoypadMotion) -> String:
 			joystick_name += "Up" if joystick.axis_value < 0 else "Down"
 
 	return joystick_name
+
+
+func _update_volume_fade(volume: float) -> void:
+	AudioServer.set_bus_volume_db(0, linear2db(volume))
 
 
 func _on_viewport_gui_focus_changed(node: Control) -> void:
