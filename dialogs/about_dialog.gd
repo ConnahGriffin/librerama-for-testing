@@ -1,6 +1,6 @@
 ###############################################################################
 # Librerama                                                                   #
-# Copyright (C) 2021 Michael Alexsander                                       #
+# Copyright (C) 2022 Michael Alexsander                                       #
 #-----------------------------------------------------------------------------#
 # This file is part of Librerama.                                             #
 #                                                                             #
@@ -100,7 +100,7 @@ func _update_texts() -> void:
 	_about.add_text(" v" + GameManager.VERSION)
 	_about.newline()
 
-	_about.add_text("Copyright © 2021")
+	_about.add_text("Copyright © 2022")
 	_about.push_bold()
 	# warning-ignore:return_value_discarded
 	_about.append_bbcode(
