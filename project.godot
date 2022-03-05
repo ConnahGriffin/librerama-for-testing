@@ -61,7 +61,7 @@ window/stretch/aspect="keep_height"
 
 [editor]
 
-search_in_file_extensions=PoolStringArray( "gd", "shader", "json" )
+search_in_file_extensions=PoolStringArray( "gd", "gdshader", "json" )
 
 [filesystem]
 
