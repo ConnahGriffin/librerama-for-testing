@@ -1,0 +1,21 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/menu_noise.wav-1ba503e42491ae89521f5bed36330ebe.sample"
+
+[deps]
+
+source_file="res://places/arcade_machine/assets/menu_noise.wav"
+dest_files=[ "res://.import/menu_noise.wav-1ba503e42491ae89521f5bed36330ebe.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop=false
+compress/mode=0

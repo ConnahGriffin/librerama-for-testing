@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/nanogame_won_2.ogg-38cbb995ddba283d261fdbedc4c6fdd0.oggstr"
+
+[deps]
+
+source_file="res://places/arcade_machine/nanogame_hud/assets/nanogame_won_2.ogg"
+dest_files=[ "res://.import/nanogame_won_2.ogg-38cbb995ddba283d261fdbedc4c6fdd0.oggstr" ]
+
+[params]
+
+loop=false
+loop_offset=0

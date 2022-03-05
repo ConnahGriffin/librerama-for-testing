@@ -40,7 +40,7 @@ _global_script_class_icons={
 
 config/name="Librerama"
 config/description="A free/libre fast-paced arcade collection of mini-games."
-run/main_scene="res://arcade_machine/arcade_machine.tscn"
+run/main_scene="res://places/arcade_machine/arcade_machine.tscn"
 config/icon="res://icon.svg"
 config/macos_native_icon="res://export/icons/icon.icns"
 config/windows_native_icon="res://export/icons/icon.ico"
