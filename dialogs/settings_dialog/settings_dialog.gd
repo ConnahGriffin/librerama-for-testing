@@ -255,11 +255,14 @@ func _ready() -> void:
 	var volume := VBoxContainer.new()
 
 	for i in AudioServer.bus_count:
+		if i == 0:
+			continue # Skip "Master" bus.
+
 		var container := HBoxContainer.new()
 		volume.add_child(container)
 
 		var label := Label.new()
-		# translation-extract:"Master:"
+		# translation-extract:"Everything:"
 		# translation-extract:"Music:"
 		# translation-extract:"Effects:"
 		label.text = AudioServer.get_bus_name(i) + ":"
@@ -334,7 +337,7 @@ func _update_inputs_section() -> void:
 func _update_volume_buttons() -> void:
 	for i in _volume_buttons.size():
 		_volume_buttons[i].text = str(int(db2linear(
-				AudioServer.get_bus_volume_db(i)) * 100)) + "%"
+				AudioServer.get_bus_volume_db(i + 1)) * 100)) + "%"
 
 
 func _on_tab_changed(tab: int) -> void:

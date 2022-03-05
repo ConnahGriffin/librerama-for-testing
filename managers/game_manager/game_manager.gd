@@ -62,8 +62,6 @@ var _system_locale := ""
 var _is_locale_system_default := false
 var _is_turning_locale_system_default := false
 
-var _was_muted := false
-
 var _rtl_focused: RichTextLabel
 
 
@@ -149,17 +147,15 @@ func _ready() -> void:
 					"game_settings/switch_touch_controls", value)
 
 	for i in AudioServer.bus_count:
+		if i == 0:
+			continue # Skip "Master" bus.
+
 		var bus_name: String = AudioServer.get_bus_name(i).to_lower()
 
 		if config.has_section_key("audio", bus_name + "_mute"):
 			var value = config.get_value("audio", bus_name + "_mute", null)
 			if value != null and value is bool:
 				AudioServer.set_bus_mute(i, value)
-
-				# Prevent unmuting of "Master" bus if the game started
-				# unfocused.
-				if i == 0:
-					_was_muted = value
 
 		if config.has_section_key("audio", bus_name + "_volume"):
 			var value = config.get_value("audio", bus_name + "_volume", null)
@@ -181,9 +177,8 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_WM_FOCUS_IN:
-			if not OS.has_feature("mobile") and not _was_muted and\
-					ProjectSettings.get_setting(
-							"game_settings/mute_focus_lost"):
+			if not OS.has_feature("mobile") and ProjectSettings.get_setting(
+					"game_settings/mute_focus_lost"):
 				AudioServer.set_bus_mute(0, false)
 
 			if _is_locale_system_default and _system_locale != OS.get_locale():
@@ -191,8 +186,6 @@ func _notification(what: int) -> void:
 		NOTIFICATION_WM_FOCUS_OUT:
 			if not OS.has_feature("mobile") and ProjectSettings.get_setting(
 					"game_settings/mute_focus_lost"):
-				_was_muted = AudioServer.is_bus_mute(0)
-
 				AudioServer.set_bus_mute(0, true)
 		NOTIFICATION_TRANSLATION_CHANGED:
 			if not _is_turning_locale_system_default:
@@ -267,6 +260,9 @@ func save_settings() -> void:
 			ProjectSettings.get_setting("game_settings/switch_touch_controls"))
 
 	for i in AudioServer.bus_count:
+		if i == 0:
+			continue # Skip "Master" bus.
+
 		var bus_name: String = AudioServer.get_bus_name(i).to_lower()
 		config.set_value(
 				"audio", bus_name + "_mute", AudioServer.is_bus_mute(i))
