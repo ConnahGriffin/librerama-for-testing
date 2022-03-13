@@ -678,3 +678,6 @@ func _on_GameManager_control_type_changed() -> void:
 		theme.set_stylebox("focus", "LineEdit", style_empty)
 
 		theme.set_stylebox("focus", "RichTextLabel", style_empty)
+
+	_nanogame_player.joycursor_enabled =\
+			GameManager.get_control_type() == GameManager.ControlTypes.JOYPAD

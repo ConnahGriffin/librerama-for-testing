@@ -66,6 +66,8 @@ var energy_lock := false
 
 var timer_lock := false setget set_timer_lock
 
+var joycursor_enabled := false setget set_joycursor_enabled
+
 var debug_code := 0
 
 var _is_playing := false
@@ -77,7 +79,6 @@ var _nanogame_scene: Node
 var _nanogame_timer: int
 var _nanogame_translation: Translation
 
-var _has_joypad_only := false
 var _joycursor_position := Vector2()
 var _joystick_direction := Vector2()
 
@@ -102,9 +103,6 @@ onready var _direct_space_state_2d: Physics2DDirectSpaceState =\
 func _ready() -> void:
 	set_process_unhandled_input(false)
 	set_physics_process(false)
-
-	_has_joypad_only =\
-			GameManager.get_control_type() == GameManager.ControlTypes.JOYPAD
 
 	_nanogame_viewport.msaa = get_tree().root.msaa
 	_nanogame_viewport.usage = get_tree().root.usage
@@ -194,7 +192,7 @@ func _unhandled_input(event: InputEvent) -> void:
 							not event.is_action("nanogame_action"):
 						return
 		Nanogame.Inputs.DRAG_DROP:
-			if not _has_joypad_only:
+			if not joycursor_enabled:
 				if not event is InputEventMouse:
 					return
 			else:
@@ -412,6 +410,18 @@ func set_energy(value: int) -> void:
 		return
 
 	energy = value
+
+
+func set_joycursor_enabled(is_enabled: bool) -> void:
+	if joycursor_enabled == is_enabled:
+		return
+
+	joycursor_enabled = is_enabled
+	if joycursor_enabled:
+		# Place the 'Joycursor' in the center of the screen.
+		_joycursor_position = rect_size / 2
+
+	set_physics_process(is_processing_unhandled_input())
 
 
 func set_yield_nanogame_swapping(is_enabled: bool) -> void:
@@ -683,13 +693,3 @@ func _on_SceneTree_screen_resized() -> void:
 	if rect_size.y > 0:
 		_nanogame_viewport.set_size_override(true, Vector2(rect_size.x *
 				(VIEW_SIZE.y / rect_size.y), VIEW_SIZE.y))
-
-
-func _on_GameManager_control_type_changed() -> void:
-	_has_joypad_only = GameManager.get_control_type() ==\
-			GameManager.ControlTypes.JOYPAD
-	if _has_joypad_only:
-		# Place the 'Joycursor' in the center of the screen.
-		_joycursor_position = rect_size / 2
-
-	set_physics_process(is_processing_unhandled_input())
