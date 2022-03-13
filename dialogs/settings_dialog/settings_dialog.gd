@@ -203,7 +203,7 @@ func _ready() -> void:
 		# translation-extract:"Right:"
 		"Right:": nanogame_input_actions[3],
 		# translation-extract:"Action:"
-		"Action:": nanogame_input_actions[4]
+		"Action:": nanogame_input_actions[4],
 	}
 
 	for i in inputs.keys():
