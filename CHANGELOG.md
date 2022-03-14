@@ -22,6 +22,8 @@ and this project adheres to
 ### Fixed
 
 - Fix nanogame physics sometimes breaking on higher speeds.
+- Nanogames:
+  - Woozy Chomper: Fix Woozy's body segments still moving once the nanogame is over.
 - Fix rare, yet insistent bug in the nanogame selection screen when typing too
 fast, again...
 

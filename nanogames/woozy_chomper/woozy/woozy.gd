@@ -173,6 +173,7 @@ func _on_area_entered(area: Area2D) -> void:
 				preload("assets/eat_bloat.wav")
 
 		($SegmentsUpdate as Timer).stop()
+		($EyesAnimate as Timer).stop()
 
 		for i in _segments.get_children():
 			i.bloat()
@@ -218,9 +219,11 @@ func _on_SegmentsUpdate_timeout() -> void:
 func _on_EyesAnimate_timeout() -> void:
 	# warning-ignore:return_value_discarded
 	_tween.interpolate_property($Head/EyeLeft as Sprite, "rotation",
-			($Head/EyeLeft as Sprite).rotation, rand_range(-PI / 2, PI / 2), 0.5)
+			($Head/EyeLeft as Sprite).rotation, rand_range(-PI / 2, PI / 2),
+			0.5)
 	# warning-ignore:return_value_discarded
 	_tween.interpolate_property($Head/EyeRight as Sprite, "rotation",
-			($Head/EyeRight as Sprite).rotation, rand_range(-PI / 2, PI / 2), 0.5)
+			($Head/EyeRight as Sprite).rotation, rand_range(-PI / 2, PI / 2),
+			0.5)
 	# warning-ignore:return_value_discarded
 	_tween.start()
