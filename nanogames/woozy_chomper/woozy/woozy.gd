@@ -38,7 +38,7 @@ var last_fruit := false
 var double_segment_gain := false
 var damage_enabled := true
 
-var _direction := 0
+var _direction_speed := 0
 var _movement_area := Rect2()
 
 var _is_outside := false
@@ -64,20 +64,16 @@ func _ready() -> void:
 
 
 func _unhandled_input(_event: InputEvent) -> void:
-	_direction = 0
-
 	# Use 'Input' instead of the received event so multiple actions can be
 	# detected at once. Not directly placed in '_physics_process()' as to not
 	# capture inputs when it shouldn't.
-	if Input.is_action_pressed("nanogame_left"):
-		_direction -= 1
-	if Input.is_action_pressed("nanogame_right"):
-		_direction += 1
+	_direction_speed = int(Input.get_axis(
+			"nanogame_left", "nanogame_right")) * SPEED_ROTATE
 
 
 func _physics_process(delta: float) -> void:
-	if _direction != 0:
-		rotation += SPEED_ROTATE * _direction * delta
+	if _direction_speed != 0:
+		rotation += _direction_speed * delta
 
 	position -= Vector2(0, SPEED_MOVE * delta).rotated(rotation)
 

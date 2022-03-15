@@ -41,15 +41,11 @@ onready var _tongue := $Tongue as NinePatchRect
 
 
 func _unhandled_input(_event: InputEvent) -> void:
-	_direction_speed = 0
-
 	# Use 'Input' instead of the received event so multiple actions can be
 	# detected at once. Not directly placed in '_physics_process()' as to not
 	# capture inputs when it shouldn't.
-	if Input.is_action_pressed("nanogame_left"):
-		_direction_speed -= 1
-	if Input.is_action_pressed("nanogame_right"):
-		_direction_speed += 1
+	_direction_speed = int(Input.get_axis("nanogame_left", "nanogame_right"))
+
 	if Input.is_action_just_pressed("nanogame_action") and\
 			not ($Tween as Tween).is_active():
 		_launch_tongue()

@@ -28,21 +28,11 @@ var _movement_area := Rect2()
 
 
 func _unhandled_input(_event: InputEvent) -> void:
-	_direction_speed = Vector2.ZERO
-
 	# Use 'Input' instead of the received event so multiple actions can be
 	# detected at once. Not directly placed in '_physics_process()' as to not
 	# capture inputs when it shouldn't.
-	if Input.is_action_pressed("nanogame_left"):
-		_direction_speed.x -= 1
-	if Input.is_action_pressed("nanogame_right"):
-		_direction_speed.x += 1
-	if Input.is_action_pressed("nanogame_up"):
-		_direction_speed.y -= 1
-	if Input.is_action_pressed("nanogame_down"):
-		_direction_speed.y += 1
-
-	_direction_speed = _direction_speed.normalized() * SPEED
+	_direction_speed = Input.get_vector("nanogame_left", "nanogame_right",
+			"nanogame_up", "nanogame_down").normalized() * SPEED
 
 
 func _physics_process(delta: float) -> void:
