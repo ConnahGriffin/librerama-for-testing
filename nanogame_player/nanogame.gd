@@ -175,8 +175,8 @@ func load_data(path: String, is_official:=false) -> int:
 				_icon = null
 
 				push_error('Unable to load icon file for nanogame at path "' +
-					path + "\". Image size resolution must be '" +
-					str(ICON_SIZE.x) + "x" + str(ICON_SIZE.y) + "'.")
+					path + '". Image size resolution must be "' +
+					str(ICON_SIZE.x) + "x" + str(ICON_SIZE.y) + '".')
 			else:
 				_icon = icon
 

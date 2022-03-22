@@ -25,10 +25,10 @@ signal control_type_changed
 
 signal dim_changed
 
-# Emitted in 'fade_in()'.
+# Emitted in `fade_in()`.
 # warning-ignore:unused_signal
 signal faded_in
-# Emitted in 'fade_out()'.
+# Emitted in `fade_out()`.
 # warning-ignore:unused_signal
 signal faded_out
 

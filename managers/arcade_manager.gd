@@ -234,6 +234,7 @@ func _ready() -> void:
 		if value != null and value is bool:
 			_win_streak_best_highlighted = value
 
+
 	save_data()
 
 
@@ -309,7 +310,7 @@ func sort_owned_official_nanogames() -> void:
 func claim_best_score(score: int) -> void:
 	if score < 1:
 		push_error(
-				"Score value must be above '0' to be added to the statistics.")
+				'Score value must be above "0" to be added to the statistics.')
 
 		return
 

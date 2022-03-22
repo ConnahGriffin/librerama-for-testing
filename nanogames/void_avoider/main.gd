@@ -21,7 +21,7 @@
 extends Node2D
 
 
-# Emitted by a signal from the 'Spaceship' when hit.
+# Emitted by a signal from the "Spaceship" when hit.
 # warning-ignore:unused_signal
 signal ended(has_won)
 
@@ -63,7 +63,7 @@ func _spawn_black_hole() -> void:
 	var black_hole: Area2D
 	if _interval_current < SPAWN_BIG_HOLE_INTERVAL:
 		black_hole = SmallHole.instance() as Area2D
-		# Make the 'SmallHole's always be above 'BigHole's for visibility.
+		# Make the "SmallHole"'s always be above "BigHole"'s for visibility.
 		black_hole.z_index = 1
 
 		if _difficulty == 3:

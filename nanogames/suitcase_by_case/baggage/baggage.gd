@@ -51,7 +51,7 @@ func _input_event(
 			event.button_mask == BUTTON_LEFT:
 		emit_signal("picked", self)
 
-		# Workaround a Godot bug that makes 'Light2D' masks stop working when
+		# Workaround a Godot bug that makes `Light2D` masks stop working when
 		# they overlap.
 		($Mask as Light2D).range_item_cull_mask = 4
 		($Pattern as TextureRect).light_mask = 4
@@ -65,20 +65,20 @@ func generate(looks_correct:=[], imitate:=0) -> void:
 
 	if not looks_correct.empty():
 		if looks_correct.size() != LOOKS_TYPE_SIZE:
-			push_error("'looks_correct' array must be of size '" +
-					str(LOOKS_TYPE_SIZE) + "'.")
+			push_error('`looks_correct` array must be of size "' +
+					str(LOOKS_TYPE_SIZE) + '".')
 
 			return
 
 		if imitate < 0 or imitate > LOOKS_TYPE_SIZE:
-			push_error("Invalid 'imitate' value of '" + str(imitate) + "'.")
+			push_error('Invalid `imitate` value of "' + str(imitate) + '".')
 
 			return
 
 		for i in looks_correct:
 			if not i is int or i < 0 or i >= LOOKS_INDEX_MAX:
-				push_error("'looks_correct' array has non-integer contents or " +
-						"their indexes are invalid.")
+				push_error("`looks_correct` array has non-integer contents " +
+						"or their indexes are invalid.")
 
 				return
 

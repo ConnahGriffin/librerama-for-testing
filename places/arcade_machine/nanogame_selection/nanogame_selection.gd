@@ -112,7 +112,7 @@ func clear_selected_highlight() -> void:
 
 func set_start_quantity(value: int) -> void:
 	if value <= 0:
-		push_error("Start quantity for selected nanogames must be above '0'.")
+		push_error('Start quantity for selected nanogames must be above "0".')
 
 		return
 

@@ -54,7 +54,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 	# Pick one of the shapes in the section according with the difficulty,
-	# either randomly, or with a index matching any debug code above '1'.
+	# either randomly, or with a index matching any debug code above "1".
 	var shape_index: int = randi() % SHAPE_SECTION_SIZE if _debug_code == 0\
 			else int(clamp(_debug_code, 1, SHAPE_SECTION_SIZE)) - 1
 	var shape := ($AreaValid as Area2D).get_child(
@@ -79,7 +79,7 @@ func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 
 	_area_inner_points =\
 			Geometry.offset_polygon_2d(shape.polygon, -POLYGON_OFFSET).front()
-	# Avoid using 'first()' to get the first element, as it causes a crash on
+	# Avoid using `first()` to get the first element, as it causes a crash on
 	# release builds due to a Godot bug.
 	_area_inner_points.append(_area_inner_points[0])
 	($AreaValidVisual/ValidOutlineIn as Line2D).points = _area_inner_points
@@ -91,7 +91,7 @@ func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 	($AreaValidVisual/ValidOutlineOut as Line2D).points = area_outer_points
 
 	_area_inner_points.invert()
-	# Workaround a Godot bug that makes the 'array_1 += array_2' operation be
+	# Workaround a Godot bug that makes the `array_1 += array_2` operation be
 	# ignored in this instance.
 	for i in _area_inner_points:
 		area_outer_points.append(i)
@@ -239,7 +239,7 @@ func _on_AreaValid_input_event(
 	if event.position.distance_to(_cut_position_current) > CUT_DISTANCE:
 		# Check if the new line cut doesn't intersect with the inner points of
 		# the polygon, as it's possible to create one without triggering the
-		# 'mouse_exit' signal of the area if done fast.
+		# `mouse_exit` signal of the area if done fast.
 		var points: Array = _area_inner_points
 		points.append(_area_inner_points[0])
 		for i in points.size() - 1:

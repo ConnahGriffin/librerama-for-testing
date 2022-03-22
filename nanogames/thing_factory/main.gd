@@ -40,7 +40,7 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 				replace_by_instance()
 
 		if debug_code != 1:
-			# Connect signals in-script, as 'InstancePlaceholder's don't store
+			# Connect signals in-script, as `InstancePlaceholder`s don't store
 			# connections for later.
 			# warning-ignore:return_value_discarded
 			($CanvasLayer/Conveyors/Conveyor2 as TextureRect).connect(

@@ -89,7 +89,7 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 
 			_gems_untouched = ($Gems as Node2D).get_children()
 
-			# Connect signals in-script, as 'InstancePlaceholder's don't store
+			# Connect signals in-script, as `InstancePlaceholder`s don't store
 			# connections for later.
 			# warning-ignore:return_value_discarded
 			_gems_untouched[4].connect("touched", self, "_on_gem_touched")

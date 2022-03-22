@@ -92,7 +92,7 @@ export var yield_nanogame_swapping := false setget set_yield_nanogame_swapping
 
 onready var _nanogame_viewport := $NanogameViewport as Viewport
 
-# Stored, as 'get_time()' can be called multiple times in a row of frames by
+# Stored, as `get_time()` can be called multiple times in a row of frames by
 # the interfaces.
 onready var _goal_timer := $Goal as Timer
 
@@ -144,7 +144,7 @@ func _notification(what: int) -> void:
 		NOTIFICATION_WM_QUIT_REQUEST:
 			# Avoid getting an error in case the nanogame has something that
 			# triggers the signal when offscreen (e.g.
-			# 'VisibilityNotifier2D/3D').
+			# `VisibilityNotifier2D/3D`).
 			if is_instance_valid(_nanogame_scene) and _nanogame_scene.\
 					is_connected("ended", self, "_end_nanogame"):
 				_nanogame_scene.disconnect("ended", self, "_end_nanogame")
@@ -225,7 +225,7 @@ func _unhandled_input(event: InputEvent) -> void:
 						set_physics_process(true)
 					else:
 						# Turn the processing off deferred, so it can process
-						# the last '(0, 0)' value.
+						# the last "(0, 0)" value.
 						call_deferred("set_physics_process", false)
 
 					return
@@ -280,7 +280,7 @@ func stop() -> void:
 		set_physics_process(false)
 
 		# Avoid crashing in case the nanogame has something that triggers the
-		# signal when offscreen (e.g. 'VisibilityNotifier2D/3D').
+		# signal when offscreen (e.g. `VisibilityNotifier2D/3D`).
 		if is_instance_valid(_nanogame_scene) and\
 				_nanogame_scene.is_connected("ended", self, "_end_nanogame"):
 			_nanogame_scene.disconnect("ended", self, "_end_nanogame")
@@ -372,9 +372,9 @@ func set_timer_lock(is_locked: bool) -> void:
 
 func set_difficulty(value: int) -> void:
 	if value < DIFFICULTY_MIN or value > DIFFICULTY_MAX:
-		push_error("Nanogame player's 'difficulty' value must be above or " +
-				"equal to '" + str(DIFFICULTY_MIN) + "', or below or equal " +
-				"to '" + str(DIFFICULTY_MAX) + "'.")
+		push_error("Nanogame player's `difficulty` value must be above or " +
+				'equal to "' + str(DIFFICULTY_MIN) + '", or below or equal ' +
+				'to "' + str(DIFFICULTY_MAX) + '".')
 
 		return
 
@@ -383,9 +383,9 @@ func set_difficulty(value: int) -> void:
 
 func set_speed(value: int) -> void:
 	if value < SPEED_MIN or value > SPEED_MAX:
-		push_error("Nanogame player's 'speed' value must be above or equal " +
-				"to '" + str(SPEED_MIN) + "', or below or equal to '" +
-				str(SPEED_MAX) + "'.")
+		push_error("Nanogame player's `speed` value must be above or equal " +
+				'to "' + str(SPEED_MIN) + '", or below or equal to "' +
+				str(SPEED_MAX) + '".')
 
 		return
 
@@ -403,9 +403,9 @@ func set_speed(value: int) -> void:
 
 func set_energy(value: int) -> void:
 	if value < ENERGY_MIN or value > ENERGY_MAX:
-		push_error("Nanogame player's 'energy' value must be above or equal " +
-				"to '" + str(ENERGY_MIN) + "', or below or equal to '" +
-				str(ENERGY_MAX) + "'.")
+		push_error("Nanogame player's `energy` value must be above or equal " +
+				'to "' + str(ENERGY_MIN) + '", or below or equal to "' +
+				str(ENERGY_MAX) + '".')
 
 		return
 
@@ -418,7 +418,7 @@ func set_joycursor_enabled(is_enabled: bool) -> void:
 
 	joycursor_enabled = is_enabled
 	if joycursor_enabled:
-		# Place the 'Joycursor' in the center of the screen.
+		# Place the "Joycursor" in the center of the screen.
 		_joycursor_position = rect_size / 2
 
 	set_physics_process(is_processing_unhandled_input())
@@ -471,7 +471,7 @@ func _next_nanogame() -> void:
 	if _nanogame_translation != null:
 		TranslationServer.add_translation(_nanogame_translation)
 
-	# Place the 'Joycursor' in the center of the screen.
+	# Place the "Joycursor" in the center of the screen.
 	_joycursor_position = rect_size / 2
 
 	if yield_nanogame_swapping:
@@ -490,7 +490,7 @@ func _next_nanogame() -> void:
 	if not _nanogame_scene.has_method("nanogame_prepare"):
 		push_error('The nanogame "' + _nanogame_current.get_name() +
 				'" at path "' + _nanogame_current.get_directory_path() +
-				"\" lacks the 'nanogame_prepare()' method. " +
+				'" lacks the `nanogame_prepare()` method. ' +
 				"The nanogame player has been stopped.")
 
 		emit_signal("error_occured")
@@ -502,7 +502,7 @@ func _next_nanogame() -> void:
 	if not _nanogame_scene.has_signal("ended"):
 		push_error('The nanogame "' + _nanogame_current.get_name() +
 				'" at path "' + _nanogame_current.get_directory_path() +
-				"\" lacks the 'ended' signal. " +
+				'" lacks the `ended` signal. ' +
 				"The nanogame player has been stopped.")
 
 		emit_signal("error_occured")
@@ -587,7 +587,7 @@ func _win_nanogame() -> void:
 		if not _is_playing:
 			return
 
-		# Give time to the previous 'yield()' to disconnect.
+		# Give time to the previous `yield()` to disconnect.
 		yield(get_tree(), "idle_frame")
 
 	_free_nanogame()
@@ -631,7 +631,7 @@ func _lose_nanogame() -> void:
 		if not _is_playing:
 			return
 
-		# Give time to the previous 'yield()' to disconnect.
+		# Give time to the previous `yield()` to disconnect.
 		yield(get_tree(), "idle_frame")
 
 	_free_nanogame()
@@ -659,7 +659,7 @@ func _lose_nanogame() -> void:
 		_next_nanogame()
 
 
-# Returns a 'GDScriptFunctionState', necessary to control the yield's state.
+# Returns a `GDScriptFunctionState`, necessary to control the yield's state.
 func _yield_state() -> void:
 	yield()
 

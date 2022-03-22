@@ -21,7 +21,7 @@
 extends Node2D
 
 
-# Emitted via 'call_deferred()'.
+# Emitted via `call_deferred()`.
 # warning-ignore:unused_signal
 signal eat()
 
@@ -41,8 +41,8 @@ onready var _tongue := $Tongue as NinePatchRect
 
 
 func _unhandled_input(_event: InputEvent) -> void:
-	# Use 'Input' instead of the received event so multiple actions can be
-	# detected at once. Not directly placed in '_physics_process()' as to not
+	# Use `Input` instead of the received event so multiple actions can be
+	# detected at once. Not directly placed in `_physics_process()` as to not
 	# capture inputs when it shouldn't.
 	_direction_speed = int(Input.get_axis("nanogame_left", "nanogame_right"))
 
@@ -157,7 +157,7 @@ func _on_FlyHitbox_body_entered(body: KinematicBody2D) -> void:
 
 	_retreat_tongue()
 
-	# Defer it, so it syncs with the disabling of the 'FlyHitbox'.
+	# Defer it, so it syncs with the disabling of the "FlyHitbox".
 	set_deferred("_fly_caught", null)
 
 

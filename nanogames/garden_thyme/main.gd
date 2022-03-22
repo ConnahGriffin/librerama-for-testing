@@ -44,7 +44,7 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 		($YSort/Dog as InstancePlaceholder).replace_by_instance()
 		var dog := $YSort/Dog as Area2D
 
-		# Connect signals in-script, as 'InstancePlaceholder's don't store
+		# Connect signals in-script, as `InstancePlaceholder`s don't store
 		# connections for later.
 		# warning-ignore:return_value_discarded
 		dog.connect("area_entered", self, "_on_Dog_area_entered")

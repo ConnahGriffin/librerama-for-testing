@@ -26,7 +26,7 @@ signal hit
 const SPEED = 800
 
 var _direction_speed := 0
-# The 'x' axis being the top and the 'y' axis being the bottom.
+# The `x` axis being the top and the `y` axis being the bottom.
 var _movement_line := Vector2()
 
 
@@ -38,8 +38,8 @@ func _ready() -> void:
 func _unhandled_input(_event: InputEvent) -> void:
 	_direction_speed = 0
 
-	# Use 'Input' instead of the received event so multiple actions can be
-	# detected at once. Not directly placed in '_physics_process()' as to not
+	# Use `Input` instead of the received event so multiple actions can be
+	# detected at once. Not directly placed in `_physics_process()` as to not
 	# capture inputs when it shouldn't.
 	if Input.is_action_pressed("nanogame_up"):
 		_direction_speed -= 1

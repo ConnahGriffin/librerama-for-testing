@@ -68,7 +68,7 @@ func _ready() -> void:
 
 	_save_session()
 
-	# Make the 'SpinBox'es lose focus when the mouse exits then, so they don't
+	# Make the `SpinBox`es lose focus when the mouse exits then, so they don't
 	# interrupt input while playing.
 	for i in [difficulty, speed, $BottomBar/HBoxContainer/Code as SpinBox]:
 		# warning-ignore:return_value_discarded
