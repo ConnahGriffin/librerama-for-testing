@@ -1,6 +1,6 @@
 <div align="center">
 
-![The Librerama logo.](arcade_machine/assets/logo.svg)
+![The Librerama logo.](places/arcade_machine/assets/logo.svg)
 
 *Libre* (from French, meaning **free**); *rama* (part of *fliperama*, from
 Portuguese, meaning **arcade**).
