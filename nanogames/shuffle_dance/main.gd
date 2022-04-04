@@ -94,7 +94,7 @@ func _on_Card_selected(index) -> void:
 	if index == _card_correct.get_index():
 		var effects := $Effects as AudioStreamPlayer
 		effects.stop()
-		effects.stream = preload("assets/victory.wav")
+		effects.stream = preload("_assets/victory.wav")
 		effects.play()
 
 		emit_signal("ended", true)

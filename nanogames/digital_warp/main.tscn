@@ -2,9 +2,9 @@
 
 [ext_resource path="res://nanogames/digital_warp/main.gd" type="Script" id=1]
 [ext_resource path="res://nanogames/digital_warp/spaceship/spaceship.tscn" type="PackedScene" id=2]
-[ext_resource path="res://nanogames/digital_warp/assets/horizon.svg" type="Texture" id=3]
-[ext_resource path="res://nanogames/digital_warp/assets/tunnel.svg" type="Texture" id=4]
-[ext_resource path="res://nanogames/digital_warp/assets/music.ogg" type="AudioStream" id=5]
+[ext_resource path="res://nanogames/digital_warp/_assets/horizon.svg" type="Texture" id=3]
+[ext_resource path="res://nanogames/digital_warp/_assets/tunnel.svg" type="Texture" id=4]
+[ext_resource path="res://nanogames/digital_warp/_assets/music.ogg" type="AudioStream" id=5]
 
 [sub_resource type="Gradient" id=1]
 offsets = PoolRealArray( 0, 0.5, 1 )

@@ -2,10 +2,10 @@
 
 [ext_resource path="res://nanogames/punchbag_wallop/main.gd" type="Script" id=1]
 [ext_resource path="res://nanogames/punchbag_wallop/boxer/boxer.tscn" type="PackedScene" id=2]
-[ext_resource path="res://nanogames/punchbag_wallop/assets/music.ogg" type="AudioStream" id=3]
-[ext_resource path="res://nanogames/punchbag_wallop/assets/gasp.wav" type="AudioStream" id=5]
-[ext_resource path="res://nanogames/punchbag_wallop/assets/background.png" type="Texture" id=6]
-[ext_resource path="res://nanogames/punchbag_wallop/assets/vignette.png" type="Texture" id=7]
+[ext_resource path="res://nanogames/punchbag_wallop/_assets/music.ogg" type="AudioStream" id=3]
+[ext_resource path="res://nanogames/punchbag_wallop/_assets/gasp.wav" type="AudioStream" id=5]
+[ext_resource path="res://nanogames/punchbag_wallop/_assets/background.png" type="Texture" id=6]
+[ext_resource path="res://nanogames/punchbag_wallop/_assets/vignette.png" type="Texture" id=7]
 [ext_resource path="res://shaders/noise_grain.gdshader" type="Shader" id=8]
 
 [sub_resource type="ShaderMaterial" id=1]

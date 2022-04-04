@@ -1,9 +1,9 @@
 [gd_scene load_steps=10 format=2]
 
 [ext_resource path="res://nanogames/woozy_chomper/fruit/fruit.gd" type="Script" id=1]
-[ext_resource path="res://nanogames/woozy_chomper/fruit/assets/fruit.png" type="Texture" id=2]
-[ext_resource path="res://nanogames/woozy_chomper/fruit/assets/debree.png" type="Texture" id=3]
-[ext_resource path="res://nanogames/woozy_chomper/fruit/assets/emerge.wav" type="AudioStream" id=4]
+[ext_resource path="res://nanogames/woozy_chomper/fruit/_assets/fruit.png" type="Texture" id=2]
+[ext_resource path="res://nanogames/woozy_chomper/fruit/_assets/debree.png" type="Texture" id=3]
+[ext_resource path="res://nanogames/woozy_chomper/fruit/_assets/emerge.wav" type="AudioStream" id=4]
 
 [sub_resource type="ParticlesMaterial" id=1]
 flag_disable_z = true

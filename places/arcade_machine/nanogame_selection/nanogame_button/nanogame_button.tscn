@@ -3,7 +3,7 @@
 [ext_resource path="res://fonts/font_bold.tres" type="DynamicFont" id=1]
 [ext_resource path="res://fonts/font_italic.tres" type="DynamicFont" id=2]
 [ext_resource path="res://places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd" type="Script" id=3]
-[ext_resource path="res://places/arcade_machine/nanogame_selection/nanogame_button/assets/about.svg" type="Texture" id=4]
+[ext_resource path="res://places/arcade_machine/nanogame_selection/nanogame_button/_assets/about.svg" type="Texture" id=4]
 
 [node name="NanogameButton" type="Button"]
 margin_right = 365.0

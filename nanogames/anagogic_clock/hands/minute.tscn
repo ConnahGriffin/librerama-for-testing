@@ -1,9 +1,9 @@
 [gd_scene load_steps=6 format=2]
 
-[ext_resource path="res://nanogames/anagogic_clock/assets/clock.png" type="Texture" id=1]
+[ext_resource path="res://nanogames/anagogic_clock/_assets/clock.png" type="Texture" id=1]
 [ext_resource path="res://nanogames/anagogic_clock/hands/hand.gd" type="Script" id=2]
-[ext_resource path="res://nanogames/anagogic_clock/hands/assets/turn.wav" type="AudioStream" id=3]
-[ext_resource path="res://nanogames/anagogic_clock/hands/assets/grab.wav" type="AudioStream" id=4]
+[ext_resource path="res://nanogames/anagogic_clock/hands/_assets/turn.wav" type="AudioStream" id=3]
+[ext_resource path="res://nanogames/anagogic_clock/hands/_assets/grab.wav" type="AudioStream" id=4]
 
 [sub_resource type="CircleShape2D" id=1]
 radius = 35.0

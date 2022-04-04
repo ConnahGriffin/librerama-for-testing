@@ -36,10 +36,8 @@ const ICON_PARTICLES_AMOUNT_INCREASE =\
 
 const ISSUE_TRACKER_LINK = GameManager.REPOSITORY_LINK + "/issues"
 
-const STYLE_FOCUS =\
-		preload("res://places/arcade_machine/resources/style_focus.tres")
-const STYLE_FOCUS_JOYPAD = preload(
-		"res://places/arcade_machine/resources/style_focus_joypad.tres")
+const STYLE_FOCUS = preload("_resources/style_focus.tres")
+const STYLE_FOCUS_JOYPAD = preload("_resources/style_focus_joypad.tres")
 
 var _was_nanogame_won := false
 
@@ -316,8 +314,7 @@ func _update_icon_particles() -> void:
 	for i in nanogames_size_max:
 		var icon: Image = (nanogames[i].get_icon()
 				if nanogames[i].get_icon() != null else
-				preload("res://places/arcade_machine/assets/unknown.svg")).\
-				get_data()
+				preload("_assets/unknown.svg")).get_data()
 		sheet_image.blit_rect(
 				icon, Rect2(Vector2(), Nanogame.ICON_SIZE), offset)
 

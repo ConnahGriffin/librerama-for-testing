@@ -47,7 +47,7 @@ func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 func _on_punching_bag_broke() -> void:
 	emit_signal("ended", true)
 
-	($Effects as AudioStreamPlayer).stream = preload("assets/applause.wav")
+	($Effects as AudioStreamPlayer).stream = preload("_assets/applause.wav")
 	($Effects as AudioStreamPlayer).play()
 
 	($Boxer as Node2D).celebrate()

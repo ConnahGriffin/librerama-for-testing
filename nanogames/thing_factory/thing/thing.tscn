@@ -1,9 +1,9 @@
 [gd_scene load_steps=10 format=2]
 
 [ext_resource path="res://nanogames/thing_factory/thing/thing.gd" type="Script" id=1]
-[ext_resource path="res://nanogames/thing_factory/thing/assets/things.svg" type="Texture" id=2]
-[ext_resource path="res://nanogames/thing_factory/thing/assets/piece.svg" type="Texture" id=3]
-[ext_resource path="res://nanogames/thing_factory/thing/assets/destroy.wav" type="AudioStream" id=4]
+[ext_resource path="res://nanogames/thing_factory/thing/_assets/things.svg" type="Texture" id=2]
+[ext_resource path="res://nanogames/thing_factory/thing/_assets/piece.svg" type="Texture" id=3]
+[ext_resource path="res://nanogames/thing_factory/thing/_assets/destroy.wav" type="AudioStream" id=4]
 
 [sub_resource type="Gradient" id=1]
 offsets = PoolRealArray( 0.35, 0.75, 1 )

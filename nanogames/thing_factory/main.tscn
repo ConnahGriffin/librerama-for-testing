@@ -2,10 +2,10 @@
 
 [ext_resource path="res://nanogames/thing_factory/main.gd" type="Script" id=1]
 [ext_resource path="res://nanogames/thing_factory/conveyor/conveyor.tscn" type="PackedScene" id=2]
-[ext_resource path="res://nanogames/thing_factory/assets/sign.svg" type="Texture" id=3]
-[ext_resource path="res://nanogames/thing_factory/assets/background.svg" type="Texture" id=4]
-[ext_resource path="res://nanogames/thing_factory/assets/music.ogg" type="AudioStream" id=5]
-[ext_resource path="res://nanogames/thing_factory/assets/alarm.wav" type="AudioStream" id=6]
+[ext_resource path="res://nanogames/thing_factory/_assets/sign.svg" type="Texture" id=3]
+[ext_resource path="res://nanogames/thing_factory/_assets/background.svg" type="Texture" id=4]
+[ext_resource path="res://nanogames/thing_factory/_assets/music.ogg" type="AudioStream" id=5]
+[ext_resource path="res://nanogames/thing_factory/_assets/alarm.wav" type="AudioStream" id=6]
 [ext_resource path="res://shaders/texture_scroll_zigzag.gdshader" type="Shader" id=7]
 [ext_resource path="res://nanogames/thing_factory/thing/thing.tscn" type="PackedScene" id=8]
 

@@ -30,15 +30,15 @@ const _COLORS = [
 ]
 
 const _MASKS = [
-	preload("assets/masks/mask_1.png"),
-	preload("assets/masks/mask_2.png"),
-	preload("assets/masks/mask_3.png"),
+	preload("_assets/masks/mask_1.png"),
+	preload("_assets/masks/mask_2.png"),
+	preload("_assets/masks/mask_3.png"),
 ]
 
 const _PATTERNS = [
-	preload("assets/patterns/pattern_1.png"),
-	preload("assets/patterns/pattern_2.png"),
-	preload("assets/patterns/pattern_3.png"),
+	preload("_assets/patterns/pattern_1.png"),
+	preload("_assets/patterns/pattern_2.png"),
+	preload("_assets/patterns/pattern_3.png"),
 ]
 
 const LOOKS_TYPE_SIZE = 4

@@ -2,8 +2,8 @@
 
 [ext_resource path="res://nanogames/garden_thyme/flower/flower.gd" type="Script" id=1]
 [ext_resource path="res://shaders/texture_wave.gdshader" type="Shader" id=2]
-[ext_resource path="res://nanogames/garden_thyme/flower/assets/flower.png" type="Texture" id=3]
-[ext_resource path="res://nanogames/garden_thyme/flower/assets/blossom.wav" type="AudioStream" id=4]
+[ext_resource path="res://nanogames/garden_thyme/flower/_assets/flower.png" type="Texture" id=3]
+[ext_resource path="res://nanogames/garden_thyme/flower/_assets/blossom.wav" type="AudioStream" id=4]
 
 [sub_resource type="ShaderMaterial" id=1]
 shader = ExtResource( 2 )

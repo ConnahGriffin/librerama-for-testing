@@ -1,15 +1,15 @@
 [gd_scene load_steps=22 format=2]
 
 [ext_resource path="res://nanogames/buzzing_lunch/frog/frog.gd" type="Script" id=1]
-[ext_resource path="res://nanogames/buzzing_lunch/frog/assets/tongue.png" type="Texture" id=2]
-[ext_resource path="res://nanogames/buzzing_lunch/frog/assets/frog.png" type="Texture" id=3]
-[ext_resource path="res://nanogames/buzzing_lunch/frog/assets/indicator.svg" type="Texture" id=4]
+[ext_resource path="res://nanogames/buzzing_lunch/frog/_assets/tongue.png" type="Texture" id=2]
+[ext_resource path="res://nanogames/buzzing_lunch/frog/_assets/frog.png" type="Texture" id=3]
+[ext_resource path="res://nanogames/buzzing_lunch/frog/_assets/indicator.svg" type="Texture" id=4]
 [ext_resource path="res://shaders/texture_scroll.gdshader" type="Shader" id=5]
-[ext_resource path="res://nanogames/buzzing_lunch/frog/assets/indicator_fade.svg" type="Texture" id=6]
-[ext_resource path="res://nanogames/buzzing_lunch/frog/assets/croak.wav" type="AudioStream" id=7]
-[ext_resource path="res://nanogames/buzzing_lunch/frog/assets/slurp.wav" type="AudioStream" id=8]
-[ext_resource path="res://nanogames/buzzing_lunch/frog/assets/lick_lips.wav" type="AudioStream" id=9]
-[ext_resource path="res://nanogames/buzzing_lunch/frog/assets/sicken.wav" type="AudioStream" id=10]
+[ext_resource path="res://nanogames/buzzing_lunch/frog/_assets/indicator_fade.svg" type="Texture" id=6]
+[ext_resource path="res://nanogames/buzzing_lunch/frog/_assets/croak.wav" type="AudioStream" id=7]
+[ext_resource path="res://nanogames/buzzing_lunch/frog/_assets/slurp.wav" type="AudioStream" id=8]
+[ext_resource path="res://nanogames/buzzing_lunch/frog/_assets/lick_lips.wav" type="AudioStream" id=9]
+[ext_resource path="res://nanogames/buzzing_lunch/frog/_assets/sicken.wav" type="AudioStream" id=10]
 
 [sub_resource type="ShaderMaterial" id=1]
 shader = ExtResource( 5 )

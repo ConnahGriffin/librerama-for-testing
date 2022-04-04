@@ -120,7 +120,7 @@ func _on_baggage_picked(baggage: Area2D) -> void:
 		tween.interpolate_property(thought_bubble, "self_modulate",
 				ColorN("white"), ColorN("springgreen"), 0.5)
 
-		($Results as AudioStreamPlayer).stream = preload("assets/correct.wav")
+		($Results as AudioStreamPlayer).stream = preload("_assets/correct.wav")
 
 		emit_signal("ended", true)
 	else:
@@ -128,7 +128,7 @@ func _on_baggage_picked(baggage: Area2D) -> void:
 		tween.interpolate_property(thought_bubble, "self_modulate",
 				ColorN("white"), ColorN("crimson"), 0.5)
 
-		($Results as AudioStreamPlayer).stream = preload("assets/wrong.wav")
+		($Results as AudioStreamPlayer).stream = preload("_assets/wrong.wav")
 
 		emit_signal("ended", false)
 

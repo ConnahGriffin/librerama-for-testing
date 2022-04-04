@@ -1,13 +1,13 @@
 [gd_scene load_steps=18 format=2]
 
 [ext_resource path="res://nanogames/void_avoider/black_holes/big_hole/big_hole.gd" type="Script" id=1]
-[ext_resource path="res://nanogames/void_avoider/black_holes/assets/aura.svg" type="Texture" id=2]
-[ext_resource path="res://nanogames/void_avoider/black_holes/big_hole/assets/wave.svg" type="Texture" id=3]
-[ext_resource path="res://nanogames/void_avoider/assets/particle.svg" type="Texture" id=4]
-[ext_resource path="res://nanogames/void_avoider/black_holes/resources/shrink_curve.tres" type="Texture" id=5]
-[ext_resource path="res://nanogames/void_avoider/black_holes/resources/expand_curve.tres" type="Texture" id=6]
-[ext_resource path="res://nanogames/void_avoider/black_holes/big_hole/assets/spawn.wav" type="AudioStream" id=7]
-[ext_resource path="res://nanogames/void_avoider/black_holes/resources/reset.tres" type="Animation" id=8]
+[ext_resource path="res://nanogames/void_avoider/black_holes/_assets/aura.svg" type="Texture" id=2]
+[ext_resource path="res://nanogames/void_avoider/black_holes/big_hole/_assets/wave.svg" type="Texture" id=3]
+[ext_resource path="res://nanogames/void_avoider/_assets/particle.svg" type="Texture" id=4]
+[ext_resource path="res://nanogames/void_avoider/black_holes/_resources/shrink_curve.tres" type="Texture" id=5]
+[ext_resource path="res://nanogames/void_avoider/black_holes/_resources/expand_curve.tres" type="Texture" id=6]
+[ext_resource path="res://nanogames/void_avoider/black_holes/big_hole/_assets/spawn.wav" type="AudioStream" id=7]
+[ext_resource path="res://nanogames/void_avoider/black_holes/_resources/reset.tres" type="Animation" id=8]
 
 [sub_resource type="Gradient" id=1]
 offsets = PoolRealArray( 0, 0.2 )

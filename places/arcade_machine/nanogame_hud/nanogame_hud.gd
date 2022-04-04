@@ -84,7 +84,7 @@ func _notification(what: int) -> void:
 			($PauseScreen/VBoxContainer/NanogameInfo/Icon as TextureRect).\
 					texture = _nanogame.get_icon()\
 					if _nanogame.get_icon() != null else\
-					preload("res://places/arcade_machine/assets/unknown.svg")
+					preload("res://places/arcade_machine/_assets/unknown.svg")
 
 			($PauseScreen/VBoxContainer/NanogameInfo/Name as Label).text =\
 					_nanogame.get_name() if not _nanogame.get_name().empty()\
@@ -104,16 +104,16 @@ func _notification(what: int) -> void:
 			match _nanogame.get_input():
 				Nanogame.Inputs.NAVIGATION:
 					input_icon = preload("res://places/arcade_machine/" +\
-							"assets/input_types_small/navigation.svg")
+							"_assets/input_types_small/navigation.svg")
 				Nanogame.Inputs.ACTION:
 					input_icon = preload("res://places/arcade_machine/" +\
-							"assets/input_types_small/action.svg")
+							"_assets/input_types_small/action.svg")
 				Nanogame.Inputs.NAVIGATION_ACTION:
 					input_icon = preload("res://places/arcade_machine/" +\
-							"assets/input_types_small/navigation_action.svg")
+							"_assets/input_types_small/navigation_action.svg")
 				Nanogame.Inputs.DRAG_DROP:
 					input_icon = preload("res://places/arcade_machine/" +\
-							"assets/input_types_small/drag_drop.svg")
+							"_assets/input_types_small/drag_drop.svg")
 
 			($PauseScreen/VBoxContainer/NanogameInfo/Input as TextureRect).\
 					texture = input_icon
@@ -175,7 +175,7 @@ func animate_player_start(starting_nanogame: Nanogame) -> void:
 	($GateTop/Status/SpeedIcon as TextureRect).self_modulate = ColorN("white")
 	($GateTop/Status/EnergyIcon as TextureRect).self_modulate = ColorN("gold")
 
-	($GateTop/Icon as TextureRect).texture = preload("assets/starting.svg")
+	($GateTop/Icon as TextureRect).texture = preload("_assets/starting.svg")
 
 	# translation-extract:"Starting"
 	($GateBottom/VBoxContainer/State as Label).text = "Starting"
@@ -206,8 +206,7 @@ func animate_nanogame_start(nanogame: Nanogame) -> void:
 
 
 func animate_nanogame_won(next_nanogame: Nanogame, is_harder:=false) -> void:
-	($GateTop/Icon as TextureRect).texture = preload(
-			"res://places/arcade_machine/nanogame_hud/assets/victory.svg")
+	($GateTop/Icon as TextureRect).texture = preload("_assets/victory.svg")
 
 	# translation-extract:"Victory!"
 	($GateBottom/VBoxContainer/State as Label).text = "Victory!"
@@ -218,13 +217,13 @@ func animate_nanogame_won(next_nanogame: Nanogame, is_harder:=false) -> void:
 		match _difficulty:
 			1:
 				($Music as AudioStreamPlayer).stream =\
-						preload("assets/nanogame_won_1.ogg")
+						preload("_assets/nanogame_won_1.ogg")
 			2:
 				($Music as AudioStreamPlayer).stream =\
-						preload("assets/nanogame_won_2.ogg")
+						preload("_assets/nanogame_won_2.ogg")
 			3:
 				($Music as AudioStreamPlayer).stream =\
-						preload("assets/nanogame_won_3.ogg")
+						preload("_assets/nanogame_won_3.ogg")
 	else:
 		($GateBottom/VBoxContainer/Message as Label).text =\
 				_messages["winHarder"][randi() % _messages["winHarder"].size()]
@@ -232,10 +231,10 @@ func animate_nanogame_won(next_nanogame: Nanogame, is_harder:=false) -> void:
 		match _difficulty:
 			1:
 				($Music as AudioStreamPlayer).stream =\
-						preload("assets/difficulty_increased_1.ogg")
+						preload("_assets/difficulty_increased_1.ogg")
 			2:
 				($Music as AudioStreamPlayer).stream =\
-						preload("assets/difficulty_increased_2.ogg")
+						preload("_assets/difficulty_increased_2.ogg")
 
 	($HUDAnimations as AnimationPlayer).play("close_gates")
 	($HUDAnimations as AnimationPlayer).queue("nanogame_result")
@@ -244,7 +243,7 @@ func animate_nanogame_won(next_nanogame: Nanogame, is_harder:=false) -> void:
 
 
 func animate_nanogame_lost(next_nanogame: Nanogame) -> void:
-	($GateTop/Icon as TextureRect).texture = preload("assets/failure.svg")
+	($GateTop/Icon as TextureRect).texture = preload("_assets/failure.svg")
 
 	# translation-extract:"Failure!"
 	($GateBottom/VBoxContainer/State as Label).text = "Failure!"
@@ -254,13 +253,13 @@ func animate_nanogame_lost(next_nanogame: Nanogame) -> void:
 	match _difficulty:
 		1:
 			($Music as AudioStreamPlayer).stream =\
-					preload("assets/nanogame_lost_1.ogg")
+					preload("_assets/nanogame_lost_1.ogg")
 		2:
 			($Music as AudioStreamPlayer).stream =\
-					preload("assets/nanogame_lost_2.ogg")
+					preload("_assets/nanogame_lost_2.ogg")
 		3:
 			($Music as AudioStreamPlayer).stream =\
-					preload("assets/nanogame_lost_3.ogg")
+					preload("_assets/nanogame_lost_3.ogg")
 
 	($HUDAnimations as AnimationPlayer).play("close_gates")
 	($HUDAnimations as AnimationPlayer).queue("nanogame_result")
@@ -550,13 +549,13 @@ func _update_input_elements() -> void:
 		match _nanogame.get_input_modifier():
 			Nanogame.InputModifiers.NONE:
 				touch_navigation.texture =\
-						preload("assets/input_elements/navigation_full.svg")
+						preload("_assets/input_elements/navigation_full.svg")
 			Nanogame.InputModifiers.HORIZONTAL:
 				touch_navigation.texture = preload(\
-						"assets/input_elements/navigation_horizontal.svg")
+						"_assets/input_elements/navigation_horizontal.svg")
 			Nanogame.InputModifiers.VERTICAL:
 				touch_navigation.texture = preload(\
-						"assets/input_elements/navigation_vertical.svg")
+						"_assets/input_elements/navigation_vertical.svg")
 
 
 func _prepare_nanogame_start() -> void:
@@ -567,7 +566,7 @@ func _prepare_nanogame_start() -> void:
 	var nanogame_icon: StreamTexture = _nanogame.get_icon()
 	($GateTop/Icon as TextureRect).texture =\
 			nanogame_icon if nanogame_icon != null\
-			else preload("res://places/arcade_machine/assets/unknown.svg")
+			else preload("res://places/arcade_machine/_assets/unknown.svg")
 
 	# translation-extract:"Up Next:"
 	($GateBottom/VBoxContainer/State as Label).text = "Up Next:"
@@ -585,14 +584,14 @@ func _prepare_nanogame_start() -> void:
 	var input_icon: StreamTexture
 	match _nanogame.get_input():
 		Nanogame.Inputs.NAVIGATION:
-			input_icon = preload("assets/input_types_big/navigation.svg")
+			input_icon = preload("_assets/input_types_big/navigation.svg")
 		Nanogame.Inputs.ACTION:
-			input_icon = preload("assets/input_types_big/action.svg")
+			input_icon = preload("_assets/input_types_big/action.svg")
 		Nanogame.Inputs.NAVIGATION_ACTION:
 			input_icon =\
-					preload("assets/input_types_big/navigation_action.svg")
+					preload("_assets/input_types_big/navigation_action.svg")
 		Nanogame.Inputs.DRAG_DROP:
-			input_icon = preload("assets/input_types_big/drag_drop.svg")
+			input_icon = preload("_assets/input_types_big/drag_drop.svg")
 	($KickoffScreen/VBoxContainer/Input as TextureRect).texture = input_icon
 
 	# translation-extract:"[No Kickoff]"
@@ -609,10 +608,10 @@ func _prepare_nanogame_start() -> void:
 	match _nanogame.get_timer():
 		Nanogame.Timers.OBJECTIVE:
 			timer_icon = preload(
-					"res://places/arcade_machine/assets/timer_objective.svg")
+					"res://places/arcade_machine/_assets/timer_objective.svg")
 		Nanogame.Timers.SURVIVAL:
 			timer_icon = preload(
-					"res://places/arcade_machine/assets/timer_survival.svg")
+					"res://places/arcade_machine/_assets/timer_survival.svg")
 
 	($Timer/HBoxContainer/Type as TextureRect).texture = timer_icon
 	# translation-extract:"Timer:"
@@ -625,13 +624,13 @@ func _prepare_nanogame_start() -> void:
 	match _difficulty:
 		1:
 			($Music as AudioStreamPlayer).stream =\
-					preload("assets/nanogame_start_1.ogg")
+					preload("_assets/nanogame_start_1.ogg")
 		2:
 			($Music as AudioStreamPlayer).stream =\
-					preload("assets/nanogame_start_2.ogg")
+					preload("_assets/nanogame_start_2.ogg")
 		3:
 			($Music as AudioStreamPlayer).stream =\
-					preload("assets/nanogame_start_3.ogg")
+					preload("_assets/nanogame_start_3.ogg")
 	($Music as AudioStreamPlayer).play()
 
 
@@ -643,7 +642,7 @@ func _prepare_player_stop() -> void:
 
 	_nanogame = null
 
-	($GateTop/Icon as TextureRect).texture = preload("assets/stopping.svg")
+	($GateTop/Icon as TextureRect).texture = preload("_assets/stopping.svg")
 
 	# translation-extract:"Game Over"
 	($GateBottom/VBoxContainer/State as Label).text = "Game Over"
@@ -653,13 +652,13 @@ func _prepare_player_stop() -> void:
 	match _difficulty:
 		1:
 			($Music as AudioStreamPlayer).stream =\
-					preload("assets/player_stop_1.ogg")
+					preload("_assets/player_stop_1.ogg")
 		2:
 			($Music as AudioStreamPlayer).stream =\
-					preload("assets/player_stop_2.ogg")
+					preload("_assets/player_stop_2.ogg")
 		3:
 			($Music as AudioStreamPlayer).stream =\
-					preload("assets/player_stop_3.ogg")
+					preload("_assets/player_stop_3.ogg")
 	($Music as AudioStreamPlayer).play()
 
 

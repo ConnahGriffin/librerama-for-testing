@@ -2,14 +2,14 @@
 
 [ext_resource path="res://nanogames/gem_enchantment/main.gd" type="Script" id=1]
 [ext_resource path="res://nanogames/gem_enchantment/gem/gem.tscn" type="PackedScene" id=2]
-[ext_resource path="res://nanogames/gem_enchantment/assets/slate.png" type="Texture" id=3]
-[ext_resource path="res://nanogames/gem_enchantment/assets/background.png" type="Texture" id=4]
-[ext_resource path="res://nanogames/gem_enchantment/assets/trail.png" type="Texture" id=5]
-[ext_resource path="res://nanogames/gem_enchantment/assets/music.ogg" type="AudioStream" id=6]
-[ext_resource path="res://nanogames/gem_enchantment/assets/trajectory.png" type="Texture" id=7]
-[ext_resource path="res://nanogames/gem_enchantment/assets/magic.png" type="Texture" id=8]
-[ext_resource path="res://nanogames/gem_enchantment/assets/scribble.wav" type="AudioStream" id=9]
-[ext_resource path="res://nanogames/gem_enchantment/assets/victory.wav" type="AudioStream" id=10]
+[ext_resource path="res://nanogames/gem_enchantment/_assets/slate.png" type="Texture" id=3]
+[ext_resource path="res://nanogames/gem_enchantment/_assets/background.png" type="Texture" id=4]
+[ext_resource path="res://nanogames/gem_enchantment/_assets/trail.png" type="Texture" id=5]
+[ext_resource path="res://nanogames/gem_enchantment/_assets/music.ogg" type="AudioStream" id=6]
+[ext_resource path="res://nanogames/gem_enchantment/_assets/trajectory.png" type="Texture" id=7]
+[ext_resource path="res://nanogames/gem_enchantment/_assets/magic.png" type="Texture" id=8]
+[ext_resource path="res://nanogames/gem_enchantment/_assets/scribble.wav" type="AudioStream" id=9]
+[ext_resource path="res://nanogames/gem_enchantment/_assets/victory.wav" type="AudioStream" id=10]
 
 [sub_resource type="Gradient" id=1]
 colors = PoolColorArray( 1, 1, 1, 1, 1, 1, 1, 0 )

@@ -1,9 +1,9 @@
 [gd_scene load_steps=14 format=2]
 
 [ext_resource path="res://nanogames/void_avoider/spaceship/spaceship.gd" type="Script" id=1]
-[ext_resource path="res://nanogames/void_avoider/assets/particle.svg" type="Texture" id=2]
-[ext_resource path="res://nanogames/void_avoider/spaceship/assets/spaceship.svg" type="Texture" id=3]
-[ext_resource path="res://nanogames/void_avoider/spaceship/assets/die.wav" type="AudioStream" id=4]
+[ext_resource path="res://nanogames/void_avoider/_assets/particle.svg" type="Texture" id=2]
+[ext_resource path="res://nanogames/void_avoider/spaceship/_assets/spaceship.svg" type="Texture" id=3]
+[ext_resource path="res://nanogames/void_avoider/spaceship/_assets/die.wav" type="AudioStream" id=4]
 
 [sub_resource type="Gradient" id=1]
 offsets = PoolRealArray( 0.5, 1 )

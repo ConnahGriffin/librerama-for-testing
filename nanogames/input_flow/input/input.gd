@@ -34,26 +34,26 @@ func show_input() -> void:
 	match randi() % 5:
 		0:
 			_action = "nanogame_up"
-			texture = load("res://nanogames/input_flow/input/assets/" +
+			texture = load("res://nanogames/input_flow/input/_assets/" +
 					"direction_vertical.svg")
 		1:
 			_action = "nanogame_down"
-			texture = load("res://nanogames/input_flow/input/assets/" +
+			texture = load("res://nanogames/input_flow/input/_assets/" +
 					"direction_vertical.svg")
 			flip_v = true
 		2:
 			_action = "nanogame_left"
-			texture = load("res://nanogames/input_flow/input/assets/" +
+			texture = load("res://nanogames/input_flow/input/_assets/" +
 					"direction_horizontal.svg")
 		3:
 			_action = "nanogame_right"
-			texture = load("res://nanogames/input_flow/input/assets/" +
+			texture = load("res://nanogames/input_flow/input/_assets/" +
 					"direction_horizontal.svg")
 			flip_h = true
 		4:
 			_action = "nanogame_action"
-			texture = load("res://nanogames/input_flow/input/assets/" +
-					"action.svg")
+			texture =\
+					load("res://nanogames/input_flow/input/_assets/action.svg")
 
 	($Beat as AudioStreamPlayer2D).play()
 

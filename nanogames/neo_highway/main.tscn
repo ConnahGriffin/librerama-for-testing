@@ -2,15 +2,15 @@
 
 [ext_resource path="res://nanogames/neo_highway/main.gd" type="Script" id=1]
 [ext_resource path="res://nanogames/neo_highway/driver/driver.tscn" type="PackedScene" id=2]
-[ext_resource path="res://nanogames/neo_highway/assets/obstacle.png" type="Texture" id=3]
-[ext_resource path="res://nanogames/neo_highway/assets/warning.png" type="Texture" id=4]
-[ext_resource path="res://nanogames/neo_highway/assets/enemy.png" type="Texture" id=5]
-[ext_resource path="res://nanogames/neo_highway/assets/background.png" type="Texture" id=6]
+[ext_resource path="res://nanogames/neo_highway/_assets/obstacle.png" type="Texture" id=3]
+[ext_resource path="res://nanogames/neo_highway/_assets/warning.png" type="Texture" id=4]
+[ext_resource path="res://nanogames/neo_highway/_assets/enemy.png" type="Texture" id=5]
+[ext_resource path="res://nanogames/neo_highway/_assets/background.png" type="Texture" id=6]
 [ext_resource path="res://shaders/texture_scroll.gdshader" type="Shader" id=7]
-[ext_resource path="res://nanogames/neo_highway/assets/music.ogg" type="AudioStream" id=8]
-[ext_resource path="res://nanogames/neo_highway/assets/crash.wav" type="AudioStream" id=9]
-[ext_resource path="res://nanogames/neo_highway/assets/vroom.wav" type="AudioStream" id=10]
-[ext_resource path="res://nanogames/neo_highway/assets/alarm.wav" type="AudioStream" id=11]
+[ext_resource path="res://nanogames/neo_highway/_assets/music.ogg" type="AudioStream" id=8]
+[ext_resource path="res://nanogames/neo_highway/_assets/crash.wav" type="AudioStream" id=9]
+[ext_resource path="res://nanogames/neo_highway/_assets/vroom.wav" type="AudioStream" id=10]
+[ext_resource path="res://nanogames/neo_highway/_assets/alarm.wav" type="AudioStream" id=11]
 
 [sub_resource type="SegmentShape2D" id=1]
 a = Vector2( 0, -50 )

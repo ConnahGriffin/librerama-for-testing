@@ -1,8 +1,8 @@
 [gd_scene load_steps=6 format=2]
 
 [ext_resource path="res://nanogames/ballkeep/paddle/paddle.gd" type="Script" id=1]
-[ext_resource path="res://nanogames/ballkeep/paddle/assets/paddle.png" type="Texture" id=2]
-[ext_resource path="res://nanogames/ballkeep/paddle/assets/arrow.png" type="Texture" id=3]
+[ext_resource path="res://nanogames/ballkeep/paddle/_assets/paddle.png" type="Texture" id=2]
+[ext_resource path="res://nanogames/ballkeep/paddle/_assets/arrow.png" type="Texture" id=3]
 
 [sub_resource type="Animation" id=2]
 resource_name = "RESET"

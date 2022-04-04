@@ -1,12 +1,12 @@
 [gd_scene load_steps=14 format=2]
 
 [ext_resource path="res://nanogames/hop_for_love/hopper/hopper.gd" type="Script" id=1]
-[ext_resource path="res://nanogames/hop_for_love/hopper/assets/hopper.png" type="Texture" id=2]
-[ext_resource path="res://nanogames/hop_for_love/assets/blush.png" type="Texture" id=3]
-[ext_resource path="res://nanogames/hop_for_love/hopper/assets/target.png" type="Texture" id=4]
-[ext_resource path="res://nanogames/hop_for_love/hopper/assets/splash.png" type="Texture" id=5]
-[ext_resource path="res://nanogames/hop_for_love/hopper/assets/splash.wav" type="AudioStream" id=6]
-[ext_resource path="res://nanogames/hop_for_love/hopper/assets/jump.wav" type="AudioStream" id=7]
+[ext_resource path="res://nanogames/hop_for_love/hopper/_assets/hopper.png" type="Texture" id=2]
+[ext_resource path="res://nanogames/hop_for_love/_assets/blush.png" type="Texture" id=3]
+[ext_resource path="res://nanogames/hop_for_love/hopper/_assets/target.png" type="Texture" id=4]
+[ext_resource path="res://nanogames/hop_for_love/hopper/_assets/splash.png" type="Texture" id=5]
+[ext_resource path="res://nanogames/hop_for_love/hopper/_assets/splash.wav" type="AudioStream" id=6]
+[ext_resource path="res://nanogames/hop_for_love/hopper/_assets/jump.wav" type="AudioStream" id=7]
 
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 14, 10 )

@@ -153,7 +153,7 @@ func _add_nanogame_selected(nanogame: Nanogame) -> void:
 	var button := TextureButton.new()
 	button.expand = true
 	button.texture_normal = nanogame.get_icon() if nanogame.get_icon() != null\
-			else preload("res://places/arcade_machine/assets/unknown.svg")
+			else preload("res://places/arcade_machine/_assets/unknown.svg")
 	# translation-extract:"[No Name]"
 	button.hint_tooltip = nanogame.get_name(true)\
 			if not nanogame.get_name(true).empty() else "[No Name]"

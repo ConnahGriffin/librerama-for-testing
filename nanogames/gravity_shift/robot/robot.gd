@@ -80,7 +80,7 @@ func _on_area_entered(_area: Area2D) -> void:
 	# Defer it, to avoid error about flushing queries in physical objects.
 	($CollisionShape2D as CollisionShape2D).set_deferred("disabled", true)
 
-	($Noises as AudioStreamPlayer2D).stream = preload("assets/explosion.wav")
+	($Noises as AudioStreamPlayer2D).stream = preload("_assets/explosion.wav")
 	($Noises as AudioStreamPlayer2D).play()
 
 	($AnimationPlayer as AnimationPlayer).stop()

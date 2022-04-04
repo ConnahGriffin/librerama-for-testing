@@ -110,13 +110,13 @@ func _miscut() -> void:
 	_cut_marks.add_point(_mouse_position_correct)
 
 	var scissors_indicator := $ScissorsIndicator as Sprite
-	scissors_indicator.texture = preload("assets/mistake.svg")
+	scissors_indicator.texture = preload("_assets/mistake.svg")
 	scissors_indicator.position = _mouse_position_correct
 	scissors_indicator.rotation = 0
 	scissors_indicator.self_modulate.a = 1
 	scissors_indicator.show()
 
-	($EndNoise as AudioStreamPlayer).stream = preload("assets/fail.wav")
+	($EndNoise as AudioStreamPlayer).stream = preload("_assets/fail.wav")
 	($EndNoise as AudioStreamPlayer).play()
 
 	get_viewport().set_input_as_handled()

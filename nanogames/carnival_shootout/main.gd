@@ -96,7 +96,7 @@ func _on_target_hit(type: int) -> void:
 				($RenewTargets as Timer).stop()
 
 				($Effects as AudioStreamPlayer).stream =\
-						preload("assets/bell.wav")
+						preload("_assets/bell.wav")
 				($Effects as AudioStreamPlayer).play()
 
 				($AnimationPlayer as AnimationPlayer).play("blink_lights")

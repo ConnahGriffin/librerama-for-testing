@@ -2,10 +2,10 @@
 
 [ext_resource path="res://nanogames/woozy_chomper/woozy/woozy.gd" type="Script" id=1]
 [ext_resource path="res://nanogames/woozy_chomper/woozy/segment/segment.tscn" type="PackedScene" id=2]
-[ext_resource path="res://nanogames/woozy_chomper/woozy/assets/woozy.png" type="Texture" id=3]
-[ext_resource path="res://nanogames/woozy_chomper/woozy/assets/saliva.png" type="Texture" id=4]
-[ext_resource path="res://nanogames/woozy_chomper/woozy/assets/eat.wav" type="AudioStream" id=5]
-[ext_resource path="res://nanogames/woozy_chomper/woozy/assets/die.wav" type="AudioStream" id=6]
+[ext_resource path="res://nanogames/woozy_chomper/woozy/_assets/woozy.png" type="Texture" id=3]
+[ext_resource path="res://nanogames/woozy_chomper/woozy/_assets/saliva.png" type="Texture" id=4]
+[ext_resource path="res://nanogames/woozy_chomper/woozy/_assets/eat.wav" type="AudioStream" id=5]
+[ext_resource path="res://nanogames/woozy_chomper/woozy/_assets/die.wav" type="AudioStream" id=6]
 
 [sub_resource type="Gradient" id=1]
 offsets = PoolRealArray( 0.8, 1 )

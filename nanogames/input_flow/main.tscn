@@ -3,11 +3,11 @@
 [ext_resource path="res://nanogames/input_flow/main.gd" type="Script" id=1]
 [ext_resource path="res://nanogames/input_flow/input/input.tscn" type="PackedScene" id=2]
 [ext_resource path="res://shaders/modulate_mix.gdshader" type="Shader" id=3]
-[ext_resource path="res://nanogames/input_flow/assets/particle.svg" type="Texture" id=4]
-[ext_resource path="res://nanogames/input_flow/assets/fail.wav" type="AudioStream" id=5]
-[ext_resource path="res://nanogames/input_flow/assets/clap.wav" type="AudioStream" id=6]
-[ext_resource path="res://nanogames/input_flow/assets/music.ogg" type="AudioStream" id=7]
-[ext_resource path="res://nanogames/input_flow/assets/win.wav" type="AudioStream" id=8]
+[ext_resource path="res://nanogames/input_flow/_assets/particle.svg" type="Texture" id=4]
+[ext_resource path="res://nanogames/input_flow/_assets/fail.wav" type="AudioStream" id=5]
+[ext_resource path="res://nanogames/input_flow/_assets/clap.wav" type="AudioStream" id=6]
+[ext_resource path="res://nanogames/input_flow/_assets/music.ogg" type="AudioStream" id=7]
+[ext_resource path="res://nanogames/input_flow/_assets/win.wav" type="AudioStream" id=8]
 
 [sub_resource type="Gradient" id=1]
 colors = PoolColorArray( 1, 1, 1, 0.784314, 1, 1, 1, 0 )

@@ -2,12 +2,12 @@
 
 [ext_resource path="res://tools/nanogame_debugger/nanogame_debugger.gd" type="Script" id=1]
 [ext_resource path="res://nanogame_player/nanogame_player.tscn" type="PackedScene" id=2]
-[ext_resource path="res://tools/nanogame_debugger/assets/timer.svg" type="Texture" id=3]
-[ext_resource path="res://tools/nanogame_debugger/assets/lock.svg" type="Texture" id=4]
-[ext_resource path="res://tools/nanogame_debugger/assets/start.svg" type="Texture" id=5]
-[ext_resource path="res://tools/nanogame_debugger/assets/pause.svg" type="Texture" id=6]
-[ext_resource path="res://tools/nanogame_debugger/assets/debug.svg" type="Texture" id=7]
-[ext_resource path="res://tools/nanogame_debugger/assets/references.svg" type="Texture" id=8]
+[ext_resource path="res://tools/nanogame_debugger/_assets/timer.svg" type="Texture" id=3]
+[ext_resource path="res://tools/nanogame_debugger/_assets/lock.svg" type="Texture" id=4]
+[ext_resource path="res://tools/nanogame_debugger/_assets/start.svg" type="Texture" id=5]
+[ext_resource path="res://tools/nanogame_debugger/_assets/pause.svg" type="Texture" id=6]
+[ext_resource path="res://tools/nanogame_debugger/_assets/debug.svg" type="Texture" id=7]
+[ext_resource path="res://tools/nanogame_debugger/_assets/references.svg" type="Texture" id=8]
 
 [sub_resource type="StyleBoxFlat" id=1]
 bg_color = Color( 0.2, 0.184314, 0.184314, 0.784314 )

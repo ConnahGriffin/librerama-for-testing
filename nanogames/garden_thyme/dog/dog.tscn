@@ -1,12 +1,12 @@
 [gd_scene load_steps=23 format=2]
 
 [ext_resource path="res://nanogames/garden_thyme/dog/dog.gd" type="Script" id=1]
-[ext_resource path="res://nanogames/garden_thyme/dog/assets/dog.png" type="Texture" id=2]
+[ext_resource path="res://nanogames/garden_thyme/dog/_assets/dog.png" type="Texture" id=2]
 [ext_resource path="res://shaders/texture_wave.gdshader" type="Shader" id=3]
-[ext_resource path="res://nanogames/garden_thyme/dog/assets/sleep.png" type="Texture" id=4]
-[ext_resource path="res://nanogames/garden_thyme/dog/assets/growl.wav" type="AudioStream" id=5]
-[ext_resource path="res://nanogames/garden_thyme/dog/assets/bark.wav" type="AudioStream" id=6]
-[ext_resource path="res://nanogames/garden_thyme/dog/assets/snore.wav" type="AudioStream" id=7]
+[ext_resource path="res://nanogames/garden_thyme/dog/_assets/sleep.png" type="Texture" id=4]
+[ext_resource path="res://nanogames/garden_thyme/dog/_assets/growl.wav" type="AudioStream" id=5]
+[ext_resource path="res://nanogames/garden_thyme/dog/_assets/bark.wav" type="AudioStream" id=6]
+[ext_resource path="res://nanogames/garden_thyme/dog/_assets/snore.wav" type="AudioStream" id=7]
 
 [sub_resource type="ShaderMaterial" id=1]
 shader = ExtResource( 3 )

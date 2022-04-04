@@ -55,7 +55,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 			return
 
-		($Effects as AudioStreamPlayer).stream = preload("assets/correct.wav")
+		($Effects as AudioStreamPlayer).stream = preload("_assets/correct.wav")
 		($Effects as AudioStreamPlayer).play()
 
 		animation_player.stop(false)

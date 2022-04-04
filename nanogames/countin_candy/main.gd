@@ -31,7 +31,7 @@ const CANDY_FALL_DURATION = 1.0
 const CANDY_QUANTITY_BASE = 3
 const CANDY_OTHER_QUANTITY_MIN = 2
 
-const CANDIES_TEXTURE = preload("assets/candies.png")
+const CANDIES_TEXTURE = preload("_assets/candies.png")
 
 var _candy_quantity_answer := 0
 
@@ -50,7 +50,7 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 			candies.append(0)
 
 		($GUI/Fade/CandyCounter/Result/Type as TextureRect).texture =\
-				preload("assets/peppermint.png")
+				preload("_assets/peppermint.png")
 	else:
 		var candy_other_quantity := int(max(
 				CANDY_OTHER_QUANTITY_MIN, randi() % _candy_quantity_answer))
@@ -65,12 +65,12 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 
 		if randi() % 2 == 0:
 			($GUI/Fade/CandyCounter/Result/Type as TextureRect).texture =\
-					preload("assets/peppermint.png")
+					preload("_assets/peppermint.png")
 		else:
 			_candy_quantity_answer = candy_other_quantity
 
 			($GUI/Fade/CandyCounter/Result/Type as TextureRect).texture =\
-					preload("assets/chocolate.png")
+					preload("_assets/chocolate.png")
 
 	### Candy Spawn ###
 
@@ -161,13 +161,13 @@ func _on_Answer_input_event(
 	if int(label.text) == _candy_quantity_answer:
 		label.self_modulate = ColorN("lightgreen")
 
-		($Result as AudioStreamPlayer).stream = preload("assets/crunch.wav")
+		($Result as AudioStreamPlayer).stream = preload("_assets/crunch.wav")
 
 		emit_signal("ended", true)
 	else:
 		label.self_modulate = ColorN("tomato")
 
-		($Result as AudioStreamPlayer).stream = preload("assets/cough.wav")
+		($Result as AudioStreamPlayer).stream = preload("_assets/cough.wav")
 
 		emit_signal("ended", false)
 

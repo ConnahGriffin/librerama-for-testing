@@ -1,8 +1,8 @@
 [gd_scene load_steps=9 format=2]
 
 [ext_resource path="res://nanogames/carnival_shootout/target/target.gd" type="Script" id=1]
-[ext_resource path="res://nanogames/carnival_shootout/target/assets/target.png" type="Texture" id=2]
-[ext_resource path="res://nanogames/carnival_shootout/target/assets/hit.wav" type="AudioStream" id=3]
+[ext_resource path="res://nanogames/carnival_shootout/target/_assets/target.png" type="Texture" id=2]
+[ext_resource path="res://nanogames/carnival_shootout/target/_assets/hit.wav" type="AudioStream" id=3]
 
 [sub_resource type="CircleShape2D" id=1]
 radius = 64.0

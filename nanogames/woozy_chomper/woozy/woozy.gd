@@ -166,7 +166,7 @@ func _on_area_entered(area: Area2D) -> void:
 
 		($Noises as AudioStreamPlayer2D).stop()
 		($Noises as AudioStreamPlayer2D).stream =\
-				preload("assets/eat_bloat.wav")
+				preload("_assets/eat_bloat.wav")
 
 		($SegmentsUpdate as Timer).stop()
 		($EyesAnimate as Timer).stop()

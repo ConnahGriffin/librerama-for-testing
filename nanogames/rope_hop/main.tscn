@@ -2,11 +2,11 @@
 
 [ext_resource path="res://nanogames/rope_hop/main.gd" type="Script" id=1]
 [ext_resource path="res://nanogames/rope_hop/jumper/jumper.tscn" type="PackedScene" id=2]
-[ext_resource path="res://nanogames/rope_hop/assets/rope.png" type="Texture" id=3]
-[ext_resource path="res://nanogames/rope_hop/assets/music.ogg" type="AudioStream" id=4]
-[ext_resource path="res://nanogames/rope_hop/assets/ropeman.png" type="Texture" id=5]
-[ext_resource path="res://nanogames/rope_hop/assets/boombox.png" type="Texture" id=6]
-[ext_resource path="res://nanogames/rope_hop/assets/decoration.png" type="Texture" id=7]
+[ext_resource path="res://nanogames/rope_hop/_assets/rope.png" type="Texture" id=3]
+[ext_resource path="res://nanogames/rope_hop/_assets/music.ogg" type="AudioStream" id=4]
+[ext_resource path="res://nanogames/rope_hop/_assets/ropeman.png" type="Texture" id=5]
+[ext_resource path="res://nanogames/rope_hop/_assets/boombox.png" type="Texture" id=6]
+[ext_resource path="res://nanogames/rope_hop/_assets/decoration.png" type="Texture" id=7]
 
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 480, 8 )

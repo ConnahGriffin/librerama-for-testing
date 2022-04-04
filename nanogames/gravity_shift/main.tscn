@@ -3,10 +3,10 @@
 [ext_resource path="res://nanogames/gravity_shift/main.gd" type="Script" id=1]
 [ext_resource path="res://nanogames/gravity_shift/robot/robot.tscn" type="PackedScene" id=2]
 [ext_resource path="res://shaders/texture_scroll.gdshader" type="Shader" id=3]
-[ext_resource path="res://nanogames/gravity_shift/assets/background.png" type="Texture" id=4]
-[ext_resource path="res://nanogames/gravity_shift/assets/floor.png" type="Texture" id=5]
-[ext_resource path="res://nanogames/gravity_shift/assets/cables.png" type="Texture" id=6]
-[ext_resource path="res://nanogames/gravity_shift/assets/music.ogg" type="AudioStream" id=7]
+[ext_resource path="res://nanogames/gravity_shift/_assets/background.png" type="Texture" id=4]
+[ext_resource path="res://nanogames/gravity_shift/_assets/floor.png" type="Texture" id=5]
+[ext_resource path="res://nanogames/gravity_shift/_assets/cables.png" type="Texture" id=6]
+[ext_resource path="res://nanogames/gravity_shift/_assets/music.ogg" type="AudioStream" id=7]
 
 [sub_resource type="ShaderMaterial" id=1]
 shader = ExtResource( 3 )

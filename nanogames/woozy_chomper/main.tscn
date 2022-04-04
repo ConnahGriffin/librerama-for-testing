@@ -2,12 +2,12 @@
 
 [ext_resource path="res://nanogames/woozy_chomper/main.gd" type="Script" id=1]
 [ext_resource path="res://nanogames/woozy_chomper/woozy/woozy.tscn" type="PackedScene" id=2]
-[ext_resource path="res://nanogames/woozy_chomper/assets/ground.png" type="Texture" id=3]
-[ext_resource path="res://nanogames/woozy_chomper/assets/edge.png" type="Texture" id=4]
-[ext_resource path="res://nanogames/woozy_chomper/assets/dirt.png" type="Texture" id=5]
-[ext_resource path="res://nanogames/woozy_chomper/assets/arrow.png" type="Texture" id=6]
-[ext_resource path="res://nanogames/woozy_chomper/assets/wall.png" type="Texture" id=7]
-[ext_resource path="res://nanogames/woozy_chomper/assets/music.ogg" type="AudioStream" id=8]
+[ext_resource path="res://nanogames/woozy_chomper/_assets/ground.png" type="Texture" id=3]
+[ext_resource path="res://nanogames/woozy_chomper/_assets/edge.png" type="Texture" id=4]
+[ext_resource path="res://nanogames/woozy_chomper/_assets/dirt.png" type="Texture" id=5]
+[ext_resource path="res://nanogames/woozy_chomper/_assets/arrow.png" type="Texture" id=6]
+[ext_resource path="res://nanogames/woozy_chomper/_assets/wall.png" type="Texture" id=7]
+[ext_resource path="res://nanogames/woozy_chomper/_assets/music.ogg" type="AudioStream" id=8]
 
 [sub_resource type="CanvasItemMaterial" id=1]
 blend_mode = 2
