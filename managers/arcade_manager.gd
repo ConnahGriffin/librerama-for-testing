@@ -317,19 +317,8 @@ func claim_best_score(score: int) -> void:
 	var best_scores_size: int = _best_scores.size()
 	var is_better_score := false
 	for i in best_scores_size:
-		if score < _best_scores[i]:
+		if score <= _best_scores[i]:
 			continue
-
-		if score == _best_scores[i]:
-			var is_beaten := false
-			for j in _best_scores:
-				if i > j:
-					is_beaten = true
-
-					break
-
-			if not is_beaten:
-				return
 
 		_best_scores.insert(i, score)
 		if best_scores_size + 1 > BEST_SCORES_SIZE:
