@@ -292,8 +292,7 @@ func _on_NanogamePlayer_error_occured() -> void:
 			ColorN("white")
 	_time.text = "0.0"
 
-	($TopBar/HBoxContainer/Start as Button).icon =\
-			preload("assets/start.svg")
+	($TopBar/HBoxContainer/Start as Button).icon = preload("_assets/start.svg")
 	($TopBar/HBoxContainer/Pause as Button).disabled = true
 
 	($BottomBar/HBoxContainer/OpenNanogameButton as Button).disabled = false
@@ -367,7 +366,7 @@ func _on_Start_pressed() -> void:
 						ColorN("green")
 
 		($TopBar/HBoxContainer/Start as Button).icon =\
-				preload("assets/stop.svg")
+				preload("_assets/stop.svg")
 
 		if ($BottomBar/HBoxContainer/ToggleReferences as Button).pressed:
 			_update_references()
@@ -387,7 +386,7 @@ func _on_Start_pressed() -> void:
 		_time.text = "0.0"
 
 		($TopBar/HBoxContainer/Start as Button).icon =\
-				preload("assets/start.svg")
+				preload("_assets/start.svg")
 
 	($TopBar/HBoxContainer/Pause as Button).disabled = is_playing
 
