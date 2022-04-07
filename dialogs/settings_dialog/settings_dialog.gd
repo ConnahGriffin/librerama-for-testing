@@ -237,17 +237,12 @@ func _ready() -> void:
 	# warning-ignore:return_value_discarded
 	_input_dialog.connect("hide", self, "_on_input_dialog_hide")
 
-	var controls_scroll := ScrollContainer.new()
-	controls_scroll.follow_focus = true
-	controls.size_flags_horizontal = SIZE_EXPAND_FILL
-	controls_scroll.add_child(controls)
-
 	# warning-ignore:return_value_discarded
 	GameManager.connect("control_type_changed", self, "_update_inputs_section")
 	_update_inputs_section()
 
 	# translation-extract:"Controls"
-	add_tab("Controls", controls_scroll)
+	add_tab("Controls", controls)
 
 
 	### Volume ###
