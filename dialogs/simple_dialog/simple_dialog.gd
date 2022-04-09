@@ -36,6 +36,11 @@ export var update_on_translation_change := true
 var _was_game_dimmed := false
 
 
+func _ready() -> void:
+	# warning-ignore:return_value_discarded
+	get_viewport().connect("size_changed", self, "_on_viewport_size_changed")
+
+
 func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_POST_POPUP:
@@ -87,3 +92,9 @@ func _on_CloseOK_pressed() -> void:
 		emit_signal("ok_pressed")
 
 	hide()
+
+
+func _on_viewport_size_changed() -> void:
+	if visible:
+		# Keep the dialog centered on the screen.
+		rect_position = (get_viewport_rect().size - rect_size) / 2

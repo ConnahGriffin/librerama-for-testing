@@ -32,6 +32,9 @@ var _is_ignoring_theme_notification := false
 func _ready() -> void:
 	set_process_input(false)
 
+	# warning-ignore:return_value_discarded
+	get_viewport().connect("size_changed", self, "_on_viewport_size_changed")
+
 
 func _notification(what: int) -> void:
 	match what:
@@ -86,3 +89,9 @@ func _on_TabContainer_tab_changed(tab: int) -> void:
 		($VBoxContainer/Close as Button).grab_focus()
 
 	emit_signal("tab_changed", tab)
+
+
+func _on_viewport_size_changed() -> void:
+	if visible:
+		# Keep the dialog centered on the screen.
+		rect_position = (get_viewport_rect().size - rect_size) / 2

@@ -99,10 +99,6 @@ func _ready() -> void:
 	if OS.has_feature("web"):
 		($MainMenu/Exit as Button).hide()
 
-	if OS.window_fullscreen:
-		# Show the popups after being fullscreened, so they're centered.
-		yield(get_tree().create_timer(0.01), "timeout")
-
 	if not OS.is_userfs_persistent():
 		var cannot_save := $CannotSave as SimpleDialog
 		# translation-extract:"The user data directory is non-persistent,

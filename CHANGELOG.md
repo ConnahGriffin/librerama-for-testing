@@ -18,6 +18,7 @@ and this project adheres to
 - Allow binding the joysticks in the control settings.
 - Make nanogame inputs use the left joystick by default when using a joypad.
 - Hide pause button when using a joypad.
+- Keep popup dialogs centered when the screen size is changed.
 
 ### Fixed
 
