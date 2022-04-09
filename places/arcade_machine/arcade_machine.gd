@@ -271,10 +271,15 @@ func _update_icon_particles() -> void:
 	particles_right.restart()
 	particles_right.show()
 
-	var nanogames: Array = ArcadeManager.get_official_nanogames()\
+	var nanogames: Array = ArcadeManager.get_owned_official_nanogames()\
 			if not ArcadeManager.community_mode else\
 			ArcadeManager.get_community_nanogames()
-	nanogames.shuffle()
+
+	if nanogames.empty():
+		particles_left.emitting = false
+		particles_right.emitting = false
+
+		return
 
 	var nanogames_size_max :=\
 			int(min(nanogames.size(), ICON_PARTICLES_NANOGAME_MAX))
@@ -291,12 +296,6 @@ func _update_icon_particles() -> void:
 		rows = 2 if nanogames_size_max % 2 == 0 else 3
 		# warning-ignore:integer_division
 		columns = nanogames_size_max / rows
-
-	if columns == 0:
-		particles_left.emitting = false
-		particles_right.emitting = false
-
-		return
 
 	var sheet_texture := ImageTexture.new()
 	var sheet_image := Image.new()
