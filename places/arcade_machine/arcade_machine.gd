@@ -233,7 +233,8 @@ func _hide_submenu(is_hiding_main_menu := false) -> void:
 
 
 func _update_play_styleboxes() -> void:
-	var is_highlighted: bool = ArcadeManager.has_highlighted_owned_nanogames()
+	var is_highlighted: bool = not ArcadeManager.community_mode and\
+			ArcadeManager.has_highlighted_owned_nanogames()
 	var play := $MainMenu/Main/Play as Button
 	play.add_stylebox_override(
 			"normal", get_stylebox("normal", "ButtonPositive"
@@ -614,16 +615,15 @@ func _on_NanogameSelection_practice_mode_started(
 
 
 func _on_CommunityMode_toggled(is_enabled: bool) -> void:
-	if is_enabled:
-		if ProjectSettings.get_setting("game_settings/show_community_warning"):
-			($CommunityWarning as SimpleDialog).popup_centered()
-
-			($MenuNoise as AudioStreamPlayer).play()
-	elif ArcadeManager.has_highlighted_owned_nanogames():
-		_update_play_styleboxes()
+	if is_enabled and ProjectSettings.get_setting(
+			"game_settings/show_community_warning"):
+		($CommunityWarning as SimpleDialog).popup_centered()
 
 	ArcadeManager.community_mode = is_enabled
 	ArcadeManager.save_data()
+
+	if ArcadeManager.has_highlighted_owned_nanogames():
+		_update_play_styleboxes()
 
 	### Icon Particles Switch Fade ###
 
