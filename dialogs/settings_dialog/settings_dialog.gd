@@ -206,23 +206,24 @@ func _ready() -> void:
 		"Action:": nanogame_input_actions[4],
 	}
 
-	for i in inputs.keys():
-		var container := HBoxContainer.new()
-		_inputs_section.add_child(container)
+	var input_buttons_container := GridContainer.new()
+	input_buttons_container.columns = 2
+	_inputs_section.add_child(input_buttons_container)
 
+	for i in inputs.keys():
 		var label := Label.new()
 		label.text = i
 		label.clip_text = true
 		label.size_flags_horizontal = SIZE_EXPAND_FILL
 		label.add_font_override("font", FONT_BOLD)
-		container.add_child(label)
+		input_buttons_container.add_child(label)
 
 		var input_button := Button.new()
 		input_button.toggle_mode = true
 		input_button.group = _input_buttons
 		input_button.size_flags_horizontal = SIZE_EXPAND_FILL
 		input_button.set_meta("action", inputs[i])
-		container.add_child(input_button)
+		input_buttons_container.add_child(input_button)
 		# warning-ignore:return_value_discarded
 		input_button.connect("pressed", _input_dialog, "popup_centered")
 
@@ -253,8 +254,8 @@ func _ready() -> void:
 		if i == 0:
 			continue # Skip "Master" bus.
 
-		var container := HBoxContainer.new()
-		volume.add_child(container)
+		var volume_button_container := HBoxContainer.new()
+		volume.add_child(volume_button_container)
 
 		var label := Label.new()
 		# translation-extract:"Everything:"
@@ -264,12 +265,12 @@ func _ready() -> void:
 		label.clip_text = true
 		label.size_flags_horizontal = SIZE_EXPAND_FILL
 		label.add_font_override("font", FONT_BOLD)
-		container.add_child(label)
+		volume_button_container.add_child(label)
 
 		var volume_button := CheckButton.new()
 		volume_button.pressed = not AudioServer.is_bus_mute(i)
 		_volume_buttons.append(volume_button)
-		container.add_child(volume_button)
+		volume_button_container.add_child(volume_button)
 		# warning-ignore:return_value_discarded
 		volume_button.connect(
 				"toggled", self, "_on_volume_button_toggled", [i])
