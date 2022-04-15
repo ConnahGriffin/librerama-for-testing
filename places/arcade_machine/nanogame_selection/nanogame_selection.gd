@@ -107,6 +107,7 @@ func clear_selected_highlight() -> void:
 	if has_highlight:
 		ArcadeManager.sort_owned_official_nanogames()
 
+		_update_filtered_nanogames()
 		_update_nanogame_available_buttons()
 
 
