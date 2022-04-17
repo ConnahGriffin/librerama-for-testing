@@ -24,8 +24,6 @@ extends PopupDialog
 
 signal tab_changed(tab)
 
-var _was_game_dimmed := false
-
 var _is_ignoring_theme_notification := false
 
 
@@ -41,13 +39,12 @@ func _notification(what: int) -> void:
 		NOTIFICATION_POST_POPUP:
 			set_process_input(true)
 
-			_was_game_dimmed = GameManager.dim
 			GameManager.dim = true
 		NOTIFICATION_POPUP_HIDE:
 			# Prevent switching tabs while hidden when using a joypad.
 			set_process_input(false)
 
-			if not _was_game_dimmed:
+			if not get_viewport().gui_has_modal_stack():
 				GameManager.dim = false
 		NOTIFICATION_THEME_CHANGED:
 			if not _is_ignoring_theme_notification:

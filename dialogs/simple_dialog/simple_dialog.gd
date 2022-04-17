@@ -33,8 +33,6 @@ export var ok_enabled := true setget set_ok_enabled
 
 export var update_on_translation_change := true
 
-var _was_game_dimmed := false
-
 
 func _ready() -> void:
 	# warning-ignore:return_value_discarded
@@ -44,10 +42,9 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_POST_POPUP:
-			_was_game_dimmed = GameManager.dim
 			GameManager.dim = true
 		NOTIFICATION_POPUP_HIDE:
-			if not _was_game_dimmed:
+			if not get_viewport().gui_has_modal_stack():
 				GameManager.dim = false
 		NOTIFICATION_TRANSLATION_CHANGED:
 			if update_on_translation_change:
