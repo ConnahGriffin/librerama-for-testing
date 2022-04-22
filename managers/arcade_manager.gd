@@ -338,7 +338,7 @@ func claim_best_score(score: int) -> void:
 			return
 
 		_best_scores.append(score)
-		_best_scores_highlighted[_best_scores.size() - 1] = true
+		_best_scores_highlighted[-1] = true
 
 		emit_signal("best_scores_changed")
 

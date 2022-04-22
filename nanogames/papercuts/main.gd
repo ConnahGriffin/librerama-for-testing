@@ -158,9 +158,8 @@ func _on_AreaValid_input_event(
 
 			var scissor_indicator := $ScissorsIndicator as Sprite
 			scissor_indicator.position = _cut_position_current
-			scissor_indicator.rotation = _cut_marks.points[\
-					_cut_marks.points.size() - 1].angle_to_point(
-							event.position)
+			scissor_indicator.rotation =\
+					_cut_marks.points[-1].angle_to_point(event.position)
 			scissor_indicator.show()
 
 			($AnimationPlayer as AnimationPlayer).play("indicator_blink")
