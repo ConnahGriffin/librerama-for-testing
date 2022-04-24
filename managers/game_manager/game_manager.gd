@@ -373,8 +373,10 @@ func is_locale_system_default() -> bool:
 	return _is_locale_system_default
 
 
-func is_using_joypad() -> void:
-	pass
+func is_using_joypad() -> bool:
+	var control_type: int = get_control_type()
+	return control_type == ControlTypes.JOYPAD or\
+			control_type == ControlTypes.JOYPAD_TOUCH
 
 
 func get_nanogame_input_actions() -> Array:

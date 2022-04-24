@@ -40,10 +40,7 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_POST_POPUP:
-			_has_joypads = GameManager.get_control_type() ==\
-					GameManager.ControlTypes.JOYPAD or\
-					GameManager.get_control_type() ==\
-					GameManager.ControlTypes.JOYPAD_TOUCH
+			_has_joypads = GameManager.is_using_joypad()
 
 			_input_name = ""
 			_event = null

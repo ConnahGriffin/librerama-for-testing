@@ -307,8 +307,7 @@ func _update_inputs_section() -> void:
 	if not _inputs_section.visible:
 		return
 
-	var has_joypad: bool = control_type == GameManager.ControlTypes.JOYPAD or\
-			control_type == GameManager.ControlTypes.JOYPAD_TOUCH
+	var has_joypad: bool = GameManager.is_using_joypad()
 	for i in _input_buttons.get_buttons():
 		for j in InputMap.get_action_list(i.get_meta("action")):
 			if has_joypad:

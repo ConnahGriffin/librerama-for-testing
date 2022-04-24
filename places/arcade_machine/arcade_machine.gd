@@ -648,12 +648,7 @@ func _on_NanogameError_meta_clicked(meta: String) -> void:
 
 
 func _on_GameManager_control_type_changed() -> void:
-	_has_joypad = GameManager.get_control_type() ==\
-			GameManager.ControlTypes.JOYPAD or\
-			GameManager.get_control_type() ==\
-			GameManager.ControlTypes.JOYPAD_TOUCH
-
-	if _has_joypad:
+	if GameManager.is_using_joypad():
 		theme.set_stylebox("focus", "Button", STYLE_FOCUS_JOYPAD)
 		theme.set_stylebox("focus", "LineEdit", STYLE_FOCUS_JOYPAD)
 		theme.set_stylebox("focus", "RichTextLabel", STYLE_FOCUS_JOYPAD)
@@ -671,5 +666,7 @@ func _on_GameManager_control_type_changed() -> void:
 
 		theme.set_stylebox("focus", "RichTextLabel", style_empty)
 
+	# Enable the joycursor only if the control type is joypad-only (without a
+	# touchscreen available).
 	_nanogame_player.joycursor_enabled =\
 			GameManager.get_control_type() == GameManager.ControlTypes.JOYPAD
