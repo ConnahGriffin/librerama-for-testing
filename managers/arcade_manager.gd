@@ -402,7 +402,8 @@ func save_data() -> void:
 
 func set_tickets(value: int) -> void:
 	if value < 0:
-		push_error("")
+		push_error('Unvalid ticket quantity value of "' + str(value) +
+				'". It must be a positive number.')
 
 		return
 
