@@ -93,7 +93,6 @@ func _notification(what: int) -> void:
 							_start_quantity))
 		NOTIFICATION_TRANSLATION_CHANGED:
 			_update_filtered_nanogames()
-			_update_nanogame_available_buttons()
 
 
 func clear_selected_highlight() -> void:
@@ -106,9 +105,7 @@ func clear_selected_highlight() -> void:
 
 	if has_highlight:
 		ArcadeManager.sort_owned_official_nanogames()
-
 		_update_filtered_nanogames()
-		_update_nanogame_available_buttons()
 
 
 func set_start_quantity(value: int) -> void:
@@ -293,18 +290,9 @@ func _update_filtered_nanogames() -> void:
 				if nanogame_index > _nanogames_filtered.size() - 1:
 					break
 
-	var nanogames_available := $HBoxContainer/NanogameSelector/VBoxContainer/\
-			Panel/NanogamesAvailable as GridContainer
-	var page_quantity: int = nanogames_available.columns * 2
-	var page_max :=\
-			int(ceil(_nanogames_filtered.size() / float(page_quantity)))
-	if _page_current == -1 or _page_current > page_max - 1:
-		_page_current = page_max
-		if page_max > 0:
-			_page_current -= 1
-
 	# Defer it, to avoid wrong button handling when typing too fast.
 	call_deferred("_update_nanogame_available_buttons")
+
 
 	### Empty State ###
 
@@ -361,12 +349,12 @@ func _update_nanogame_available_buttons() -> void:
 	if _is_updating_nanogame_buttons:
 		return
 
-	var _had_focus := false
+	var had_focus := false
 
 	for i in ($HBoxContainer/NanogameSelector/VBoxContainer/\
 			Panel/NanogamesAvailable as GridContainer).get_children():
 		if i.has_focus():
-			_had_focus = true
+			had_focus = true
 
 		i.queue_free()
 
@@ -401,7 +389,7 @@ func _update_nanogame_available_buttons() -> void:
 			else _page_current) + " / " + str(page_max)
 
 	if _nanogames_filtered.empty():
-		if _had_focus:
+		if had_focus:
 			_focus_correct_ui_element()
 
 		return
@@ -448,7 +436,7 @@ func _update_nanogame_available_buttons() -> void:
 		space.size_flags_vertical = SIZE_EXPAND_FILL
 		nanogames_available.add_child(space)
 
-	if _had_focus:
+	if had_focus:
 		_focus_correct_ui_element()
 
 
