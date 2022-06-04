@@ -46,7 +46,7 @@ const SETTINGS_PATH = "user://settings.ini"
 
 const REPOSITORY_LINK = "https://codeberg.org/Librerama/librerama"
 
-const FADE_SPEED = 1.0
+const FADE_SPEED = 0.6
 
 const _NANOGAME_INPUT_ACTIONS = [
 	"nanogame_up",
