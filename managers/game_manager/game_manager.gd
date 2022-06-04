@@ -77,8 +77,8 @@ func _ready() -> void:
 
 	OS.min_window_size = Vector2(133, 100)
 
-	AudioServer.set_bus_volume_db(0, linear2db(0.5))
-	AudioServer.set_bus_volume_db(1, linear2db(0.8))
+	AudioServer.set_bus_volume_db(1, linear2db(0.5))
+	AudioServer.set_bus_volume_db(2, linear2db(0.8))
 
 	if OS.has_feature("release"):
 		randomize()
