@@ -32,6 +32,8 @@ community nanogames were enabled before.
 fast, again...
 - Fix best scores not being updated if a new one has the same points as the
 others.
+- Fix being able to pause just as the gates in the nanogame HUD close at the
+start, which caused problems with the music.
 
 ## [0.5.0] - 2021-11-20
 

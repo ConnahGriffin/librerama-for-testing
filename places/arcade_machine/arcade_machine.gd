@@ -163,7 +163,7 @@ func _notification(what: int) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if get_viewport().gui_has_modal_stack():
+	if _is_player_starting or get_viewport().gui_has_modal_stack():
 		return
 
 	if event.is_action_pressed("menu_back") and\
