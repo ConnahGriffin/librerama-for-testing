@@ -19,6 +19,8 @@ and this project adheres to
 - Make nanogame inputs use the left joystick by default when using a joypad.
 - Hide pause button when using a joypad.
 - Keep popup dialogs centered when the screen size is changed.
+- Stop the community nanogames warning from appearing at the start when
+community nanogames were enabled before.
 
 ### Fixed
 

@@ -69,7 +69,11 @@ func _ready() -> void:
 	($MainMenu/Main/Play as Button).grab_focus()
 
 	if ArcadeManager.community_mode:
-		($CommunityMode as CheckButton).pressed = true
+		var community_mode := $CommunityMode as CheckButton
+		# Avoid shoving a popup in the player's face at the start.
+		community_mode.set_block_signals(true)
+		community_mode.pressed = true
+		community_mode.set_block_signals(false)
 
 	($SubmenuContext/Submenus/NanogameSelection as Control).set_start_quantity(
 			START_QUANTITY)
