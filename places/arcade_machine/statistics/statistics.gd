@@ -43,13 +43,12 @@ func _notification(what: int) -> void:
 	if _was_highlight_shown:
 		_was_highlight_shown = false
 
-		for i in ($VBoxContainer/Scores/Values as VBoxContainer).\
-				get_children() + ($VBoxContainer/Scores/Values2\
-				as VBoxContainer).get_children():
+		for i in ($Contents/Scores/Values as VBoxContainer).get_children() +\
+				($Contents/Scores/Values2 as VBoxContainer).get_children():
 			i.self_modulate = ColorN("white")
 
-		($VBoxContainer/Nanogames/Values/BestWinStreak as Label).\
-				self_modulate = ColorN("white")
+		($Contents/Nanogames/Values/BestWinStreak as Label).self_modulate =\
+				ColorN("white")
 	elif ArcadeManager.is_statistics_highlighted() and is_visible_in_tree():
 		_was_highlight_shown = true
 
@@ -58,22 +57,22 @@ func _notification(what: int) -> void:
 
 
 func update_played_nanogames() -> void:
-	($VBoxContainer/Nanogames/Values/WonLost as Label).text =\
+	($Contents/Nanogames/Values/WonLost as Label).text =\
 			str(ArcadeManager.get_nanogames_won_count())
 
-	($VBoxContainer/Nanogames/Values/WonLost as Label).text +=\
+	($Contents/Nanogames/Values/WonLost as Label).text +=\
 			" / " + str(ArcadeManager.get_nanogames_lost_count())
 
-	($VBoxContainer/Nanogames/Values/Total as Label).text = str(
-			ArcadeManager.get_nanogames_won_count() +\
-			ArcadeManager.get_nanogames_lost_count())
+	($Contents/Nanogames/Values/Total as Label).text =\
+			str(ArcadeManager.get_nanogames_won_count() +\
+					ArcadeManager.get_nanogames_lost_count())
 
-	($VBoxContainer/Nanogames/Values/BestWinStreak as Label).text =\
+	($Contents/Nanogames/Values/BestWinStreak as Label).text =\
 			str(ArcadeManager.get_best_win_streak())
 
 	if ArcadeManager.is_best_win_streak_highlighted():
-		($VBoxContainer/Nanogames/Values/BestWinStreak as Label).\
-				self_modulate = ColorN("yellow")
+		($Contents/Nanogames/Values/BestWinStreak as Label).self_modulate =\
+				ColorN("yellow")
 
 
 func _update_best_scores() -> void:
@@ -83,8 +82,8 @@ func _update_best_scores() -> void:
 			ArcadeManager.get_highlighted_best_scores()
 	var best_scores_highlighted_size: int = best_scores_highlighted.size()
 	var score_value_nodes: Array =\
-			($VBoxContainer/Scores/Values as VBoxContainer).get_children() +\
-			($VBoxContainer/Scores/Values2 as VBoxContainer).get_children()
+			($Contents/Scores/Values as VBoxContainer).get_children() +\
+			($Contents/Scores/Values2 as VBoxContainer).get_children()
 	for i in best_scores_size:
 		score_value_nodes[i].text = str(best_scores[i])
 
