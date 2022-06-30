@@ -23,6 +23,8 @@ extends Area2D
 
 const SPEED = 200
 
+const EASTER_EGG_CHANCE = 15
+
 var _direction_speed := Vector2()
 var _movement_area := Rect2()
 
@@ -53,6 +55,10 @@ func _physics_process(delta: float) -> void:
 		position.y = _movement_area.end.y
 
 		_direction_speed.y *= -1
+
+
+func _show_growl_frame() -> void:
+	($Sprite as Sprite).frame = 2 if randi() % EASTER_EGG_CHANCE > 0 else 3
 
 
 func enable_walk(movement_area: Rect2) -> void:
