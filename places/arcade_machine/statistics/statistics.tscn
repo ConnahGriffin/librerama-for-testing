@@ -8,19 +8,20 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource( 2 )
 __meta__ = {
-"_edit_lock_": true,
-"_edit_use_anchors_": false
+"_edit_lock_": true
 }
 
 [node name="Contents" type="VBoxContainer" parent="."]
-margin_left = 7.0
+margin_left = 50.0
 margin_top = 7.0
-margin_right = 953.0
+margin_right = 910.0
 margin_bottom = 713.0
+rect_min_size = Vector2( 860, 0 )
+size_flags_horizontal = 4
 custom_constants/separation = 32
 
 [node name="BestScores" type="Label" parent="Contents"]
-margin_right = 946.0
+margin_right = 860.0
 margin_bottom = 45.0
 custom_fonts/font = ExtResource( 1 )
 text = "Best Scores"
@@ -28,12 +29,9 @@ align = 1
 clip_text = true
 
 [node name="Scores" type="HBoxContainer" parent="Contents"]
-margin_left = 43.0
 margin_top = 77.0
-margin_right = 903.0
+margin_right = 860.0
 margin_bottom = 220.0
-rect_min_size = Vector2( 860, 0 )
-size_flags_horizontal = 4
 
 [node name="Labels" type="VBoxContainer" parent="Contents/Scores"]
 margin_right = 197.0
@@ -158,7 +156,7 @@ clip_text = true
 
 [node name="NanogamesPlayed" type="Label" parent="Contents"]
 margin_top = 252.0
-margin_right = 946.0
+margin_right = 860.0
 margin_bottom = 297.0
 size_flags_horizontal = 5
 custom_fonts/font = ExtResource( 1 )
@@ -167,12 +165,9 @@ align = 1
 clip_text = true
 
 [node name="Nanogames" type="HBoxContainer" parent="Contents"]
-margin_left = 43.0
 margin_top = 329.0
-margin_right = 903.0
+margin_right = 860.0
 margin_bottom = 472.0
-rect_min_size = Vector2( 860, 0 )
-size_flags_horizontal = 4
 
 [node name="Labels" type="VBoxContainer" parent="Contents/Nanogames"]
 margin_right = 428.0
