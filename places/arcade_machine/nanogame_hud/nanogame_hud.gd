@@ -57,12 +57,10 @@ onready var _joycursor := $Joycursor as Sprite
 
 
 func _ready() -> void:
-	if GameManager.get_control_type() == GameManager.ControlTypes.JOYPAD:
-		($Pause as Button).hide()
-
 	var file := File.new()
 	# warning-ignore:return_value_discarded
-	file.open("res://places/arcade_machine/nanogame_hud/messages.json", File.READ)
+	file.open("res://places/arcade_machine/nanogame_hud/messages.json",
+			File.READ)
 	_messages = parse_json(file.get_as_text())
 	file.close()
 
@@ -181,6 +179,9 @@ func animate_player_start(starting_nanogame: Nanogame) -> void:
 	($GateBottom/VBoxContainer/State as Label).text = "Starting"
 	($GateBottom/VBoxContainer/Message as Label).text =\
 			_messages["start"][randi() % _messages["start"].size()]
+
+	($Pause as Button).visible =\
+			GameManager.get_control_type() != GameManager.ControlTypes.JOYPAD
 
 	($PauseScreen/VBoxContainer/Status/DifficultyIcon as TextureRect).\
 			self_modulate = ColorN("white")
@@ -438,8 +439,7 @@ func force_clear() -> void:
 	($TouchNavigation as Control).hide()
 	($TouchAction as Control).hide()
 
-	($Pause as Button).mouse_filter = MOUSE_FILTER_IGNORE
-	($Pause as Button).self_modulate.a = 0
+	($Pause as Button).hide()
 
 
 func set_practice_mode(is_enabled: bool) -> void:
@@ -689,6 +689,8 @@ func _on_Stop_pressed() -> void:
 	get_tree().paused = false
 
 	($KickoffScreen as ColorRect).modulate.a = 0
+
+	($Pause as Button).hide()
 
 	($HUDAnimations as AnimationPlayer).play("player_stop")
 	($HUDAnimations as AnimationPlayer).queue("open_gates")
