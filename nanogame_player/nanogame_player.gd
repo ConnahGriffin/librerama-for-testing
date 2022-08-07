@@ -109,10 +109,6 @@ func _ready() -> void:
 	_nanogame_viewport.shadow_atlas_size = get_tree().root.shadow_atlas_size
 
 	# warning-ignore:return_value_discarded
-	GameManager.connect("control_type_changed", self,
-			"_on_GameManager_control_type_changed")
-
-	# warning-ignore:return_value_discarded
 	get_tree().connect("screen_resized", self, "_on_SceneTree_screen_resized")
 	# Delay first resize update, so the rect size isn't zero.
 	# warning-ignore:return_value_discarded
@@ -357,7 +353,7 @@ func clear_nanogames() -> void:
 
 
 func resume_yield() -> void:
-	if yield_nanogame_swapping and _yield != null:
+	if yield_nanogame_swapping and _yield != null and _yield.is_valid():
 		_yield.resume()
 
 
