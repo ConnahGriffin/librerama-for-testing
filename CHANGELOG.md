@@ -22,6 +22,8 @@ and this project adheres to
 - Stop the community nanogames warning from appearing at the start when
 community nanogames were enabled before.
 - Better center status icons in the nanogame HUD.
+- Give a more subtle appearance to the nanogame description panel in the pause
+screen.
 
 ### Fixed
 

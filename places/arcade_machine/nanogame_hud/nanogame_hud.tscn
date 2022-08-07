@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=2]
+[gd_scene load_steps=35 format=2]
 
 [ext_resource path="res://fonts/font_bold.tres" type="DynamicFont" id=1]
 [ext_resource path="res://places/arcade_machine/nanogame_hud/_assets/gate_noise.wav" type="AudioStream" id=2]
@@ -29,6 +29,62 @@ shader = ExtResource( 3 )
 shader_param/direction_speed = Vector2( 0, -0.5 )
 shader_param/offset_x = 0.0
 shader_param/offset_y = 0.405
+
+[sub_resource type="StyleBoxFlat" id=15]
+content_margin_left = 8.0
+content_margin_right = 8.0
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+bg_color = Color( 1, 1, 1, 0.0588235 )
+
+[sub_resource type="StyleBoxFlat" id=18]
+content_margin_left = 8.0
+content_margin_right = 8.0
+content_margin_top = 8.0
+content_margin_bottom = 12.0
+bg_color = Color( 1, 1, 1, 0.156863 )
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color( 1, 1, 1, 0.0980392 )
+corner_radius_top_left = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id=19]
+content_margin_left = 8.0
+content_margin_right = 8.0
+content_margin_top = 8.0
+content_margin_bottom = 12.0
+bg_color = Color( 1, 1, 1, 0.196078 )
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color( 1, 1, 1, 0.137255 )
+corner_radius_top_left = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id=20]
+content_margin_left = 8.0
+content_margin_right = 8.0
+content_margin_top = 8.0
+content_margin_bottom = 12.0
+bg_color = Color( 1, 1, 1, 0.117647 )
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color( 1, 1, 1, 0.0588235 )
+corner_radius_top_left = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxEmpty" id=16]
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+
+[sub_resource type="Theme" id=17]
+RichTextLabel/styles/normal = SubResource( 15 )
+VScrollBar/styles/grabber = SubResource( 18 )
+VScrollBar/styles/grabber_highlight = SubResource( 19 )
+VScrollBar/styles/grabber_pressed = SubResource( 20 )
+VScrollBar/styles/scroll = SubResource( 16 )
 
 [sub_resource type="Animation" id=13]
 resource_name = "RESET"
@@ -1269,6 +1325,7 @@ margin_right = 928.0
 margin_bottom = 545.0
 rect_min_size = Vector2( 0, 140 )
 focus_mode = 2
+theme = SubResource( 17 )
 __meta__ = {
 "_edit_use_anchors_": false
 }
