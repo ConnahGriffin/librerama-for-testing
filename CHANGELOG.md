@@ -29,6 +29,7 @@ community nanogames were enabled before.
 - Nanogames:
   - Woozy Chomper: Fix Woozy's body segments still moving once the nanogame is
   over.
+- Fix search bars with text changing size when the window is resized.
 - Fix rare, yet insistent bug in the nanogame selection screen when typing too
 fast, again...
 - Fix best scores not being updated if a new one has the same points as the
