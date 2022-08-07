@@ -894,58 +894,67 @@ anchor_right = 1.0
 margin_top = 16.0
 margin_bottom = 80.0
 alignment = 1
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
 [node name="DifficultyIcon" type="TextureRect" parent="GateTop/Status"]
-margin_left = 254.0
-margin_right = 318.0
+margin_left = 271.0
+margin_right = 335.0
 margin_bottom = 64.0
 hint_tooltip = "Difficulty"
 texture = ExtResource( 10 )
 
 [node name="Difficulty" type="Label" parent="GateTop/Status"]
-margin_left = 322.0
-margin_right = 402.0
+margin_left = 339.0
+margin_right = 385.0
 margin_bottom = 64.0
-rect_min_size = Vector2( 80, 0 )
+rect_min_size = Vector2( 46, 0 )
 hint_tooltip = "Difficulty"
 mouse_filter = 1
 size_flags_vertical = 1
 custom_fonts/font = ExtResource( 1 )
 valign = 1
 
+[node name="Space" type="Control" parent="GateTop/Status"]
+margin_left = 389.0
+margin_right = 419.0
+margin_bottom = 64.0
+rect_min_size = Vector2( 30, 0 )
+
 [node name="SpeedIcon" type="TextureRect" parent="GateTop/Status"]
-margin_left = 406.0
-margin_right = 470.0
+margin_left = 423.0
+margin_right = 487.0
 margin_bottom = 64.0
 hint_tooltip = "Speed"
 texture = ExtResource( 11 )
 
 [node name="Speed" type="Label" parent="GateTop/Status"]
-margin_left = 474.0
-margin_right = 554.0
+margin_left = 491.0
+margin_right = 537.0
 margin_bottom = 64.0
-rect_min_size = Vector2( 80, 0 )
+rect_min_size = Vector2( 46, 0 )
 hint_tooltip = "Speed"
 mouse_filter = 1
 size_flags_vertical = 1
 custom_fonts/font = ExtResource( 1 )
 valign = 1
 
+[node name="Space2" type="Control" parent="GateTop/Status"]
+margin_left = 541.0
+margin_right = 571.0
+margin_bottom = 64.0
+rect_min_size = Vector2( 30, 0 )
+
 [node name="EnergyIcon" type="TextureRect" parent="GateTop/Status"]
-margin_left = 558.0
-margin_right = 622.0
+margin_left = 575.0
+margin_right = 639.0
 margin_bottom = 64.0
 hint_tooltip = "Energy"
 texture = ExtResource( 13 )
 
 [node name="Energy" type="Label" parent="GateTop/Status"]
-margin_left = 626.0
-margin_right = 706.0
+margin_left = 643.0
+margin_right = 689.0
 margin_bottom = 64.0
-rect_min_size = Vector2( 80, 0 )
+rect_min_size = Vector2( 46, 0 )
 hint_tooltip = "Energy"
 mouse_filter = 1
 size_flags_vertical = 1
@@ -1104,12 +1113,17 @@ texture = ExtResource( 10 )
 margin_left = 306.0
 margin_right = 386.0
 margin_bottom = 64.0
-rect_min_size = Vector2( 80, 0 )
+rect_min_size = Vector2( 46, 0 )
 hint_tooltip = "Difficulty"
 mouse_filter = 1
 size_flags_vertical = 1
 custom_fonts/font = ExtResource( 1 )
 valign = 1
+
+[node name="Space" type="Control" parent="PauseScreen/VBoxContainer/Status"]
+margin_right = 40.0
+margin_bottom = 40.0
+rect_min_size = Vector2( 30, 0 )
 
 [node name="SpeedIcon" type="TextureRect" parent="PauseScreen/VBoxContainer/Status"]
 margin_left = 390.0
@@ -1122,12 +1136,17 @@ texture = ExtResource( 11 )
 margin_left = 458.0
 margin_right = 538.0
 margin_bottom = 64.0
-rect_min_size = Vector2( 80, 0 )
+rect_min_size = Vector2( 46, 0 )
 hint_tooltip = "Speed"
 mouse_filter = 1
 size_flags_vertical = 1
 custom_fonts/font = ExtResource( 1 )
 valign = 1
+
+[node name="Space2" type="Control" parent="PauseScreen/VBoxContainer/Status"]
+margin_right = 40.0
+margin_bottom = 40.0
+rect_min_size = Vector2( 30, 0 )
 
 [node name="EnergyIcon" type="TextureRect" parent="PauseScreen/VBoxContainer/Status"]
 margin_left = 542.0
@@ -1140,7 +1159,7 @@ texture = ExtResource( 13 )
 margin_left = 610.0
 margin_right = 690.0
 margin_bottom = 64.0
-rect_min_size = Vector2( 80, 0 )
+rect_min_size = Vector2( 46, 0 )
 hint_tooltip = "Energy"
 mouse_filter = 1
 size_flags_vertical = 1

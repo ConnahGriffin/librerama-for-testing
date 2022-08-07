@@ -445,11 +445,14 @@ func force_clear() -> void:
 func set_practice_mode(is_enabled: bool) -> void:
 	practice_mode = is_enabled
 
+	($GateTop/Status/Space2 as Control).visible = not is_enabled
 	($GateTop/Status/EnergyIcon as TextureRect).visible = not is_enabled
 	($GateTop/Status/Energy as Label).visible = not is_enabled
 	($GateBottom/VBoxContainer/ScoreLabel as Label).visible = not is_enabled
 	($GateBottom/VBoxContainer/ScoreValue as Label).visible = not is_enabled
 
+	($PauseScreen/VBoxContainer/Status/Space2 as Control).visible =\
+			not is_enabled
 	($PauseScreen/VBoxContainer/Status/EnergyIcon as TextureRect).visible =\
 			not is_enabled
 	($PauseScreen/VBoxContainer/Status/Energy as Label).visible =\

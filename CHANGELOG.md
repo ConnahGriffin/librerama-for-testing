@@ -21,6 +21,7 @@ and this project adheres to
 - Keep popup dialogs centered when the screen size is changed.
 - Stop the community nanogames warning from appearing at the start when
 community nanogames were enabled before.
+- Better center status icons in the nanogame HUD.
 
 ### Fixed
 
