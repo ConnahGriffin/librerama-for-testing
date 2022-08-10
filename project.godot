@@ -28,12 +28,18 @@ _global_script_classes=[ {
 "class": "TabDialog",
 "language": "GDScript",
 "path": "res://dialogs/tab_dialog/tab_dialog.gd"
+}, {
+"base": "SimpleDialog",
+"class": "TextDialog",
+"language": "GDScript",
+"path": "res://dialogs/text_dialog.gd"
 } ]
 _global_script_class_icons={
 "Nanogame": "",
 "NanogamePlayer": "",
 "SimpleDialog": "",
-"TabDialog": ""
+"TabDialog": "",
+"TextDialog": ""
 }
 
 [application]

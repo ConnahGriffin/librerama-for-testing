@@ -24,14 +24,9 @@ extends PopupDialog
 
 signal ok_pressed
 
-signal meta_clicked(meta)
-
-export(String, MULTILINE) var bbcode_text setget set_bbcode_text
-
 export var confirmation_mode := false setget set_confirmation_mode
 export var ok_enabled := true setget set_ok_enabled
-
-export var update_on_translation_change := true
+export var hide_on_ok_pressed := true
 
 
 func _ready() -> void:
@@ -46,16 +41,13 @@ func _notification(what: int) -> void:
 		NOTIFICATION_POPUP_HIDE:
 			if not get_viewport().gui_has_modal_stack():
 				GameManager.dim = false
-		NOTIFICATION_TRANSLATION_CHANGED:
-			if update_on_translation_change:
-				($VBoxContainer/RichTextLabel as RichTextLabel).bbcode_text =\
-						tr(bbcode_text)
 
 
-func set_bbcode_text(text: String) -> void:
-	bbcode_text = text
-
-	($VBoxContainer/RichTextLabel as RichTextLabel).bbcode_text = text
+func add_control(control: Control) -> void:
+	($VBoxContainer as VBoxContainer).add_child(control)
+	# Place it before the bottom buttons.
+	($VBoxContainer as VBoxContainer).move_child(control,
+			($VBoxContainer/HBoxContainer as HBoxContainer).get_index())
 
 
 func set_confirmation_mode(is_enabled: bool) -> void:
@@ -80,13 +72,12 @@ func set_ok_enabled(is_enabled: bool) -> void:
 				not is_enabled
 
 
-func _on_RichTextLabel_meta_clicked(meta) -> void:
-	emit_signal("meta_clicked", meta)
-
-
 func _on_CloseOK_pressed() -> void:
 	if confirmation_mode:
 		emit_signal("ok_pressed")
+
+		if not hide_on_ok_pressed:
+			return
 
 	hide()
 

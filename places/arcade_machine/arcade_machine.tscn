@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=2]
+[gd_scene load_steps=28 format=2]
 
 [ext_resource path="res://dialogs/settings_dialog/settings_dialog.gd" type="Script" id=1]
 [ext_resource path="res://places/arcade_machine/arcade_machine.gd" type="Script" id=2]
@@ -20,6 +20,7 @@
 [ext_resource path="res://places/arcade_machine/_assets/music.ogg" type="AudioStream" id=18]
 [ext_resource path="res://places/arcade_machine/_assets/play.svg" type="Texture" id=19]
 [ext_resource path="res://places/arcade_machine/_assets/menu_noise.wav" type="AudioStream" id=20]
+[ext_resource path="res://dialogs/text_dialog.gd" type="Script" id=21]
 
 [sub_resource type="ShaderMaterial" id=1]
 shader = ExtResource( 8 )
@@ -322,15 +323,20 @@ __meta__ = {
 script = ExtResource( 1 )
 
 [node name="CommunityWarning" parent="." instance=ExtResource( 5 )]
-bbcode_text = "[center][b]ATTENTION![/b][/center]
+script = ExtResource( 21 )
+text = "[center][b]ATTENTION![/b][/center]
 
 Community nanogames are not sandboxed, so a misconfigured nanogame can crash the whole game, and a maliciously programmed one can do bad things to your device.
 
-Make sure that the community nanogames you play come from a trusted source.
+[b]Make sure that the community nanogames you play come from a trusted source.[/b]
 
 Tickets will also not be awarded when playing them."
+update_on_translation_change = true
 
 [node name="NanogameError" parent="." instance=ExtResource( 5 )]
+script = ExtResource( 21 )
+text = ""
+update_on_translation_change = true
 
 [node name="AboutDialog" parent="." instance=ExtResource( 3 )]
 margin_left = 576.0
@@ -340,15 +346,19 @@ margin_bottom = 1086.0
 script = ExtResource( 17 )
 
 [node name="CannotSave" parent="." instance=ExtResource( 5 )]
-bbcode_text = "The user data directory is unavailable, this means that [b]saving data will not be possible[/b]."
+script = ExtResource( 21 )
+text = "The user data directory is unavailable, this means that [b]saving data will not be possible[/b]."
+update_on_translation_change = true
 
 [node name="WIPWarning" parent="." instance=ExtResource( 5 )]
-bbcode_text = "[center][b]THIS IS A WORK IN PROGRESS![/b][/center]
+script = ExtResource( 21 )
+text = "[center][b]THIS IS A WORK IN PROGRESS![/b][/center]
 
 It's unfinished, has a very small catalog of nanogames, and it's rough around the edges. Please take this into consideration before judging it.
 
 ...
 You are going to ignore everything I just wrote, aren’t you?"
+update_on_translation_change = true
 
 [node name="Music" type="AudioStreamPlayer" parent="."]
 stream = ExtResource( 18 )

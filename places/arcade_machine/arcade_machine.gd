@@ -104,7 +104,7 @@ func _ready() -> void:
 		($MainMenu/Exit as Button).hide()
 
 	if not OS.is_userfs_persistent():
-		var cannot_save := $CannotSave as SimpleDialog
+		var cannot_save := $CannotSave as TextDialog
 		# translation-extract:"The user data directory is non-persistent,
 		# this means that [b]saving data will not be possible[/b]."
 		cannot_save.bbcode_text = tr(
@@ -121,7 +121,7 @@ func _ready() -> void:
 
 		cannot_save.popup_centered()
 
-	($WIPWarning as SimpleDialog).popup_centered()
+	($WIPWarning as TextDialog).popup_centered()
 
 	# Prevent first particles abruptly vanishing.
 	yield(get_tree().create_timer(0.2), "timeout")
@@ -485,11 +485,13 @@ func _on_NanogamePlayer_free_nanogame_yielded() -> void:
 			_score += SCORE_BASE * _nanogame_player.difficulty *\
 					_nanogame_player.speed
 
-		_nanogame_hud.animate_nanogame_won(_nanogame_player.get_next_nanogame(),
+		_nanogame_hud.animate_nanogame_won(
+				_nanogame_player.get_next_nanogame(),
 				_nanogame_player.speed == NanogamePlayer.SPEED_MAX and\
 				_nanogame_player.difficulty != NanogamePlayer.DIFFICULTY_MAX)
 	else:
-		_nanogame_hud.animate_nanogame_lost(_nanogame_player.get_next_nanogame()
+		_nanogame_hud.animate_nanogame_lost(
+				_nanogame_player.get_next_nanogame()
 				if _nanogame_player.energy - NanogamePlayer.ENERGY_LOSS > 0
 				else null)
 
@@ -503,11 +505,11 @@ func _on_NanogamePlayer_free_nanogame_yielded() -> void:
 func _on_NanogamePlayer_error_occured() -> void:
 	_was_player_error = true
 
-	var _nanogame_error := $NanogameError as SimpleDialog
+	var _nanogame_error := $NanogameError as TextDialog
 	# translation-extract:'
 	#An error occured while atempting to load the nanogame "%s",
 	# likely caused by it not being properly configured.'
-	_nanogame_error.bbcode_text = tr(
+	_nanogame_error.text = tr(
 			'An error occured while atempting to load the nanogame "%s", ' +
 			"likely caused by it not being properly configured.") %\
 			_nanogame_player.get_current_nanogame().get_name(true)
@@ -515,14 +517,14 @@ func _on_NanogamePlayer_error_occured() -> void:
 	if not ArcadeManager.community_mode:
 		# translation-extract:"\n\nPlease open a bug report in
 		# the [url=%s]issue tracker[/url]."
-		_nanogame_error.bbcode_text += tr("\n\nPlease open a bug report in " +
+		_nanogame_error.text += tr("\n\nPlease open a bug report in " +
 				"the [url=%s]issue tracker[/url].") % ISSUE_TRACKER_LINK
 	else:
 		# translation-extract:'\n\n[b]Do not open a bug report
 		# in the issue tracker[/b], this is a community nanogame,
 		# so the bug should be reported to its creator(s).
 		# Check the nanogame's "About" information.'
-		_nanogame_error.bbcode_text += tr("\n\n[b]Do not open a bug report " +
+		_nanogame_error.text += tr("\n\n[b]Do not open a bug report " +
 				"in the issue tracker[/b], this is a community nanogame, " +
 				"so the bug should be reported to its creator(s). " +
 				'Check the nanogame\'s "About" information.')
@@ -620,7 +622,7 @@ func _on_NanogameSelection_practice_mode_started(
 func _on_CommunityMode_toggled(is_enabled: bool) -> void:
 	if is_enabled and ProjectSettings.get_setting(
 			"game_settings/show_community_warning"):
-		($CommunityWarning as SimpleDialog).popup_centered()
+		($CommunityWarning as TextDialog).popup_centered()
 
 	ArcadeManager.community_mode = is_enabled
 	ArcadeManager.save_data()

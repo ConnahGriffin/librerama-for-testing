@@ -23,16 +23,6 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer"]
-margin_right = 808.0
-margin_bottom = 658.0
-focus_mode = 2
-size_flags_vertical = 3
-bbcode_enabled = true
-__meta__ = {
-"_edit_use_anchors_": false
-}
-
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
 margin_top = 662.0
 margin_right = 808.0
@@ -59,6 +49,5 @@ margin_bottom = 20.0
 rect_min_size = Vector2( 250, 0 )
 text = "Close"
 
-[connection signal="meta_clicked" from="VBoxContainer/RichTextLabel" to="." method="_on_RichTextLabel_meta_clicked"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/Cancel" to="." method="hide"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/CloseOK" to="." method="_on_CloseOK_pressed"]

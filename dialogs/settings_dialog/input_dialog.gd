@@ -18,10 +18,10 @@
 # along with Librerama.  If not, see <http://www.gnu.org/licenses/>.          #
 ###############################################################################
 
-extends SimpleDialog
+extends TextDialog
 
 
-var _has_joypads := false
+var _has_joypad := false
 
 var _input_name := ""
 var _event: InputEvent
@@ -40,7 +40,7 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_POST_POPUP:
-			_has_joypads = GameManager.is_using_joypad()
+			_has_joypad = GameManager.is_using_joypad()
 
 			_input_name = ""
 			_event = null
@@ -57,7 +57,7 @@ func _notification(what: int) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if _has_joypads:
+	if _has_joypad:
 		if not event is InputEventJoypadButton and\
 				not event is InputEventJoypadMotion:
 			return
@@ -93,7 +93,7 @@ func _update_text(is_invalid:=false) -> void:
 		# translation-extract:"Press the desired new input in your joypad."
 		# translation-extract:"Press the desired new input in your keyboard."
 		instructions = "Press the desired new input in your joypad."\
-				if _has_joypads else\
+				if _has_joypad else\
 				"Press the desired new input in your keyboard."
 	else:
 		instructions = "Is this the new desired input?"
@@ -121,7 +121,7 @@ func _update_text(is_invalid:=false) -> void:
 
 		_input_name = input_status
 
-	set_bbcode_text("[center]" + tr(instructions) + "\n\n[b]" + input_status +
+	set_text("[center]" + tr(instructions) + "\n\n[b]" + input_status +
 			"[/b][/center]")
 
 
