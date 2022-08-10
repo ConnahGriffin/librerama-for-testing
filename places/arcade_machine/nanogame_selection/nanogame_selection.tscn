@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=2]
+[gd_scene load_steps=14 format=2]
 
 [ext_resource path="res://dialogs/tab_dialog/tab_dialog.tscn" type="PackedScene" id=1]
 [ext_resource path="res://places/_assets/pagination/last_page.svg" type="Texture" id=2]
@@ -9,12 +9,18 @@
 [ext_resource path="res://places/_assets/pagination/first_page.svg" type="Texture" id=7]
 [ext_resource path="res://places/_assets/pagination/next_page.svg" type="Texture" id=8]
 [ext_resource path="res://places/arcade_machine/nanogame_selection/_assets/randomize.svg" type="Texture" id=9]
+[ext_resource path="res://places/arcade_machine/_assets/help.svg" type="Texture" id=10]
+[ext_resource path="res://dialogs/simple_dialog/simple_dialog.tscn" type="PackedScene" id=11]
+[ext_resource path="res://dialogs/text_dialog.gd" type="Script" id=12]
+
+[sub_resource type="StyleBoxEmpty" id=1]
 
 [node name="NanogameSelection" type="Control"]
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource( 5 )
 __meta__ = {
+"_edit_group_": true,
 "_edit_lock_": true,
 "_edit_use_anchors_": false
 }
@@ -50,11 +56,25 @@ clear_button_enabled = true
 placeholder_text = "Search"
 caret_blink = true
 
+[node name="Help" type="Button" parent="HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Search"]
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = -12.0
+grow_horizontal = 0
+focus_neighbour_left = NodePath("..")
+custom_styles/hover = SubResource( 1 )
+custom_styles/pressed = SubResource( 1 )
+custom_styles/normal = SubResource( 1 )
+icon = ExtResource( 10 )
+flat = true
+
 [node name="Filter" type="MenuButton" parent="HBoxContainer/NanogameSelector/VBoxContainer/TopBar"]
 margin_left = 428.0
 margin_right = 678.0
 margin_bottom = 38.0
 rect_min_size = Vector2( 250, 0 )
+focus_neighbour_left = NodePath("../Search/Help")
 focus_mode = 2
 text = "Filter"
 flat = false
@@ -75,7 +95,6 @@ margin_right = 822.0
 margin_bottom = 664.0
 size_flags_vertical = 3
 __meta__ = {
-"_edit_group_": true,
 "_edit_use_anchors_": false
 }
 
@@ -86,9 +105,6 @@ margin_top = 8.0
 margin_bottom = -8.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
 [node name="EmptyMessage" type="RichTextLabel" parent="HBoxContainer/NanogameSelector/VBoxContainer/Panel"]
 visible = false
@@ -122,7 +138,7 @@ focus_neighbour_right = NodePath("../Next")
 disabled = true
 icon = ExtResource( 3 )
 
-[node name="Status" type="Label" parent="HBoxContainer/NanogameSelector/VBoxContainer/PageButtons"]
+[node name="Pages" type="Label" parent="HBoxContainer/NanogameSelector/VBoxContainer/PageButtons"]
 margin_left = 288.0
 margin_top = 12.0
 margin_right = 534.0
@@ -163,9 +179,6 @@ margin_right = 113.0
 margin_bottom = 713.0
 rect_min_size = Vector2( 0, 48 )
 size_flags_vertical = 3
-__meta__ = {
-"_edit_group_": true
-}
 
 [node name="NanogamesActive" type="VBoxContainer" parent="HBoxContainer/NanogamesSelected/Panel"]
 anchor_right = 1.0
@@ -173,9 +186,6 @@ anchor_bottom = 1.0
 margin_left = 4.0
 margin_right = -4.0
 custom_constants/separation = 0
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
 [node name="NanogameSpots" type="TextureRect" parent="HBoxContainer/NanogamesSelected/Panel"]
 anchor_right = 1.0
@@ -187,10 +197,23 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
+[node name="SearchHelp" parent="." instance=ExtResource( 11 )]
+script = ExtResource( 12 )
+text = "[center][b]Search Help[/b][/center]
+
+[b]•[/b] Nanogames will be filtered from the keywords typed. A result is valid if the name, kickoff, tags, or author matches it.
+
+[b]•[/b] Multiple keywords can be used by separating words with \"[b],[/b]\". Any result that contains at least one of them will be valid by default.
+
+[b]•[/b] Putting \"[b]-[/b]\" at the start of a keyword will make results containing it be ignored.
+
+[b]•[/b] Putting \"[b]*[/b]\" at the start of a keyword will make so that all results must contain it to be valid."
+
 [node name="AboutNanogameDialog" parent="." instance=ExtResource( 1 )]
 script = ExtResource( 6 )
 
 [connection signal="text_changed" from="HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Search" to="." method="_on_Search_text_changed"]
+[connection signal="pressed" from="HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Search/Help" to="SearchHelp" method="popup_centered"]
 [connection signal="pressed" from="HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Randomize" to="." method="_on_Randomize_pressed"]
 [connection signal="resized" from="HBoxContainer/NanogameSelector/VBoxContainer/Panel/NanogamesAvailable" to="." method="_update_column_quantity"]
 [connection signal="meta_clicked" from="HBoxContainer/NanogameSelector/VBoxContainer/Panel/EmptyMessage" to="." method="_on_EmptyMessage_meta_clicked"]

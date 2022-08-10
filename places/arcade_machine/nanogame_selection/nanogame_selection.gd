@@ -237,22 +237,22 @@ func _update_filtered_nanogames() -> void:
 							get_locale() != "en").to_lower()
 					var author_lower: String = nanogame.get_author().to_lower()
 
-					for j in search_list:
-						var is_filter_negative: bool = j.begins_with("-")
-						var is_filter_obligatory: bool = j.begins_with("*")
+					for i in search_list:
+						var is_filter_negative: bool = i.begins_with("-")
+						var is_filter_obligatory: bool = i.begins_with("*")
 						if is_filter_negative or is_filter_obligatory:
-							j.erase(0, 1)
-							if j.empty():
+							i.erase(0, 1)
+							if i.empty():
 								empty_entries += 1
 
 								continue
 
 						# Find if anything matches.
-						if name_lower.find(j) != -1 or\
-								kickoff_lower.find(j) != -1 or\
-								tags_lower.find(j) != -1 or\
+						if name_lower.find(i) != -1 or\
+								kickoff_lower.find(i) != -1 or\
+								tags_lower.find(i) != -1 or\
 								(ArcadeManager.community_mode and\
-										author_lower.find(j) != -1):
+										author_lower.find(i) != -1):
 							if is_filter_negative:
 								match_count = 0
 
@@ -384,7 +384,7 @@ func _update_nanogame_available_buttons() -> void:
 	($HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/Last\
 			as Button).disabled = _page_current >= page_max - 1
 
-	($HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/Status\
+	($HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/Pages\
 			as Label).text = str(_page_current + 1 if page_max > 0
 			else _page_current) + " / " + str(page_max)
 
@@ -569,8 +569,11 @@ func _on_nanogame_selected_button_pressed(button: TextureButton) -> void:
 	_update_start_ready_status()
 
 
-func _on_Search_text_changed(_new_text: String) -> void:
+func _on_Search_text_changed(new_text: String) -> void:
 	_update_filtered_nanogames()
+
+	($HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Search/Help\
+			as Button).visible = new_text.empty()
 
 
 func _on_Filter_index_pressed(index: int) -> void:
