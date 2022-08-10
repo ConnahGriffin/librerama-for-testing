@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/arrow_left.svg-f2e6b432f628bc58ef7e00598e2c86e7.stex"
+path="res://.import/radio_cheked.svg-abd0d1edee581b14edf701955b25634a.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://places/arcade_machine/_assets/arrow_left.svg"
-dest_files=[ "res://.import/arrow_left.svg-f2e6b432f628bc58ef7e00598e2c86e7.stex" ]
+source_file="res://themes/_assets/radio_cheked.svg"
+dest_files=[ "res://.import/radio_cheked.svg-abd0d1edee581b14edf701955b25634a.stex" ]
 
 [params]
 

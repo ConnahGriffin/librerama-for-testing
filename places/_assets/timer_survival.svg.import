@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/timer_survival.svg-4c2cd490eb51fda9ad364ff2562675f2.stex"
+path="res://.import/timer_survival.svg-9639b4077c629f32bd0b2df400ddc236.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://places/arcade_machine/_assets/timer_survival.svg"
-dest_files=[ "res://.import/timer_survival.svg-4c2cd490eb51fda9ad364ff2562675f2.stex" ]
+source_file="res://places/_assets/timer_survival.svg"
+dest_files=[ "res://.import/timer_survival.svg-9639b4077c629f32bd0b2df400ddc236.stex" ]
 
 [params]
 

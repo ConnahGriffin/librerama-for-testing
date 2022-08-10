@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/unknown.svg-16509ea08436b2cbcd1650b57cfb19d3.stex"
+path="res://.import/unknown.svg-0265d416723f960d5dc4ca3648d7903c.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://places/arcade_machine/_assets/unknown.svg"
-dest_files=[ "res://.import/unknown.svg-16509ea08436b2cbcd1650b57cfb19d3.stex" ]
+source_file="res://places/_assets/unknown.svg"
+dest_files=[ "res://.import/unknown.svg-0265d416723f960d5dc4ca3648d7903c.stex" ]
 
 [params]
 

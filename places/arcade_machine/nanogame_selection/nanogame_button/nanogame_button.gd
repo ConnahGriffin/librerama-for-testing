@@ -63,7 +63,7 @@ func set_nanogame(new_nanogame: Nanogame) -> void:
 
 	($Contents/Icon as TextureRect).texture = new_nanogame.get_icon()\
 			if new_nanogame.get_icon() != null else\
-			preload("res://places/arcade_machine/_assets/unknown.svg")
+			preload("res://places/_assets/unknown.svg")
 
 	# translation-extract:"[No Name]"
 	($Contents/Information/Main/Text/Name/Label as Label).text =\
@@ -97,17 +97,17 @@ func set_nanogame(new_nanogame: Nanogame) -> void:
 	var input_icon: StreamTexture
 	match new_nanogame.get_input():
 		Nanogame.Inputs.NAVIGATION:
-			input_icon = preload("res://places/arcade_machine/_assets/" +\
-					"input_types_small/navigation.svg")
+			input_icon = preload(
+					"res://places/_assets/input_types_small/navigation.svg")
 		Nanogame.Inputs.ACTION:
-			input_icon = preload("res://places/arcade_machine/_assets/" +\
-					"input_types_small/action.svg")
+			input_icon = preload(
+					"res://places/_assets/input_types_small/action.svg")
 		Nanogame.Inputs.NAVIGATION_ACTION:
-			input_icon = preload("res://places/arcade_machine/_assets/" +\
-					"input_types_small/navigation_action.svg")
+			input_icon = preload("res://places/_assets/input_types_small/" +\
+					"navigation_action.svg")
 		Nanogame.Inputs.DRAG_DROP:
-			input_icon = preload("res://places/arcade_machine/_assets/" +\
-					"input_types_small/drag_drop.svg")
+			input_icon = preload(
+					"res://places/_assets/input_types_small/drag_drop.svg")
 
 	($Contents/Information/Extra/Input as TextureRect).texture =\
 			input_icon
@@ -122,14 +122,11 @@ func set_nanogame(new_nanogame: Nanogame) -> void:
 	var timer_icon: StreamTexture
 	match new_nanogame.get_timer():
 		Nanogame.Timers.OBJECTIVE:
-			timer_icon = preload(
-					"res://places/arcade_machine/_assets/timer_objective.svg")
+			timer_icon = preload("res://places/_assets/timer_objective.svg")
 		Nanogame.Timers.SURVIVAL:
-			timer_icon = preload(
-					"res://places/arcade_machine/_assets/timer_survival.svg")
+			timer_icon = preload("res://places/_assets/timer_survival.svg")
 
-	($Contents/Information/Extra/Timer as TextureRect).texture =\
-			timer_icon
+	($Contents/Information/Extra/Timer as TextureRect).texture = timer_icon
 	# translation-extract:"Timer: %s"
 	($Contents/Information/Extra/Timer as TextureRect).hint_tooltip =\
 			tr("Timer: %s") %\

@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/checkbox.svg-9ba3844f0014fa02e128ffcc5c2b597c.stex"
+path="res://.import/drag_drop.svg-74a332dd887b8d6d8cfe74e2198b6f3b.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://places/arcade_machine/_assets/checkbox.svg"
-dest_files=[ "res://.import/checkbox.svg-9ba3844f0014fa02e128ffcc5c2b597c.stex" ]
+source_file="res://places/_assets/input_types_small/drag_drop.svg"
+dest_files=[ "res://.import/drag_drop.svg-74a332dd887b8d6d8cfe74e2198b6f3b.stex" ]
 
 [params]
 

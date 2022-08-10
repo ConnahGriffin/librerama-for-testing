@@ -82,7 +82,7 @@ func _notification(what: int) -> void:
 			($PauseScreen/VBoxContainer/NanogameInfo/Icon as TextureRect).\
 					texture = _nanogame.get_icon()\
 					if _nanogame.get_icon() != null else\
-					preload("res://places/arcade_machine/_assets/unknown.svg")
+					preload("res://places/_assets/unknown.svg")
 
 			($PauseScreen/VBoxContainer/NanogameInfo/Name as Label).text =\
 					_nanogame.get_name() if not _nanogame.get_name().empty()\
@@ -101,17 +101,17 @@ func _notification(what: int) -> void:
 			var input_icon: StreamTexture
 			match _nanogame.get_input():
 				Nanogame.Inputs.NAVIGATION:
-					input_icon = preload("res://places/arcade_machine/" +\
-							"_assets/input_types_small/navigation.svg")
+					input_icon = preload("res://places/_assets/" +\
+							"input_types_small/navigation.svg")
 				Nanogame.Inputs.ACTION:
-					input_icon = preload("res://places/arcade_machine/" +\
-							"_assets/input_types_small/action.svg")
+					input_icon = preload("res://places/_assets/" +\
+							"input_types_small/action.svg")
 				Nanogame.Inputs.NAVIGATION_ACTION:
-					input_icon = preload("res://places/arcade_machine/" +\
-							"_assets/input_types_small/navigation_action.svg")
+					input_icon = preload("res://places/_assets/" +\
+							"input_types_small/navigation_action.svg")
 				Nanogame.Inputs.DRAG_DROP:
-					input_icon = preload("res://places/arcade_machine/" +\
-							"_assets/input_types_small/drag_drop.svg")
+					input_icon = preload("res://places/_assets/" +\
+							"input_types_small/drag_drop.svg")
 
 			($PauseScreen/VBoxContainer/NanogameInfo/Input as TextureRect).\
 					texture = input_icon
@@ -569,7 +569,7 @@ func _prepare_nanogame_start() -> void:
 	var nanogame_icon: StreamTexture = _nanogame.get_icon()
 	($GateTop/Icon as TextureRect).texture =\
 			nanogame_icon if nanogame_icon != null\
-			else preload("res://places/arcade_machine/_assets/unknown.svg")
+			else preload("res://places/_assets/unknown.svg")
 
 	# translation-extract:"Up Next:"
 	($GateBottom/VBoxContainer/State as Label).text = "Up Next:"
@@ -610,11 +610,9 @@ func _prepare_nanogame_start() -> void:
 	var timer_icon: StreamTexture
 	match _nanogame.get_timer():
 		Nanogame.Timers.OBJECTIVE:
-			timer_icon = preload(
-					"res://places/arcade_machine/_assets/timer_objective.svg")
+			timer_icon = preload("res://places/_assets/timer_objective.svg")
 		Nanogame.Timers.SURVIVAL:
-			timer_icon = preload(
-					"res://places/arcade_machine/_assets/timer_survival.svg")
+			timer_icon = preload("res://places/_assets/timer_survival.svg")
 
 	($Timer/HBoxContainer/Type as TextureRect).texture = timer_icon
 	# translation-extract:"Timer:"

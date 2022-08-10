@@ -52,6 +52,9 @@ func _notification(what: int) -> void:
 
 				add_stylebox_override(
 						"panel", get_stylebox("panel", "TabDialog"))
+				($VBoxContainer/TabContainer as TabContainer).\
+						add_stylebox_override("panel", get_stylebox(
+								"tab_panel", "TabDialog"))
 
 				_is_ignoring_theme_notification = false
 

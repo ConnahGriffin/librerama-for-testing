@@ -1,18 +1,24 @@
-[gd_resource type="Theme" load_steps=55 format=2]
+[gd_resource type="Theme" load_steps=58 format=2]
 
-[ext_resource path="res://places/arcade_machine/_assets/switch_on.svg" type="Texture" id=1]
-[ext_resource path="res://places/arcade_machine/_assets/radio_cheked.svg" type="Texture" id=2]
-[ext_resource path="res://places/arcade_machine/_assets/arrow_down.svg" type="Texture" id=3]
-[ext_resource path="res://places/arcade_machine/_assets/switch_off.svg" type="Texture" id=4]
-[ext_resource path="res://places/arcade_machine/_assets/arrow_left.svg" type="Texture" id=5]
-[ext_resource path="res://places/arcade_machine/_assets/arrow_right.svg" type="Texture" id=6]
-[ext_resource path="res://places/arcade_machine/_assets/checkbox_checked.svg" type="Texture" id=7]
+[ext_resource path="res://themes/_assets/switch_off.svg" type="Texture" id=1]
+[ext_resource path="res://themes/_assets/radio_cheked.svg" type="Texture" id=2]
+[ext_resource path="res://themes/_assets/arrow_down.svg" type="Texture" id=3]
+[ext_resource path="res://themes/_assets/switch_on.svg" type="Texture" id=4]
+[ext_resource path="res://themes/_assets/arrow_left.svg" type="Texture" id=5]
+[ext_resource path="res://themes/_assets/arrow_right.svg" type="Texture" id=6]
+[ext_resource path="res://themes/_assets/radio.svg" type="Texture" id=7]
 [ext_resource path="res://fonts/font_bold.tres" type="DynamicFont" id=8]
 [ext_resource path="res://fonts/font_regular.tres" type="DynamicFont" id=9]
-[ext_resource path="res://places/arcade_machine/_assets/checkbox.svg" type="Texture" id=10]
-[ext_resource path="res://places/arcade_machine/_assets/clear.svg" type="Texture" id=11]
-[ext_resource path="res://places/arcade_machine/_assets/radio.svg" type="Texture" id=12]
+[ext_resource path="res://themes/_resources/separator.tres" type="StyleBox" id=10]
+[ext_resource path="res://themes/_assets/clear.svg" type="Texture" id=11]
+[ext_resource path="res://themes/_resources/slider.tres" type="StyleBox" id=12]
 [ext_resource path="res://fonts/font_italic.tres" type="DynamicFont" id=13]
+[ext_resource path="res://themes/_assets/checkbox_checked.svg" type="Texture" id=14]
+[ext_resource path="res://themes/_assets/checkbox.svg" type="Texture" id=15]
+[ext_resource path="res://themes/_resources/slider_grabber_highlight.tres" type="StyleBox" id=16]
+[ext_resource path="res://themes/_resources/slider_grabber.tres" type="StyleBox" id=17]
+[ext_resource path="res://themes/_resources/focus/style_focus_square.tres" type="StyleBox" id=18]
+[ext_resource path="res://themes/_resources/focus/style_focus_square_joypad.tres" type="StyleBox" id=19]
 
 [sub_resource type="StyleBoxFlat" id=1]
 content_margin_left = 8.0
@@ -93,6 +99,15 @@ bg_color = Color( 0.541176, 0.505882, 0.270588, 1 )
 border_width_bottom = 2
 border_color = Color( 0.384314, 0.364706, 0.219608, 1 )
 shadow_size = 2
+
+[sub_resource type="StyleBoxFlat" id=43]
+content_margin_left = 8.0
+content_margin_right = 8.0
+content_margin_top = 8.0
+content_margin_bottom = 10.0
+bg_color = Color( 0.196078, 0.196078, 0.196078, 0.784314 )
+border_width_bottom = 2
+border_color = Color( 0.117647, 0.117647, 0.117647, 0.784314 )
 
 [sub_resource type="StyleBoxFlat" id=9]
 content_margin_left = 8.0
@@ -180,40 +195,7 @@ content_margin_right = 4.0
 content_margin_top = 4.0
 content_margin_bottom = 4.0
 
-[sub_resource type="StyleBoxFlat" id=30]
-content_margin_left = 2.0
-content_margin_right = 2.0
-content_margin_top = 2.0
-content_margin_bottom = 2.0
-bg_color = Color( 1, 1, 1, 1 )
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color( 0.0627451, 0.0588235, 0.0588235, 0.490196 )
-
 [sub_resource type="ImageTexture" id=19]
-
-[sub_resource type="StyleBoxFlat" id=20]
-bg_color = Color( 1, 1, 1, 1 )
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color( 0.8, 0.8, 0.8, 0 )
-
-[sub_resource type="StyleBoxFlat" id=21]
-bg_color = Color( 0.486275, 0.498039, 0.498039, 1 )
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color( 0.8, 0.8, 0.8, 0 )
-
-[sub_resource type="StyleBoxFlat" id=22]
-content_margin_top = 16.0
-content_margin_bottom = 16.0
-bg_color = Color( 0.0627451, 0.0588235, 0.0588235, 0.490196 )
 
 [sub_resource type="StyleBoxFlat" id=23]
 content_margin_left = 4.0
@@ -292,12 +274,6 @@ content_margin_right = 2.0
 content_margin_top = 2.0
 content_margin_bottom = 2.0
 
-[sub_resource type="StyleBoxEmpty" id=34]
-content_margin_left = 8.0
-content_margin_right = 8.0
-content_margin_top = 8.0
-content_margin_bottom = 8.0
-
 [sub_resource type="StyleBoxFlat" id=35]
 content_margin_left = 20.0
 content_margin_right = 20.0
@@ -307,7 +283,6 @@ bg_color = Color( 0.231373, 0.529412, 0.647059, 1 )
 border_width_left = 2
 border_width_right = 2
 border_color = Color( 0.160784, 0.470588, 0.596078, 1 )
-expand_margin_top = 2.0
 
 [sub_resource type="StyleBoxFlat" id=36]
 content_margin_left = 20.0
@@ -318,7 +293,6 @@ bg_color = Color( 0.278431, 0.678431, 0.839216, 1 )
 border_width_left = 2
 border_width_right = 2
 border_color = Color( 0.160784, 0.470588, 0.596078, 1 )
-expand_margin_top = 2.0
 
 [sub_resource type="StyleBoxFlat" id=37]
 content_margin_left = 8.0
@@ -330,6 +304,12 @@ border_width_top = 60
 border_width_bottom = 2
 border_color = Color( 0.160784, 0.470588, 0.596078, 1 )
 shadow_size = 2
+
+[sub_resource type="StyleBoxEmpty" id=34]
+content_margin_left = 8.0
+content_margin_right = 8.0
+content_margin_top = 8.0
+content_margin_bottom = 8.0
 
 [sub_resource type="StyleBoxFlat" id=38]
 content_margin_left = 8.0
@@ -396,6 +376,7 @@ ButtonHighlight/styles/disabled = SubResource( 5 )
 ButtonHighlight/styles/hover = SubResource( 6 )
 ButtonHighlight/styles/normal = SubResource( 7 )
 ButtonHighlight/styles/pressed = SubResource( 8 )
+ButtonLocked/styles/disabled = SubResource( 43 )
 ButtonNegative/styles/disabled = SubResource( 9 )
 ButtonNegative/styles/hover = SubResource( 10 )
 ButtonNegative/styles/normal = SubResource( 11 )
@@ -404,43 +385,44 @@ ButtonPositive/styles/disabled = SubResource( 13 )
 ButtonPositive/styles/hover = SubResource( 14 )
 ButtonPositive/styles/normal = SubResource( 15 )
 ButtonPositive/styles/pressed = SubResource( 16 )
-CheckBox/icons/checked = ExtResource( 7 )
-CheckBox/icons/unchecked = ExtResource( 10 )
+CheckBox/icons/checked = ExtResource( 14 )
+CheckBox/icons/unchecked = ExtResource( 15 )
 CheckBox/styles/hover = SubResource( 18 )
 CheckBox/styles/normal = SubResource( 18 )
 CheckBox/styles/pressed = SubResource( 18 )
-CheckButton/icons/off = ExtResource( 4 )
-CheckButton/icons/on = ExtResource( 1 )
+CheckButton/icons/off = ExtResource( 1 )
+CheckButton/icons/on = ExtResource( 4 )
 CheckButton/styles/hover = SubResource( 18 )
 CheckButton/styles/normal = SubResource( 18 )
 CheckButton/styles/pressed = SubResource( 18 )
 GridContainer/constants/hseparation = 8
 GridContainer/constants/vseparation = 8
 HBoxContainer/constants/separation = 8
-HSeparator/styles/separator = SubResource( 30 )
+HSeparator/styles/separator = ExtResource( 10 )
 HSlider/icons/grabber = SubResource( 19 )
 HSlider/icons/grabber_highlight = SubResource( 19 )
-HSlider/styles/grabber_area = SubResource( 20 )
-HSlider/styles/grabber_area_highlight = SubResource( 21 )
-HSlider/styles/slider = SubResource( 22 )
+HSlider/styles/grabber_area = ExtResource( 17 )
+HSlider/styles/grabber_area_highlight = ExtResource( 16 )
+HSlider/styles/slider = ExtResource( 12 )
 LineEdit/icons/clear = ExtResource( 11 )
 LineEdit/styles/normal = SubResource( 23 )
 LineEdit/styles/read_only = SubResource( 24 )
+Misc/styles/focus = ExtResource( 18 )
+Misc/styles/focus_joypad = ExtResource( 19 )
 OptionButton/icons/arrow = ExtResource( 3 )
 Panel/styles/panel = SubResource( 25 )
 PanelContainer/styles/panel = SubResource( 26 )
 PopupDialog/styles/panel = SubResource( 27 )
-PopupMenu/colors/font_color_disabled = Color( 1, 1, 1, 1 )
 PopupMenu/constants/vseparation = 8
-PopupMenu/icons/checked = ExtResource( 7 )
+PopupMenu/icons/checked = ExtResource( 14 )
 PopupMenu/icons/radio_checked = ExtResource( 2 )
-PopupMenu/icons/radio_unchecked = ExtResource( 12 )
-PopupMenu/icons/unchecked = ExtResource( 10 )
+PopupMenu/icons/radio_unchecked = ExtResource( 7 )
+PopupMenu/icons/unchecked = ExtResource( 15 )
 PopupMenu/styles/hover = SubResource( 28 )
 PopupMenu/styles/labeled_separator_left = SubResource( 29 )
 PopupMenu/styles/labeled_separator_right = SubResource( 29 )
 PopupMenu/styles/panel = SubResource( 27 )
-PopupMenu/styles/separator = SubResource( 30 )
+PopupMenu/styles/separator = ExtResource( 10 )
 PopupMenuPositive/styles/hover = SubResource( 31 )
 PopupMenuPositive/styles/panel = SubResource( 32 )
 RichTextLabel/fonts/bold_font = ExtResource( 8 )
@@ -451,14 +433,14 @@ TabContainer/icons/decrement = ExtResource( 5 )
 TabContainer/icons/decrement_highlight = ExtResource( 5 )
 TabContainer/icons/increment = ExtResource( 6 )
 TabContainer/icons/increment_highlight = ExtResource( 6 )
-TabContainer/styles/panel = SubResource( 34 )
 TabContainer/styles/tab_bg = SubResource( 35 )
 TabContainer/styles/tab_fg = SubResource( 36 )
 TabDialog/styles/panel = SubResource( 37 )
+TabDialog/styles/tab_panel = SubResource( 34 )
 TooltipPanel/styles/panel = SubResource( 38 )
 VBoxContainer/constants/separation = 8
 VScrollBar/styles/grabber = SubResource( 39 )
 VScrollBar/styles/grabber_highlight = SubResource( 40 )
 VScrollBar/styles/grabber_pressed = SubResource( 41 )
 VScrollBar/styles/scroll = SubResource( 42 )
-VSeparator/styles/separator = SubResource( 30 )
+VSeparator/styles/separator = ExtResource( 10 )

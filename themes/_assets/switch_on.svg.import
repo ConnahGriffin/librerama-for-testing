@@ -2,15 +2,15 @@
 
 importer="texture"
 type="StreamTexture"
-path="res://.import/navigation_action.svg-af14623cb979fe32d856ba7f6983f8bd.stex"
+path="res://.import/switch_on.svg-4f7370f3c2684695a76b3ba006db564b.stex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://places/arcade_machine/_assets/input_types_small/navigation_action.svg"
-dest_files=[ "res://.import/navigation_action.svg-af14623cb979fe32d856ba7f6983f8bd.stex" ]
+source_file="res://themes/_assets/switch_on.svg"
+dest_files=[ "res://.import/switch_on.svg-4f7370f3c2684695a76b3ba006db564b.stex" ]
 
 [params]
 
