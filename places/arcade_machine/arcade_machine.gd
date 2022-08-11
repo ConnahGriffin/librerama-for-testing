@@ -233,6 +233,33 @@ func _hide_submenu(is_hiding_main_menu := false) -> void:
 	($MenuNoise as AudioStreamPlayer).play()
 
 
+func _finish_player_start() -> void:
+	_is_player_starting = false
+
+	_hide_submenu(true)
+
+	# Check if still playing at every stage, in case the player is stopped
+	# between animation changes.
+	if not _nanogame_player.is_playing():
+		return
+
+	($Background as TextureRect).hide()
+	($Music as AudioStreamPlayer).stop()
+
+	yield(_nanogame_hud, "animation_finished")
+	if not _nanogame_player.is_playing():
+		return
+
+	_nanogame_hud.animate_nanogame_start(
+			_nanogame_player.get_current_nanogame())
+
+	yield(_nanogame_hud, "gates_changed")
+	if _nanogame_player.is_playing():
+		_nanogame_hud.set_time(_nanogame_player.get_time())
+
+		_nanogame_player.resume_yield()
+
+
 func _update_play_styleboxes() -> void:
 	var is_highlighted: bool = not ArcadeManager.community_mode and\
 			ArcadeManager.has_highlighted_owned_nanogames()
@@ -543,36 +570,10 @@ func _on_Start_pressed() -> void:
 	_nanogame_player.add_nanogames(($SubmenuContext/Submenus as TabContainer).\
 			get_current_tab_control().get_nanogames_selected())
 	_nanogame_player.start()
-
 	_nanogame_hud.animate_player_start(_nanogame_player.get_current_nanogame())
 
 	yield(_nanogame_hud, "gates_changed")
-
-	_is_player_starting = false
-
-	_hide_submenu(true)
-
-	# Check if still playing at every stage, in case the player is stopped
-	# between animation changes.
-	if not _nanogame_player.is_playing():
-		return
-
-	($Background as TextureRect).hide()
-	($IconParticles as Control).hide()
-	($Music as AudioStreamPlayer).stop()
-
-	yield(_nanogame_hud, "animation_finished")
-	if not _nanogame_player.is_playing():
-		return
-
-	_nanogame_hud.animate_nanogame_start(
-			_nanogame_player.get_current_nanogame())
-
-	yield(_nanogame_hud, "gates_changed")
-	if _nanogame_player.is_playing():
-		_nanogame_hud.set_time(_nanogame_player.get_time())
-
-		_nanogame_player.resume_yield()
+	_finish_player_start()
 
 
 func _on_NanogameSelection_practice_mode_started(
@@ -588,33 +589,9 @@ func _on_NanogameSelection_practice_mode_started(
 	_nanogame_hud.animate_player_start(nanogame)
 
 	yield(_nanogame_hud, "gates_changed")
-
 	_nanogame_hud.update_status_labels()
 
-	_is_player_starting = false
-
-	_hide_submenu(true)
-
-	# Check if still playing at every stage, in case the player is stopped
-	# between animation changes.
-	if not _nanogame_player.is_playing():
-		return
-
-	($Background as TextureRect).hide()
-	($IconParticles as Control).hide()
-	($Music as AudioStreamPlayer).stop()
-
-	yield(_nanogame_hud, "animation_finished")
-	if not _nanogame_player.is_playing():
-		return
-
-	_nanogame_hud.animate_nanogame_start(nanogame)
-
-	yield(_nanogame_hud, "gates_changed")
-	if _nanogame_player.is_playing():
-		_nanogame_hud.set_time(_nanogame_player.get_time())
-
-		_nanogame_player.resume_yield()
+	_finish_player_start()
 
 
 func _on_CommunityMode_toggled(is_enabled: bool) -> void:
