@@ -1,0 +1,125 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://places/arcade_machine/tutorial/tutorial.gd" type="Script" id=1]
+[ext_resource path="res://places/_assets/pagination/previous_page.svg" type="Texture" id=2]
+[ext_resource path="res://places/_assets/pagination/next_page.svg" type="Texture" id=3]
+
+[sub_resource type="StyleBoxEmpty" id=1]
+
+[node name="Tutorial" type="PanelContainer"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource( 1 )
+__meta__ = {
+"_edit_group_": true,
+"_edit_lock_": true
+}
+
+[node name="Contents" type="VBoxContainer" parent="."]
+margin_left = 50.0
+margin_top = 7.0
+margin_right = 910.0
+margin_bottom = 713.0
+rect_min_size = Vector2( 860, 0 )
+size_flags_horizontal = 4
+
+[node name="Pages" type="TabContainer" parent="Contents"]
+margin_right = 860.0
+margin_bottom = 664.0
+size_flags_vertical = 3
+custom_styles/panel = SubResource( 1 )
+tabs_visible = false
+
+[node name="Introduction" type="RichTextLabel" parent="Contents/Pages"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+bbcode_enabled = true
+bbcode_text = "[b]Welcome to Librerama![/b] This tutorial will show you the basics on how play your nanogames (our special nickname for \"mini-games\").
+
+[b]Use the buttons below to navigate between pages[/b], and let's get started!"
+text = "Welcome to Librerama! This tutorial will show you the basics on how play your nanogames (our special nickname for \"mini-games\").
+
+Use the buttons below to navigate between pages, and let's get started!"
+
+[node name="SelectingNanogames" type="RichTextLabel" parent="Contents/Pages"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+bbcode_enabled = true
+bbcode_text = "After clicking the [b]\"Play\"[/b] button, this screen will appear. Here you will [b]pick the nanogames you want to play[/b] (all boxes on the right need to be filled), then click the top-right button to begin.
+
+[center][img]res://places/arcade_machine/tutorial/_assets/selecting_nanogames.png[/img][/center]"
+text = "After clicking the \"Play\" button, this screen will appear. Here you will pick the nanogames you want to play (all boxes on the right need to be filled), then click the top-right button to begin.
+
+"
+
+[node name="Kickoff" type="RichTextLabel" parent="Contents/Pages"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+bbcode_enabled = true
+bbcode_text = "Now the game truly begins! Each time [b]you will be shown what nanogame is coming next and its objective[/b]. The nanogames only last for a few seconds, so you need to think on your feet!
+
+[center][img]res://places/arcade_machine/tutorial/_assets/kickoff.png[/img][/center]"
+text = "Now the game truly begins! Each time you will be shown what nanogame is coming next and its objective. The nanogames only last for a few seconds, so you need to think on your feet!
+
+"
+
+[node name="StatusIndicators" type="RichTextLabel" parent="Contents/Pages"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+bbcode_enabled = true
+bbcode_text = "After winning (or losing) a nanogame, keep an eye at those indicators on the top. They indicate respectively: the [b]difficulty[/b], [b]speed[/b], and [b]energy[/b]. 
+
+Difficulty and speed increase as you win nanogames, and that means higher scores. Speed and energy decrease when you lose nanogames, and [b]if your energy reaches 0, the game is over[/b].
+
+[center][img]res://places/arcade_machine/tutorial/_assets/status_indicators.png[/img][/center]"
+text = "After winning (or losing) a nanogame, keep an eye at those indicators on the top. They indicate respectively: the difficulty, speed, and energy. 
+
+Difficulty and speed increase as you win nanogames, and that means higher scores. Speed and energy decrease when you lose nanogames, and if your energy reaches 0, the game is over.
+
+"
+
+[node name="Ending" type="RichTextLabel" parent="Contents/Pages"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+bbcode_enabled = true
+bbcode_text = "Once the inevitable happens and you get a game over (or just quit), [b]your score will be converted into tickets[/b]. They can be used to buy lots of stuff, including more nanogames for you to play!
+
+So what are you wainting for? [b]Go play some nanogames![/b]
+
+[center][img]res://places/arcade_machine/tutorial/_assets/ending.png[/img][/center]"
+text = "Once the inevitable happens and you get a game over (or just quit), your score will be converted into tickets. They can be used to buy lots of stuff, including more nanogames for you to play!
+
+So what are you wainting for? Go play some nanogames!
+
+"
+
+[node name="PageButtons" type="HBoxContainer" parent="Contents"]
+margin_top = 668.0
+margin_right = 860.0
+margin_bottom = 706.0
+
+[node name="Previous" type="Button" parent="Contents/PageButtons"]
+margin_right = 140.0
+margin_bottom = 38.0
+icon = ExtResource( 2 )
+
+[node name="Pages" type="Label" parent="Contents/PageButtons"]
+margin_left = 144.0
+margin_top = 12.0
+margin_right = 716.0
+margin_bottom = 26.0
+size_flags_horizontal = 3
+
+[node name="Next" type="Button" parent="Contents/PageButtons"]
+margin_left = 720.0
+margin_right = 860.0
+margin_bottom = 38.0
+icon = ExtResource( 3 )
+
+[connection signal="pressed" from="Contents/PageButtons/Previous" to="." method="_on_Previous_pressed"]
+[connection signal="pressed" from="Contents/PageButtons/Next" to="." method="_on_Next_pressed"]

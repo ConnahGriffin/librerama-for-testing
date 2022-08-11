@@ -190,12 +190,13 @@ func _process(_delta: float) -> void:
 		_nanogame_hud.set_joycursor_position(joycursor_position)
 
 
-func _show_submenu(index: int, title: String, is_showing_start: bool) -> void:
+func _show_submenu(index: int, title: String, is_showing_start:=false) -> void:
 	_button_focus_last = get_focus_owner()
 
 	($IconParticles as Control).hide()
 	($MainMenu as VBoxContainer).hide()
 	($Tickets as HBoxContainer).hide()
+	($Tutorial as Button).hide()
 	($CommunityMode as CheckButton).hide()
 
 	($SubmenuContext/TopBar/Back as Button).grab_focus()
@@ -354,6 +355,7 @@ func _on_NanogamePlayer_stopped() -> void:
 	($IconParticles as Control).show()
 	($MainMenu as VBoxContainer).show()
 	($Tickets as HBoxContainer).show()
+	($Tutorial as Button).show()
 	($CommunityMode as CheckButton).show()
 
 	if _button_focus_last != null:

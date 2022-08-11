@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=2]
+[gd_scene load_steps=30 format=2]
 
 [ext_resource path="res://dialogs/settings_dialog/settings_dialog.gd" type="Script" id=1]
 [ext_resource path="res://places/arcade_machine/arcade_machine.gd" type="Script" id=2]
@@ -16,11 +16,13 @@
 [ext_resource path="res://nanogame_player/nanogame_player.tscn" type="PackedScene" id=14]
 [ext_resource path="res://places/_assets/ticket.svg" type="Texture" id=15]
 [ext_resource path="res://themes/_assets/back.svg" type="Texture" id=16]
-[ext_resource path="res://dialogs/about_dialog.gd" type="Script" id=17]
+[ext_resource path="res://places/arcade_machine/_assets/help.svg" type="Texture" id=17]
 [ext_resource path="res://places/arcade_machine/_assets/music.ogg" type="AudioStream" id=18]
 [ext_resource path="res://places/arcade_machine/_assets/play.svg" type="Texture" id=19]
 [ext_resource path="res://places/arcade_machine/_assets/menu_noise.wav" type="AudioStream" id=20]
 [ext_resource path="res://dialogs/text_dialog.gd" type="Script" id=21]
+[ext_resource path="res://places/arcade_machine/tutorial/tutorial.tscn" type="PackedScene" id=22]
+[ext_resource path="res://dialogs/about_dialog.gd" type="Script" id=23]
 
 [sub_resource type="ShaderMaterial" id=1]
 shader = ExtResource( 8 )
@@ -263,6 +265,9 @@ tabs_visible = false
 [node name="Statistics" parent="SubmenuContext/Submenus" instance=ExtResource( 4 )]
 visible = false
 
+[node name="Tutorial" parent="SubmenuContext/Submenus" instance=ExtResource( 22 )]
+visible = false
+
 [node name="Tickets" type="HBoxContainer" parent="."]
 margin_left = 16.0
 margin_top = 16.0
@@ -299,6 +304,19 @@ custom_colors/font_color = Color( 0.2, 0.8, 0.2, 1 )
 custom_fonts/font = ExtResource( 7 )
 __meta__ = {
 "_edit_use_anchors_": false
+}
+
+[node name="Tutorial" type="Button" parent="."]
+anchor_top = 1.0
+anchor_bottom = 1.0
+margin_left = 16.0
+margin_top = -84.0
+margin_right = 88.0
+margin_bottom = -16.0
+hint_tooltip = "See the basic tutorial."
+icon = ExtResource( 17 )
+__meta__ = {
+"_edit_lock_": true
 }
 
 [node name="CommunityMode" type="CheckButton" parent="."]
@@ -343,7 +361,7 @@ margin_left = 576.0
 margin_top = 494.0
 margin_right = 1408.0
 margin_bottom = 1086.0
-script = ExtResource( 17 )
+script = ExtResource( 23 )
 
 [node name="CannotSave" parent="." instance=ExtResource( 5 )]
 script = ExtResource( 21 )
@@ -382,13 +400,14 @@ bus = "Effects"
 [connection signal="timer_stopped" from="NanogamePlayer" to="." method="set_process" binds= [ false ]]
 [connection signal="pressed" from="MainMenu/Main/Play" to="." method="_show_submenu" binds= [ 0, "Play", true ]]
 [connection signal="pressed" from="MainMenu/Main/Settings" to="SettingsDialog" method="popup_centered"]
-[connection signal="pressed" from="MainMenu/Main/Statistics" to="." method="_show_submenu" binds= [ 1, "Statistics", false ]]
+[connection signal="pressed" from="MainMenu/Main/Statistics" to="." method="_show_submenu" binds= [ 1, "Statistics" ]]
 [connection signal="pressed" from="MainMenu/Main/About" to="AboutDialog" method="popup_centered"]
 [connection signal="pressed" from="MainMenu/Exit" to="." method="_on_Exit_pressed"]
 [connection signal="pressed" from="SubmenuContext/TopBar/Back" to="." method="_hide_submenu"]
 [connection signal="pressed" from="SubmenuContext/TopBar/Start" to="." method="_on_Start_pressed"]
 [connection signal="practice_mode_started" from="SubmenuContext/Submenus/NanogameSelection" to="." method="_on_NanogameSelection_practice_mode_started"]
 [connection signal="start_status_changed" from="SubmenuContext/Submenus/NanogameSelection" to="SubmenuContext/TopBar/Start" method="set_disabled"]
+[connection signal="pressed" from="Tutorial" to="." method="_show_submenu" binds= [ 2, "Tutorial" ]]
 [connection signal="toggled" from="CommunityMode" to="." method="_on_CommunityMode_toggled"]
 [connection signal="settings_requested" from="NanogameHUD" to="SettingsDialog" method="popup_centered"]
 [connection signal="stop_requested" from="NanogameHUD" to="NanogamePlayer" method="stop"]
