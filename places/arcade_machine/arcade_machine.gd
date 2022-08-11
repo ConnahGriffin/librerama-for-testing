@@ -218,17 +218,16 @@ func _hide_submenu(is_hiding_main_menu := false) -> void:
 	if _is_player_starting or not ($SubmenuContext as VBoxContainer).visible:
 		return
 
-	($IconParticles as Control).show()
-
 	($SubmenuContext as VBoxContainer).hide()
-
 	($SubmenuContext/TopBar/Start as Button).disabled = true
 
 	if is_hiding_main_menu:
 		return
 
+	($IconParticles as Control).show()
 	($MainMenu as VBoxContainer).show()
 	($Tickets as HBoxContainer).show()
+	($Tutorial as Button).show()
 	($CommunityMode as CheckButton).show()
 
 	if _button_focus_last != null:
