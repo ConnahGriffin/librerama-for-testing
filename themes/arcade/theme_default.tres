@@ -1,7 +1,7 @@
 [gd_resource type="Theme" load_steps=58 format=2]
 
 [ext_resource path="res://themes/_assets/switch_off.svg" type="Texture" id=1]
-[ext_resource path="res://themes/_assets/radio_cheked.svg" type="Texture" id=2]
+[ext_resource path="res://themes/_assets/radio_checked.svg" type="Texture" id=2]
 [ext_resource path="res://themes/_assets/arrow_down.svg" type="Texture" id=3]
 [ext_resource path="res://themes/_assets/switch_on.svg" type="Texture" id=4]
 [ext_resource path="res://themes/_assets/arrow_left.svg" type="Texture" id=5]
@@ -381,6 +381,7 @@ ButtonNegative/styles/disabled = SubResource( 9 )
 ButtonNegative/styles/hover = SubResource( 10 )
 ButtonNegative/styles/normal = SubResource( 11 )
 ButtonNegative/styles/pressed = SubResource( 12 )
+ButtonPositive/fonts/font = ExtResource( 8 )
 ButtonPositive/styles/disabled = SubResource( 13 )
 ButtonPositive/styles/hover = SubResource( 14 )
 ButtonPositive/styles/normal = SubResource( 15 )
