@@ -36,9 +36,6 @@ const ICON_PARTICLES_AMOUNT_INCREASE =\
 
 const ISSUE_TRACKER_LINK = GameManager.REPOSITORY_LINK + "/issues"
 
-const STYLE_FOCUS = preload("res://themes/_resources/focus/style_focus_square.tres")
-const STYLE_FOCUS_JOYPAD = preload("res://themes/_resources/focus/style_focus_square_joypad.tres")
-
 var _was_nanogame_won := false
 
 var _time_left := 0.0
@@ -656,14 +653,16 @@ func _on_NanogameError_meta_clicked(meta: String) -> void:
 
 func _on_GameManager_control_type_changed() -> void:
 	if GameManager.is_using_joypad():
-		theme.set_stylebox("focus", "Button", STYLE_FOCUS_JOYPAD)
-		theme.set_stylebox("focus", "LineEdit", STYLE_FOCUS_JOYPAD)
-		theme.set_stylebox("focus", "RichTextLabel", STYLE_FOCUS_JOYPAD)
+		var focus_joypad: StyleBox = theme.get_stylebox("focus_joypad", "Misc")
+		theme.set_stylebox("focus", "Button", focus_joypad)
+		theme.set_stylebox("focus", "LineEdit", focus_joypad)
+		theme.set_stylebox("focus", "RichTextLabel", focus_joypad)
 	else:
 		var style_empty := StyleBoxEmpty.new()
 
 		if not OS.has_feature("mobile"):
-			theme.set_stylebox("focus", "Button", STYLE_FOCUS)
+			theme.set_stylebox(
+					"focus", "Button", theme.get_stylebox("focus", "Misc"))
 		else:
 			theme.set_stylebox("focus", "Button", style_empty)
 
