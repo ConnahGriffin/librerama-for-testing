@@ -1229,7 +1229,7 @@ margin_left = 339.0
 margin_right = 589.0
 margin_bottom = 51.0
 rect_min_size = Vector2( 250, 0 )
-custom_fonts/font = ExtResource( 1 )
+theme_type_variation = "ButtonPositive"
 text = "Continue"
 expand_icon = true
 
@@ -1238,6 +1238,7 @@ margin_left = 629.0
 margin_right = 879.0
 margin_bottom = 51.0
 rect_min_size = Vector2( 250, 0 )
+theme_type_variation = "ButtonNegative"
 text = "Stop"
 expand_icon = true
 

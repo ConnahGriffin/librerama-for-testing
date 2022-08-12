@@ -30,8 +30,7 @@ The game is made using the
 needed to both edit the project and to export binaries to be played across
 multiple platforms. Suffice to say, knowledge in how to use it is necessary.
 
-The *minimum* engine version expected is **3.3.3**, but it's *recommended* to
-use the latest **3.4.\*** version if possible.
+The expected engine version is **3.5.0**.
 
 ## Documentation
 

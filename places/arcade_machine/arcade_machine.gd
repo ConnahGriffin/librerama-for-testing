@@ -71,18 +71,22 @@ func _ready() -> void:
 		community_mode.set_block_signals(true)
 		community_mode.pressed = true
 		community_mode.set_block_signals(false)
+	elif ArcadeManager.has_highlighted_owned_nanogames():
+		($MainMenu/Main/Play as Button).theme_type_variation =\
+				"ButtonHighlight"
 
 	($SubmenuContext/Submenus/NanogameSelection as Control).set_start_quantity(
 			START_QUANTITY)
 
 	($Tickets/Quantity as Label).text = str(ArcadeManager.tickets)
 
-	_update_play_styleboxes()
-
 	if ArcadeManager.is_statistics_highlighted():
+		var statistics_button := $SubmenuContext/Submenus/Statistics as Button
+		statistics_button.theme_type_variation = "ButtonHighlight"
+
 		# warning-ignore:return_value_discarded
-		($MainMenu/Main/Statistics as Button).connect("pressed", self,
-				"_update_statistics_styleboxes", [true], CONNECT_ONESHOT)
+		statistics_button.connect("pressed", statistics_button,
+				"set_theme_type_variation", [""], CONNECT_ONESHOT)
 
 	# warning-ignore:return_value_discarded
 	GameManager.connect("dim_changed", $MenuNoise as AudioStreamPlayer, "play")
@@ -134,29 +138,6 @@ func _notification(what: int) -> void:
 			if _nanogame_player.is_playing() and ProjectSettings.get_setting(
 					"game_settings/pause_focus_lost"):
 				get_tree().paused = true
-		NOTIFICATION_THEME_CHANGED:
-			if ArcadeManager.has_highlighted_owned_nanogames():
-				_update_play_styleboxes()
-			if ArcadeManager.is_statistics_highlighted():
-				_update_statistics_styleboxes()
-
-			var start := $SubmenuContext/TopBar/Start as Button
-			start.add_stylebox_override(
-					"normal", get_stylebox("normal", "ButtonPositive"))
-			start.add_stylebox_override(
-					"hover", get_stylebox("hover", "ButtonPositive"))
-			start.add_stylebox_override(
-					"pressed", get_stylebox("pressed", "ButtonPositive"))
-			start.add_stylebox_override(
-					"disabled", get_stylebox("disabled", "ButtonPositive"))
-
-			var exit := $MainMenu/Exit as Button
-			exit.add_stylebox_override(
-					"normal", get_stylebox("normal", "ButtonNegative"))
-			exit.add_stylebox_override(
-					"hover", get_stylebox("hover", "ButtonNegative"))
-			exit.add_stylebox_override(
-					"pressed", get_stylebox("pressed", "ButtonNegative"))
 
 
 func _input(event: InputEvent) -> void:
@@ -258,35 +239,6 @@ func _finish_player_start() -> void:
 		_nanogame_hud.set_time(_nanogame_player.get_time())
 
 		_nanogame_player.resume_yield()
-
-
-func _update_play_styleboxes() -> void:
-	var is_highlighted: bool = not ArcadeManager.community_mode and\
-			ArcadeManager.has_highlighted_owned_nanogames()
-	var play := $MainMenu/Main/Play as Button
-	play.add_stylebox_override(
-			"normal", get_stylebox("normal", "ButtonPositive"
-			if not is_highlighted else "ButtonHighlight"))
-	play.add_stylebox_override("hover", get_stylebox("hover", "ButtonPositive"
-			if not is_highlighted else "ButtonHighlight"))
-	play.add_stylebox_override(
-			"pressed", get_stylebox("pressed", "ButtonPositive"
-			if not is_highlighted else "ButtonHighlight"))
-
-
-func _update_statistics_styleboxes(is_clearing := false) -> void:
-	var is_highlighted: bool =\
-			ArcadeManager.is_statistics_highlighted() and not is_clearing
-	var statistics_button := $MainMenu/Main/Statistics as Button
-	statistics_button.add_stylebox_override(
-			"normal", get_stylebox("normal", "ButtonHighlight")
-			if is_highlighted else null)
-	statistics_button.add_stylebox_override(
-			"hover", get_stylebox("hover", "ButtonHighlight")
-			if is_highlighted else null)
-	statistics_button.add_stylebox_override(
-			"pressed", get_stylebox("pressed", "ButtonHighlight")
-			if is_highlighted else null)
 
 
 func _update_icon_particles() -> void:
@@ -399,15 +351,17 @@ func _on_NanogamePlayer_stopped() -> void:
 
 		return
 
-	if ArcadeManager.has_highlighted_owned_nanogames():
-		($SubmenuContext/Submenus/NanogameSelection as Control).\
-				clear_selected_highlight()
-
-		_update_play_styleboxes()
-
 	if not ArcadeManager.community_mode:
 		# warning-ignore:integer_division
 		ArcadeManager.tickets += _score / SCORE_BASE
+
+		if ArcadeManager.has_highlighted_owned_nanogames():
+			($SubmenuContext/Submenus/NanogameSelection as Control).\
+					clear_selected_highlight()
+
+			if not ArcadeManager.has_highlighted_owned_nanogames():
+				($MainMenu/Main/Play as Button).theme_type_variation =\
+						"ButtonPositive"
 
 	if _score > 0:
 		ArcadeManager.claim_best_score(_score)
@@ -418,14 +372,15 @@ func _on_NanogamePlayer_stopped() -> void:
 	var statistics := $SubmenuContext/Submenus/Statistics as Control
 	statistics.update_played_nanogames()
 
+	var statistics_button := $MainMenu/Main/Statistics as Button
 	if ArcadeManager.is_statistics_highlighted() and\
-			not ($MainMenu/Main/Statistics as Button).is_connected(
-					"pressed", self, "_update_statistics_styleboxes"):
-		_update_statistics_styleboxes()
+			not statistics_button.is_connected(
+					"pressed", statistics_button, "set_theme_type_variation"):
+		statistics_button.theme_type_variation = "ButtonHighlight"
 
 		# warning-ignore:return_value_discarded
-		($MainMenu/Main/Statistics as Button).connect("pressed", self,
-				"_update_statistics_styleboxes", [true], CONNECT_ONESHOT)
+		statistics_button.connect("pressed", statistics_button,
+				"set_theme_type_variation", [""], CONNECT_ONESHOT)
 
 	_score = 0
 
@@ -602,8 +557,9 @@ func _on_CommunityMode_toggled(is_enabled: bool) -> void:
 	ArcadeManager.community_mode = is_enabled
 	ArcadeManager.save_data()
 
-	if ArcadeManager.has_highlighted_owned_nanogames():
-		_update_play_styleboxes()
+	($MainMenu/Main/Play as Button).theme_type_variation = "ButtonHighlight"\
+			if not ArcadeManager.community_mode and ArcadeManager.\
+			has_highlighted_owned_nanogames() else "ButtonPositive"
 
 	### Icon Particles Switch Fade ###
 

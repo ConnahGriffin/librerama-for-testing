@@ -133,23 +133,6 @@ func _notification(what: int) -> void:
 			_update_input_elements()
 
 			($PauseScreen as ColorRect).hide()
-		NOTIFICATION_THEME_CHANGED:
-			var continue_button :=\
-					$PauseScreen/VBoxContainer/Menu/Continue as Button
-			continue_button.add_stylebox_override("normal",
-					get_stylebox("normal", "ButtonPositive"))
-			continue_button.add_stylebox_override("hover",
-					get_stylebox("hover", "ButtonPositive"))
-			continue_button.add_stylebox_override("pressed",
-					get_stylebox("pressed", "ButtonPositive"))
-
-			var stop := $PauseScreen/VBoxContainer/Menu/Stop as Button
-			stop.add_stylebox_override(
-					"normal", get_stylebox("normal", "ButtonNegative"))
-			stop.add_stylebox_override(
-					"hover", get_stylebox("hover", "ButtonNegative"))
-			stop.add_stylebox_override(
-					"pressed", get_stylebox("pressed", "ButtonNegative"))
 		NOTIFICATION_TRANSLATION_CHANGED:
 			if _nanogame == null:
 				return
