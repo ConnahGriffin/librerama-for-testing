@@ -79,7 +79,7 @@ func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 
 	_area_inner_points =\
 			Geometry.offset_polygon_2d(shape.polygon, -POLYGON_OFFSET).front()
-	# Avoid using `first()` to get the first element, as it causes a crash on
+	# Avoid using `front()` to get the first element, as it causes a crash on
 	# release builds due to a Godot bug.
 	_area_inner_points.append(_area_inner_points[0])
 	($AreaValidVisual/ValidOutlineIn as Line2D).points = _area_inner_points
