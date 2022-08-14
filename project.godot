@@ -183,4 +183,5 @@ file_logging/log_path="user://logs/log"
 
 quality/driver/fallback_to_gles2=true
 vram_compression/import_etc=true
+gles3/shaders/shader_compilation_mode=2
 quality/filters/msaa=2

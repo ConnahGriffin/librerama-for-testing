@@ -16,6 +16,8 @@ and this project adheres to
 - Add help button to the search bar in the nanogame selection screen, which
 shows a popup explaining the search features. This should hopefully make them
 more discoverable.
+- Add asynchronous shader compilation for the desktop. This will help avoid the
+micro-stutters that occur when particles appear for the first time.
 
 ### Changed
 
