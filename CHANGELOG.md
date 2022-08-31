@@ -11,7 +11,6 @@ and this project adheres to
 ### Added
 
 - Add option to pick a specific control type in the control settings.
-- Add fade transition when opening and exiting the game.
 - Add tutorial section to the arcade menu.
 - Add help button to the search bar in the nanogame selection screen, which
 shows a popup explaining the search features. This should hopefully make them

@@ -104,26 +104,6 @@ func _ready() -> void:
 	if OS.has_feature("web"):
 		($MainMenu/Exit as Button).hide()
 
-	if not OS.is_userfs_persistent():
-		var cannot_save := $CannotSave as TextDialog
-		# translation-extract:"The user data directory is non-persistent,
-		# this means that [b]saving data will not be possible[/b]."
-		cannot_save.bbcode_text = tr(
-				"The user data directory is non-persistent, " +\
-				"this means that [b]saving data will not be possible[/b].")
-
-		if OS.has_feature("web"):
-			# translation-extract:"
-			#Make sure that you have third-party cookies enabled
-			# and that you're not in privacy mode."
-			cannot_save.bbcode_text += "\n\n" + tr(
-					"Make sure that you have third-party cookies enabled " +\
-					"and that you're not in privacy mode.")
-
-		cannot_save.popup_centered()
-
-	($WIPWarning as TextDialog).popup_centered()
-
 	# Prevent first particles abruptly vanishing.
 	yield(get_tree().create_timer(0.2), "timeout")
 	_update_icon_particles()

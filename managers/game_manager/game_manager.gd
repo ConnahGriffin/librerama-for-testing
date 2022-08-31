@@ -280,7 +280,7 @@ func fade_in() -> void:
 	var fade := $Fade as ColorRect
 
 	# Avoid UI interaction while the player is being blinded.
-	fade.mouse_filter = fade.MOUSE_FILTER_STOP
+	fade.mouse_filter = Control.MOUSE_FILTER_STOP
 	if fade.get_focus_owner() != null:
 		fade.get_focus_owner().release_focus();
 
@@ -291,9 +291,6 @@ func fade_in() -> void:
 	tween.interpolate_property(fade, "color:a", 0, 1, FADE_SPEED)
 	# warning-ignore:return_value_discarded
 	tween.interpolate_method(self, "_update_volume_fade", 1, 0, FADE_SPEED)
-	# warning-ignore:return_value_discarded
-	tween.interpolate_callback(
-			fade, FADE_SPEED, "set_mouse_filter", fade.MOUSE_FILTER_IGNORE)
 	# warning-ignore:return_value_discarded
 	tween.interpolate_callback(self, FADE_SPEED, "emit_signal", "faded_in")
 	# warning-ignore:return_value_discarded
@@ -308,12 +305,19 @@ func fade_out() -> void:
 		return
 
 	var tween := $Tween as Tween
+	var fade := $Fade as ColorRect
 	# warning-ignore:return_value_discarded
 	tween.remove_all()
 	# warning-ignore:return_value_discarded
-	tween.interpolate_property($Fade as ColorRect, "color:a", 1, 0, FADE_SPEED)
+	tween.interpolate_property(fade, "color:a", 1, 0, FADE_SPEED)
 	# warning-ignore:return_value_discarded
 	tween.interpolate_method(self, "_update_volume_fade", 0, 1, FADE_SPEED)
+
+	if fade.mouse_filter == Control.MOUSE_FILTER_STOP:
+		# warning-ignore:return_value_discarded
+		tween.interpolate_callback(fade, FADE_SPEED, "set_mouse_filter",
+				Control.MOUSE_FILTER_IGNORE)
+
 	# warning-ignore:return_value_discarded
 	tween.interpolate_callback(self, FADE_SPEED, "emit_signal", "faded_out")
 	# warning-ignore:return_value_discarded
