@@ -116,7 +116,7 @@ func _process(_delta: float) -> void:
 func _load_nanogame(path: String) -> int:
 	var nanogame := Nanogame.new()
 	var error_code: int = nanogame.load_data(path.get_base_dir())
-	if nanogame.load_data(path.get_base_dir()) != OK:
+	if error_code != OK:
 		($NanogameError as AcceptDialog).popup_centered()
 
 		return error_code
@@ -370,8 +370,6 @@ func _on_Start_pressed() -> void:
 
 		if ($BottomBar/HBoxContainer/ToggleReferences as Button).pressed:
 			_update_references()
-
-		_nanogame_player.start()
 	else:
 		set_process(false)
 

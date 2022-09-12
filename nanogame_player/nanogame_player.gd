@@ -75,6 +75,8 @@ var _is_playing := false
 
 var _nanogames := []
 
+var _nanogame_scene_loader := Thread.new()
+
 var _nanogame_current: Nanogame
 var _nanogame_scene: Node
 var _nanogame_timer: int
@@ -139,6 +141,9 @@ func _notification(what: int) -> void:
 			if _nanogame_translation != null:
 				TranslationServer.add_translation(_nanogame_translation)
 		NOTIFICATION_WM_QUIT_REQUEST:
+			if _nanogame_scene_loader.is_active():
+				_nanogame_scene_loader.wait_to_finish()
+
 			# Avoid getting an error in case the nanogame has something that
 			# triggers the signal when offscreen (e.g.
 			# `VisibilityNotifier2D/3D`).
@@ -264,6 +269,14 @@ func start() -> void:
 
 	_is_playing = true
 
+	if yield_nanogame_swapping:
+		# warning-ignore:return_value_discarded
+		_nanogame_scene_loader.start(
+				self, "_load_nanogame_scenes", _nanogames.duplicate())
+	else:
+		# warning-ignore:return_value_discarded
+		_load_nanogame_scenes(_nanogames)
+
 	if speed > SPEED_MIN:
 		set_speed(speed)
 
@@ -277,6 +290,12 @@ func stop() -> void:
 		return
 
 	_is_playing = false
+
+	if _nanogame_scene_loader.is_active():
+		_nanogame_scene_loader.wait_to_finish()
+
+	for i in _nanogames:
+		i.unload_scene()
 
 	if _nanogame_current != null:
 		set_process_unhandled_input(false)
@@ -464,6 +483,14 @@ func get_joycursor_position() -> Vector2:
 	return _joycursor_position
 
 
+func _load_nanogame_scenes(nanogames: Array) -> bool:
+	for i in nanogames:
+		if i.load_scene() == OK:
+			return false
+
+	return true
+
+
 func _next_nanogame() -> void:
 	_nanogame_current = _nanogames.front()
 	_nanogames.append(_nanogames.pop_front())
@@ -488,6 +515,13 @@ func _next_nanogame() -> void:
 		if not _is_playing:
 			return
 
+	if _nanogame_scene_loader.is_active() and\
+			not _nanogame_scene_loader.wait_to_finish():
+		emit_signal("error_occured")
+		stop()
+
+		return
+
 	_nanogame_scene = _nanogame_current.get_scene().instance() as Node
 
 	if not _nanogame_scene.has_method("nanogame_prepare"):
@@ -497,7 +531,6 @@ func _next_nanogame() -> void:
 				"The nanogame player has been stopped.")
 
 		emit_signal("error_occured")
-
 		stop()
 
 		return
@@ -509,7 +542,6 @@ func _next_nanogame() -> void:
 				"The nanogame player has been stopped.")
 
 		emit_signal("error_occured")
-
 		stop()
 
 		return

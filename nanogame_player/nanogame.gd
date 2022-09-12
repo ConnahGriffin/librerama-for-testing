@@ -103,8 +103,8 @@ func _init() -> void:
 
 
 func load_data(path: String, is_official:=false) -> int:
-	if _has_data:
-		resource_name = "Nanogame"
+	if _scene != null:
+		push_error("Forbidden from replacing data while the scene is loaded.")
 
 	var file := File.new()
 	var error_code: int = file.open(path.plus_file("nanogame.json"), File.READ)
@@ -137,20 +137,9 @@ func load_data(path: String, is_official:=false) -> int:
 
 		return ERR_FILE_NOT_FOUND
 
-	var nanogame_scene = load(path.plus_file("main.tscn"))
-	if nanogame_scene == null:
-		push_error('Unable to load nanogame data at path "' + path +
-				'". Unable to load main scene file.')
+	if _has_data:
+		resource_name = "Nanogame"
 
-		return ERR_FILE_CANT_OPEN
-	if not nanogame_scene is PackedScene:
-		push_error('Unable to load nanogame data at path "' + path +
-				"\". Main scene file doesn't contain a valid scene.")
-
-		return ERR_INVALID_DATA
-
-
-	_scene = nanogame_scene
 	_path = path
 
 	### Information Extraction ###
@@ -218,9 +207,9 @@ func load_data(path: String, is_official:=false) -> int:
 	_is_official = is_official
 
 	if _has_data:
-		# Clear the previous data.
 		_third_party.clear()
 		_translations.clear()
+		_scene = null
 	else:
 		_has_data = true
 
@@ -280,6 +269,33 @@ func load_data(path: String, is_official:=false) -> int:
 	_directory_path = path
 
 	return OK
+
+
+func load_scene() -> int:
+	if not _has_data:
+		push_error("Can't load nanogame scene without any data loaded.")
+
+		return ERR_INVALID_DATA
+
+	var nanogame_scene = load(_path.plus_file("main.tscn"))
+	if nanogame_scene == null:
+		push_error('Unable to load nanogame scene at path "' + _path +
+				'". Unable to load main scene file.')
+
+		return ERR_FILE_CANT_OPEN
+	if not nanogame_scene is PackedScene:
+		push_error('Unable to load nanogame scene at path "' + _path +
+				"\". Main scene file doesn't contain a valid scene.")
+
+		return ERR_INVALID_DATA
+
+	_scene = nanogame_scene
+
+	return OK
+
+
+func unload_scene() -> void:
+	_scene = null
 
 
 func has_data() -> bool:
