@@ -380,6 +380,7 @@ bus = "Effects"
 [connection signal="free_nanogame_yielded" from="NanogamePlayer" to="." method="_on_NanogamePlayer_free_nanogame_yielded"]
 [connection signal="kickoff_ended" from="NanogamePlayer" to="NanogameHUD" method="hide_kickoff"]
 [connection signal="kickoff_started" from="NanogamePlayer" to="." method="set_process" binds= [ true ]]
+[connection signal="nanogame_freed" from="NanogamePlayer" to="." method="_on_NanogamePlayer_nanogame_freed"]
 [connection signal="nanogame_lost" from="NanogamePlayer" to="." method="_on_NanogamePlayer_nanogame_lost"]
 [connection signal="nanogame_won" from="NanogamePlayer" to="." method="_on_NanogamePlayer_nanogame_won"]
 [connection signal="next_nanogame_yielded" from="NanogamePlayer" to="." method="_on_NanogamePlayer_next_nanogame_yielded"]

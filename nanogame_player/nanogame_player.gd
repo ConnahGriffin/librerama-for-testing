@@ -31,6 +31,7 @@ signal timer_stopped
 
 signal nanogame_won
 signal nanogame_lost
+signal nanogame_freed
 
 signal next_nanogame_yielded
 signal free_nanogame_yielded
@@ -250,8 +251,14 @@ func start() -> void:
 		return
 
 	if _nanogames.empty():
-		push_warning("Nanogame player can't be started if it doesn't have " +
-				"any nanogames to play.")
+		push_error("Nanogame player can't be started if it doesn't have any " +
+				"nanogames to play.")
+
+		return
+
+	if energy == ENERGY_MIN:
+		push_error("Nanogame player can't be started if the energy level is " +
+				"at minimum.")
 
 		return
 
@@ -532,6 +539,8 @@ func _free_nanogame() -> void:
 
 	_intersected_objects_2d.clear()
 
+	emit_signal("nanogame_freed")
+
 
 func _end_nanogame(has_won: bool) -> void:
 	if has_won and not _goal_timer.is_stopped() and\
@@ -586,8 +595,6 @@ func _win_nanogame() -> void:
 		# Give time to the previous `yield()` to disconnect.
 		yield(get_tree(), "idle_frame")
 
-	_free_nanogame()
-
 	if energy < ENERGY_MAX and not energy_lock:
 		energy += 1
 
@@ -610,6 +617,7 @@ func _win_nanogame() -> void:
 				ProjectSettings.get_setting("physics/common/physics_fps")
 		AudioServer.global_rate_scale = 1
 
+	_free_nanogame()
 	_next_nanogame()
 
 
@@ -630,8 +638,6 @@ func _lose_nanogame() -> void:
 		# Give time to the previous `yield()` to disconnect.
 		yield(get_tree(), "idle_frame")
 
-	_free_nanogame()
-
 	if not energy_lock:
 		energy -= ENERGY_LOSS
 		if energy < ENERGY_MIN:
@@ -648,6 +654,8 @@ func _lose_nanogame() -> void:
 				"physics/common/physics_fps") * Engine.time_scale
 		AudioServer.global_rate_scale =\
 				1 - speed_adjusted / AUDIO_SCALE_DIVISOR
+
+	_free_nanogame()
 
 	if energy == ENERGY_MIN:
 		stop()

@@ -146,9 +146,13 @@ func _notification(what: int) -> void:
 func animate_player_start(starting_nanogame: Nanogame) -> void:
 	_nanogame = starting_nanogame
 
-	_set_speed_label(NanogamePlayer.SPEED_MIN)
-	_set_difficulty_label(NanogamePlayer.DIFFICULTY_MIN)
-	_set_energy_label(NanogamePlayer.ENERGY_MAX)
+	set_speed(NanogamePlayer.SPEED_MIN)
+	set_difficulty(NanogamePlayer.DIFFICULTY_MIN)
+	set_energy(NanogamePlayer.ENERGY_MAX)
+
+	_set_speed_label(_speed)
+	_set_difficulty_label(_difficulty)
+	_set_energy_label(_energy)
 	_set_score_label(0)
 
 	($GateTop/Status/DifficultyIcon as TextureRect).self_modulate =\
@@ -422,6 +426,7 @@ func force_clear() -> void:
 	($TouchNavigation as Control).hide()
 	($TouchAction as Control).hide()
 
+	($Pause as Button).self_modulate.a = 0
 	($Pause as Button).hide()
 
 

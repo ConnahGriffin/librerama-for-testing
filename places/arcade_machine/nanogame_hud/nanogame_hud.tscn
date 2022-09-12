@@ -917,9 +917,6 @@ anchor_right = 1.0
 margin_top = -360.0
 texture = ExtResource( 9 )
 stretch_mode = 2
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
 [node name="Status" type="HBoxContainer" parent="GateTop"]
 anchor_right = 1.0

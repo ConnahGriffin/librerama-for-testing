@@ -36,16 +36,14 @@ const ICON_PARTICLES_AMOUNT_INCREASE =\
 
 const ISSUE_TRACKER_LINK = GameManager.REPOSITORY_LINK + "/issues"
 
-var _was_nanogame_won := false
-
 var _time_left := 0.0
 
 var _score := 0
 
 var _was_paused := false
-var _was_player_error := false
 
 var _is_player_starting := false
+var _was_player_error := false
 
 var _button_focus_last: Control
 
@@ -301,9 +299,6 @@ func _set_tickets_label(quantity: int) -> void:
 func _on_NanogamePlayer_stopped() -> void:
 	_nanogame_player.clear_nanogames()
 
-	if not _was_nanogame_won:
-		_nanogame_hud.set_energy(NanogamePlayer.ENERGY_MIN)
-
 	if not _was_player_error:
 		yield(_nanogame_hud, "gates_changed")
 	($Background as TextureRect).show()
@@ -403,26 +398,36 @@ func _on_NanogamePlayer_stopped() -> void:
 
 
 func _on_NanogamePlayer_nanogame_won() -> void:
-	_was_nanogame_won = true
-
 	if not _nanogame_hud.practice_mode:
+		_score += SCORE_BASE * _nanogame_player.difficulty *\
+				_nanogame_player.speed
+
 		ArcadeManager.add_nanogame_win()
+
+	_nanogame_hud.animate_nanogame_won(_nanogame_player.get_next_nanogame(),
+			_nanogame_player.speed == NanogamePlayer.SPEED_MAX and\
+			_nanogame_player.difficulty != NanogamePlayer.DIFFICULTY_MAX)
 
 
 func _on_NanogamePlayer_nanogame_lost() -> void:
-	_was_nanogame_won = false
-
 	if not _nanogame_hud.practice_mode:
 		ArcadeManager.add_nanogame_loss()
 
+	_nanogame_hud.animate_nanogame_lost(_nanogame_player.get_next_nanogame()
+			if _nanogame_player.energy - NanogamePlayer.ENERGY_LOSS > 0 else
+			null)
 
-func _on_NanogamePlayer_next_nanogame_yielded() -> void:
+
+func _on_NanogamePlayer_nanogame_freed() -> void:
 	_nanogame_hud.set_difficulty(_nanogame_player.difficulty)
 	_nanogame_hud.set_speed(_nanogame_player.speed)
+
 	if not _nanogame_hud.practice_mode:
 		_nanogame_hud.set_energy(_nanogame_player.energy)
 		_nanogame_hud.set_score(_score)
 
+
+func _on_NanogamePlayer_next_nanogame_yielded() -> void:
 	_joycursor_position_old = _nanogame_player.get_joycursor_position()
 	_nanogame_hud.set_joycursor_position(_joycursor_position_old)
 
@@ -440,21 +445,6 @@ func _on_NanogamePlayer_next_nanogame_yielded() -> void:
 
 
 func _on_NanogamePlayer_free_nanogame_yielded() -> void:
-	if _was_nanogame_won:
-		if not _nanogame_hud.practice_mode:
-			_score += SCORE_BASE * _nanogame_player.difficulty *\
-					_nanogame_player.speed
-
-		_nanogame_hud.animate_nanogame_won(
-				_nanogame_player.get_next_nanogame(),
-				_nanogame_player.speed == NanogamePlayer.SPEED_MAX and\
-				_nanogame_player.difficulty != NanogamePlayer.DIFFICULTY_MAX)
-	else:
-		_nanogame_hud.animate_nanogame_lost(
-				_nanogame_player.get_next_nanogame()
-				if _nanogame_player.energy - NanogamePlayer.ENERGY_LOSS > 0
-				else null)
-
 	yield(_nanogame_hud, "gates_changed")
 	# Check if still playing, in case the player is stopped before the gates
 	# actually change.
@@ -489,6 +479,8 @@ func _on_NanogamePlayer_error_occured() -> void:
 				"so the bug should be reported to its creator(s). " +
 				'Check the nanogame\'s "About" information.')
 
+	# Delay popup to ensure the close button grabs the focus.
+	yield(get_tree(), "idle_frame")
 	_nanogame_error.popup_centered()
 
 
@@ -505,6 +497,7 @@ func _on_Start_pressed() -> void:
 	_nanogame_player.add_nanogames(($SubmenuContext/Submenus as TabContainer).\
 			get_current_tab_control().get_nanogames_selected())
 	_nanogame_player.start()
+
 	_nanogame_hud.animate_player_start(_nanogame_player.get_current_nanogame())
 
 	yield(_nanogame_hud, "gates_changed")
@@ -522,6 +515,7 @@ func _on_NanogameSelection_practice_mode_started(
 
 	_nanogame_hud.practice_mode = true
 	_nanogame_hud.animate_player_start(nanogame)
+	_nanogame_hud.set_difficulty(difficulty)
 
 	yield(_nanogame_hud, "gates_changed")
 	_nanogame_hud.update_status_labels()
