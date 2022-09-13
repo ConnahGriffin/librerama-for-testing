@@ -36,7 +36,7 @@ signal nanogame_freed
 signal next_nanogame_yielded
 signal free_nanogame_yielded
 
-signal error_occured
+signal error_occured(nanogame)
 
 const DIFFICULTY_MAX = 3
 const DIFFICULTY_MIN = 1
@@ -269,18 +269,22 @@ func start() -> void:
 
 	_is_playing = true
 
+	_nanogames.shuffle()
+
 	if yield_nanogame_swapping:
 		# warning-ignore:return_value_discarded
 		_nanogame_scene_loader.start(
 				self, "_load_nanogame_scenes", _nanogames.duplicate())
 	else:
-		# warning-ignore:return_value_discarded
-		_load_nanogame_scenes(_nanogames)
+		var error_nanogame: Nanogame = _load_nanogame_scenes(_nanogames)
+		if error_nanogame != null:
+			emit_signal("error_occured", error_nanogame)
+			stop()
+
+			return
 
 	if speed > SPEED_MIN:
 		set_speed(speed)
-
-	_nanogames.shuffle()
 
 	_next_nanogame()
 
@@ -483,12 +487,12 @@ func get_joycursor_position() -> Vector2:
 	return _joycursor_position
 
 
-func _load_nanogame_scenes(nanogames: Array) -> bool:
+func _load_nanogame_scenes(nanogames: Array) -> Nanogame:
 	for i in nanogames:
-		if i.load_scene() == OK:
-			return false
+		if i.load_scene() != OK:
+			return i
 
-	return true
+	return null
 
 
 func _next_nanogame() -> void:
@@ -515,12 +519,14 @@ func _next_nanogame() -> void:
 		if not _is_playing:
 			return
 
-	if _nanogame_scene_loader.is_active() and\
-			not _nanogame_scene_loader.wait_to_finish():
-		emit_signal("error_occured")
-		stop()
+		if _nanogame_scene_loader.is_active():
+			var error_nanogame: Nanogame =\
+					_nanogame_scene_loader.wait_to_finish()
+			if error_nanogame != null:
+				emit_signal("error_occured", error_nanogame)
+				stop()
 
-		return
+				return
 
 	_nanogame_scene = _nanogame_current.get_scene().instance() as Node
 
@@ -530,7 +536,7 @@ func _next_nanogame() -> void:
 				'" lacks the `nanogame_prepare()` method. ' +
 				"The nanogame player has been stopped.")
 
-		emit_signal("error_occured")
+		emit_signal("error_occured", _nanogame_current)
 		stop()
 
 		return
@@ -541,7 +547,7 @@ func _next_nanogame() -> void:
 				'" lacks the `ended` signal. ' +
 				"The nanogame player has been stopped.")
 
-		emit_signal("error_occured")
+		emit_signal("error_occured", _nanogame_current)
 		stop()
 
 		return

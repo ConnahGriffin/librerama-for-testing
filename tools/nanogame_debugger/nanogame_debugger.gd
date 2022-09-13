@@ -281,7 +281,7 @@ func _on_NanogamePlayer_kickoff_started() -> void:
 		($TopBar/HBoxContainer/Speed as SpinBox).value = _nanogame_player.speed
 
 
-func _on_NanogamePlayer_error_occured() -> void:
+func _on_NanogamePlayer_error_occured(_nanogame: Nanogame) -> void:
 	set_process(false)
 
 	get_tree().paused = false
