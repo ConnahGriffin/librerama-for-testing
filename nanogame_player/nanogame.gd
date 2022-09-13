@@ -77,6 +77,8 @@ const ICON_SIZE = Vector2(128, 128)
 
 var _has_data := false
 
+var _is_loading_scene := false
+
 var _is_official := false
 
 var _name := ""
@@ -95,7 +97,6 @@ var _path := ""
 var _translations := {}
 var _directory_path := ""
 var _icon: StreamTexture
-var _scene: PackedScene
 
 
 func _init() -> void:
@@ -103,8 +104,11 @@ func _init() -> void:
 
 
 func load_data(path: String, is_official:=false) -> int:
-	if _scene != null:
-		push_error("Forbidden from replacing data while the scene is loaded.")
+	if _is_loading_scene:
+		push_error("Forbidden from replacing data while it's scene is being " +
+				"loaded.")
+
+		return FAILED
 
 	var file := File.new()
 	var error_code: int = file.open(path.plus_file("nanogame.json"), File.READ)
@@ -209,7 +213,6 @@ func load_data(path: String, is_official:=false) -> int:
 	if _has_data:
 		_third_party.clear()
 		_translations.clear()
-		_scene = null
 	else:
 		_has_data = true
 
@@ -271,31 +274,40 @@ func load_data(path: String, is_official:=false) -> int:
 	return OK
 
 
-func load_scene() -> int:
+# Returns the nanogame's main scene node, if the loading was successful.
+# Intended to be called from a separate thread.
+func load_scene() -> Node:
+	_is_loading_scene = true
+
 	if not _has_data:
 		push_error("Can't load nanogame scene without any data loaded.")
 
-		return ERR_INVALID_DATA
+		_is_loading_scene = false
+
+		return null
 
 	var nanogame_scene = load(_path.plus_file("main.tscn"))
 	if nanogame_scene == null:
 		push_error('Unable to load nanogame scene at path "' + _path +
 				'". Unable to load main scene file.')
 
-		return ERR_FILE_CANT_OPEN
+		_is_loading_scene = false
+
+		return null
+
 	if not nanogame_scene is PackedScene:
 		push_error('Unable to load nanogame scene at path "' + _path +
 				"\". Main scene file doesn't contain a valid scene.")
 
-		return ERR_INVALID_DATA
+		_is_loading_scene = false
 
-	_scene = nanogame_scene
+		return null
 
-	return OK
+	var scene: Node = nanogame_scene.instance()
 
+	_is_loading_scene = false
 
-func unload_scene() -> void:
-	_scene = null
+	return scene
 
 
 func has_data() -> bool:
@@ -406,10 +418,6 @@ func get_thirdparty() -> Array:
 
 func get_path() -> String:
 	return _path
-
-
-func get_scene() -> PackedScene:
-	return _scene
 
 
 func get_icon() -> StreamTexture:

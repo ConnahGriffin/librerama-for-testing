@@ -271,18 +271,6 @@ func start() -> void:
 
 	_nanogames.shuffle()
 
-	if yield_nanogame_swapping:
-		# warning-ignore:return_value_discarded
-		_nanogame_scene_loader.start(
-				self, "_load_nanogame_scenes", _nanogames.duplicate())
-	else:
-		var error_nanogame: Nanogame = _load_nanogame_scenes(_nanogames)
-		if error_nanogame != null:
-			emit_signal("error_occured", error_nanogame)
-			stop()
-
-			return
-
 	if speed > SPEED_MIN:
 		set_speed(speed)
 
@@ -297,9 +285,6 @@ func stop() -> void:
 
 	if _nanogame_scene_loader.is_active():
 		_nanogame_scene_loader.wait_to_finish()
-
-	for i in _nanogames:
-		i.unload_scene()
 
 	if _nanogame_current != null:
 		set_process_unhandled_input(false)
@@ -487,12 +472,8 @@ func get_joycursor_position() -> Vector2:
 	return _joycursor_position
 
 
-func _load_nanogame_scenes(nanogames: Array) -> Nanogame:
-	for i in nanogames:
-		if i.load_scene() != OK:
-			return i
-
-	return null
+func _load_nanogame_scene(nanogame: Nanogame) -> Node:
+	return nanogame.load_scene()
 
 
 func _next_nanogame() -> void:
@@ -509,6 +490,10 @@ func _next_nanogame() -> void:
 	_joycursor_position = rect_size / 2
 
 	if yield_nanogame_swapping:
+		# warning-ignore:return_value_discarded
+		_nanogame_scene_loader.start(
+				self, "_load_nanogame_scene", _nanogame_current)
+
 		# warning-ignore:function_may_yield
 		_yield = _yield_state()
 
@@ -520,15 +505,19 @@ func _next_nanogame() -> void:
 			return
 
 		if _nanogame_scene_loader.is_active():
-			var error_nanogame: Nanogame =\
-					_nanogame_scene_loader.wait_to_finish()
-			if error_nanogame != null:
-				emit_signal("error_occured", error_nanogame)
+			_nanogame_scene = _nanogame_scene_loader.wait_to_finish()
+			if _nanogame_scene == null:
+				emit_signal("error_occured", _nanogame_current)
 				stop()
 
 				return
+	else:
+		_nanogame_scene = _load_nanogame_scene(_nanogame_current)
+		if _nanogame_scene == null:
+			emit_signal("error_occured", _nanogame_current)
+			stop()
 
-	_nanogame_scene = _nanogame_current.get_scene().instance() as Node
+			return
 
 	if not _nanogame_scene.has_method("nanogame_prepare"):
 		push_error('The nanogame "' + _nanogame_current.get_name() +
