@@ -66,7 +66,7 @@ func _ready() -> void:
 func _on_OK_pressed() -> void:
 	if _warnings.empty():
 		GameManager.switch_main_scene(
-				preload("res://places/arcade_machine/arcade_machine.tscn"))
+				"res://places/arcade_machine/arcade_machine.tscn")
 
 		return
 

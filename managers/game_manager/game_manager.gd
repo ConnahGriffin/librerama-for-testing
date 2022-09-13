@@ -62,7 +62,7 @@ var main_control: int = ControlTypes.AUTOMATIC setget set_main_control
 
 var dim := false setget set_dim
 
-var _is_switching_scene := false
+var _scene_loader := Thread.new()
 
 var _system_locale := ""
 
@@ -194,6 +194,9 @@ func _notification(what: int) -> void:
 			if not OS.has_feature("mobile") and ProjectSettings.get_setting(
 					"game_settings/mute_focus_lost"):
 				AudioServer.set_bus_mute(0, true)
+		NOTIFICATION_WM_QUIT_REQUEST:
+			if _scene_loader.is_active():
+				_scene_loader.wait_to_finish()
 		NOTIFICATION_TRANSLATION_CHANGED:
 			if not _is_turning_locale_system_default:
 				_is_locale_system_default = false
@@ -211,21 +214,22 @@ func _process(delta: float) -> void:
 				Input.get_action_strength("menu_scroll_down") * delta
 
 
-func switch_main_scene(to_scene: PackedScene) -> void:
-	if _is_switching_scene:
+func switch_main_scene(path: String) -> void:
+	if _scene_loader.is_active():
 		push_error("The game manager is already switching the main scene.")
 
 		return
 
 	fade_in()
 
-	_is_switching_scene = true
+	# warning-ignore:return_value_discarded
+	_scene_loader.start(self, "_load_scene", path)
 
 	yield(self, "faded_in")
-	# warning-ignore:return_value_discarded
-	get_tree().change_scene_to(to_scene)
-
-	_is_switching_scene = false
+	var scene: PackedScene = _scene_loader.wait_to_finish()
+	if scene != null:
+		# warning-ignore:return_value_discarded
+		get_tree().change_scene_to(scene)
 
 	fade_out()
 
@@ -271,7 +275,7 @@ func save_settings() -> void:
 
 
 func fade_in() -> void:
-	if _is_switching_scene:
+	if _scene_loader.is_active():
 		push_warning("The game manager has fading priority when switching " +\
 				"the main scene.")
 
@@ -298,7 +302,7 @@ func fade_in() -> void:
 
 
 func fade_out() -> void:
-	if _is_switching_scene:
+	if _scene_loader.is_active():
 		push_warning("The game manager has fading priority when switching " +\
 				"the main scene.")
 
@@ -429,6 +433,16 @@ func get_joystick_name(joystick: InputEventJoypadMotion) -> String:
 			joystick_name += "Up" if joystick.axis_value < 0 else "Down"
 
 	return joystick_name
+
+
+func _load_scene(path: String) -> PackedScene:
+	var scene = load(path)
+	if not scene is PackedScene:
+		push_error('Path "' + path + '" is not a scene to be switched to.')
+
+		return null
+
+	return scene
 
 
 func _update_volume_fade(volume: float) -> void:
