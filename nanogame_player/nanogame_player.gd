@@ -128,8 +128,6 @@ func _notification(what: int) -> void:
 			_joystick_direction = Vector2.ZERO
 
 			Engine.time_scale = 1
-			Engine.iterations_per_second =\
-					ProjectSettings.get_setting("physics/common/physics_fps")
 			AudioServer.global_rate_scale = 1
 		NOTIFICATION_UNPAUSED:
 			set_speed(speed)
@@ -313,8 +311,6 @@ func stop() -> void:
 		energy = ENERGY_MAX
 
 	Engine.time_scale = 1
-	Engine.iterations_per_second =\
-			ProjectSettings.get_setting("physics/common/physics_fps")
 	AudioServer.global_rate_scale = 1
 
 	emit_signal("stopped")
@@ -407,8 +403,6 @@ func set_speed(value: int) -> void:
 
 	var speed_adjusted: float = (value - 1) * SPEED_INCREMENT
 	Engine.time_scale = 1 + speed_adjusted
-	Engine.iterations_per_second = ProjectSettings.get_setting(
-			"physics/common/physics_fps") * Engine.time_scale
 	AudioServer.global_rate_scale = 1 - speed_adjusted / AUDIO_SCALE_DIVISOR
 
 
@@ -630,8 +624,6 @@ func _win_nanogame() -> void:
 			speed += 1
 
 			Engine.time_scale += SPEED_INCREMENT
-			Engine.iterations_per_second = ProjectSettings.get_setting(
-					"physics/common/physics_fps") * Engine.time_scale
 			AudioServer.global_rate_scale -=\
 					SPEED_INCREMENT / AUDIO_SCALE_DIVISOR
 	elif difficulty < DIFFICULTY_MAX and not (difficulty_lock or speed_lock):
@@ -640,8 +632,6 @@ func _win_nanogame() -> void:
 		speed = SPEED_MIN
 
 		Engine.time_scale = 1
-		Engine.iterations_per_second =\
-				ProjectSettings.get_setting("physics/common/physics_fps")
 		AudioServer.global_rate_scale = 1
 
 	_free_nanogame()
@@ -677,8 +667,6 @@ func _lose_nanogame() -> void:
 
 		var speed_adjusted: float = (speed - 1) * SPEED_INCREMENT
 		Engine.time_scale = 1 + speed_adjusted
-		Engine.iterations_per_second = ProjectSettings.get_setting(
-				"physics/common/physics_fps") * Engine.time_scale
 		AudioServer.global_rate_scale =\
 				1 - speed_adjusted / AUDIO_SCALE_DIVISOR
 

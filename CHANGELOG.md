@@ -32,7 +32,6 @@ screen.
 
 ### Fixed
 
-- Fix nanogame physics sometimes breaking on higher speeds.
 - Fix overuse of VRAM.
 - Nanogames:
   - Woozy Chomper: Fix Woozy's body segments still moving once the nanogame is
