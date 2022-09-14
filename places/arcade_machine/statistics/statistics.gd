@@ -90,5 +90,5 @@ func _update_best_scores() -> void:
 		if i <= best_scores_highlighted_size and best_scores_highlighted[i]:
 			score_value_nodes[i].self_modulate = ColorN("yellow")
 
-	for i in ArcadeManager.BEST_SCORES_SIZE - best_scores_size:
+	for i in ArcadeManager.BEST_SCORES_SIZE_MAX - best_scores_size:
 		score_value_nodes[i + best_scores_size].text = "-"

@@ -22,8 +22,7 @@ extends Node
 
 
 signal community_mode_changed
-
-signal best_scores_changed()
+signal best_scores_changed
 
 const SAVE_PATH = "user://save.ini"
 
@@ -31,7 +30,7 @@ const OFFICIAL_NANOGAMES_PATH = "res://nanogames/"
 const COMMUNITY_NANOGAMES_PATH_RES = "res://community_nanogames/"
 const COMMUNITY_NANOGAMES_PATH_USER = "user://community_nanogames/"
 
-const BEST_SCORES_SIZE = 6
+const BEST_SCORES_SIZE_MAX = 6
 
 var tickets := 0 setget set_tickets
 
@@ -54,7 +53,7 @@ var _win_streak_best_highlighted := false
 
 
 func _ready() -> void:
-	for i in BEST_SCORES_SIZE:
+	for i in BEST_SCORES_SIZE_MAX:
 		_best_scores_highlighted.append(false)
 
 	var directory := Directory.new()
@@ -184,8 +183,8 @@ func _ready() -> void:
 	if config.has_section_key("statistics", "best_scores"):
 		var value = config.get_value("statistics", "best_scores", null)
 		if value != null and value is Array:
-			if value.size() > BEST_SCORES_SIZE:
-				value.resize(BEST_SCORES_SIZE)
+			if value.size() > BEST_SCORES_SIZE_MAX:
+				value.resize(BEST_SCORES_SIZE_MAX)
 
 			for i in value:
 				if i == null or not i is int or i < 1:
@@ -207,7 +206,7 @@ func _ready() -> void:
 
 			if value.size() > _best_scores.size():
 				value.resize(_best_scores.size())
-			while value.size() < BEST_SCORES_SIZE:
+			while value.size() < BEST_SCORES_SIZE_MAX:
 				value.append(false)
 
 			if value != null:
@@ -280,23 +279,25 @@ func own_random_official_nanogame() -> void:
 # the "highlight" metadata.
 func sort_owned_official_nanogames() -> void:
 	var nanogames_sorted := []
+
 	for i in _nanogames_official_owned:
 		var nanogame: Nanogame = i
 		var nanogame_name: String = tr(nanogame.get_name()).to_lower()
 		var is_highlighted: bool = nanogame.has_meta("highlight")
 		var is_inserted := false
+
 		for j in nanogames_sorted.size():
 			var is_index_before: bool = nanogame_name <\
 					tr(nanogames_sorted[j].get_name()).to_lower()
 			var is_index_highlighted: bool =\
 					nanogames_sorted[j].has_meta("highlight")
+
 			if not is_highlighted and not is_index_highlighted and\
 					is_index_before or\
 					is_highlighted and is_index_highlighted and\
 					is_index_before or\
 					is_highlighted and not is_index_highlighted:
 				nanogames_sorted.insert(j, nanogame)
-
 				is_inserted = true
 
 				break
@@ -321,24 +322,24 @@ func claim_best_score(score: int) -> void:
 			continue
 
 		_best_scores.insert(i, score)
-		if best_scores_size + 1 > BEST_SCORES_SIZE:
-			_best_scores.resize(BEST_SCORES_SIZE)
+		if best_scores_size + 1 > BEST_SCORES_SIZE_MAX:
+			_best_scores.resize(BEST_SCORES_SIZE_MAX)
 
 		is_better_score = true
 
 		_best_scores_highlighted.insert(i, true)
-		_best_scores_highlighted.resize(BEST_SCORES_SIZE)
+		_best_scores_highlighted.resize(BEST_SCORES_SIZE_MAX)
 
 		emit_signal("best_scores_changed")
 
-		break
+		return
 
-	if not is_better_score:
-		if best_scores_size == BEST_SCORES_SIZE:
-			return
-
+	if not is_better_score and best_scores_size < BEST_SCORES_SIZE_MAX:
 		_best_scores.append(score)
-		_best_scores_highlighted[-1] = true
+
+		# Highlight if it's the player's first acquired score.
+		if best_scores_size == 0:
+			_best_scores_highlighted[best_scores_size] = true
 
 		emit_signal("best_scores_changed")
 
