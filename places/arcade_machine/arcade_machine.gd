@@ -79,7 +79,7 @@ func _ready() -> void:
 	($Tickets/Quantity as Label).text = str(ArcadeManager.tickets)
 
 	if ArcadeManager.is_statistics_highlighted():
-		var statistics_button := $SubmenuContext/Submenus/Statistics as Button
+		var statistics_button := $MainMenu/Main/Statistics as Button
 		statistics_button.theme_type_variation = "ButtonHighlight"
 
 		# warning-ignore:return_value_discarded
