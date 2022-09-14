@@ -23,6 +23,8 @@ micro-stutters that occur when particles appear for the first time.
 - Allow binding the joysticks in the control settings.
 - Make nanogame inputs use the left joystick by default when using a joypad.
 - Hide pause button when using a joypad.
+- Add best scores that haven't beat any previous ones if there's still space in
+the statistics screen.
 - Keep popup dialogs centered when the screen size is changed.
 - Stop the community nanogames warning from appearing at the start when
 community nanogames were enabled before.
