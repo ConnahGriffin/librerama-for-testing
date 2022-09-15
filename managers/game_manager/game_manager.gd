@@ -226,16 +226,10 @@ func switch_main_scene(path: String) -> void:
 	_scene_loader.start(self, "_load_scene", path)
 
 	yield(self, "faded_in")
-	var scene: Node = _scene_loader.wait_to_finish()
+	var scene: PackedScene = _scene_loader.wait_to_finish()
 	if scene != null:
-		var tree: SceneTree = get_tree()
-		var current_scene: Node = tree.current_scene
-
-		tree.root.remove_child(current_scene)
-		current_scene.queue_free()
-
-		tree.root.add_child(scene)
-		tree.current_scene = scene
+		# warning-ignore:return_value_discarded
+		get_tree().change_scene_to(scene)
 
 	fade_out()
 
@@ -441,14 +435,14 @@ func get_joystick_name(joystick: InputEventJoypadMotion) -> String:
 	return joystick_name
 
 
-func _load_scene(path: String) -> Node:
+func _load_scene(path: String) -> PackedScene:
 	var scene = load(path)
 	if not scene is PackedScene:
 		push_error('Path "' + path + '" is not a scene to be switched to.')
 
 		return null
 
-	return scene.instance()
+	return scene
 
 
 func _update_volume_fade(volume: float) -> void:
