@@ -38,6 +38,8 @@ screen.
 - Nanogames:
   - Woozy Chomper: Fix Woozy's body segments still moving once the nanogame is
   over.
+- Fix cases where a selected nanogame button couldn't be pressed when using the
+randomize feature in the nanogame selection screen.
 - Fix search bars with text changing size when the window is resized.
 - Fix rare, yet insistent bug in the nanogame selection screen when typing too
 fast, again...

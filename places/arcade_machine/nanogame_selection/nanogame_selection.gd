@@ -614,14 +614,14 @@ func _on_Randomize_pressed() -> void:
 		if _nanogames_selected.has(i):
 			continue
 
-		_add_nanogame_selected(i)
-
 		for j in nanogames_available_buttons:
 			if not j is Button:
 				break
 
 			if j.nanogame == i:
 				j.pressed = true
+
+		_add_nanogame_selected(i)
 
 		spots_remaining -= 1
 		if spots_remaining == 0:
