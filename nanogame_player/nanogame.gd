@@ -77,7 +77,7 @@ const ICON_SIZE = Vector2(128, 128)
 
 var _has_data := false
 
-var _is_loading_scene := false
+var _is_instantiating_scene := false
 
 var _is_official := false
 
@@ -104,9 +104,9 @@ func _init() -> void:
 
 
 func load_data(path: String, is_official:=false) -> int:
-	if _is_loading_scene:
+	if _is_instantiating_scene:
 		push_error("Forbidden from replacing data while it's scene is being " +
-				"loaded.")
+				"instantiated.")
 
 		return FAILED
 
@@ -276,13 +276,13 @@ func load_data(path: String, is_official:=false) -> int:
 
 # Returns the nanogame's main scene node, if the loading was successful.
 # Intended to be called from a separate thread.
-func load_scene() -> Node:
-	_is_loading_scene = true
+func instantiate_scene() -> Node:
+	_is_instantiating_scene = true
 
 	if not _has_data:
 		push_error("Can't load nanogame scene without any data loaded.")
 
-		_is_loading_scene = false
+		_is_instantiating_scene = false
 
 		return null
 
@@ -291,21 +291,21 @@ func load_scene() -> Node:
 		push_error('Unable to load nanogame scene at path "' + _path +
 				'". Unable to load main scene file.')
 
-		_is_loading_scene = false
+		_is_instantiating_scene = false
 
 		return null
 
 	if not nanogame_scene is PackedScene:
-		push_error('Unable to load nanogame scene at path "' + _path +
+		push_error('Unable to instance nanogame scene at path "' + _path +
 				"\". Main scene file doesn't contain a valid scene.")
 
-		_is_loading_scene = false
+		_is_instantiating_scene = false
 
 		return null
 
 	var scene: Node = nanogame_scene.instance()
 
-	_is_loading_scene = false
+	_is_instantiating_scene = false
 
 	return scene
 

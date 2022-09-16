@@ -75,7 +75,7 @@ var _is_playing := false
 
 var _nanogames := []
 
-var _nanogame_scene_loader := Thread.new()
+var _nanogame_scene_instantiator := Thread.new()
 
 var _nanogame_current: Nanogame
 var _nanogame_scene: Node
@@ -139,8 +139,8 @@ func _notification(what: int) -> void:
 			if _nanogame_translation != null:
 				TranslationServer.add_translation(_nanogame_translation)
 		NOTIFICATION_WM_QUIT_REQUEST:
-			if _nanogame_scene_loader.is_active():
-				_nanogame_scene_loader.wait_to_finish()
+			if _nanogame_scene_instantiator.is_active():
+				_nanogame_scene_instantiator.wait_to_finish()
 
 			# Avoid getting an error in case the nanogame has something that
 			# triggers the signal when offscreen (e.g.
@@ -281,8 +281,8 @@ func stop() -> void:
 
 	_is_playing = false
 
-	if _nanogame_scene_loader.is_active():
-		_nanogame_scene_loader.wait_to_finish()
+	if _nanogame_scene_instantiator.is_active():
+		_nanogame_scene_instantiator.wait_to_finish()
 
 	if _nanogame_current != null:
 		set_process_unhandled_input(false)
@@ -466,8 +466,8 @@ func get_joycursor_position() -> Vector2:
 	return _joycursor_position
 
 
-func _load_nanogame_scene(nanogame: Nanogame) -> Node:
-	return nanogame.load_scene()
+func _instantiate_nanogame_scene(nanogame: Nanogame) -> Node:
+	return nanogame.instantiate_scene()
 
 
 func _next_nanogame() -> void:
@@ -485,8 +485,8 @@ func _next_nanogame() -> void:
 
 	if yield_nanogame_swapping:
 		# warning-ignore:return_value_discarded
-		_nanogame_scene_loader.start(
-				self, "_load_nanogame_scene", _nanogame_current)
+		_nanogame_scene_instantiator.start(
+				self, "_instantiate_nanogame_scene", _nanogame_current)
 
 		# warning-ignore:function_may_yield
 		_yield = _yield_state()
@@ -498,15 +498,15 @@ func _next_nanogame() -> void:
 		if not _is_playing:
 			return
 
-		if _nanogame_scene_loader.is_active():
-			_nanogame_scene = _nanogame_scene_loader.wait_to_finish()
+		if _nanogame_scene_instantiator.is_active():
+			_nanogame_scene = _nanogame_scene_instantiator.wait_to_finish()
 			if _nanogame_scene == null:
 				emit_signal("error_occured", _nanogame_current)
 				stop()
 
 				return
 	else:
-		_nanogame_scene = _load_nanogame_scene(_nanogame_current)
+		_nanogame_scene = _instantiate_nanogame_scene(_nanogame_current)
 		if _nanogame_scene == null:
 			emit_signal("error_occured", _nanogame_current)
 			stop()
