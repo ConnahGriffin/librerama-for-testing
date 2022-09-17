@@ -17,8 +17,9 @@ shader_param/direction_speed = Vector2( 0, 1 )
 shader_param/offset_x = 0.0
 shader_param/offset_y = 0.0
 
-[sub_resource type="CircleShape2D" id=2]
-radius = 40.0
+[sub_resource type="CapsuleShape2D" id=2]
+radius = 38.0
+height = 24.0
 
 [sub_resource type="AudioStreamRandomPitch" id=3]
 audio_stream = ExtResource( 8 )
@@ -384,12 +385,9 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-margin_top = -51.0
+margin_top = -59.0
 margin_right = 2.0
-margin_bottom = -49.0
-__meta__ = {
-"_edit_use_anchors_": false
-}
+margin_bottom = -57.0
 
 [node name="FlyHitbox" type="Area2D" parent="Tongue/Anchor"]
 input_pickable = false
