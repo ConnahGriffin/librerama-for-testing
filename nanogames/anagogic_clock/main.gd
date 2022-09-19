@@ -27,17 +27,21 @@ const HOUR_CONVERSION = TAU / 12
 const MINUTE_LOOSE_CONVERSION = TAU / 6
 const MINUTE_PRECISE_CONVERSION = TAU / 60
 
+const DEBUG_POLYGON_COUNT = 60
+const DEBUG_LINE_WIDTH = 25
+
 # The `x` axis being the start and the `y` axis being the end.
 var _hour_angle_goal := Vector2()
 var _minute_angle_goal := Vector2()
 
 var _difficulty := 0
+var _debug_code := 0
 
 var _minute: Area2D
 onready var _hour := $Hour as Area2D
 
 
-func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
+func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 	_difficulty = difficulty
 
 	var hour_time_goal: int = randi() % 12
@@ -118,6 +122,13 @@ func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 				_minute_angle_goal.y =\
 						(minute_time_goal + 1) * MINUTE_PRECISE_CONVERSION
 
+	_debug_code = debug_code
+	if debug_code == 1:
+		# warning-ignore:return_value_discarded
+		($Clock as Sprite).connect(
+				"draw", self, "_on_clock_draw", [], CONNECT_ONESHOT)
+		($Clock as Sprite).update()
+
 
 func _on_hand_released() -> void:
 	if _debug_code == 1:
@@ -166,3 +177,18 @@ func _on_hand_released() -> void:
 	_hour.energize()
 
 	emit_signal("ended", true)
+
+
+func _on_clock_draw() -> void:
+	if _debug_code != 1:
+		return
+
+	var clock := $Clock as Sprite
+	clock.draw_arc(Vector2(), 326, _hour_angle_goal.x - PI / 2,
+			_hour_angle_goal.y - PI / 2, DEBUG_POLYGON_COUNT,
+			ColorN("chartreuse", 0.5), DEBUG_LINE_WIDTH)
+
+	if _difficulty > 1:
+		clock.draw_arc(Vector2(), 350, _minute_angle_goal.x - PI / 2,
+				_minute_angle_goal.y - PI / 2, DEBUG_POLYGON_COUNT,
+				ColorN("green", 0.5), DEBUG_LINE_WIDTH)
