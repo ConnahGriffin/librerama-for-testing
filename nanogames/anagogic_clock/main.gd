@@ -23,12 +23,13 @@ extends Node2D
 
 signal ended(has_won)
 
-const HOUR_CONVERSION = 360 / 12
-const MINUTE_LOOSE_CONVERSION = 360 / 6
-const MINUTE_PRECISE_CONVERSION = 360 / 60
+const HOUR_CONVERSION = TAU / 12
+const MINUTE_LOOSE_CONVERSION = TAU / 6
+const MINUTE_PRECISE_CONVERSION = TAU / 60
 
-var _hour_time_goal := 0
-var _minute_time_goal := 0
+# The `x` axis being the start and the `y` axis being the end.
+var _hour_angle_goal := Vector2()
+var _minute_angle_goal := Vector2()
 
 var _difficulty := 0
 
@@ -39,19 +40,27 @@ onready var _hour := $Hour as Area2D
 func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 	_difficulty = difficulty
 
-	_hour_time_goal = randi() % 12
+	var hour_time_goal: int = randi() % 12
 	while true:
 		var hour_time: int = randi() % 12
-		if hour_time != _hour_time_goal:
-			_hour.rotation = deg2rad(hour_time * HOUR_CONVERSION)
+		# Check if the start value is not equal to the goal or the value next
+		# to it.
+		if hour_time != hour_time_goal and\
+				hour_time != wrapi(hour_time_goal + 1, 0, 11):
+			_hour.rotation = hour_time * HOUR_CONVERSION
 
 			break
 
-	if _hour_time_goal == 0 or _hour_time_goal > 9:
+	if hour_time_goal == 0 or hour_time_goal > 9:
 		($Goal/Hour as Sprite).frame = 1
 
 	($Goal/Hour2 as Sprite).frame =\
-			_hour_time_goal % 10 if _hour_time_goal > 0 else 2
+			hour_time_goal % 10 if hour_time_goal > 0 else 2
+
+	# Give the player a minute of margin of error.
+	_hour_angle_goal.x =\
+			hour_time_goal * HOUR_CONVERSION - MINUTE_PRECISE_CONVERSION
+	_hour_angle_goal.y = (hour_time_goal + 1) * HOUR_CONVERSION
 
 	if difficulty > 1:
 		($Minute as InstancePlaceholder).replace_by_instance()
@@ -68,69 +77,79 @@ func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 		_hour.connect("grabbed", _minute, "set_pickable", [false])
 
 		var minute_time_max: int =  6 if difficulty == 2 else 60
-		_minute_time_goal = randi() % minute_time_max
+		var minute_time_goal: int = randi() % minute_time_max
 		while true:
 			var minute_time: int = randi() % 6
-			if minute_time != _minute_time_goal:
-				if difficulty == 3:
-					# Continue the loop if the goal value is equal to the
-					# margin errors.
-					if wrapi(minute_time, 0, minute_time_max) == wrapi(
-							_minute_time_goal - 1, 0, minute_time_max) or\
-							wrapi(minute_time, 0, minute_time_max) == wrapi(
-									_minute_time_goal + 1, 0, minute_time_max):
-						continue
+			if minute_time == minute_time_goal:
+				continue
 
-				_minute.rotation = deg2rad(minute_time *\
-						(MINUTE_LOOSE_CONVERSION if difficulty == 2
-						else MINUTE_PRECISE_CONVERSION))
+			# Continue the loop if the start value is equal to the margins of
+			# error.
+			if minute_time == wrapi(minute_time_goal + 1, 0, minute_time_max):
+				continue
+			if difficulty == 3 and minute_time ==\
+					wrapi(minute_time_goal - 1, 0, minute_time_max):
+				continue
 
-				break
+			_minute.rotation = minute_time * (MINUTE_LOOSE_CONVERSION
+					if difficulty == 2 else MINUTE_PRECISE_CONVERSION)
+
+			break
 
 		($Goal/Minute as Sprite).show()
 
 		match difficulty:
 			2:
-				($Goal/Minute as Sprite).frame = _minute_time_goal % 10
+				($Goal/Minute as Sprite).frame = minute_time_goal % 10
+
+				_minute_angle_goal.x = minute_time_goal *\
+						MINUTE_LOOSE_CONVERSION - MINUTE_PRECISE_CONVERSION
+				_minute_angle_goal.y =\
+						(minute_time_goal + 1) * MINUTE_LOOSE_CONVERSION
 			3:
 				($Goal/Minute as Sprite).frame =\
-						int(floor(_minute_time_goal / 10.0))
+						int(floor(minute_time_goal / 10.0))
 
-				($Goal/Minute2 as Sprite).frame = _minute_time_goal % 10
+				($Goal/Minute2 as Sprite).frame = minute_time_goal % 10
 				($Goal/Minute2 as Sprite).show()
+
+				_minute_angle_goal.x = minute_time_goal *\
+						MINUTE_PRECISE_CONVERSION - MINUTE_PRECISE_CONVERSION
+				_minute_angle_goal.y =\
+						(minute_time_goal + 1) * MINUTE_PRECISE_CONVERSION
 
 
 func _on_hand_released() -> void:
-	var hour_time := int(rad2deg(_hour.global_rotation))
-	if hour_time < 0:
-		hour_time += 360
-	hour_time /= HOUR_CONVERSION
+	if _debug_code == 1:
+		($Clock as Sprite).update()
 
-	if hour_time != _hour_time_goal:
+	var hour_rotation: float = wrapf(_hour.global_rotation, 0, TAU)
+	var is_hour_correct := false
+
+	# Adjust the logic if the start margin of error is a negative value.
+	if hour_rotation >= wrapf(_hour_angle_goal.x, 0, TAU):
+		if _hour_angle_goal.x < 0:
+			hour_rotation -= TAU
+		if hour_rotation <= _hour_angle_goal.y:
+			is_hour_correct = true
+
+	if not is_hour_correct:
 		_hour.input_pickable = true
-
 		if _difficulty > 1:
 			_minute.input_pickable = true
 
 		return
 
 	if _difficulty > 1:
-		var minute_time := int(rad2deg(_minute.global_rotation))
-		if minute_time < 0:
-			minute_time += 360
-
+		var minute_rotation := wrapf(_minute.global_rotation, 0, TAU)
 		var is_minute_correct := false
-		match _difficulty:
-			2:
-				# warning-ignore:integer_division
-				is_minute_correct = minute_time / MINUTE_LOOSE_CONVERSION ==\
-						_minute_time_goal
-			3:
-				# Give the player a minute of margin error.
-				minute_time /= MINUTE_PRECISE_CONVERSION
-				is_minute_correct = minute_time == _minute_time_goal or\
-						minute_time - 1 == _minute_time_goal or\
-						minute_time + 1 == _minute_time_goal
+
+		# Same as above.
+		if minute_rotation >= wrapf(_minute_angle_goal.x, 0, TAU):
+			if _minute_angle_goal.x < 0:
+				minute_rotation -= TAU
+			if minute_rotation <= _minute_angle_goal.y:
+				is_minute_correct = true
 
 		if not is_minute_correct:
 			_hour.input_pickable = true
@@ -139,13 +158,11 @@ func _on_hand_released() -> void:
 			return
 
 		_minute.input_pickable = false
-
 		_minute.energize()
 
 	($Victory as AudioStreamPlayer).play()
 
 	_hour.input_pickable = false
-
 	_hour.energize()
 
 	emit_signal("ended", true)

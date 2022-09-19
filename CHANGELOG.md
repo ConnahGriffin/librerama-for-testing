@@ -23,6 +23,8 @@ micro-stutters that occur when particles appear for the first time.
 - Allow binding the joysticks in the control settings.
 - Make nanogame inputs use the left joystick by default when using a joypad.
 - Nanogames:
+  - Anagogic Clock: Allow a margin of error of 1 minute in both hour and minute
+  hands on all difficulties.
   - Buzzing Lunch: Vertically increase the tongue's hitbox to avoid potential
   cases where collisions won't register on higher speeds.
 - Hide pause button when using a joypad.
@@ -220,7 +222,7 @@ worrying about energy points.
 - Revamp touch buttons. Adding pass-through functionality, and lightly changed
 appearance.
 - Nanogames:
-  - Anagogic Clock: Allow for an margin error of 1 minute on the last
+  - Anagogic Clock: Allow for an margin of error of 1 minute on the last
   difficulty.
   - Input Flow: Remove number system, and make difficulty 2 have 5 inputs.
   - Punchbag Wallop: At difficulty 3, make the bag need 5 punches instead of 4
