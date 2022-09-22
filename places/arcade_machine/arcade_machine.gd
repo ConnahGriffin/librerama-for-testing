@@ -128,6 +128,7 @@ func _ready() -> void:
 	GameManager.connect("dim_changed", $MenuNoise as AudioStreamPlayer, "play")
 
 	if _is_user_new:
+		# warning-ignore:return_value_discarded
 		($TutorialOffer as TextDialog).connect(
 				"modal_closed", $MainMenu/Main/Play as Button, "grab_focus",
 				[], CONNECT_ONESHOT)
