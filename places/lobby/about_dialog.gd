@@ -23,21 +23,51 @@ extends TabDialog
 
 const LIBRERAMA_LINK = "https://librerama.codeberg.page/"
 const PERSONAL_WEBSITE_LINK = "https://yeldham.codeberg.page/"
-
 const DONATE_LINK = "https://liberapay.com/Yeldham/donate"
-const FREE_SOFTWARE_LINK = "https://www.gnu.org/philosophy/free-sw.html"
-
-const GODOT_SOURCE_LINK = "https://github.com/godotengine/godot"
-const FREETYPE_LICENSE_LINK = "https://git.savannah.gnu.org/cgit/" +\
-		"freetype/freetype2.git/tree/docs/FTL.TXT"
-const FREETYPE_SOURCE_LINK =\
-		"https://git.savannah.gnu.org/cgit/freetype/freetype2.git/"
-const NOTO_SOURCE_LINK = "https://github.com/googlefonts/noto-fonts"
 
 var _about := RichTextLabel.new()
 var _donate := RichTextLabel.new()
 var _contributors := RichTextLabel.new()
 var _thirdparty := RichTextLabel.new()
+
+var _thirdparty_elements := [
+	[
+		"Godot Engine",
+		"Juan Linietsky, Ariel Manzur, and Godot contributors",
+		Nanogame.get_license_link(Nanogame.Licenses.MIT),
+		Nanogame.get_license_name(Nanogame.Licenses.MIT),
+		"https://github.com/godotengine/godot",
+	],
+	[
+		"Freetype",
+		"FreeType Project",
+		"https://git.savannah.gnu.org/cgit/freetype/freetype2.git/tree/" +\
+				"docs/FTL.TXT",
+		"FLT",
+		"https://git.savannah.gnu.org/cgit/freetype/freetype2.git/",
+	],
+	[
+		"Noto Fonts",
+		"Google",
+		Nanogame.get_license_link(Nanogame.Licenses.OFL),
+		Nanogame.get_license_name(Nanogame.Licenses.OFL),
+		"https://github.com/googlefonts/noto-fonts",
+	],
+	[
+		"Cash Register Fake",
+		"CapsLok",
+		Nanogame.get_license_link(Nanogame.Licenses.CC0),
+		Nanogame.get_license_name(Nanogame.Licenses.CC0),
+		"https://freesound.org/people/CapsLok/sounds/184438/",
+	],
+	[
+		"dorm door opening",
+		"pagancow",
+		Nanogame.get_license_link(Nanogame.Licenses.CC0),
+		Nanogame.get_license_name(Nanogame.Licenses.CC0),
+		"https://freesound.org/people/pagancow/sounds/15419/",
+	],
+]
 
 
 func _ready() -> void:
@@ -121,20 +151,21 @@ func _update_texts() -> void:
 	_about.pop()
 	_about.newline()
 
-	# translation-extract:"This program is [url=%s]free software[/url]:
-	# you can redistribute it and/or modify it under the terms of
-	# the [url=%s]GNU General Public License[/url] as published by
-	# the Free Software Foundation, either version 3 of the License,
-	# or (at your option) any later version."
+	# translation-extract:"This program is [url=https://www.gnu.org/
+	#philosophy/free-sw.html]free software[/url]: you can
+	# redistribute it and/or modify it under the terms of the
+	# [url=%s]GNU General Public License[/url] as published by the
+	# Free Software Foundation, either version 3 of the License, or
+	# (at your option) any later version."
 
 	# warning-ignore:return_value_discarded
-	_about.append_bbcode(tr("This program is [url=%s]free software[/url]: " +
-			"you can redistribute it and/or modify it under the terms of " +
-			"the [url=%s]GNU General Public License[/url] as published by " +
-			"the Free Software Foundation, either version 3 of the License, " +
-			"or (at your option) any later version.") % [
-					FREE_SOFTWARE_LINK, Nanogame.get_license_link(
-							Nanogame.Licenses.GPL_3_LATER)])
+	_about.append_bbcode(tr("This program is [url=https://www.gnu.org/" +
+			"philosophy/free-sw.html]free software[/url]: you can " +
+			"redistribute it and/or modify it under the terms of the " +
+			"[url=%s]GNU General Public License[/url] as published by the " +
+			"Free Software Foundation, either version 3 of the License, or " +
+			"(at your option) any later version.") %
+					Nanogame.get_license_link(Nanogame.Licenses.GPL_3_LATER))
 	_about.newline()
 
 	_about.newline()
@@ -239,78 +270,34 @@ func _update_texts() -> void:
 	# TODO: Implement checking of right-to-left languages.
 	var bullet_point := "• %s"
 
-	_thirdparty.push_bold()
-	var engine_version: Dictionary = Engine.get_version_info()
-	_thirdparty.add_text(bullet_point % "Godot Engine")
-	_thirdparty.pop()
-	_thirdparty.add_text(" v" + engine_version["string"])
-	_thirdparty.newline()
+	for i in _thirdparty_elements:
+		_thirdparty.push_bold()
+		_thirdparty.add_text(bullet_point % i[0])
+		_thirdparty.pop()
 
-	_thirdparty.push_indent(2)
+		# Add the version number on the "Godot Engine" element.
+		if i[0] == _thirdparty_elements[0][0]:
+			_thirdparty.add_text(" v" + Engine.get_version_info()["string"])
 
-	# translation-extract:"By %s"
-	_thirdparty.add_text(tr("By %s") %
-			"Juan Linietsky, Ariel Manzur, and Godot contributors")
-	_thirdparty.newline()
-	_thirdparty.push_meta(Nanogame.get_license_link(Nanogame.Licenses.MIT))
-	_thirdparty.add_text(Nanogame.get_license_name(Nanogame.Licenses.MIT))
-	_thirdparty.pop()
-	_thirdparty.newline()
-	_thirdparty.push_meta(GODOT_SOURCE_LINK)
-	# translation-extract:"Source"
-	_thirdparty.add_text(tr("Source"))
-	_thirdparty.pop()
-	_thirdparty.newline()
+		_thirdparty.newline()
 
-	_thirdparty.pop()
-	_thirdparty.newline()
+		_thirdparty.push_indent(2)
 
-	_thirdparty.push_bold()
-	# warning-ignore:return_value_discarded
-	_thirdparty.add_text(bullet_point % "FreeType")
-	_thirdparty.pop()
-	_thirdparty.newline()
+		# translation-extract:"By %s"
+		_thirdparty.add_text(tr("By %s") % i[1])
+		_thirdparty.newline()
+		_thirdparty.push_meta(i[2])
+		_thirdparty.add_text(i[3])
+		_thirdparty.pop()
+		_thirdparty.newline()
+		_thirdparty.push_meta(i[4])
+		# translation-extract:"Source"
+		_thirdparty.add_text(tr("Source"))
+		_thirdparty.pop()
+		_thirdparty.newline()
 
-	_thirdparty.push_indent(2)
-
-	# translation-extract:"By %s"
-	_thirdparty.add_text(tr("By %s") % "FreeType Project")
-	_thirdparty.newline()
-	_thirdparty.push_meta(FREETYPE_LICENSE_LINK)
-	_thirdparty.add_text("FTL")
-	_thirdparty.pop()
-	_thirdparty.newline()
-	_thirdparty.push_meta(FREETYPE_SOURCE_LINK)
-	# translation-extract:"Source"
-	_thirdparty.add_text(tr("Source"))
-	_thirdparty.pop()
-	_thirdparty.newline()
-
-	_thirdparty.pop()
-	_thirdparty.newline()
-
-	_thirdparty.push_bold()
-	_thirdparty.add_text(bullet_point % "Noto Fonts")
-	_thirdparty.pop()
-	_thirdparty.newline()
-
-	_thirdparty.push_indent(2)
-
-	# translation-extract:"By %s"
-	_thirdparty.add_text(tr("By %s") % "Google")
-	_thirdparty.newline()
-	_thirdparty.push_meta(Nanogame.get_license_link(Nanogame.Licenses.OFL))
-	_thirdparty.add_text(Nanogame.get_license_name(Nanogame.Licenses.OFL))
-	_thirdparty.pop()
-	_thirdparty.newline()
-	_thirdparty.push_meta(NOTO_SOURCE_LINK)
-	# translation-extract:"Source"
-	_thirdparty.add_text(tr("Source"))
-	_thirdparty.pop()
-	_thirdparty.newline()
-
-	_thirdparty.pop()
-	_thirdparty.newline()
+		_thirdparty.pop()
+		_thirdparty.newline()
 
 	# translation-extract:'
 	#For the licenses of the third-party

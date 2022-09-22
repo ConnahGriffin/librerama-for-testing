@@ -1,0 +1,157 @@
+[gd_scene load_steps=12 format=2]
+
+[ext_resource path="res://places/lobby/buy_menu/buy_menu.gd" type="Script" id=1]
+[ext_resource path="res://fonts/font_bold_big.tres" type="DynamicFont" id=2]
+[ext_resource path="res://themes/_assets/back.svg" type="Texture" id=3]
+[ext_resource path="res://places/_assets/ticket.svg" type="Texture" id=4]
+[ext_resource path="res://fonts/font_bold.tres" type="DynamicFont" id=5]
+[ext_resource path="res://places/lobby/buy_menu/submenus/nanogames/nanogames.tscn" type="PackedScene" id=6]
+[ext_resource path="res://dialogs/simple_dialog/simple_dialog.tscn" type="PackedScene" id=7]
+[ext_resource path="res://dialogs/text_dialog.gd" type="Script" id=8]
+[ext_resource path="res://places/lobby/buy_menu/_assets/buy_noise.wav" type="AudioStream" id=9]
+
+[sub_resource type="Animation" id=2]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("VBoxContainer/TopBar/Space/Tickets/Quantity:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 1 ) ]
+}
+
+[sub_resource type="Animation" id=1]
+resource_name = "tickets_spent"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/path = NodePath("VBoxContainer/TopBar/Space/Tickets/Quantity:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.4 ),
+"transitions": PoolRealArray( 2, 1 ),
+"update": 0,
+"values": [ Color( 0.862745, 0.0784314, 0.239216, 1 ), Color( 1, 1, 1, 1 ) ]
+}
+
+[node name="BuyMenu" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource( 1 )
+__meta__ = {
+"_edit_lock_": true
+}
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 16.0
+margin_top = 16.0
+margin_right = -16.0
+margin_bottom = -16.0
+
+[node name="TopBar" type="HBoxContainer" parent="VBoxContainer"]
+margin_right = 928.0
+margin_bottom = 70.0
+
+[node name="Back" type="Button" parent="VBoxContainer/TopBar"]
+margin_right = 140.0
+margin_bottom = 70.0
+hint_tooltip = "Go back."
+icon = ExtResource( 3 )
+
+[node name="Title" type="Label" parent="VBoxContainer/TopBar"]
+margin_left = 144.0
+margin_right = 924.0
+margin_bottom = 70.0
+size_flags_horizontal = 3
+size_flags_vertical = 5
+custom_fonts/font = ExtResource( 2 )
+text = "Buy"
+align = 1
+valign = 1
+
+[node name="Space" type="Control" parent="VBoxContainer/TopBar"]
+margin_left = 928.0
+margin_right = 928.0
+margin_bottom = 70.0
+
+[node name="Tickets" type="HBoxContainer" parent="VBoxContainer/TopBar/Space"]
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = -132.0
+grow_horizontal = 0
+hint_tooltip = "Ticket quantity."
+
+[node name="Icon" type="TextureRect" parent="VBoxContainer/TopBar/Space/Tickets"]
+margin_right = 128.0
+margin_bottom = 70.0
+mouse_filter = 2
+texture = ExtResource( 4 )
+stretch_mode = 4
+
+[node name="Quantity" type="Label" parent="VBoxContainer/TopBar/Space/Tickets"]
+margin_left = 132.0
+margin_right = 132.0
+margin_bottom = 70.0
+size_flags_vertical = 5
+custom_fonts/font = ExtResource( 5 )
+align = 1
+valign = 1
+
+[node name="TabContainer" type="TabContainer" parent="VBoxContainer"]
+margin_top = 74.0
+margin_right = 928.0
+margin_bottom = 688.0
+size_flags_vertical = 3
+all_tabs_in_front = true
+
+[node name="Nanogames" parent="VBoxContainer/TabContainer" instance=ExtResource( 6 )]
+margin_left = 4.0
+margin_top = 32.0
+margin_right = -4.0
+margin_bottom = -4.0
+
+[node name="Prizes" type="VBoxContainer" parent="VBoxContainer/TabContainer"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 4.0
+margin_top = 32.0
+margin_right = -4.0
+margin_bottom = -4.0
+
+[node name="Themes" type="VBoxContainer" parent="VBoxContainer/TabContainer"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 4.0
+margin_top = 32.0
+margin_right = -4.0
+margin_bottom = -4.0
+
+[node name="ConfirmPurchase" parent="." instance=ExtResource( 7 )]
+margin_bottom = 460.0
+script = ExtResource( 8 )
+confirmation_mode = true
+
+[node name="BuyNoise" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 9 )
+bus = "Effects"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+anims/RESET = SubResource( 2 )
+anims/tickets_spent = SubResource( 1 )
+
+[connection signal="pressed" from="VBoxContainer/TopBar/Back" to="." method="hide"]
+[connection signal="purchase_requested" from="VBoxContainer/TabContainer/Nanogames" to="." method="_on_purchase_requested"]
+[connection signal="ok_pressed" from="ConfirmPurchase" to="." method="_on_ConfirmPurchase_ok_pressed"]

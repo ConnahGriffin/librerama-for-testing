@@ -64,6 +64,8 @@ var dim := false setget set_dim
 
 var _scene_loader := Thread.new()
 
+var _previous_scene_name := ""
+
 var _system_locale := ""
 
 var _is_locale_system_default := false
@@ -228,6 +230,8 @@ func switch_main_scene(path: String) -> void:
 	yield(self, "faded_in")
 	var scene: PackedScene = _scene_loader.wait_to_finish()
 	if scene != null:
+		_previous_scene_name = get_tree().current_scene.get_name()
+
 		# warning-ignore:return_value_discarded
 		get_tree().change_scene_to(scene)
 
@@ -433,6 +437,10 @@ func get_joystick_name(joystick: InputEventJoypadMotion) -> String:
 			joystick_name += "Up" if joystick.axis_value < 0 else "Down"
 
 	return joystick_name
+
+
+func get_previous_scene_name() -> String:
+	return _previous_scene_name
 
 
 func _load_scene(path: String) -> PackedScene:

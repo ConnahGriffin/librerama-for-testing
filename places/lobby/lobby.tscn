@@ -1,0 +1,283 @@
+[gd_scene load_steps=22 format=2]
+
+[ext_resource path="res://places/lobby/lobby.gd" type="Script" id=1]
+[ext_resource path="res://dialogs/settings_dialog/settings_dialog.gd" type="Script" id=2]
+[ext_resource path="res://dialogs/tab_dialog/tab_dialog.tscn" type="PackedScene" id=3]
+[ext_resource path="res://places/lobby/assistants/placeholder/_assets/noise.wav" type="AudioStream" id=4]
+[ext_resource path="res://places/lobby/about_dialog.gd" type="Script" id=5]
+[ext_resource path="res://themes/theme_lobby.tres" type="Theme" id=6]
+[ext_resource path="res://places/lobby/_assets/next.svg" type="Texture" id=7]
+[ext_resource path="res://places/lobby/buy_menu/buy_menu.tscn" type="PackedScene" id=8]
+[ext_resource path="res://places/lobby/_assets/skip.svg" type="Texture" id=10]
+[ext_resource path="res://places/lobby/_assets/speech_bubble.png" type="Texture" id=11]
+[ext_resource path="res://places/lobby/_assets/menu_noise.wav" type="AudioStream" id=12]
+[ext_resource path="res://places/lobby/_assets/door.wav" type="AudioStream" id=13]
+[ext_resource path="res://fonts/noto_sans_regular.ttf" type="DynamicFontData" id=14]
+[ext_resource path="res://fonts/noto_sans_italic.ttf" type="DynamicFontData" id=15]
+[ext_resource path="res://fonts/noto_sans_bold.ttf" type="DynamicFontData" id=16]
+
+[sub_resource type="CanvasItemMaterial" id=1]
+blend_mode = 3
+
+[sub_resource type="StyleBoxTexture" id=2]
+content_margin_left = 12.0
+content_margin_right = 12.0
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+texture = ExtResource( 11 )
+region_rect = Rect2( 0, 0, 192, 168 )
+margin_left = 88.0
+margin_right = 40.0
+margin_top = 40.0
+margin_bottom = 80.0
+expand_margin_left = 72.0
+expand_margin_right = 24.0
+expand_margin_top = 24.0
+expand_margin_bottom = 40.0
+
+[sub_resource type="DynamicFont" id=4]
+size = 32
+use_mipmaps = true
+use_filter = true
+font_data = ExtResource( 15 )
+
+[sub_resource type="DynamicFont" id=5]
+size = 32
+use_mipmaps = true
+use_filter = true
+font_data = ExtResource( 16 )
+
+[sub_resource type="DynamicFont" id=3]
+size = 32
+use_mipmaps = true
+use_filter = true
+font_data = ExtResource( 14 )
+
+[sub_resource type="AudioStreamRandomPitch" id=6]
+audio_stream = ExtResource( 4 )
+random_pitch = 1.5
+
+[node name="Lobby" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource( 6 )
+script = ExtResource( 1 )
+__meta__ = {
+"_edit_lock_": true,
+"_edit_use_anchors_": false
+}
+
+[node name="Background" type="TextureRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+stretch_mode = 2
+__meta__ = {
+"_edit_lock_": true
+}
+
+[node name="Assistant" type="Sprite" parent="."]
+position = Vector2( 240, 300 )
+
+[node name="Balcony" type="Sprite" parent="."]
+position = Vector2( 480, 590 )
+
+[node name="DayColor" type="ColorRect" parent="."]
+material = SubResource( 1 )
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+__meta__ = {
+"_edit_lock_": true,
+"_edit_use_anchors_": false
+}
+
+[node name="Speech" type="VBoxContainer" parent="."]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = 7.0
+margin_top = -333.0
+margin_right = 454.0
+margin_bottom = -33.0
+__meta__ = {
+"_edit_group_": true
+}
+
+[node name="Bubble" type="PanelContainer" parent="Speech"]
+margin_right = 447.0
+margin_bottom = 300.0
+rect_min_size = Vector2( 0, 300 )
+custom_styles/panel = SubResource( 2 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Text" type="RichTextLabel" parent="Speech/Bubble"]
+margin_left = 12.0
+margin_top = 6.0
+margin_right = 435.0
+margin_bottom = 294.0
+size_flags_vertical = 3
+custom_colors/default_color = Color( 0.196078, 0.196078, 0.196078, 1 )
+custom_fonts/italics_font = SubResource( 4 )
+custom_fonts/bold_font = SubResource( 5 )
+custom_fonts/normal_font = SubResource( 3 )
+bbcode_enabled = true
+visible_characters = 0
+percent_visible = 0.0
+
+[node name="Skip" type="Button" parent="Speech"]
+visible = false
+margin_left = 347.0
+margin_top = 308.0
+margin_right = 447.0
+margin_bottom = 369.0
+rect_min_size = Vector2( 100, 0 )
+size_flags_horizontal = 8
+icon = ExtResource( 10 )
+icon_align = 1
+
+[node name="Next" type="Button" parent="Speech"]
+visible = false
+margin_left = 347.0
+margin_top = 308.0
+margin_right = 447.0
+margin_bottom = 369.0
+rect_min_size = Vector2( 100, 0 )
+size_flags_horizontal = 8
+theme_type_variation = "ButtonPositive"
+icon = ExtResource( 7 )
+icon_align = 1
+
+[node name="Buy" type="Button" parent="Speech"]
+visible = false
+margin_top = 308.0
+margin_right = 447.0
+margin_bottom = 369.0
+theme_type_variation = "ButtonPositive"
+text = "Buy"
+
+[node name="Talk" type="Button" parent="Speech"]
+visible = false
+margin_top = 308.0
+margin_right = 447.0
+margin_bottom = 369.0
+text = "Talk"
+
+[node name="Menu" type="HBoxContainer" parent="."]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 76.0
+margin_top = -141.0
+margin_right = -76.0
+margin_bottom = -27.0
+grow_vertical = 0
+
+[node name="Play" type="VBoxContainer" parent="Menu"]
+margin_right = 250.0
+margin_bottom = 130.0
+
+[node name="Arcade" type="Button" parent="Menu/Play"]
+margin_right = 250.0
+margin_bottom = 61.0
+rect_min_size = Vector2( 250, 0 )
+theme_type_variation = "ButtonPositive"
+text = "Arcade"
+
+[node name="Backpack" type="Button" parent="Menu/Play"]
+margin_top = 69.0
+margin_right = 250.0
+margin_bottom = 130.0
+rect_min_size = Vector2( 250, 0 )
+theme_type_variation = "ButtonPositive"
+text = "Backpack"
+
+[node name="Space" type="Control" parent="Menu"]
+margin_left = 258.0
+margin_right = 271.0
+margin_bottom = 130.0
+size_flags_horizontal = 3
+
+[node name="Quit" type="Button" parent="Menu"]
+margin_left = 279.0
+margin_top = 69.0
+margin_right = 529.0
+margin_bottom = 130.0
+rect_min_size = Vector2( 250, 0 )
+size_flags_vertical = 8
+theme_type_variation = "ButtonNegative"
+text = "Quit"
+
+[node name="Space2" type="Control" parent="Menu"]
+margin_left = 537.0
+margin_right = 550.0
+margin_bottom = 130.0
+size_flags_horizontal = 3
+
+[node name="Misc" type="VBoxContainer" parent="Menu"]
+margin_left = 558.0
+margin_right = 808.0
+margin_bottom = 130.0
+
+[node name="Settings" type="Button" parent="Menu/Misc"]
+margin_right = 250.0
+margin_bottom = 61.0
+rect_min_size = Vector2( 250, 0 )
+text = "Settings"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="About" type="Button" parent="Menu/Misc"]
+margin_top = 69.0
+margin_right = 250.0
+margin_bottom = 130.0
+rect_min_size = Vector2( 250, 0 )
+text = "About"
+
+[node name="BuyMenu" parent="." instance=ExtResource( 8 )]
+visible = false
+
+[node name="SettingsDialog" parent="." instance=ExtResource( 3 )]
+script = ExtResource( 2 )
+
+[node name="AboutDialog" parent="." instance=ExtResource( 3 )]
+script = ExtResource( 5 )
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+bus = "Music"
+
+[node name="MenuNoise" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 12 )
+bus = "Effects"
+
+[node name="AssistantNoise" type="AudioStreamPlayer" parent="."]
+stream = SubResource( 6 )
+bus = "Effects"
+
+[node name="Door" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 13 )
+bus = "Effects"
+
+[node name="DayStateUpdate" type="Timer" parent="."]
+wait_time = 60.0
+autostart = true
+
+[node name="Tween" type="Tween" parent="."]
+
+[connection signal="meta_clicked" from="Speech/Bubble/Text" to="." method="_on_Text_meta_clicked"]
+[connection signal="pressed" from="Speech/Skip" to="." method="_resume_yield"]
+[connection signal="pressed" from="Speech/Buy" to="." method="_on_Buy_pressed"]
+[connection signal="pressed" from="Speech/Talk" to="." method="_on_Talk_pressed"]
+[connection signal="pressed" from="Menu/Play/Arcade" to="." method="_on_Arcade_pressed"]
+[connection signal="pressed" from="Menu/Play/Backpack" to="." method="_on_Backpack_pressed"]
+[connection signal="pressed" from="Menu/Quit" to="." method="_on_Quit_pressed"]
+[connection signal="pressed" from="Menu/Misc/Settings" to="SettingsDialog" method="popup_centered"]
+[connection signal="pressed" from="Menu/Misc/About" to="AboutDialog" method="popup_centered"]
+[connection signal="hide" from="BuyMenu" to="." method="_on_BuyMenu_hide"]
+[connection signal="finished" from="AssistantNoise" to="." method="_on_AssistantNoise_finished"]
+[connection signal="timeout" from="DayStateUpdate" to="." method="_update_day_state"]
+[connection signal="tween_all_completed" from="Tween" to="." method="_resume_yield"]

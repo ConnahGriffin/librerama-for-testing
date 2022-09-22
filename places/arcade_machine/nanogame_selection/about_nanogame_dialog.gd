@@ -68,8 +68,8 @@ func _ready() -> void:
 	_practice_button.focus_mode = Control.FOCUS_ALL
 	_practice_button.rect_min_size.x = 250
 	_practice_button.size_flags_horizontal = SIZE_SHRINK_CENTER
-	_practice_button.add_font_override(
-			"font", preload("res://fonts/font_bold.tres"))
+	_practice_button.theme_type_variation = "ButtonPositive"
+	_practice_button.get_popup().theme_type_variation = "PopupMenuPositive"
 	practice_container.add_child(_practice_button)
 
 	_update_practice_menu()
@@ -113,22 +113,6 @@ func _notification(what: int) -> void:
 
 			if _nanogame != null:
 				popup_nanogame(_nanogame)
-		NOTIFICATION_THEME_CHANGED:
-			if _practice_button == null:
-				yield(self, "ready")
-
-			_practice_button.add_stylebox_override(
-					"normal", get_stylebox("normal", "ButtonPositive"))
-			_practice_button.add_stylebox_override(
-					"hover", get_stylebox("hover", "ButtonPositive"))
-			_practice_button.add_stylebox_override(
-					"pressed", get_stylebox("pressed", "ButtonPositive"))
-
-			var practice_menu: PopupMenu = _practice_button.get_popup()
-			practice_menu.add_stylebox_override(
-					"panel", get_stylebox("panel", "PopupMenuPositive"))
-			practice_menu.add_stylebox_override(
-					"hover", get_stylebox("hover", "PopupMenuPositive"))
 
 
 func popup_nanogame(nanogame: Nanogame) -> void:

@@ -1,0 +1,144 @@
+[gd_scene load_steps=8 format=2]
+
+[ext_resource path="res://places/_assets/unknown.svg" type="Texture" id=1]
+[ext_resource path="res://places/lobby/buy_menu/submenus/nanogames/nanogames.gd" type="Script" id=2]
+[ext_resource path="res://dialogs/simple_dialog/simple_dialog.tscn" type="PackedScene" id=3]
+[ext_resource path="res://places/lobby/buy_menu/submenus/nanogames/type_dialog.gd" type="Script" id=4]
+[ext_resource path="res://places/lobby/buy_menu/submenus/nanogames/specific_dialog.gd" type="Script" id=5]
+[ext_resource path="res://places/lobby/buy_menu/submenus/nanogames/_assets/specific_nanogame.svg" type="Texture" id=6]
+[ext_resource path="res://places/lobby/buy_menu/submenus/nanogames/_assets/type_nanogame.svg" type="Texture" id=7]
+
+[node name="Nanogames" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource( 2 )
+__meta__ = {
+"_edit_lock_": true
+}
+
+[node name="Buttons" type="VBoxContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+alignment = 1
+
+[node name="BuyRandom" type="Button" parent="Buttons"]
+margin_left = 50.0
+margin_top = 131.0
+margin_right = 910.0
+margin_bottom = 281.0
+rect_min_size = Vector2( 860, 150 )
+size_flags_horizontal = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Buttons/BuyRandom"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 8.0
+margin_top = 8.0
+margin_right = -8.0
+margin_bottom = -8.0
+
+[node name="Icon" type="TextureRect" parent="Buttons/BuyRandom/HBoxContainer"]
+margin_right = 128.0
+margin_bottom = 134.0
+mouse_filter = 2
+texture = ExtResource( 1 )
+stretch_mode = 4
+
+[node name="Info" type="RichTextLabel" parent="Buttons/BuyRandom/HBoxContainer"]
+margin_left = 132.0
+margin_right = 844.0
+margin_bottom = 134.0
+mouse_filter = 2
+size_flags_horizontal = 3
+bbcode_enabled = true
+scroll_active = false
+
+[node name="BuyType" type="Button" parent="Buttons"]
+margin_left = 50.0
+margin_top = 285.0
+margin_right = 910.0
+margin_bottom = 435.0
+rect_min_size = Vector2( 860, 150 )
+size_flags_horizontal = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Buttons/BuyType"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 8.0
+margin_top = 8.0
+margin_right = -8.0
+margin_bottom = -8.0
+
+[node name="Icon" type="TextureRect" parent="Buttons/BuyType/HBoxContainer"]
+margin_right = 128.0
+margin_bottom = 134.0
+mouse_filter = 2
+texture = ExtResource( 7 )
+stretch_mode = 4
+
+[node name="Info" type="RichTextLabel" parent="Buttons/BuyType/HBoxContainer"]
+margin_left = 132.0
+margin_right = 844.0
+margin_bottom = 134.0
+mouse_filter = 2
+size_flags_horizontal = 3
+bbcode_enabled = true
+scroll_active = false
+
+[node name="BuySpecific" type="Button" parent="Buttons"]
+margin_left = 50.0
+margin_top = 439.0
+margin_right = 910.0
+margin_bottom = 589.0
+rect_min_size = Vector2( 860, 150 )
+size_flags_horizontal = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Buttons/BuySpecific"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 8.0
+margin_top = 8.0
+margin_right = -8.0
+margin_bottom = -8.0
+
+[node name="Icon" type="TextureRect" parent="Buttons/BuySpecific/HBoxContainer"]
+margin_right = 128.0
+margin_bottom = 134.0
+mouse_filter = 2
+texture = ExtResource( 6 )
+stretch_mode = 4
+
+[node name="Info" type="RichTextLabel" parent="Buttons/BuySpecific/HBoxContainer"]
+margin_left = 132.0
+margin_right = 844.0
+margin_bottom = 134.0
+mouse_filter = 2
+size_flags_horizontal = 3
+bbcode_enabled = true
+scroll_active = false
+
+[node name="AllNanogamesBought" type="Label" parent="Buttons"]
+visible = false
+margin_top = 584.0
+margin_right = 960.0
+margin_bottom = 598.0
+rect_min_size = Vector2( 860, 0 )
+size_flags_horizontal = 4
+text = "Congratulations! You have all nanogames (currently) available! If you want more, go check out some community nanogames."
+align = 1
+autowrap = true
+
+[node name="TypeDialog" parent="." instance=ExtResource( 3 )]
+margin_bottom = 510.0
+script = ExtResource( 4 )
+confirmation_mode = true
+hide_on_ok_pressed = false
+
+[node name="SpecificDialog" parent="." instance=ExtResource( 3 )]
+script = ExtResource( 5 )
+
+[connection signal="pressed" from="Buttons/BuyRandom" to="." method="_on_BuyRandom_pressed"]
+[connection signal="pressed" from="Buttons/BuyType" to="TypeDialog" method="popup_centered"]
+[connection signal="pressed" from="Buttons/BuySpecific" to="SpecificDialog" method="popup_centered"]
+[connection signal="ok_pressed" from="TypeDialog" to="." method="_on_TypeDialog_ok_pressed"]
+[connection signal="nanogame_selected" from="SpecificDialog" to="." method="_on_SpecificDialog_nanogame_selected"]

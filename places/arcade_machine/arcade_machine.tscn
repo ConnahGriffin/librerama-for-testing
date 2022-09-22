@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=2]
+[gd_scene load_steps=32 format=2]
 
 [ext_resource path="res://dialogs/settings_dialog/settings_dialog.gd" type="Script" id=1]
 [ext_resource path="res://places/arcade_machine/arcade_machine.gd" type="Script" id=2]
@@ -22,7 +22,6 @@
 [ext_resource path="res://places/arcade_machine/_assets/menu_noise.wav" type="AudioStream" id=20]
 [ext_resource path="res://dialogs/text_dialog.gd" type="Script" id=21]
 [ext_resource path="res://places/arcade_machine/tutorial/tutorial.tscn" type="PackedScene" id=22]
-[ext_resource path="res://dialogs/about_dialog.gd" type="Script" id=23]
 
 [sub_resource type="ShaderMaterial" id=1]
 shader = ExtResource( 8 )
@@ -150,12 +149,12 @@ __meta__ = {
 }
 
 [node name="Main" type="GridContainer" parent="MainMenu"]
-margin_left = 210.0
+margin_left = 190.0
 margin_top = 322.0
-margin_right = 750.0
+margin_right = 770.0
 margin_bottom = 460.0
 size_flags_horizontal = 4
-custom_constants/hseparation = 40
+custom_constants/hseparation = 80
 columns = 2
 
 [node name="Play" type="Button" parent="MainMenu/Main"]
@@ -166,13 +165,12 @@ theme_type_variation = "ButtonPositive"
 text = "Play"
 clip_text = true
 
-[node name="Settings" type="Button" parent="MainMenu/Main"]
-margin_left = 290.0
-margin_right = 540.0
+[node name="Customize" type="Button" parent="MainMenu/Main"]
+margin_left = 330.0
+margin_right = 580.0
 margin_bottom = 65.0
 rect_min_size = Vector2( 250, 0 )
-text = "Settings"
-clip_text = true
+text = "Customize"
 
 [node name="Statistics" type="Button" parent="MainMenu/Main"]
 margin_top = 73.0
@@ -182,13 +180,14 @@ rect_min_size = Vector2( 250, 0 )
 text = "Statistics"
 clip_text = true
 
-[node name="About" type="Button" parent="MainMenu/Main"]
-margin_left = 290.0
+[node name="Settings" type="Button" parent="MainMenu/Main"]
+margin_left = 330.0
 margin_top = 73.0
-margin_right = 540.0
+margin_right = 580.0
 margin_bottom = 138.0
 rect_min_size = Vector2( 250, 0 )
-text = "About"
+text = "Settings"
+clip_text = true
 
 [node name="Exit" type="Button" parent="MainMenu"]
 margin_left = 355.0
@@ -275,8 +274,7 @@ margin_left = 16.0
 margin_top = 16.0
 margin_right = 170.0
 margin_bottom = 80.0
-hint_tooltip = "Ticket quantity.
-Currently useless, but just you wait!"
+hint_tooltip = "Ticket quantity."
 __meta__ = {
 "_edit_lock_": true
 }
@@ -353,17 +351,17 @@ Community nanogames are not sandboxed, so a misconfigured nanogame can crash the
 Tickets will also not be awarded when playing them."
 update_on_translation_change = true
 
+[node name="TutorialOffer" parent="." instance=ExtResource( 5 )]
+script = ExtResource( 21 )
+text = "[center][b]Need Some Help?[/b][/center]
+
+Looks like it's your first time playing, you should probably [b]take a look at the tutorial[/b] first. You can access it anytime by clicking the [b]\"?\"[/b] button on the bottom-left."
+update_on_translation_change = true
+
 [node name="NanogameError" parent="." instance=ExtResource( 5 )]
 script = ExtResource( 21 )
 text = ""
 update_on_translation_change = true
-
-[node name="AboutDialog" parent="." instance=ExtResource( 3 )]
-margin_left = 576.0
-margin_top = 494.0
-margin_right = 1408.0
-margin_bottom = 1086.0
-script = ExtResource( 23 )
 
 [node name="Music" type="AudioStreamPlayer" parent="."]
 stream = ExtResource( 18 )
@@ -387,9 +385,8 @@ bus = "Effects"
 [connection signal="stopped" from="NanogamePlayer" to="." method="_on_NanogamePlayer_stopped"]
 [connection signal="timer_stopped" from="NanogamePlayer" to="." method="set_process" binds= [ false ]]
 [connection signal="pressed" from="MainMenu/Main/Play" to="." method="_show_submenu" binds= [ 0, "Play", true ]]
-[connection signal="pressed" from="MainMenu/Main/Settings" to="SettingsDialog" method="popup_centered"]
 [connection signal="pressed" from="MainMenu/Main/Statistics" to="." method="_show_submenu" binds= [ 1, "Statistics" ]]
-[connection signal="pressed" from="MainMenu/Main/About" to="AboutDialog" method="popup_centered"]
+[connection signal="pressed" from="MainMenu/Main/Settings" to="SettingsDialog" method="popup_centered"]
 [connection signal="pressed" from="MainMenu/Exit" to="." method="_on_Exit_pressed"]
 [connection signal="pressed" from="SubmenuContext/TopBar/Back" to="." method="_hide_submenu"]
 [connection signal="pressed" from="SubmenuContext/TopBar/Start" to="." method="_on_Start_pressed"]

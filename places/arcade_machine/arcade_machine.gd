@@ -45,6 +45,8 @@ var _was_paused := false
 var _is_player_starting := false
 var _was_player_error := false
 
+var _is_user_new := false
+
 var _button_focus_last: Control
 
 var _has_joypad := false
@@ -54,6 +56,24 @@ onready var _nanogame_player := $NanogamePlayer as NanogamePlayer
 onready var _nanogame_hud := $NanogameHUD as Control
 
 
+# Add nanogames at the first playthrough here instead of in `_ready()` so it's
+# done before the nanogame selection screen checks for them.
+func _init() -> void:
+	if not ArcadeManager.get_owned_official_nanogames().empty():
+		return
+
+	_is_user_new = true
+
+	var nanogames = ArcadeManager.get_official_nanogames()
+	nanogames.shuffle()
+
+	for i in START_QUANTITY:
+		ArcadeManager.own_official_nanogame(nanogames[i], false)
+	ArcadeManager.sort_owned_official_nanogames()
+
+	ArcadeManager.save_data()
+
+
 func _ready() -> void:
 	set_process(false)
 
@@ -61,7 +81,17 @@ func _ready() -> void:
 
 	_set_tickets_label(ArcadeManager.tickets)
 
-	($MainMenu/Main/Play as Button).grab_focus()
+	_update_icon_particles()
+
+	# TODO: Uncomment once the feature is implemented.
+#	if ArcadeManager.get_owned_official_nanogames().size() <\
+#			ArcadeManager.THEMES_UNLOCK_NANOGAME_QUANTITY:
+	if true:
+		var customize := $MainMenu/Main/Customize as Button
+		# translation-extract:"Coming Soon"
+		customize.text = "Coming Soon"
+		customize.disabled = true
+		customize.theme_type_variation = "ButtonLocked"
 
 	if ArcadeManager.community_mode:
 		var community_mode := $CommunityMode as CheckButton
@@ -87,24 +117,24 @@ func _ready() -> void:
 				"set_theme_type_variation", [""], CONNECT_ONESHOT)
 
 	# warning-ignore:return_value_discarded
-	GameManager.connect("dim_changed", $MenuNoise as AudioStreamPlayer, "play")
+	GameManager.connect("faded_out", self, "_on_GameManager_faded_out")
 
 	# warning-ignore:return_value_discarded
 	GameManager.connect("control_type_changed", self,
 			"_on_GameManager_control_type_changed")
 	_on_GameManager_control_type_changed()
 
-	# TODO: Remove/move all of the below once the proper arcade is made.
+	# warning-ignore:return_value_discarded
+	GameManager.connect("dim_changed", $MenuNoise as AudioStreamPlayer, "play")
 
-	AudioServer.set_bus_volume_db(0, linear2db(0))
-	GameManager.fade_out()
-
-	if OS.has_feature("web"):
-		($MainMenu/Exit as Button).hide()
-
-	# Prevent first particles abruptly vanishing.
-	yield(get_tree().create_timer(0.2), "timeout")
-	_update_icon_particles()
+	if _is_user_new:
+		($TutorialOffer as TextDialog).connect(
+				"modal_closed", $MainMenu/Main/Play as Button, "grab_focus",
+				[], CONNECT_ONESHOT)
+	else:
+		# warning-ignore:return_value_discarded
+		GameManager.connect(
+				"faded_out", $MainMenu/Main/Play as Button, "grab_focus")
 
 
 func _notification(what: int) -> void:
@@ -147,6 +177,9 @@ func _process(_delta: float) -> void:
 
 
 func _show_submenu(index: int, title: String, is_showing_start:=false) -> void:
+	if _is_user_new:
+		return # Let the tutorial dialog appear first.
+
 	_button_focus_last = get_focus_owner()
 
 	($IconParticles as Control).hide()
@@ -485,10 +518,10 @@ func _on_NanogamePlayer_error_occured(nanogame: Nanogame) -> void:
 
 
 func _on_Exit_pressed() -> void:
-	GameManager.fade_in()
+	if _is_user_new:
+		return # Let the tutorial dialog appear first.
 
-	yield(GameManager, "faded_in")
-	get_tree().quit()
+	GameManager.switch_main_scene("res://places/lobby/lobby.tscn")
 
 
 func _on_Start_pressed() -> void:
@@ -556,6 +589,13 @@ func _on_CommunityMode_toggled(is_enabled: bool) -> void:
 func _on_NanogameError_meta_clicked(meta: String) -> void:
 	# warning-ignore:return_value_discarded
 	OS.shell_open(meta)
+
+
+func _on_GameManager_faded_out() -> void:
+	if _is_user_new:
+		_is_user_new = false
+
+		($TutorialOffer as TextDialog).popup_centered()
 
 
 func _on_GameManager_control_type_changed() -> void:

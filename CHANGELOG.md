@@ -10,6 +10,9 @@ and this project adheres to
 
 ### Added
 
+- Add lobby! This will be the entrance point to the rest of the game, and where
+you will be able to buy nanogames (and more in the future), or just talk with
+the staff (position that for now is solely occupied by a lovable placeholder).
 - Add option to pick a specific control type in the control settings.
 - Add tutorial section to the arcade menu.
 - Add help button to the search bar in the nanogame selection screen, which
@@ -20,6 +23,8 @@ micro-stutters that occur when particles appear for the first time.
 
 ### Changed
 
+- Change the initial quantity of nanogames given at the start to 6. More can be
+bought with tickets in the new lobby.
 - Allow binding the joysticks in the control settings.
 - Make nanogame inputs use the left joystick by default when using a joypad.
 - Nanogames:

@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=2]
 
 [ext_resource path="res://places/intro/intro.gd" type="Script" id=1]
-[ext_resource path="res://themes/arcade/theme_default.tres" type="Theme" id=2]
+[ext_resource path="res://themes/theme_lobby.tres" type="Theme" id=2]
 
 [node name="Intro" type="Control"]
 anchor_right = 1.0
@@ -30,13 +30,13 @@ margin_bottom = 300.0
 
 [node name="Warning" type="RichTextLabel" parent="Contents"]
 margin_right = 700.0
-margin_bottom = 527.0
+margin_bottom = 531.0
 size_flags_vertical = 3
 bbcode_enabled = true
 
 [node name="OK" type="Button" parent="Contents"]
 margin_left = 225.0
-margin_top = 535.0
+margin_top = 539.0
 margin_right = 475.0
 margin_bottom = 600.0
 rect_min_size = Vector2( 250, 0 )
