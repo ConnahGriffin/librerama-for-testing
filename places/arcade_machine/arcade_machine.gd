@@ -315,8 +315,6 @@ func _update_icon_particles() -> void:
 	sheet_texture.create_from_image(sheet_image)
 
 	particles_left.texture = sheet_texture
-	particles_left.material.particles_anim_h_frames = columns
-	particles_left.material.particles_anim_v_frames = rows
 	# warning-ignore:integer_division
 	particles_left.amount =\
 			int(max(1, nanogames_size_max / ICON_PARTICLES_AMOUNT_INCREASE))
@@ -324,6 +322,12 @@ func _update_icon_particles() -> void:
 	particles_right.texture = sheet_texture
 	particles_right.amount = particles_left.amount
 	particles_right.emitting = true
+
+	# Workaround a Godot bug that prevent those values from being set. Rarely
+	# happens on PC, but frequently on mobile.
+	yield(get_tree(), "idle_frame")
+	particles_left.material.particles_anim_h_frames = columns
+	particles_left.material.particles_anim_v_frames = rows
 
 
 func _set_tickets_label(quantity: int) -> void:
