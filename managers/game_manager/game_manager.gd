@@ -62,14 +62,14 @@ var main_control: int = ControlTypes.AUTOMATIC setget set_main_control
 
 var dim := false setget set_dim
 
-var _scene_loader := Thread.new()
-
 var _previous_scene_name := ""
 
 var _system_locale := ""
 
 var _is_locale_system_default := false
 var _is_turning_locale_system_default := false
+
+var _scene_loader: Thread
 
 var _rtl_focused: RichTextLabel
 
@@ -197,7 +197,7 @@ func _notification(what: int) -> void:
 					"game_settings/mute_focus_lost"):
 				AudioServer.set_bus_mute(0, true)
 		NOTIFICATION_WM_QUIT_REQUEST:
-			if _scene_loader.is_active():
+			if _scene_loader != null and _scene_loader.is_active():
 				_scene_loader.wait_to_finish()
 		NOTIFICATION_TRANSLATION_CHANGED:
 			if not _is_turning_locale_system_default:
@@ -217,13 +217,14 @@ func _process(delta: float) -> void:
 
 
 func switch_main_scene(path: String) -> void:
-	if _scene_loader.is_active():
+	if _scene_loader != null:
 		push_error("The game manager is already switching the main scene.")
 
 		return
 
 	fade_in()
 
+	_scene_loader = Thread.new()
 	# warning-ignore:return_value_discarded
 	_scene_loader.start(self, "_load_scene", path)
 
@@ -234,6 +235,8 @@ func switch_main_scene(path: String) -> void:
 
 		# warning-ignore:return_value_discarded
 		get_tree().change_scene_to(scene)
+
+	_scene_loader = null
 
 	fade_out()
 
@@ -279,7 +282,7 @@ func save_settings() -> void:
 
 
 func fade_in() -> void:
-	if _scene_loader.is_active():
+	if _scene_loader != null:
 		push_warning("The game manager has fading priority when switching " +\
 				"the main scene.")
 
@@ -306,7 +309,7 @@ func fade_in() -> void:
 
 
 func fade_out() -> void:
-	if _scene_loader.is_active():
+	if _scene_loader != null:
 		push_warning("The game manager has fading priority when switching " +\
 				"the main scene.")
 
