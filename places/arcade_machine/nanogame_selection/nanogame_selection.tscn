@@ -208,6 +208,7 @@ text = "[center][b]Search Help[/b][/center]
 [b]•[/b] Putting \"[b]-[/b]\" at the start of a keyword will make results containing it be ignored.
 
 [b]•[/b] Putting \"[b]*[/b]\" at the start of a keyword will make so that all results must contain it to be valid."
+update_on_translation_change = true
 
 [node name="AboutNanogameDialog" parent="." instance=ExtResource( 1 )]
 script = ExtResource( 6 )

@@ -773,9 +773,6 @@ margin_left = 112.0
 margin_top = -304.0
 margin_right = 416.0
 texture = ExtResource( 14 )
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
 [node name="Up" type="TouchScreenButton" parent="TouchNavigation"]
 position = Vector2( 152, 64 )
