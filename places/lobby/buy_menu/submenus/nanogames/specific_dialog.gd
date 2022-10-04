@@ -46,6 +46,8 @@ var _pages := Label.new()
 
 
 func _ready() -> void:
+	set_process_input(false)
+
 	# translation-extract:"Search"
 	_search.clear_button_enabled = true
 	_search.placeholder_text = "Search"
@@ -109,10 +111,19 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_VISIBILITY_CHANGED:
+			set_process_input(visible)
+
 			if visible:
 				_focus_correct_ui_element()
 		NOTIFICATION_TRANSLATION_CHANGED:
 			_sort_nanogames()
+
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("menu_search"):
+		# Delay focus grab to avoid entering the typed key into the search box.
+		yield(get_tree(), "idle_frame")
+		_search.grab_focus()
 
 
 func set_nanogames(nanogames: Array) -> void:

@@ -41,6 +41,8 @@ var _nanogames_selected := []
 
 
 func _ready() -> void:
+	set_process_input(false)
+
 	### Filter Setup ###
 
 	var filter_popup: PopupMenu = ($HBoxContainer/NanogameSelector/\
@@ -78,11 +80,12 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_VISIBILITY_CHANGED:
+			set_process_input(visible)
+
 			if not is_visible_in_tree():
 				return
 
 			_update_column_quantity()
-
 			_focus_correct_ui_element()
 
 			emit_signal("start_status_changed", _nanogames_selected.empty() or\
@@ -93,6 +96,14 @@ func _notification(what: int) -> void:
 							_start_quantity))
 		NOTIFICATION_TRANSLATION_CHANGED:
 			_update_filtered_nanogames()
+
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("menu_search"):
+		# Delay focus grab to avoid entering the typed key into the search box.
+		yield(get_tree(), "idle_frame")
+		($HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Search as\
+				LineEdit).grab_focus()
 
 
 func clear_selected_highlight() -> void:
