@@ -257,11 +257,9 @@ func _update_icon_particles() -> void:
 	var particles_left := $IconParticles/Left as Particles2D
 	particles_left.hide() # Prevent the particles from flickering.
 	particles_left.restart()
-	particles_left.show()
 	var particles_right := $IconParticles/Anchor/Right as Particles2D
 	particles_right.hide() # Same as above.
 	particles_right.restart()
-	particles_right.show()
 
 	var nanogames: Array = ArcadeManager.get_owned_official_nanogames()\
 			if not ArcadeManager.community_mode else\
@@ -328,6 +326,9 @@ func _update_icon_particles() -> void:
 	yield(get_tree(), "idle_frame")
 	particles_left.material.particles_anim_h_frames = columns
 	particles_left.material.particles_anim_v_frames = rows
+
+	particles_left.show()
+	particles_right.show()
 
 
 func _set_tickets_label(quantity: int) -> void:
