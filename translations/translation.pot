@@ -754,18 +754,18 @@ msgstr ""
 
 #: ../places/arcade_machine/arcade_machine.gd:495
 msgid ""
-"An error occured while atempting to load the nanogame \"%s\" likely caused "
+"An error occured while attempting to load the nanogame \"%s\", likely caused "
 "by it not being properly configured."
 msgstr ""
 
-#: ../places/arcade_machine/arcade_machine.gd:504
+#: ../places/arcade_machine/arcade_machine.gd:502
 msgid ""
 "\n"
 "\n"
 "Please open a bug report in the [url=%s]issue tracker[/url]."
 msgstr ""
 
-#: ../places/arcade_machine/arcade_machine.gd:509
+#: ../places/arcade_machine/arcade_machine.gd:507
 msgid ""
 "\n"
 "\n"

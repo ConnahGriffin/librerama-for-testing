@@ -495,12 +495,10 @@ func _on_NanogamePlayer_error_occured(nanogame: Nanogame) -> void:
 	_was_player_error = true
 
 	var _nanogame_error := $NanogameError as TextDialog
-	# translation-extract:'
-	#An error occured while atempting to load the
-	# nanogame "%s" likely caused by it not being properly
-	# configured.'
-	_nanogame_error.text = tr("An error occured while atempting to load the " +
-			'nanogame "%s", likely caused by it not being properly ' +
+	# translation-extract:'An error occured while attempting to load the
+	# nanogame "%s", likely caused by it not being properly configured.'
+	_nanogame_error.text = tr("An error occured while attempting to load " +
+			'the nanogame "%s", likely caused by it not being properly ' +
 			"configured.") % nanogame.get_name(true)
 
 	if not ArcadeManager.community_mode:
