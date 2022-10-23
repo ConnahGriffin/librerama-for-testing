@@ -195,7 +195,7 @@ func _extract_strings_from(path := "") -> void:
 				string_current += line
 
 				if file_extension == "json" or line.ends_with(_quote_end):
-					if file_extension == "json" or\
+					if file_extension == "json" or line.length() < 2 or\
 							line[line.length() - 2] != _quote_end:
 						string_current = string_current.trim_suffix(_quote_end
 								if line.ends_with(_quote_end) else '",')
