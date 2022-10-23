@@ -212,7 +212,10 @@ func _extract_strings_from(path := "") -> void:
 								strings +=\
 										Array(string_current.split(",", false))
 							else:
-								strings.append(string_current)
+								# Unescape quotation marks so they aren't
+								# escaped twice.
+								strings.append(string_current.replace(
+										'\\"', '"').replace('"', '\\"'))
 
 							# Break earlier on nanogame files so third-party
 							# strings aren't extracted.
@@ -322,9 +325,11 @@ func _format_translation_pot() -> void:
 			var index_last := 0
 			while true:
 				index_next = j.find("\\n", index_last)
-				strings.append(j.substr(index_last,
-						index_next - index_last + 2
-						if index_next != -1 else index_next))
+				var substring: String = j.substr(
+						index_last, index_next - index_last + 2
+						if index_next != -1 else index_next)
+				if not substring.empty():
+					strings.append(substring)
 
 				if index_next == -1:
 					break
