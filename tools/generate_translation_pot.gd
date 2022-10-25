@@ -112,6 +112,7 @@ func _extract_strings_from(path := "") -> void:
 		var string_current := ""
 		var rows := []
 		var row_current := 1
+		var key_word_tscn_previous := ""
 		while not file.eof_reached():
 			var string_group_size := 1
 			if not is_extracting:
@@ -133,11 +134,19 @@ func _extract_strings_from(path := "") -> void:
 							_quote_end = "'"
 					"tscn":
 						for i in _KEY_WORDS_TSCN:
+							# Ignore `text` in `RichTextLabel`s, as they're
+							# ignored if BBCode is used.
+							if i == "text" and\
+									key_word_tscn_previous == "bbcode_text":
+								continue
+
 							if line.begins_with(i + ' = "'):
 								is_extracting = true
 								has_extraction_began = true
 
 								line = line.trim_prefix(i + ' = "')
+
+								key_word_tscn_previous = i
 
 								_quote_end = '"'
 

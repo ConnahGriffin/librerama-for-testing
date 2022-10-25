@@ -1310,14 +1310,6 @@ msgid ""
 "[b]Use the buttons below to navigate between pages[/b], and let's get started!"
 msgstr ""
 
-#: ../places/arcade_machine/tutorial/tutorial.tscn:41
-msgid ""
-"Welcome to Librerama! This tutorial will show you the basics on how play "
-"your nanogames (our special nickname for \"mini-games\").\n"
-"\n"
-"Use the buttons below to navigate between pages, and let's get started!"
-msgstr ""
-
 #: ../places/arcade_machine/tutorial/tutorial.tscn:50
 msgid ""
 "When you press the [b]\"Play\"[/b] button, this screen will appear. Here you "
@@ -1327,14 +1319,6 @@ msgid ""
 "[center][img]res://places/arcade_machine/tutorial/_assets/selecting_nanogames.png[/img][/center]"
 msgstr ""
 
-#: ../places/arcade_machine/tutorial/tutorial.tscn:53
-msgid ""
-"When you press the \"Play\" button, this screen will appear. Here you will "
-"pick the nanogames you want to play (all boxes on the right need to be "
-"filled), then press the top-right button to begin.\n"
-"\n"
-msgstr ""
-
 #: ../places/arcade_machine/tutorial/tutorial.tscn:62
 msgid ""
 "Now the game truly begins! Each time [b]you will be shown what nanogame is "
@@ -1342,14 +1326,6 @@ msgid ""
 "seconds, so you need to think on your feet!\n"
 "\n"
 "[center][img]res://places/arcade_machine/tutorial/_assets/kickoff.png[/img][/center]"
-msgstr ""
-
-#: ../places/arcade_machine/tutorial/tutorial.tscn:65
-msgid ""
-"Now the game truly begins! Each time you will be shown what nanogame is "
-"coming next and its objective. The nanogames only last for a few seconds, so "
-"you need to think on your feet!\n"
-"\n"
 msgstr ""
 
 #: ../places/arcade_machine/tutorial/tutorial.tscn:74
@@ -1365,17 +1341,6 @@ msgid ""
 "[center][img]res://places/arcade_machine/tutorial/_assets/status_indicators.png[/img][/center]"
 msgstr ""
 
-#: ../places/arcade_machine/tutorial/tutorial.tscn:79
-msgid ""
-"After winning (or losing) a nanogame, keep an eye at those indicators on the "
-"top. They indicate respectively: the difficulty, speed, and energy.\n"
-"\n"
-"Difficulty and speed increase as you win nanogames, and that means higher "
-"scores. Speed and energy decrease when you lose nanogames, and if your "
-"energy reaches 0, the game is over.\n"
-"\n"
-msgstr ""
-
 #: ../places/arcade_machine/tutorial/tutorial.tscn:90
 msgid ""
 "Once the inevitable happens and you get a game over (or just quit), [b]your "
@@ -1385,16 +1350,6 @@ msgid ""
 "So what are you wainting for? [b]Go play some nanogames![/b]\n"
 "\n"
 "[center][img]res://places/arcade_machine/tutorial/_assets/ending.png[/img][/center]"
-msgstr ""
-
-#: ../places/arcade_machine/tutorial/tutorial.tscn:95
-msgid ""
-"Once the inevitable happens and you get a game over (or just quit), your "
-"score will be converted into tickets. They can be used to buy lots of stuff, "
-"including more nanogames for you to play!\n"
-"\n"
-"So what are you wainting for? Go play some nanogames!\n"
-"\n"
 msgstr ""
 
 #: ../places/intro/intro.gd:30
