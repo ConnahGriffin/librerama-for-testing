@@ -322,7 +322,17 @@ func _update_inputs_section() -> void:
 
 				break
 			elif j is InputEventKey:
+				# translation-extract:"Up"
+				# translation-extract:"Down"
+				# translation-extract:"Left"
+				# translation-extract:"Right"
 				i.text = OS.get_scancode_string(j.scancode)
+
+				# TODO: Remove this on Godot 4 and use translation context
+				# instead.
+				# translation-extract:"Spacebar"
+				if i.text == "Space":
+					i.text += "bar"
 
 				break
 

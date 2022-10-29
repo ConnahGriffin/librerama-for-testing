@@ -101,6 +101,31 @@ msgstr ""
 msgid "Volume"
 msgstr ""
 
+#: ../dialogs/settings_dialog/settings_dialog.gd:325
+#: ../dialogs/settings_dialog/input_dialog.gd:115
+msgid "Up"
+msgstr ""
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:326
+#: ../dialogs/settings_dialog/input_dialog.gd:116
+msgid "Down"
+msgstr ""
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:327
+#: ../dialogs/settings_dialog/input_dialog.gd:117
+msgid "Left"
+msgstr ""
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:328
+#: ../dialogs/settings_dialog/input_dialog.gd:118
+msgid "Right"
+msgstr ""
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:333
+#: ../dialogs/settings_dialog/input_dialog.gd:122
+msgid "Spacebar"
+msgstr ""
+
 #: ../dialogs/settings_dialog/input_dialog.gd:90
 msgid "Invalid input, try another."
 msgstr ""
@@ -119,27 +144,6 @@ msgstr ""
 
 #: ../dialogs/settings_dialog/input_dialog.gd:107
 msgid "[None Selected]"
-msgstr ""
-
-#: ../dialogs/settings_dialog/input_dialog.gd:115
-msgid "Up"
-msgstr ""
-
-#: ../dialogs/settings_dialog/input_dialog.gd:116
-msgid "Down"
-msgstr ""
-
-#: ../dialogs/settings_dialog/input_dialog.gd:117
-msgid "Left"
-msgstr ""
-
-#: ../dialogs/settings_dialog/input_dialog.gd:118
-msgid "Right"
-msgstr ""
-
-#: ../dialogs/settings_dialog/input_dialog.gd:119
-#: ../nanogames/void_avoider/nanogame.json:9
-msgid "Space"
 msgstr ""
 
 #: ../dialogs/simple_dialog/simple_dialog.tscn:37
@@ -722,6 +726,10 @@ msgstr ""
 
 #: ../nanogames/void_avoider/nanogame.json:9
 msgid "Dodge"
+msgstr ""
+
+#: ../nanogames/void_avoider/nanogame.json:9
+msgid "Space"
 msgstr ""
 
 #: ../nanogames/woozy_chomper/nanogame.json:2

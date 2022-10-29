@@ -116,12 +116,16 @@ func _update_text(is_invalid:=false) -> void:
 			# translation-extract:"Down"
 			# translation-extract:"Left"
 			# translation-extract:"Right"
-			# translation-extract:"Space"
 			input_status = OS.get_scancode_string(_event.scancode)
+
+			# TODO: Remove this on Godot 4 and use translation context instead.
+			# translation-extract:"Spacebar"
+			if input_status == "Space":
+				input_status += "bar"
 
 		_input_name = input_status
 
-	set_text("[center]" + tr(instructions) + "\n\n[b]" + input_status +
+	set_text("[center]" + tr(instructions) + "\n\n[b]" + tr(input_status) +
 			"[/b][/center]")
 
 
