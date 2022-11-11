@@ -234,13 +234,14 @@ func _update_texts() -> void:
 	var bullet_point_colon := "• %s: "
 
 	_contributors.push_bold()
-	# warning-ignore:return_value_discarded
-	_contributors.append_bbcode(bullet_point_colon %\
-			"[url=https://www.francescorrado.com]Francesco Corrado[/url]")
+	# translation-extract:"Arcade Menu Theme and Jingles"
+	_contributors.add_text(
+			bullet_point_colon % tr("Arcade Menu Theme and Jingles"))
 	_contributors.pop()
 
-	# translation-extract:"Arcade Menu Theme and Jingles"
-	_contributors.add_text(tr("Arcade Menu Theme and Jingles"))
+	# warning-ignore:return_value_discarded
+	_contributors.append_bbcode(
+			"[url=https://www.francescorrado.com]Francesco Corrado[/url]")
 	_contributors.newline()
 
 	_contributors.newline()
@@ -254,13 +255,12 @@ func _update_texts() -> void:
 	_contributors.newline()
 
 	_contributors.push_bold()
-	# warning-ignore:return_value_discarded
-	_contributors.append_bbcode(bullet_point_colon %\
-			("[url=https://github.com/HaSa1002]HaSa[/url], " + "Wuzzy"))
+	# translation-extract:"German"
+	_contributors.add_text(bullet_point_colon % tr("German"))
 	_contributors.pop()
 
-	# translation-extract:"German"
-	_contributors.add_text(tr("German"))
+	# warning-ignore:return_value_discarded
+	_contributors.append_bbcode("fnetX, HaSa, Wuzzy")
 
 
 	### Third-party ###
