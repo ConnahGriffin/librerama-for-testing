@@ -1355,7 +1355,7 @@ msgid ""
 "score will be converted into tickets[/b]. They can be used to buy lots of "
 "stuff, including more nanogames for you to play!\n"
 "\n"
-"So what are you wainting for? [b]Go play some nanogames![/b]\n"
+"So what are you waiting for? [b]Go play some nanogames![/b]\n"
 "\n"
 "[center][img]res://places/arcade_machine/tutorial/_assets/ending.png[/img][/center]"
 msgstr ""
@@ -1458,15 +1458,15 @@ msgstr ""
 msgid "Music"
 msgstr ""
 
-#: ../places/lobby/about_dialog.gd:242
+#: ../places/lobby/about_dialog.gd:237
 msgid "Arcade Menu Theme and Jingles"
 msgstr ""
 
-#: ../places/lobby/about_dialog.gd:250
+#: ../places/lobby/about_dialog.gd:251
 msgid "Translation"
 msgstr ""
 
-#: ../places/lobby/about_dialog.gd:262
+#: ../places/lobby/about_dialog.gd:258
 msgid "German"
 msgstr ""
 
