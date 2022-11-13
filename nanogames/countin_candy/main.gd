@@ -114,7 +114,7 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 	# between them.
 	answers[0] += randi() % 2 + 1
 	if answers[0] > 0:
-		if randi() % 2 == 0:
+		if answers[1] > 2 and randi() % 2 == 0:
 			answers[1] -= randi() % 2 + 1
 		else:
 			answers[1] += 1

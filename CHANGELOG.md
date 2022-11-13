@@ -47,6 +47,8 @@ screen.
 
 - Fix overuse of VRAM.
 - Nanogames:
+  - Countin' Candy: Fix one of the answers sometimes showing a less than 1
+  value in difficulty 3.
   - Woozy Chomper: Fix Woozy's body segments still moving once the nanogame is
   over.
 - Fix cases where a selected nanogame button couldn't be pressed when using the
