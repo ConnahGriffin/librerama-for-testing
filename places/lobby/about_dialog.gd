@@ -151,21 +151,20 @@ func _update_texts() -> void:
 	_about.pop()
 	_about.newline()
 
-	# translation-extract:"This program is [url=https://www.gnu.org/
-	#philosophy/free-sw.html]free software[/url]: you can
-	# redistribute it and/or modify it under the terms of the
-	# [url=%s]GNU General Public License[/url] as published by the
-	# Free Software Foundation, either version 3 of the License, or
-	# (at your option) any later version."
+	# translation-extract:"This program is [url=%s]free software[/url]: you can
+	# redistribute it and/or modify it under the terms of the [url=%s]GNU
+	# General Public License[/url] as published by the Free Software
+	# Foundation, either version 3 of the License, or (at your option) any
+	# later version."
 
 	# warning-ignore:return_value_discarded
-	_about.append_bbcode(tr("This program is [url=https://www.gnu.org/" +
-			"philosophy/free-sw.html]free software[/url]: you can " +
-			"redistribute it and/or modify it under the terms of the " +
-			"[url=%s]GNU General Public License[/url] as published by the " +
-			"Free Software Foundation, either version 3 of the License, or " +
-			"(at your option) any later version.") %
-					Nanogame.get_license_link(Nanogame.Licenses.GPL_3_LATER))
+	_about.append_bbcode(tr("This program is [url=%s]free software[/url]: " +
+			"you can redistribute it and/or modify it under the terms of " +
+			"the [url=%s]GNU General Public License[/url] as published by " +
+			"the Free Software Foundation, either version 3 of the License, " +
+			"or (at your option) any later version.") % [
+					"https://www.gnu.org/philosophy/free-sw.html",
+					Nanogame.get_license_link(Nanogame.Licenses.GPL_3_LATER)])
 	_about.newline()
 
 	_about.newline()

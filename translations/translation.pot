@@ -1148,7 +1148,7 @@ msgstr ""
 #: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:256
 #: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:84
 #: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:173
-#: ../places/lobby/about_dialog.gd:286
+#: ../places/lobby/about_dialog.gd:285
 msgid "By %s"
 msgstr ""
 
@@ -1161,7 +1161,7 @@ msgstr ""
 
 #: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:165
 #: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:272
-#: ../places/lobby/about_dialog.gd:294
+#: ../places/lobby/about_dialog.gd:293
 msgid "Source"
 msgstr ""
 
@@ -1423,54 +1423,53 @@ msgstr ""
 
 #: ../places/lobby/about_dialog.gd:154
 msgid ""
-"This program is [url=https://www.gnu.org/philosophy/free-sw.html]free "
-"software[/url]: you can redistribute it and/or modify it under the terms of "
-"the [url=%s]GNU General Public License[/url] as published by the Free "
-"Software Foundation, either version 3 of the License, or (at your option) "
-"any later version."
+"This program is [url=%s]free software[/url]: you can redistribute it and/or "
+"modify it under the terms of the [url=%s]GNU General Public License[/url] as "
+"published by the Free Software Foundation, either version 3 of the License, "
+"or (at your option) any later version."
 msgstr ""
 
-#: ../places/lobby/about_dialog.gd:173
+#: ../places/lobby/about_dialog.gd:172
 msgid ""
 "The source code and assets can be found in its [url=%s]repository[/url]."
 msgstr ""
 
-#: ../places/lobby/about_dialog.gd:187
+#: ../places/lobby/about_dialog.gd:186
 msgid ""
 "Librerama is not just free as in [i]freedom[/i], but also free as in [i]free "
 "of charge[/i], so donations are very much welcomed!"
 msgstr ""
 
-#: ../places/lobby/about_dialog.gd:199
+#: ../places/lobby/about_dialog.gd:198
 msgid ""
 "You can donate to me via [url=%s]Liberapay[/url]. The money will be used to "
 "help me put more work not just into this game, but also my general work in "
 "free/libre gaming."
 msgstr ""
 
-#: ../places/lobby/about_dialog.gd:215
+#: ../places/lobby/about_dialog.gd:214
 msgid ""
 "The wonderful people listed below offered sizable contributions to the game. "
 "Make sure to check them out."
 msgstr ""
 
-#: ../places/lobby/about_dialog.gd:227
+#: ../places/lobby/about_dialog.gd:226
 msgid "Music"
 msgstr ""
 
-#: ../places/lobby/about_dialog.gd:237
+#: ../places/lobby/about_dialog.gd:236
 msgid "Arcade Menu Theme and Jingles"
 msgstr ""
 
-#: ../places/lobby/about_dialog.gd:251
+#: ../places/lobby/about_dialog.gd:250
 msgid "Translation"
 msgstr ""
 
-#: ../places/lobby/about_dialog.gd:258
+#: ../places/lobby/about_dialog.gd:257
 msgid "German"
 msgstr ""
 
-#: ../places/lobby/about_dialog.gd:302
+#: ../places/lobby/about_dialog.gd:301
 msgid ""
 "For the licenses of the third-party components used by the nanogames "
 "themselves, check their respective \"About\" information."
