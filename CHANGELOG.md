@@ -33,6 +33,7 @@ bought with tickets in the new lobby.
   hands on all difficulties.
   - Buzzing Lunch: Vertically increase the tongue's hitbox to avoid potential
   cases where collisions won't register on higher speeds.
+- Take into account the joystick deadzone on some areas.
 - Hide pause button when using a joypad.
 - Add best scores that haven't beat any previous ones if there's still space in
 the statistics screen.

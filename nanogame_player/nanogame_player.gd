@@ -53,7 +53,7 @@ const ENERGY_LOSS = 4
 const VIEW_SIZE = Vector2(960, 720)
 
 const JOYSTICK_DEADZONE = 0.1
-const JOYMOUSE_SPEED = 750
+const JOYCURSOR_SPEED = 750
 
 const AUDIO_SCALE_DIVISOR = 1.7
 
@@ -170,6 +170,10 @@ func _unhandled_input(event: InputEvent) -> void:
 					if not event.is_action("nanogame_up") and\
 							not event.is_action("nanogame_down"):
 						return
+
+			if event is InputEventJoypadMotion and\
+					abs(event.axis_value) < JOYSTICK_DEADZONE:
+				return
 		Nanogame.Inputs.ACTION:
 			if not event.is_action("nanogame_action"):
 				return
@@ -192,6 +196,10 @@ func _unhandled_input(event: InputEvent) -> void:
 							not event.is_action("nanogame_down") and\
 							not event.is_action("nanogame_action"):
 						return
+
+			if event is InputEventJoypadMotion and\
+					abs(event.axis_value) < JOYSTICK_DEADZONE:
+				return
 		Nanogame.Inputs.DRAG_DROP:
 			if not joycursor_enabled:
 				if not event is InputEventMouse:
@@ -214,12 +222,14 @@ func _unhandled_input(event: InputEvent) -> void:
 				elif event is InputEventJoypadMotion:
 					match event.axis:
 						JOY_AXIS_0: # Horizontal.
-							_joystick_direction.x = event.axis_value *\
-									JOYMOUSE_SPEED if abs(event.axis_value) >\
+							_joystick_direction.x =\
+									event.axis_value * JOYCURSOR_SPEED\
+									if abs(event.axis_value) >=\
 									JOYSTICK_DEADZONE else 0
 						JOY_AXIS_1: # Vertical.
-							_joystick_direction.y = event.axis_value *\
-									JOYMOUSE_SPEED if abs(event.axis_value) >\
+							_joystick_direction.y =\
+									event.axis_value * JOYCURSOR_SPEED\
+									if abs(event.axis_value) >=\
 									JOYSTICK_DEADZONE else 0
 
 					if _joystick_direction != Vector2.ZERO:
