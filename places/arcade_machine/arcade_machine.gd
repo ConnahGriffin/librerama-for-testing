@@ -603,7 +603,9 @@ func _on_GameManager_faded_out() -> void:
 
 
 func _on_GameManager_control_type_changed() -> void:
-	if GameManager.is_using_joypad():
+	_has_joypad = GameManager.is_using_joypad()
+
+	if _has_joypad:
 		var focus_joypad: StyleBox = theme.get_stylebox("focus_joypad", "Misc")
 		theme.set_stylebox("focus", "Button", focus_joypad)
 		theme.set_stylebox("focus", "LineEdit", focus_joypad)
