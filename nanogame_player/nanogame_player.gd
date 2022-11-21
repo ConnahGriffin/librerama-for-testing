@@ -173,7 +173,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 			if event is InputEventJoypadMotion and\
 					abs(event.axis_value) < JOYSTICK_DEADZONE:
-				return
+				event.axis_value = 0
 		Nanogame.Inputs.ACTION:
 			if not event.is_action("nanogame_action"):
 				return
@@ -199,7 +199,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 			if event is InputEventJoypadMotion and\
 					abs(event.axis_value) < JOYSTICK_DEADZONE:
-				return
+				event.axis_value = 0
 		Nanogame.Inputs.DRAG_DROP:
 			if not joycursor_enabled:
 				if not event is InputEventMouse:
