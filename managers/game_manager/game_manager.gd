@@ -426,8 +426,9 @@ func get_joystick_name(joystick: InputEventJoypadMotion) -> String:
 	# translation-extract:"DPAD Left"
 	# translation-extract:"DPAD Right"
 	# translation-extract:"Face Button Top"
-	# translation-extract:"Face Button Left"
 	# translation-extract:"Face Button Bottom"
+	# translation-extract:"Face Button Left"
+	# translation-extract:"Face Button Right"
 
 	var joystick_name: String = Input.get_joy_axis_string(joystick.axis)
 	# Remove the "X"/"Y".
