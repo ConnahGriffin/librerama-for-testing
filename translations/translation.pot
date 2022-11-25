@@ -102,47 +102,47 @@ msgid "Volume"
 msgstr ""
 
 #: ../dialogs/settings_dialog/settings_dialog.gd:325
-#: ../dialogs/settings_dialog/input_dialog.gd:115
+#: ../dialogs/settings_dialog/input_dialog.gd:118
 msgid "Up"
 msgstr ""
 
 #: ../dialogs/settings_dialog/settings_dialog.gd:326
-#: ../dialogs/settings_dialog/input_dialog.gd:116
+#: ../dialogs/settings_dialog/input_dialog.gd:119
 msgid "Down"
 msgstr ""
 
 #: ../dialogs/settings_dialog/settings_dialog.gd:327
-#: ../dialogs/settings_dialog/input_dialog.gd:117
+#: ../dialogs/settings_dialog/input_dialog.gd:120
 msgid "Left"
 msgstr ""
 
 #: ../dialogs/settings_dialog/settings_dialog.gd:328
-#: ../dialogs/settings_dialog/input_dialog.gd:118
+#: ../dialogs/settings_dialog/input_dialog.gd:121
 msgid "Right"
 msgstr ""
 
 #: ../dialogs/settings_dialog/settings_dialog.gd:333
-#: ../dialogs/settings_dialog/input_dialog.gd:122
+#: ../dialogs/settings_dialog/input_dialog.gd:125
 msgid "Spacebar"
 msgstr ""
 
-#: ../dialogs/settings_dialog/input_dialog.gd:90
+#: ../dialogs/settings_dialog/input_dialog.gd:93
 msgid "Invalid input, try another."
 msgstr ""
 
-#: ../dialogs/settings_dialog/input_dialog.gd:93
+#: ../dialogs/settings_dialog/input_dialog.gd:96
 msgid "Press the desired new input in your joypad."
 msgstr ""
 
-#: ../dialogs/settings_dialog/input_dialog.gd:94
+#: ../dialogs/settings_dialog/input_dialog.gd:97
 msgid "Press the desired new input in your keyboard."
 msgstr ""
 
-#: ../dialogs/settings_dialog/input_dialog.gd:103
+#: ../dialogs/settings_dialog/input_dialog.gd:106
 msgid "[Invalid Input]"
 msgstr ""
 
-#: ../dialogs/settings_dialog/input_dialog.gd:107
+#: ../dialogs/settings_dialog/input_dialog.gd:110
 msgid "[None Selected]"
 msgstr ""
 
@@ -213,11 +213,15 @@ msgid "Face Button Top"
 msgstr ""
 
 #: ../managers/game_manager/game_manager.gd:429
-msgid "Face Button Left"
+msgid "Face Button Bottom"
 msgstr ""
 
 #: ../managers/game_manager/game_manager.gd:430
-msgid "Face Button Bottom"
+msgid "Face Button Left"
+msgstr ""
+
+#: ../managers/game_manager/game_manager.gd:431
+msgid "Face Button Right"
 msgstr ""
 
 #: ../nanogame_player/nanogame.gd:393
@@ -871,11 +875,11 @@ msgstr ""
 msgid "Failure!"
 msgstr ""
 
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:573
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:571
 msgid "Up Next:"
 msgstr ""
 
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:576
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:574
 #: ../places/arcade_machine/nanogame_selection/nanogame_selection.gd:166
 #: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:136
 #: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:248
@@ -884,19 +888,19 @@ msgstr ""
 msgid "[No Name]"
 msgstr ""
 
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:599
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:597
 #: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:147
 #: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:76
 #: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:162
 msgid "[No Kickoff]"
 msgstr ""
 
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:617
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:615
 #: ../places/lobby/buy_menu/submenus/nanogames/type_dialog.gd:78
 msgid "Timer:"
 msgstr ""
 
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:647
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:645
 msgid "Game Over"
 msgstr ""
 
@@ -1148,7 +1152,7 @@ msgstr ""
 #: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:256
 #: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:84
 #: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:173
-#: ../places/lobby/about_dialog.gd:285
+#: ../places/lobby/about_dialog.gd:294
 msgid "By %s"
 msgstr ""
 
@@ -1161,7 +1165,7 @@ msgstr ""
 
 #: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:165
 #: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:272
-#: ../places/lobby/about_dialog.gd:293
+#: ../places/lobby/about_dialog.gd:302
 msgid "Source"
 msgstr ""
 
@@ -1469,7 +1473,11 @@ msgstr ""
 msgid "German"
 msgstr ""
 
-#: ../places/lobby/about_dialog.gd:301
+#: ../places/lobby/about_dialog.gd:266
+msgid "Portuguese"
+msgstr ""
+
+#: ../places/lobby/about_dialog.gd:310
 msgid ""
 "For the licenses of the third-party components used by the nanogames "
 "themselves, check their respective \"About\" information."
