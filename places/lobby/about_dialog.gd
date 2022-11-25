@@ -260,6 +260,15 @@ func _update_texts() -> void:
 
 	# warning-ignore:return_value_discarded
 	_contributors.append_bbcode("fnetX, HaSa, Wuzzy")
+	_contributors.newline()
+
+	_contributors.push_bold()
+	# translation-extract:"Portuguese"
+	_contributors.add_text(bullet_point_colon % tr("Portuguese"))
+	_contributors.pop()
+
+	# warning-ignore:return_value_discarded
+	_contributors.append_bbcode("Cavernosa")
 
 
 	### Third-party ###
