@@ -166,6 +166,13 @@ func _extract_strings_from(path := "") -> void:
 												line.split(",", false).size()
 
 									break
+						elif file_name == "dialog.json" and\
+								line.begins_with('"text":'):
+							is_extracting = true
+							has_extraction_began = true
+
+							line = line.trim_prefix('"text": "').\
+									trim_suffix(',').trim_suffix('"')
 						elif line.begins_with('"') and\
 								(line.find('"', 1) >= line.length() - 2 or\
 								line.find('",', 1) == line.length() - 1):

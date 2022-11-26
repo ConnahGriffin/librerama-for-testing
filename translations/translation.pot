@@ -758,7 +758,7 @@ msgstr ""
 msgid "Fruit"
 msgstr ""
 
-#: ../places/arcade_machine/arcade_machine.gd:91 ../places/lobby/lobby.gd:71
+#: ../places/arcade_machine/arcade_machine.gd:91 ../places/lobby/lobby.gd:73
 #: ../places/lobby/buy_menu/buy_menu.gd:44
 #: ../places/lobby/buy_menu/buy_menu.gd:52
 msgid "Coming Soon"
@@ -1389,7 +1389,7 @@ msgid ""
 "privacy mode."
 msgstr ""
 
-#: ../places/lobby/lobby.gd:58
+#: ../places/lobby/lobby.gd:60
 msgid "Locked"
 msgstr ""
 
@@ -1491,6 +1491,13 @@ msgstr ""
 msgid "This is programmed to be happy in helping you at any time!"
 msgstr ""
 
+#: ../places/lobby/assistants/placeholder/dialog.json:11
+msgid ""
+"Remember to take breaks from time to time, about "
+"[color=#46323232][i]print(SUGGESTED_TIME)[/i][/color] [color=#c35e5e][shake "
+"rate=5 level=10]ERROR: Value is NaN.[/shake][/color] minutes is ideal."
+msgstr ""
+
 #: ../places/lobby/assistants/placeholder/dialog.json:18
 msgid "This also accepts rudeness as input for feedback. Thank you!"
 msgstr ""
@@ -1501,6 +1508,19 @@ msgid ""
 "\twelcome_new()[/i][/color]\n"
 "Welcome to the Librerama arcade, new customer! This will be your attendant "
 "for today."
+msgstr ""
+
+#: ../places/lobby/assistants/placeholder/dialog.json:25
+msgid ""
+"This is replacing our usual staff due to "
+"[color=#46323232][i]print(REPLACEMENT_REASON)[/i][/color] "
+"[color=#c35e5e][shake rate=5 level=10]ERROR: Value is Null.[/shake][/color]"
+msgstr ""
+
+#: ../places/lobby/assistants/placeholder/dialog.json:29
+msgid ""
+"We have a selection of multiple nanogames (mini-games) for you to enjoy, "
+"each a challenge of their own."
 msgstr ""
 
 #: ../places/lobby/assistants/placeholder/dialog.json:32
@@ -1516,8 +1536,33 @@ msgid ""
 "(extra costs apply)."
 msgstr ""
 
+#: ../places/lobby/assistants/placeholder/dialog.json:35
+msgid ""
+"Please direct yourself to one of our arcade machines, so we can begin the "
+"[b][wave freq=3][rainbow freq=0.4]F U N[/rainbow][/wave][/b]!"
+msgstr ""
+
+#: ../places/lobby/assistants/placeholder/dialog.json:43
+msgid ""
+"Comeback whenever your [b][wave freq=3][rainbow "
+"freq=0.4]F U N[/rainbow][/wave][/b] needs a recharge!"
+msgstr ""
+
 #: ../places/lobby/assistants/placeholder/dialog.json:48
 msgid "This hopes its service were of decent quality."
+msgstr ""
+
+#: ../places/lobby/assistants/placeholder/dialog.json:54
+msgid ""
+"Let the [b][wave freq=3][rainbow freq=0.4]F U N[/rainbow][/wave][/b] "
+"procedure commence!"
+msgstr ""
+
+#: ../places/lobby/assistants/placeholder/dialog.json:62
+msgid ""
+"This hopes you enjoy the new "
+"[color=#46323232][i]print(product_name)[/i][/color] [color=#c35e5e][shake "
+"rate=5 level=10]ERROR: Value is Int.[/shake][/color] you purchased!"
 msgstr ""
 
 #: ../places/lobby/assistants/placeholder/dialog.json:69
