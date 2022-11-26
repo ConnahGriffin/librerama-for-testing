@@ -39,6 +39,8 @@ var _can_talk := true
 
 var _was_purchase_made := false
 
+var _dialog_text_current := ""
+
 var _dialog_tree: Dictionary
 var _yield: GDScriptFunctionState
 
@@ -90,6 +92,12 @@ func _ready() -> void:
 	# warning-ignore:return_value_discarded
 	ArcadeManager.connect(
 			"tickets_removed", self, "set", ["_was_purchase_made", true])
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED:
+		($Speech/Bubble/Text as RichTextLabel).bbcode_text =\
+				tr(_dialog_text_current)
 
 
 # Only active when yielding is forced in the last bit of dialog.
@@ -243,8 +251,10 @@ func _start_dialog(topic: String, is_forcing_yield:=false) -> void:
 
 
 func _speak_dialog_text(text: String, is_yielding:=true) -> void:
+	_dialog_text_current = text
+
 	var text_node := $Speech/Bubble/Text as RichTextLabel
-	text_node.bbcode_text = text
+	text_node.bbcode_text = tr(text)
 
 	var tween := $Tween as Tween
 	# warning-ignore:return_value_discarded
