@@ -22,20 +22,40 @@ extends Control
 
 
 var _warnings := []
+var _warning_index := 0
 
 
 func _ready() -> void:
 	GameManager.fade_out()
 
+	_update_warnings()
+
+	($Contents/OK as Button).grab_focus()
+
+	# warning-ignore:return_value_discarded
+	GameManager.connect("control_type_changed", self,
+			"_on_GameManager_control_type_changed")
+	_on_GameManager_control_type_changed()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED:
+		_update_warnings()
+
+
+func _update_warnings() -> void:
+	_warnings.clear()
+
 	# translation-extract:"[center][b]THIS IS A WORK IN PROGRESS![/b][/center]
 	#\n\nIt's unfinished, has a very small catalog of nanogames, and it's rough
 	# around the edges. Please take this into consideration before judging it.
 	#\n\n...\nYou are going to ignore everything I just wrote, aren’t you?"
-	var text := "[center][b]THIS IS A WORK IN PROGRESS![/b][/center]\n\n" +\
-			"It's unfinished, has a very small catalog of nanogames, and " +\
-			"it's rough around the edges. Please take this into " +\
-			"consideration before judging it.\n\n...\nYou are going to " +\
-			"ignore everything I just wrote, aren’t you?"
+	var text := tr("[center][b]THIS IS A WORK IN PROGRESS![/b][/center]\n\n" +
+			"It's unfinished, has a very small catalog of nanogames, and " +
+			"it's rough around the edges. Please take this into " +
+			"consideration before judging it.\n\n...\nYou are going to " +
+			"ignore everything I just wrote, aren’t you?")
+	_warnings.append(text)
 
 	($Contents/Warning as RichTextLabel).bbcode_text = text
 
@@ -55,21 +75,19 @@ func _ready() -> void:
 
 		_warnings.append(text)
 
-	($Contents/OK as Button).grab_focus()
-
-	# warning-ignore:return_value_discarded
-	GameManager.connect("control_type_changed", self,
-			"_on_GameManager_control_type_changed")
-	_on_GameManager_control_type_changed()
+	($Contents/Warning as RichTextLabel).bbcode_text =\
+			_warnings[_warning_index]
 
 
 func _on_OK_pressed() -> void:
-	if _warnings.empty():
+	if _warning_index == _warnings.size() - 1:
 		GameManager.switch_main_scene("res://places/lobby/lobby.tscn")
 
 		return
 
-	($Contents/Warning as RichTextLabel).bbcode_text = _warnings.pop_front()
+	($Contents/Warning as RichTextLabel).bbcode_text =\
+			_warnings[_warning_index]
+	_warning_index += 1
 
 
 func _on_GameManager_control_type_changed() -> void:
