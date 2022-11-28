@@ -34,6 +34,7 @@ tabs_visible = false
 [node name="Introduction" type="RichTextLabel" parent="Contents/Pages"]
 anchor_right = 1.0
 anchor_bottom = 1.0
+focus_mode = 2
 bbcode_enabled = true
 bbcode_text = "[b]Welcome to Librerama![/b] This tutorial will show you the basics on how play your nanogames (our special nickname for \"mini-games\").
 
@@ -46,6 +47,7 @@ Use the buttons below to navigate between pages, and let's get started!"
 visible = false
 anchor_right = 1.0
 anchor_bottom = 1.0
+focus_mode = 2
 bbcode_enabled = true
 bbcode_text = "When you press the [b]\"Play\"[/b] button, this screen will appear. Here you will [b]pick the nanogames you want to play[/b] (all boxes on the right need to be filled), then press the top-right button to begin.
 
@@ -58,6 +60,7 @@ text = "When you press the \"Play\" button, this screen will appear. Here you wi
 visible = false
 anchor_right = 1.0
 anchor_bottom = 1.0
+focus_mode = 2
 bbcode_enabled = true
 bbcode_text = "Now the game truly begins! Each time [b]you will be shown what nanogame is coming next and its objective[/b]. The nanogames only last for a few seconds, so you need to think on your feet!
 
@@ -70,6 +73,7 @@ text = "Now the game truly begins! Each time you will be shown what nanogame is 
 visible = false
 anchor_right = 1.0
 anchor_bottom = 1.0
+focus_mode = 2
 bbcode_enabled = true
 bbcode_text = "After winning (or losing) a nanogame, keep an eye at those indicators on the top. They indicate respectively: the [b]difficulty[/b], [b]speed[/b], and [b]energy[/b]. 
 
@@ -86,6 +90,7 @@ Difficulty and speed increase as you win nanogames, and that means higher scores
 visible = false
 anchor_right = 1.0
 anchor_bottom = 1.0
+focus_mode = 2
 bbcode_enabled = true
 bbcode_text = "Once the inevitable happens and you get a game over (or just quit), [b]your score will be converted into tickets[/b]. They can be used to buy lots of stuff, including more nanogames for you to play!
 

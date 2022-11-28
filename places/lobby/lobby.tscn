@@ -119,6 +119,7 @@ margin_left = 12.0
 margin_top = 6.0
 margin_right = 435.0
 margin_bottom = 294.0
+focus_mode = 2
 size_flags_vertical = 3
 custom_colors/default_color = Color( 0.196078, 0.196078, 0.196078, 1 )
 custom_fonts/italics_font = SubResource( 4 )

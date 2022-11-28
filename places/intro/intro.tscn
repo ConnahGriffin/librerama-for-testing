@@ -31,6 +31,7 @@ margin_bottom = 300.0
 [node name="Warning" type="RichTextLabel" parent="Contents"]
 margin_right = 700.0
 margin_bottom = 531.0
+focus_mode = 2
 size_flags_vertical = 3
 bbcode_enabled = true
 
