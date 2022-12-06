@@ -39,6 +39,10 @@ func _ready() -> void:
 	_rich_text_label.connect(
 			"meta_clicked", self, "_on_RichTextLabel_meta_clicked")
 
+	if update_on_translation_change:
+		yield(get_tree(), "idle_frame")
+		_rich_text_label.bbcode_text = tr(text)
+
 
 func _notification(what: int) -> void:
 	if what != NOTIFICATION_TRANSLATION_CHANGED or\
