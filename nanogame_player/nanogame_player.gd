@@ -532,7 +532,7 @@ func _next_nanogame() -> void:
 
 	if not _nanogame_scene.has_method("nanogame_prepare"):
 		push_error('The nanogame "' + _nanogame_current.get_name() +
-				'" at path "' + _nanogame_current.get_directory_path() +
+				'" at path "' + _nanogame_current.get_path() +
 				'" lacks the `nanogame_prepare()` method. ' +
 				"The nanogame player has been stopped.")
 
@@ -543,9 +543,8 @@ func _next_nanogame() -> void:
 
 	if not _nanogame_scene.has_signal("ended"):
 		push_error('The nanogame "' + _nanogame_current.get_name() +
-				'" at path "' + _nanogame_current.get_directory_path() +
-				'" lacks the `ended` signal. ' +
-				"The nanogame player has been stopped.")
+				'" at path "' + _nanogame_current.get_path() + '" lacks the ' +
+				"`ended` signal. The nanogame player has been stopped.")
 
 		emit_signal("error_occured", _nanogame_current)
 		stop()

@@ -93,7 +93,6 @@ var _license_code: int = Licenses.UNKNOWN
 var _license_assets: int = Licenses.UNKNOWN
 var _source := ""
 var _third_party := []
-var _path := ""
 var _translations := {}
 var _directory_path := ""
 var _icon: StreamTexture
@@ -140,11 +139,6 @@ func load_data(path: String, is_official:=false) -> int:
 				'". Main scene file is missing.')
 
 		return ERR_FILE_NOT_FOUND
-
-	if _has_data:
-		resource_name = "Nanogame"
-
-	_path = path
 
 	### Information Extraction ###
 
@@ -206,7 +200,10 @@ func load_data(path: String, is_official:=false) -> int:
 	_source = info_json["source"]
 
 
-	resource_name += ": " + _name
+
+	resource_name = "Nanogame: " + _name
+
+	_directory_path = path
 
 	_is_official = is_official
 
@@ -269,8 +266,6 @@ func load_data(path: String, is_official:=false) -> int:
 		directory.list_dir_end()
 
 
-	_directory_path = path
-
 	return OK
 
 
@@ -286,17 +281,18 @@ func instantiate_scene() -> Node:
 
 		return null
 
-	var nanogame_scene = load(_path.plus_file("main.tscn"))
+	var nanogame_scene = load(_directory_path.plus_file("main.tscn"))
 	if nanogame_scene == null:
-		push_error('Unable to load nanogame scene at path "' + _path +
-				'". Unable to load main scene file.')
+		push_error('Unable to load nanogame scene at path "' +
+				_directory_path + '". Unable to load main scene file.')
 
 		_is_instantiating_scene = false
 
 		return null
 
 	if not nanogame_scene is PackedScene:
-		push_error('Unable to instance nanogame scene at path "' + _path +
+		push_error('Unable to instance nanogame scene at path "' +
+				_directory_path +
 				"\". Main scene file doesn't contain a valid scene.")
 
 		_is_instantiating_scene = false
@@ -442,10 +438,6 @@ func get_current_translation() -> Translation:
 		return null
 
 	return _translations[locale]
-
-
-func get_directory_path() -> String:
-	return _directory_path
 
 
 static func get_input_name(input: int) -> String:

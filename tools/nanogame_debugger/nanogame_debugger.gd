@@ -123,7 +123,7 @@ func _load_nanogame(path: String) -> int:
 
 	_timer = nanogame.get_timer()
 
-	_nanogame_path = nanogame.get_directory_path() + "/"
+	_nanogame_path = nanogame.get_path() + "/"
 
 	_nanogame_player.clear_nanogames()
 	_nanogame_player.add_nanogames([nanogame])
