@@ -81,6 +81,9 @@ var _is_instantiating_scene := false
 
 var _is_official := false
 
+var _directory_path := ""
+var _icon_path := ""
+
 var _name := ""
 var _kickoff := ""
 var _description := ""
@@ -94,8 +97,6 @@ var _license_assets: int = Licenses.UNKNOWN
 var _source := ""
 var _third_party := []
 var _translations := {}
-var _directory_path := ""
-var _icon: StreamTexture
 
 
 func _init() -> void:
@@ -142,31 +143,6 @@ func load_data(path: String, is_official:=false) -> int:
 
 	### Information Extraction ###
 
-	var has_icon := false
-	var icon: StreamTexture
-	if file.file_exists(path.plus_file("icon.png.import")):
-		has_icon = true
-
-		icon = load(path.plus_file("icon.png"))
-	elif file.file_exists(path.plus_file("icon.svg.import")):
-		has_icon = true
-
-		icon = load(path.plus_file("icon.svg"))
-
-	if has_icon:
-		if icon == null:
-			push_error('Unable to load icon file for nanogame at path "' +
-					path + '".')
-		else:
-			if icon.get_size() != ICON_SIZE:
-				_icon = null
-
-				push_error('Unable to load icon file for nanogame at path "' +
-					path + '". Image size resolution must be "' +
-					str(ICON_SIZE.x) + "x" + str(ICON_SIZE.y) + '".')
-			else:
-				_icon = icon
-
 	if not _validate_key(info_json, "name", TYPE_STRING) or\
 			not _validate_key(info_json, "kickoff", TYPE_STRING) or\
 			not _validate_key(info_json, "description", TYPE_STRING) or\
@@ -199,6 +175,12 @@ func load_data(path: String, is_official:=false) -> int:
 	_license_assets = Licenses.get(info_json["licenseAssets"])
 	_source = info_json["source"]
 
+	if file.file_exists(path.plus_file("icon.png.import")):
+		_icon_path = path.plus_file("icon.png")
+	elif file.file_exists(path.plus_file("icon.svg.import")):
+		_icon_path = path.plus_file("icon.svg")
+	elif _has_data:
+		_icon_path = ""
 
 
 	resource_name = "Nanogame: " + _name
@@ -314,6 +296,32 @@ func is_official() -> bool:
 	return _is_official
 
 
+func get_path() -> String:
+	return _directory_path
+
+
+func get_icon() -> StreamTexture:
+	if _icon_path.empty():
+		return null
+
+	var icon: StreamTexture = load(_icon_path)
+
+	if icon == null:
+		push_error('Unable to load icon file for nanogame at path "' +
+				_directory_path + '".')
+
+		return null
+
+	if icon.get_size() != ICON_SIZE:
+		push_error('Unable to load icon file for nanogame at path "' +
+			_directory_path + '". Image size resolution must be "' +
+			str(ICON_SIZE.x) + "x" + str(ICON_SIZE.y) + '".')
+
+		return null
+
+	return icon
+
+
 func get_name(is_translated:=false) -> String:
 	if not is_official() and is_translated and\
 			get_current_translation() != null:
@@ -410,14 +418,6 @@ func get_source() -> String:
 
 func get_thirdparty() -> Array:
 	return _third_party.duplicate(true)
-
-
-func get_path() -> String:
-	return _path
-
-
-func get_icon() -> StreamTexture:
-	return _icon
 
 
 func get_translations() -> Dictionary:
