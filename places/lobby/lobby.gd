@@ -129,16 +129,14 @@ func _update_day_state() -> void:
 	_can_talk = true
 	($Speech/Talk as Button).show()
 
-	# TODO: Uncomment once assets are made.
-#	var assistant := $Assistant as Sprite
+	var assistant := $Assistant as TextureRect
 
 	# Update assistant immediately if there's no name set, as that means
 	# none was loaded before.
 	if _assistant_name.empty():
 		_assistant_name = assistant_name
 
-		# TODO: Uncomment once assets are made.
-#		assistant.texture = load(_assistant_path + "_assets/idle.png")
+		assistant.texture = load(_assistant_path + "_assets/poses/idle.png")
 
 		_music.stream = load(_assistant_path + "_assets/music.ogg")
 		_music.play()
@@ -163,7 +161,7 @@ func _update_day_state() -> void:
 #			assistant, "self_modulate:a", 1, 0, ASSISTANT_FADE_LENGTH)
 #	# warning-ignore:return_value_discarded
 #	tween.interpolate_callback(assistant, ASSISTANT_FADE_LENGTH,
-#			"set_texture", load(_assistant_path + "_assets/idle.png"))
+#			"set_texture", load(_assistant_path + "_assets/poses/idle.png"))
 #	# warning-ignore:return_value_discarded
 #	tween.interpolate_method(assistant, "self_modulate:a", 0, 1,
 #			ASSISTANT_FADE_LENGTH, Tween.TRANS_LINEAR, Tween.EASE_IN_OUT,
@@ -201,8 +199,7 @@ func _start_dialog(topic: String, is_forcing_yield:=false) -> void:
 			_dialog_tree[topic][randi() % _dialog_tree[topic].size()]
 	var dialog_size: int = dialog.size()
 
-	# TODO: Uncomment once assets are made.
-#	var assistant := $Assistant as Sprite
+	var assistant := $Assistant as TextureRect
 	var skip := $Speech/Skip as Button
 	var next := $Speech/Next as Button
 
@@ -215,16 +212,14 @@ func _start_dialog(topic: String, is_forcing_yield:=false) -> void:
 		if element is String:
 			text = element
 
-			# TODO: Uncomment once assets are made.
-#			if i == 0:
-#				assistant.texture =\
-#						load(_assistant_path + "_assets/idle.png")
+			if i == 0:
+				assistant.texture =\
+						load(_assistant_path + "_assets/poses/idle.png")
 		else:
 			text = element["text"]
 
-			# TODO: Uncomment once assets are made.
-#			assistant.texture = load(
-#					_assistant_path + "_assets/" + element["sprite"] + ".png")
+			assistant.texture = load(_assistant_path + "_assets/poses/" +
+					element["sprite"] + ".png")
 
 		if i < dialog_size - 1:
 			skip.show()
