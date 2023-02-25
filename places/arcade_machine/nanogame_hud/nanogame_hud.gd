@@ -260,6 +260,17 @@ func animate_nanogame_lost(next_nanogame: Nanogame) -> void:
 
 
 func hide_kickoff() -> void:
+	if OS.has_feature("mobile"):
+		# Check if any `TouchScreenButton`s were being held before the kickoff
+		# finished and trigger their actions manually.
+		for i in ($TouchNavigation as TextureRect).get_children() +\
+				[($TouchAction/Action as TouchScreenButton)]:
+			if i.is_pressed():
+				var input := InputEventAction.new()
+				input.action = i.action
+				input.pressed = true
+				Input.parse_input_event(input)
+
 	($HUDAnimations as AnimationPlayer).play("hide_kickoff")
 
 
