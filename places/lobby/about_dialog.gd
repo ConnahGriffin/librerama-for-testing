@@ -254,12 +254,21 @@ func _update_texts() -> void:
 	_contributors.newline()
 
 	_contributors.push_bold()
+	# translation-extract:"Dutch"
+	_contributors.add_text(bullet_point_colon % tr("Dutch"))
+	_contributors.pop()
+
+	# warning-ignore:return_value_discarded
+	_contributors.add_text("Vistaus")
+	_contributors.newline()
+
+	_contributors.push_bold()
 	# translation-extract:"German"
 	_contributors.add_text(bullet_point_colon % tr("German"))
 	_contributors.pop()
 
 	# warning-ignore:return_value_discarded
-	_contributors.append_bbcode("fnetX, HaSa, Wuzzy")
+	_contributors.add_text("fnetX, HaSa, Wuzzy")
 	_contributors.newline()
 
 	_contributors.push_bold()
@@ -268,7 +277,7 @@ func _update_texts() -> void:
 	_contributors.pop()
 
 	# warning-ignore:return_value_discarded
-	_contributors.append_bbcode("Cavernosa")
+	_contributors.add_text("Cavernosa")
 
 
 	### Third-party ###

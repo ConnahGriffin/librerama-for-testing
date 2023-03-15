@@ -156,7 +156,7 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: ../dialogs/simple_dialog/simple_dialog.gd:60 ../places/intro/intro.tscn:45
+#: ../dialogs/simple_dialog/simple_dialog.gd:60 ../places/intro/intro.tscn:46
 msgid "OK"
 msgstr ""
 
@@ -224,43 +224,43 @@ msgstr ""
 msgid "Face Button Right"
 msgstr ""
 
-#: ../nanogame_player/nanogame.gd:393
+#: ../nanogame_player/nanogame.gd:397
 msgid "%s, %s"
 msgstr ""
 
-#: ../nanogame_player/nanogame.gd:454
+#: ../nanogame_player/nanogame.gd:446
 msgid "Navigation"
 msgstr ""
 
-#: ../nanogame_player/nanogame.gd:457
+#: ../nanogame_player/nanogame.gd:449
 msgid "Action"
 msgstr ""
 
-#: ../nanogame_player/nanogame.gd:460
+#: ../nanogame_player/nanogame.gd:452
 msgid "Navigation and Action"
 msgstr ""
 
-#: ../nanogame_player/nanogame.gd:463
+#: ../nanogame_player/nanogame.gd:455
 msgid "Drag and Drop"
 msgstr ""
 
-#: ../nanogame_player/nanogame.gd:472
+#: ../nanogame_player/nanogame.gd:464
 msgid "Objective"
 msgstr ""
 
-#: ../nanogame_player/nanogame.gd:475
+#: ../nanogame_player/nanogame.gd:467
 msgid "Survival"
 msgstr ""
 
-#: ../nanogame_player/nanogame.gd:484
+#: ../nanogame_player/nanogame.gd:476
 msgid "Unknown"
 msgstr ""
 
-#: ../nanogame_player/nanogame.gd:534
+#: ../nanogame_player/nanogame.gd:526
 msgid "Public Domain"
 msgstr ""
 
-#: ../nanogame_player/nanogame.gd:538
+#: ../nanogame_player/nanogame.gd:530
 msgid "Non-Free"
 msgstr ""
 
@@ -799,8 +799,8 @@ msgid "Statistics"
 msgstr ""
 
 #: ../places/arcade_machine/arcade_machine.tscn:344
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1219
-#: ../places/lobby/lobby.tscn:244
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1222
+#: ../places/lobby/lobby.tscn:260
 msgid "Settings"
 msgstr ""
 
@@ -875,11 +875,11 @@ msgstr ""
 msgid "Failure!"
 msgstr ""
 
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:571
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:573
 msgid "Up Next:"
 msgstr ""
 
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:574
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:576
 #: ../places/arcade_machine/nanogame_selection/nanogame_selection.gd:166
 #: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:136
 #: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:248
@@ -888,61 +888,61 @@ msgstr ""
 msgid "[No Name]"
 msgstr ""
 
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:597
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:599
 #: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:147
 #: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:76
 #: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:162
 msgid "[No Kickoff]"
 msgstr ""
 
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:615
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:617
 #: ../places/lobby/buy_menu/submenus/nanogames/type_dialog.gd:78
 msgid "Timer:"
 msgstr ""
 
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:645
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:647
 msgid "Game Over"
 msgstr ""
 
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:928
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:936
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1132
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1140
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:929
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:937
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1135
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1143
 msgid "Difficulty"
 msgstr ""
 
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:952
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:960
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1155
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1163
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:953
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:961
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1158
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1166
 msgid "Speed"
 msgstr ""
 
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:976
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:984
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1178
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1186
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:977
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:985
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1181
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1189
 msgid "Energy"
 msgstr ""
 
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1066
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1324
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1069
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1327
 msgid "Score:"
 msgstr ""
 
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1087
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1090
 msgid "Pause the nanogame."
 msgstr ""
 
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1203
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1206
 msgid "Paused"
 msgstr ""
 
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1227
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1230
 msgid "Continue"
 msgstr ""
 
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1236
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1239
 msgid "Stop"
 msgstr ""
 
@@ -1118,7 +1118,7 @@ msgid ""
 msgstr ""
 
 #: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:40
-#: ../places/lobby/lobby.tscn:254 ../places/lobby/about_dialog.gd:78
+#: ../places/lobby/lobby.tscn:270 ../places/lobby/about_dialog.gd:78
 msgid "About"
 msgstr ""
 
@@ -1152,7 +1152,7 @@ msgstr ""
 #: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:256
 #: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:84
 #: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:173
-#: ../places/lobby/about_dialog.gd:294
+#: ../places/lobby/about_dialog.gd:303
 msgid "By %s"
 msgstr ""
 
@@ -1165,7 +1165,7 @@ msgstr ""
 
 #: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:165
 #: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:272
-#: ../places/lobby/about_dialog.gd:302
+#: ../places/lobby/about_dialog.gd:311
 msgid "Source"
 msgstr ""
 
@@ -1314,7 +1314,7 @@ msgstr ""
 msgid "Best Win Streak:"
 msgstr ""
 
-#: ../places/arcade_machine/tutorial/tutorial.tscn:38
+#: ../places/arcade_machine/tutorial/tutorial.tscn:39
 msgid ""
 "[b]Welcome to Librerama![/b] This tutorial will show you the basics on how "
 "play your nanogames (our special nickname for \"mini-games\").\n"
@@ -1322,7 +1322,7 @@ msgid ""
 "[b]Use the buttons below to navigate between pages[/b], and let's get started!"
 msgstr ""
 
-#: ../places/arcade_machine/tutorial/tutorial.tscn:50
+#: ../places/arcade_machine/tutorial/tutorial.tscn:52
 msgid ""
 "When you press the [b]\"Play\"[/b] button, this screen will appear. Here you "
 "will [b]pick the nanogames you want to play[/b] (all boxes on the right need "
@@ -1331,7 +1331,7 @@ msgid ""
 "[center][img]res://places/arcade_machine/tutorial/_assets/selecting_nanogames.png[/img][/center]"
 msgstr ""
 
-#: ../places/arcade_machine/tutorial/tutorial.tscn:62
+#: ../places/arcade_machine/tutorial/tutorial.tscn:65
 msgid ""
 "Now the game truly begins! Each time [b]you will be shown what nanogame is "
 "coming next and its objective[/b]. The nanogames only last for a few "
@@ -1340,7 +1340,7 @@ msgid ""
 "[center][img]res://places/arcade_machine/tutorial/_assets/kickoff.png[/img][/center]"
 msgstr ""
 
-#: ../places/arcade_machine/tutorial/tutorial.tscn:74
+#: ../places/arcade_machine/tutorial/tutorial.tscn:78
 msgid ""
 "After winning (or losing) a nanogame, keep an eye at those indicators on the "
 "top. They indicate respectively: the [b]difficulty[/b], [b]speed[/b], and "
@@ -1353,7 +1353,7 @@ msgid ""
 "[center][img]res://places/arcade_machine/tutorial/_assets/status_indicators.png[/img][/center]"
 msgstr ""
 
-#: ../places/arcade_machine/tutorial/tutorial.tscn:90
+#: ../places/arcade_machine/tutorial/tutorial.tscn:95
 msgid ""
 "Once the inevitable happens and you get a game over (or just quit), [b]your "
 "score will be converted into tickets[/b]. They can be used to buy lots of "
@@ -1364,7 +1364,7 @@ msgid ""
 "[center][img]res://places/arcade_machine/tutorial/_assets/ending.png[/img][/center]"
 msgstr ""
 
-#: ../places/intro/intro.gd:30
+#: ../places/intro/intro.gd:49
 msgid ""
 "[center][b]THIS IS A WORK IN PROGRESS![/b][/center]\n"
 "\n"
@@ -1375,7 +1375,7 @@ msgid ""
 "You are going to ignore everything I just wrote, aren’t you?"
 msgstr ""
 
-#: ../places/intro/intro.gd:43
+#: ../places/intro/intro.gd:63
 msgid ""
 "[center][b]Can't Access User Data Directory![/b][/center]\n"
 "\n"
@@ -1383,7 +1383,7 @@ msgid ""
 "will not be possible[/b]."
 msgstr ""
 
-#: ../places/intro/intro.gd:51
+#: ../places/intro/intro.gd:71
 msgid ""
 "Make sure that you have third-party cookies enabled and that you're not in "
 "privacy mode."
@@ -1393,23 +1393,23 @@ msgstr ""
 msgid "Locked"
 msgstr ""
 
-#: ../places/lobby/lobby.tscn:175 ../places/lobby/buy_menu/buy_menu.tscn:78
+#: ../places/lobby/lobby.tscn:191 ../places/lobby/buy_menu/buy_menu.tscn:78
 msgid "Buy"
 msgstr ""
 
-#: ../places/lobby/lobby.tscn:182
+#: ../places/lobby/lobby.tscn:198
 msgid "Talk"
 msgstr ""
 
-#: ../places/lobby/lobby.tscn:203
+#: ../places/lobby/lobby.tscn:219
 msgid "Arcade"
 msgstr ""
 
-#: ../places/lobby/lobby.tscn:211
+#: ../places/lobby/lobby.tscn:227
 msgid "Backpack"
 msgstr ""
 
-#: ../places/lobby/lobby.tscn:227
+#: ../places/lobby/lobby.tscn:243
 msgid "Quit"
 msgstr ""
 
@@ -1470,14 +1470,18 @@ msgid "Translation"
 msgstr ""
 
 #: ../places/lobby/about_dialog.gd:257
-msgid "German"
+msgid "Dutch"
 msgstr ""
 
 #: ../places/lobby/about_dialog.gd:266
+msgid "German"
+msgstr ""
+
+#: ../places/lobby/about_dialog.gd:275
 msgid "Portuguese"
 msgstr ""
 
-#: ../places/lobby/about_dialog.gd:310
+#: ../places/lobby/about_dialog.gd:319
 msgid ""
 "For the licenses of the third-party components used by the nanogames "
 "themselves, check their respective \"About\" information."

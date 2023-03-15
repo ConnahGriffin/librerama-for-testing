@@ -176,7 +176,7 @@ menu_search={
 
 [locale]
 
-locale_filter=[ 0, [ "de", "en", "pt_BR" ] ]
+locale_filter=[ 0, [ "de", "en", "nl", "pt_BR" ] ]
 translations=PoolStringArray( "res://translations/pt_BR.po", "res://translations/de.po" )
 
 [logging]
