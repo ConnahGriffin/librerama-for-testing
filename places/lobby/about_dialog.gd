@@ -254,28 +254,25 @@ func _update_texts() -> void:
 	_contributors.newline()
 
 	_contributors.push_bold()
-	# translation-extract:"Dutch"
-	_contributors.add_text(bullet_point_colon % tr("Dutch"))
+	_contributors.add_text(
+			bullet_point_colon % TranslationServer.get_locale_name("de"))
 	_contributors.pop()
-
-	# warning-ignore:return_value_discarded
-	_contributors.add_text("Vistaus")
-	_contributors.newline()
-
-	_contributors.push_bold()
-	# translation-extract:"German"
-	_contributors.add_text(bullet_point_colon % tr("German"))
-	_contributors.pop()
-
 	# warning-ignore:return_value_discarded
 	_contributors.add_text("fnetX, HaSa, Wuzzy")
 	_contributors.newline()
 
 	_contributors.push_bold()
-	# translation-extract:"Portuguese"
-	_contributors.add_text(bullet_point_colon % tr("Portuguese"))
+	_contributors.add_text(
+			bullet_point_colon % TranslationServer.get_locale_name("nl"))
 	_contributors.pop()
+	# warning-ignore:return_value_discarded
+	_contributors.add_text("Vistaus")
+	_contributors.newline()
 
+	_contributors.push_bold()
+	_contributors.add_text(
+			bullet_point_colon % TranslationServer.get_locale_name("pt_BR"))
+	_contributors.pop()
 	# warning-ignore:return_value_discarded
 	_contributors.add_text("Cavernosa")
 

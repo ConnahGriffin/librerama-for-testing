@@ -47,7 +47,10 @@ func _run() -> void:
 
 		return
 
-	_translatable_strings[""] = [_TRANSLATE_EXTRA, []]
+	var translate_extra: Array = _TRANSLATE_EXTRA.duplicate()
+	for i in ProjectSettings.get_setting("locale/locale_filter")[1]:
+		translate_extra.append(TranslationServer.get_locale_name(i))
+	_translatable_strings[""] = [translate_extra, []]
 
 	_format_translation_pot()
 

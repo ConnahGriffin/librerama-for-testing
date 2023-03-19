@@ -20,6 +20,7 @@ shows a popup explaining the search features. This should hopefully make them
 more discoverable.
 - Add asynchronous shader compilation for the desktop. This will help avoid the
 micro-stutters that occur when particles appear for the first time.
+- Add Dutch translation (thanks to Vistaus).
 - Add keyboard shortcut ("/") to quickly focus the search bar across menus.
 
 ### Changed

@@ -13,115 +13,115 @@ msgstr ""
 msgid "System Default"
 msgstr ""
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:94
+#: ../dialogs/settings_dialog/settings_dialog.gd:100
 msgid "Fullscreen Window"
 msgstr ""
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:104
+#: ../dialogs/settings_dialog/settings_dialog.gd:110
 msgid "Pause When the Game Loses Focus"
 msgstr ""
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:116
+#: ../dialogs/settings_dialog/settings_dialog.gd:122
 msgid "Mute When the Game Loses Focus"
 msgstr ""
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:126
+#: ../dialogs/settings_dialog/settings_dialog.gd:132
 msgid "Show Warning About Community Nanogames"
 msgstr ""
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:136
+#: ../dialogs/settings_dialog/settings_dialog.gd:142
 msgid "General"
 msgstr ""
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:148
+#: ../dialogs/settings_dialog/settings_dialog.gd:154
 msgid "Main Control:"
 msgstr ""
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:157
+#: ../dialogs/settings_dialog/settings_dialog.gd:163
 msgid "Automatic"
 msgstr ""
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:160
+#: ../dialogs/settings_dialog/settings_dialog.gd:166
 msgid "Touchscreen"
 msgstr ""
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:162
+#: ../dialogs/settings_dialog/settings_dialog.gd:168
 msgid "Joypad"
 msgstr ""
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:164
+#: ../dialogs/settings_dialog/settings_dialog.gd:170
 msgid "Joypad and Touchscreen"
 msgstr ""
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:167
+#: ../dialogs/settings_dialog/settings_dialog.gd:173
 msgid "Keyboard and Mouse"
 msgstr ""
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:183
+#: ../dialogs/settings_dialog/settings_dialog.gd:189
 msgid "Switch Touch Controls Positions"
 msgstr ""
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:197
+#: ../dialogs/settings_dialog/settings_dialog.gd:203
 msgid "Up:"
 msgstr ""
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:199
+#: ../dialogs/settings_dialog/settings_dialog.gd:205
 msgid "Down:"
 msgstr ""
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:201
+#: ../dialogs/settings_dialog/settings_dialog.gd:207
 msgid "Left:"
 msgstr ""
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:203
+#: ../dialogs/settings_dialog/settings_dialog.gd:209
 msgid "Right:"
 msgstr ""
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:205
+#: ../dialogs/settings_dialog/settings_dialog.gd:211
 msgid "Action:"
 msgstr ""
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:245
+#: ../dialogs/settings_dialog/settings_dialog.gd:251
 msgid "Controls"
 msgstr ""
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:261
+#: ../dialogs/settings_dialog/settings_dialog.gd:267
 msgid "Everything:"
 msgstr ""
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:262
+#: ../dialogs/settings_dialog/settings_dialog.gd:268
 msgid "Music:"
 msgstr ""
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:263
+#: ../dialogs/settings_dialog/settings_dialog.gd:269
 msgid "Effects:"
 msgstr ""
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:289
+#: ../dialogs/settings_dialog/settings_dialog.gd:295
 msgid "Volume"
 msgstr ""
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:325
+#: ../dialogs/settings_dialog/settings_dialog.gd:331
 #: ../dialogs/settings_dialog/input_dialog.gd:118
 msgid "Up"
 msgstr ""
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:326
+#: ../dialogs/settings_dialog/settings_dialog.gd:332
 #: ../dialogs/settings_dialog/input_dialog.gd:119
 msgid "Down"
 msgstr ""
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:327
+#: ../dialogs/settings_dialog/settings_dialog.gd:333
 #: ../dialogs/settings_dialog/input_dialog.gd:120
 msgid "Left"
 msgstr ""
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:328
+#: ../dialogs/settings_dialog/settings_dialog.gd:334
 #: ../dialogs/settings_dialog/input_dialog.gd:121
 msgid "Right"
 msgstr ""
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:333
+#: ../dialogs/settings_dialog/settings_dialog.gd:339
 #: ../dialogs/settings_dialog/input_dialog.gd:125
 msgid "Spacebar"
 msgstr ""
@@ -1152,7 +1152,7 @@ msgstr ""
 #: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:256
 #: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:84
 #: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:173
-#: ../places/lobby/about_dialog.gd:303
+#: ../places/lobby/about_dialog.gd:300
 msgid "By %s"
 msgstr ""
 
@@ -1165,7 +1165,7 @@ msgstr ""
 
 #: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:165
 #: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:272
-#: ../places/lobby/about_dialog.gd:311
+#: ../places/lobby/about_dialog.gd:308
 msgid "Source"
 msgstr ""
 
@@ -1469,19 +1469,7 @@ msgstr ""
 msgid "Translation"
 msgstr ""
 
-#: ../places/lobby/about_dialog.gd:257
-msgid "Dutch"
-msgstr ""
-
-#: ../places/lobby/about_dialog.gd:266
-msgid "German"
-msgstr ""
-
-#: ../places/lobby/about_dialog.gd:275
-msgid "Portuguese"
-msgstr ""
-
-#: ../places/lobby/about_dialog.gd:319
+#: ../places/lobby/about_dialog.gd:316
 msgid ""
 "For the licenses of the third-party components used by the nanogames "
 "themselves, check their respective \"About\" information."
@@ -1680,4 +1668,16 @@ msgid "Undo"
 msgstr ""
 
 msgid "Redo"
+msgstr ""
+
+msgid "German"
+msgstr ""
+
+msgid "English"
+msgstr ""
+
+msgid "Dutch"
+msgstr ""
+
+msgid "Portuguese (Brazil)"
 msgstr ""

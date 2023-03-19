@@ -63,16 +63,25 @@ func _ready() -> void:
 	_language_button.add_item("System Default")
 	_language_button.add_separator()
 
-	var file := File.new()
-	# warning-ignore:return_value_discarded
-	file.open("res://dialogs/settings_dialog/language_names.json", File.READ)
-	var language_names: Dictionary = parse_json(file.get_as_text())
-	file.close()
+	var translations := []
+	for i in ProjectSettings.get_setting("locale/translations"):
+		translations.append(load(i))
 
 	var is_locale_system_default := GameManager.is_locale_system_default()
 	var selected_id := 2 # Skip the "System Default" and the separator IDs.
 	for i in ProjectSettings.get_setting("locale/locale_filter")[1]:
-		_language_button.add_item(language_names[i])
+		var item_name: String = TranslationServer.get_locale_name(i)
+
+		if i != "en":
+			for j in translations:
+				if j.locale == i:
+					var locale_name: String = j.get_message(item_name)
+					if not locale_name.empty():
+						item_name = locale_name
+
+					break
+
+		_language_button.add_item(item_name)
 
 		if is_locale_system_default:
 			continue
