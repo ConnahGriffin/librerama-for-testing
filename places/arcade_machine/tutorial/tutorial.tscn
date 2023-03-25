@@ -75,12 +75,12 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 focus_mode = 2
 bbcode_enabled = true
-bbcode_text = "After winning (or losing) a nanogame, keep an eye at those indicators on the top. They indicate respectively: the [b]difficulty[/b], [b]speed[/b], and [b]energy[/b]. 
+bbcode_text = "After winning (or losing) a nanogame, keep an eye at those indicators on the top. They indicate respectively: the [b]difficulty[/b], [b]speed[/b], and [b]energy[/b].
 
 Difficulty and speed increase as you win nanogames, and that means higher scores. Speed and energy decrease when you lose nanogames, and [b]if your energy reaches 0, the game is over[/b].
 
 [center][img]res://places/arcade_machine/tutorial/_assets/status_indicators.png[/img][/center]"
-text = "After winning (or losing) a nanogame, keep an eye at those indicators on the top. They indicate respectively: the difficulty, speed, and energy. 
+text = "After winning (or losing) a nanogame, keep an eye at those indicators on the top. They indicate respectively: the difficulty, speed, and energy.
 
 Difficulty and speed increase as you win nanogames, and that means higher scores. Speed and energy decrease when you lose nanogames, and if your energy reaches 0, the game is over.
 
