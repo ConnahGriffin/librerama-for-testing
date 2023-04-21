@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Librerama\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2023-03-20 23:37+0000\n"
+"PO-Revision-Date: 2023-03-28 14:37+0000\n"
 "Last-Translator: Yeldham <michaelalexsander@protonmail.com>\n"
 "Language-Team: Portuguese (Brazil) <https://translate.codeberg.org/projects/"
 "librerama/librerama/pt_BR/>\n"
@@ -21,115 +21,115 @@ msgstr "Linguagem:"
 msgid "System Default"
 msgstr "Padrão do Sistema"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:100
+#: ../dialogs/settings_dialog/settings_dialog.gd:103
 msgid "Fullscreen Window"
 msgstr "Tela Cheia"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:110
+#: ../dialogs/settings_dialog/settings_dialog.gd:113
 msgid "Pause When the Game Loses Focus"
 msgstr "Pausar Quando o Jogo Perder Foco"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:122
+#: ../dialogs/settings_dialog/settings_dialog.gd:125
 msgid "Mute When the Game Loses Focus"
 msgstr "Mutar Quando o Jogo Perder Foco"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:132
+#: ../dialogs/settings_dialog/settings_dialog.gd:135
 msgid "Show Warning About Community Nanogames"
 msgstr "Mostrar Aviso Sobre Nanojogos da Comunidade"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:142
+#: ../dialogs/settings_dialog/settings_dialog.gd:145
 msgid "General"
 msgstr "Geral"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:154
+#: ../dialogs/settings_dialog/settings_dialog.gd:157
 msgid "Main Control:"
 msgstr "Controle Principal:"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:163
+#: ../dialogs/settings_dialog/settings_dialog.gd:166
 msgid "Automatic"
 msgstr "Automático"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:166
+#: ../dialogs/settings_dialog/settings_dialog.gd:169
 msgid "Touchscreen"
 msgstr "Tela Sensível ao Toque"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:168
+#: ../dialogs/settings_dialog/settings_dialog.gd:171
 msgid "Joypad"
 msgstr "Joypad"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:170
+#: ../dialogs/settings_dialog/settings_dialog.gd:173
 msgid "Joypad and Touchscreen"
 msgstr "Joypad e Touchscreen"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:173
+#: ../dialogs/settings_dialog/settings_dialog.gd:176
 msgid "Keyboard and Mouse"
 msgstr "Teclado e Mouse"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:189
+#: ../dialogs/settings_dialog/settings_dialog.gd:192
 msgid "Switch Touch Controls Positions"
 msgstr "Trocar Posições dos Controles de Toque"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:203
+#: ../dialogs/settings_dialog/settings_dialog.gd:206
 msgid "Up:"
 msgstr "Cima:"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:205
+#: ../dialogs/settings_dialog/settings_dialog.gd:208
 msgid "Down:"
 msgstr "Baixo:"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:207
+#: ../dialogs/settings_dialog/settings_dialog.gd:210
 msgid "Left:"
 msgstr "Esquerda:"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:209
+#: ../dialogs/settings_dialog/settings_dialog.gd:212
 msgid "Right:"
 msgstr "Direita:"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:211
+#: ../dialogs/settings_dialog/settings_dialog.gd:214
 msgid "Action:"
 msgstr "Ação:"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:251
+#: ../dialogs/settings_dialog/settings_dialog.gd:254
 msgid "Controls"
 msgstr "Controles"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:267
+#: ../dialogs/settings_dialog/settings_dialog.gd:270
 msgid "Everything:"
 msgstr "Tudo:"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:268
+#: ../dialogs/settings_dialog/settings_dialog.gd:271
 msgid "Music:"
 msgstr "Música:"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:269
+#: ../dialogs/settings_dialog/settings_dialog.gd:272
 msgid "Effects:"
 msgstr "Efeitos:"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:295
+#: ../dialogs/settings_dialog/settings_dialog.gd:298
 msgid "Volume"
 msgstr "Volume"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:331
+#: ../dialogs/settings_dialog/settings_dialog.gd:334
 #: ../dialogs/settings_dialog/input_dialog.gd:118
 msgid "Up"
 msgstr "Cima"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:332
+#: ../dialogs/settings_dialog/settings_dialog.gd:335
 #: ../dialogs/settings_dialog/input_dialog.gd:119
 msgid "Down"
 msgstr "Baixo"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:333
+#: ../dialogs/settings_dialog/settings_dialog.gd:336
 #: ../dialogs/settings_dialog/input_dialog.gd:120
 msgid "Left"
 msgstr "Esquerda"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:334
+#: ../dialogs/settings_dialog/settings_dialog.gd:337
 #: ../dialogs/settings_dialog/input_dialog.gd:121
 msgid "Right"
 msgstr "Direita"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:339
+#: ../dialogs/settings_dialog/settings_dialog.gd:342
 #: ../dialogs/settings_dialog/input_dialog.gd:125
 msgid "Spacebar"
 msgstr "Espaço"
@@ -1760,8 +1760,8 @@ msgid ""
 "Let the [b][wave freq=3][rainbow freq=0.4]F U N[/rainbow][/wave][/b] "
 "procedure commence!"
 msgstr ""
-"Que o procedimento de [b][wave freq=3][rainbow freq=0.4]D I V E R S Ã O[/"
-"rainbow][/wave][/b] comece!"
+"Que o procedimento de [b][wave freq=3][rainbow freq=0.4]D I V E R S Ã "
+"O[/rainbow][/wave][/b] comece!"
 
 #: ../places/lobby/assistants/placeholder/dialog.json:62
 msgid ""

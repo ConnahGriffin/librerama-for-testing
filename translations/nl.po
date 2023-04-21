@@ -20,115 +20,115 @@ msgstr "Taal:"
 msgid "System Default"
 msgstr "Systeemtaal"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:100
+#: ../dialogs/settings_dialog/settings_dialog.gd:103
 msgid "Fullscreen Window"
 msgstr "Schermvullende weergave"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:110
+#: ../dialogs/settings_dialog/settings_dialog.gd:113
 msgid "Pause When the Game Loses Focus"
 msgstr "Onderbreken als game ontfocust is"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:122
+#: ../dialogs/settings_dialog/settings_dialog.gd:125
 msgid "Mute When the Game Loses Focus"
 msgstr "Dempen als game ontfocust is"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:132
+#: ../dialogs/settings_dialog/settings_dialog.gd:135
 msgid "Show Warning About Community Nanogames"
 msgstr "Waarschuwing tonen over nanogames"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:142
+#: ../dialogs/settings_dialog/settings_dialog.gd:145
 msgid "General"
 msgstr "Algemeen"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:154
+#: ../dialogs/settings_dialog/settings_dialog.gd:157
 msgid "Main Control:"
 msgstr "Algemene bediening:"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:163
+#: ../dialogs/settings_dialog/settings_dialog.gd:166
 msgid "Automatic"
 msgstr "Automatisch"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:166
+#: ../dialogs/settings_dialog/settings_dialog.gd:169
 msgid "Touchscreen"
 msgstr "Touchscreen"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:168
+#: ../dialogs/settings_dialog/settings_dialog.gd:171
 msgid "Joypad"
 msgstr "Joypad"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:170
+#: ../dialogs/settings_dialog/settings_dialog.gd:173
 msgid "Joypad and Touchscreen"
 msgstr "Joypad en touchscreen"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:173
+#: ../dialogs/settings_dialog/settings_dialog.gd:176
 msgid "Keyboard and Mouse"
 msgstr "Muis en toetsenbord"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:189
+#: ../dialogs/settings_dialog/settings_dialog.gd:192
 msgid "Switch Touch Controls Positions"
 msgstr "Locatie van touchbediening wijzigen"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:203
+#: ../dialogs/settings_dialog/settings_dialog.gd:206
 msgid "Up:"
 msgstr "Omhoog:"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:205
+#: ../dialogs/settings_dialog/settings_dialog.gd:208
 msgid "Down:"
 msgstr "Omlaag:"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:207
+#: ../dialogs/settings_dialog/settings_dialog.gd:210
 msgid "Left:"
 msgstr "Links:"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:209
+#: ../dialogs/settings_dialog/settings_dialog.gd:212
 msgid "Right:"
 msgstr "Rechts:"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:211
+#: ../dialogs/settings_dialog/settings_dialog.gd:214
 msgid "Action:"
 msgstr "Actie:"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:251
+#: ../dialogs/settings_dialog/settings_dialog.gd:254
 msgid "Controls"
 msgstr "Bediening"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:267
+#: ../dialogs/settings_dialog/settings_dialog.gd:270
 msgid "Everything:"
 msgstr "Alles:"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:268
+#: ../dialogs/settings_dialog/settings_dialog.gd:271
 msgid "Music:"
 msgstr "Muziek:"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:269
+#: ../dialogs/settings_dialog/settings_dialog.gd:272
 msgid "Effects:"
 msgstr "Effecten:"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:295
+#: ../dialogs/settings_dialog/settings_dialog.gd:298
 msgid "Volume"
 msgstr "Volume"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:331
+#: ../dialogs/settings_dialog/settings_dialog.gd:334
 #: ../dialogs/settings_dialog/input_dialog.gd:118
 msgid "Up"
 msgstr "Omhoog"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:332
+#: ../dialogs/settings_dialog/settings_dialog.gd:335
 #: ../dialogs/settings_dialog/input_dialog.gd:119
 msgid "Down"
 msgstr "Omlaag"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:333
+#: ../dialogs/settings_dialog/settings_dialog.gd:336
 #: ../dialogs/settings_dialog/input_dialog.gd:120
 msgid "Left"
 msgstr "Links"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:334
+#: ../dialogs/settings_dialog/settings_dialog.gd:337
 #: ../dialogs/settings_dialog/input_dialog.gd:121
 msgid "Right"
 msgstr "Rechts"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:339
+#: ../dialogs/settings_dialog/settings_dialog.gd:342
 #: ../dialogs/settings_dialog/input_dialog.gd:125
 msgid "Spacebar"
 msgstr "Spatiebalk"
@@ -447,8 +447,8 @@ msgid ""
 "to do... Whatever it's supposed to be doing."
 msgstr ""
 "Machines hebben eens in de zoveel tijd een kalibratie nodig, zo ook deze. "
-"Stop voldoende keren precies op het streepje zodat deze hoop metaal weer kan…"
-" nou ja, weer kan doen wat het moet doen."
+"Stop voldoende keren precies op het streepje zodat deze hoop metaal weer "
+"kan… nou ja, weer kan doen wat het moet doen."
 
 #: ../nanogames/gadget_inspection/nanogame.json:9
 msgid "Machine"
@@ -531,9 +531,9 @@ msgid ""
 "in place."
 msgstr ""
 "De wet van de zwaartekracht dicteert dat objecten met een grote massa elkaar "
-"aantrekken, tenzij je over de kracht van [vul hier wat technisch gewauwel in]"
-" beschikt. Zorg er voor dat je de pilaren ontwijkt, want de wet van beweging "
-"is nog steeds van kracht."
+"aantrekken, tenzij je over de kracht van [vul hier wat technisch gewauwel "
+"in] beschikt. Zorg er voor dat je de pilaren ontwijkt, want de wet van "
+"beweging is nog steeds van kracht."
 
 #: ../nanogames/gravity_shift/nanogame.json:9
 msgid "Robot"
@@ -1473,8 +1473,8 @@ msgstr ""
 "en wat het doel van het spel is[/b]. De minispellen duren slechts een paar "
 "seconden, dus denk snel!\n"
 "\n"
-"[center][img]res://places/arcade_machine/tutorial/_assets/kickoff."
-"png[/img][/center]"
+"[center][img]res://places/arcade_machine/tutorial/_assets/kickoff.png[/img][/"
+"center]"
 
 #: ../places/arcade_machine/tutorial/tutorial.tscn:78
 msgid ""
@@ -1517,8 +1517,8 @@ msgstr ""
 "\n"
 "Dus waar wacht je nog op? [b]Ga spelen![/b]\n"
 "\n"
-"[center][img]res://places/arcade_machine/tutorial/_assets/ending."
-"png[/img][/center]"
+"[center][img]res://places/arcade_machine/tutorial/_assets/ending.png[/img][/"
+"center]"
 
 #: ../places/intro/intro.gd:49
 msgid ""
@@ -1617,8 +1617,8 @@ msgid ""
 "Librerama is not just free as in [i]freedom[/i], but also free as in [i]free "
 "of charge[/i], so donations are very much welcomed!"
 msgstr ""
-"Librerama is niet alleen vrij als in [i]vrijheid[/i], maar ook [i]gratis[/i]"
-", dus donaties worden zeer op prijs gesteld!"
+"Librerama is niet alleen vrij als in [i]vrijheid[/i], maar ook [i]gratis[/"
+"i], dus donaties worden zeer op prijs gesteld!"
 
 #: ../places/lobby/about_dialog.gd:198
 msgid ""
@@ -1700,8 +1700,8 @@ msgid ""
 "level=10]ERROR: Value is Null.[/shake][/color]"
 msgstr ""
 "Dit ter vervanging van onze gebruikelijke medewerkers wegens "
-"[color=#46323232][i]print(REPLACEMENT_REASON)[/i][/color] [color=#c35e5e]["
-"shake rate=5 level=10]FOUTMELDING: de waarde is nul.[/shake][/color]"
+"[color=#46323232][i]print(REPLACEMENT_REASON)[/i][/color] [color=#c35e5e]"
+"[shake rate=5 level=10]FOUTMELDING: de waarde is nul.[/shake][/color]"
 
 #: ../places/lobby/assistants/placeholder/dialog.json:29
 msgid ""
@@ -1740,8 +1740,8 @@ msgid ""
 "Comeback whenever your [b][wave freq=3][rainbow freq=0.4]F U N[/rainbow][/"
 "wave][/b] needs a recharge!"
 msgstr ""
-"Kom terug zodra je [b][wave freq=3][rainbow freq=0.4]L O "
-"L[/rainbow][/wave][/b]-niveau op is geraakt!"
+"Kom terug zodra je [b][wave freq=3][rainbow freq=0.4]L O L[/rainbow][/wave][/"
+"b]-niveau op is geraakt!"
 
 #: ../places/lobby/assistants/placeholder/dialog.json:48
 msgid "This hopes its service were of decent quality."
@@ -1761,9 +1761,9 @@ msgid ""
 "color] [color=#c35e5e][shake rate=5 level=10]ERROR: Value is Int.[/shake][/"
 "color] you purchased!"
 msgstr ""
-"We hopen dat je veel plezier hebt van je nieuwe "
-"[color=#46323232][i]print(product_name)[/i][/color] [color=#c35e5e][shake "
-"rate=5 level=10]FOUTMELDING: de waarde is een geheel getal.[/shake][/color]!"
+"We hopen dat je veel plezier hebt van je nieuwe [color=#46323232]"
+"[i]print(product_name)[/i][/color] [color=#c35e5e][shake rate=5 "
+"level=10]FOUTMELDING: de waarde is een geheel getal.[/shake][/color]!"
 
 #: ../places/lobby/assistants/placeholder/dialog.json:69
 msgid ""

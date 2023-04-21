@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Librerama\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2023-03-24 15:37+0000\n"
-"Last-Translator: UltraBlackLinux <mail@chonkyrabbit.eu>\n"
+"PO-Revision-Date: 2023-04-21 19:31+0000\n"
+"Last-Translator: Yeldham <michaelalexsander@protonmail.com>\n"
 "Language-Team: German <https://translate.codeberg.org/projects/librerama/"
 "librerama/de/>\n"
 "Language: de\n"
@@ -21,115 +21,115 @@ msgstr "Sprache:"
 msgid "System Default"
 msgstr "Systemstandard"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:100
+#: ../dialogs/settings_dialog/settings_dialog.gd:103
 msgid "Fullscreen Window"
 msgstr "Vollbildfenster"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:110
+#: ../dialogs/settings_dialog/settings_dialog.gd:113
 msgid "Pause When the Game Loses Focus"
 msgstr "Pausieren, wenn das Spiel den Fokus verliert"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:122
+#: ../dialogs/settings_dialog/settings_dialog.gd:125
 msgid "Mute When the Game Loses Focus"
 msgstr "Verstummen, wenn das Spiel den Fokus verliert"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:132
+#: ../dialogs/settings_dialog/settings_dialog.gd:135
 msgid "Show Warning About Community Nanogames"
 msgstr "Warnung über Gemeinschaftsnanospiele zeigen"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:142
+#: ../dialogs/settings_dialog/settings_dialog.gd:145
 msgid "General"
 msgstr "Allgemein"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:154
+#: ../dialogs/settings_dialog/settings_dialog.gd:157
 msgid "Main Control:"
 msgstr "Hauptsteuerung:"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:163
+#: ../dialogs/settings_dialog/settings_dialog.gd:166
 msgid "Automatic"
 msgstr "Automatisch"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:166
+#: ../dialogs/settings_dialog/settings_dialog.gd:169
 msgid "Touchscreen"
 msgstr "Touchscreen"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:168
+#: ../dialogs/settings_dialog/settings_dialog.gd:171
 msgid "Joypad"
 msgstr "Joypad"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:170
+#: ../dialogs/settings_dialog/settings_dialog.gd:173
 msgid "Joypad and Touchscreen"
 msgstr "Joypad und Touchscreen"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:173
+#: ../dialogs/settings_dialog/settings_dialog.gd:176
 msgid "Keyboard and Mouse"
 msgstr "Tastatur und Maus"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:189
+#: ../dialogs/settings_dialog/settings_dialog.gd:192
 msgid "Switch Touch Controls Positions"
 msgstr "Touch-Steuerungsposition wechseln"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:203
+#: ../dialogs/settings_dialog/settings_dialog.gd:206
 msgid "Up:"
 msgstr "Hoch:"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:205
+#: ../dialogs/settings_dialog/settings_dialog.gd:208
 msgid "Down:"
 msgstr "Runter:"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:207
+#: ../dialogs/settings_dialog/settings_dialog.gd:210
 msgid "Left:"
 msgstr "Links:"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:209
+#: ../dialogs/settings_dialog/settings_dialog.gd:212
 msgid "Right:"
 msgstr "Rechts:"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:211
+#: ../dialogs/settings_dialog/settings_dialog.gd:214
 msgid "Action:"
 msgstr "Aktion:"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:251
+#: ../dialogs/settings_dialog/settings_dialog.gd:254
 msgid "Controls"
 msgstr "Steuerung"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:267
+#: ../dialogs/settings_dialog/settings_dialog.gd:270
 msgid "Everything:"
 msgstr "Alles:"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:268
+#: ../dialogs/settings_dialog/settings_dialog.gd:271
 msgid "Music:"
 msgstr "Musik:"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:269
+#: ../dialogs/settings_dialog/settings_dialog.gd:272
 msgid "Effects:"
 msgstr "Effekte:"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:295
+#: ../dialogs/settings_dialog/settings_dialog.gd:298
 msgid "Volume"
 msgstr "Lautstärke"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:331
+#: ../dialogs/settings_dialog/settings_dialog.gd:334
 #: ../dialogs/settings_dialog/input_dialog.gd:118
 msgid "Up"
 msgstr "Hoch"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:332
+#: ../dialogs/settings_dialog/settings_dialog.gd:335
 #: ../dialogs/settings_dialog/input_dialog.gd:119
 msgid "Down"
 msgstr "Runter"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:333
+#: ../dialogs/settings_dialog/settings_dialog.gd:336
 #: ../dialogs/settings_dialog/input_dialog.gd:120
 msgid "Left"
 msgstr "Links"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:334
+#: ../dialogs/settings_dialog/settings_dialog.gd:337
 #: ../dialogs/settings_dialog/input_dialog.gd:121
 msgid "Right"
 msgstr "Rechts"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:339
+#: ../dialogs/settings_dialog/settings_dialog.gd:342
 #: ../dialogs/settings_dialog/input_dialog.gd:125
 msgid "Spacebar"
 msgstr "Leertaste"
@@ -1707,11 +1707,15 @@ msgstr ""
 "Begleiter für heute sein."
 
 #: ../places/lobby/assistants/placeholder/dialog.json:25
+#, fuzzy
 msgid ""
 "This is replacing our usual staff due to [color=#46323232]"
 "[i]print(REPLACEMENT_REASON)[/i][/color] [color=#c35e5e][shake rate=5 "
 "level=10]ERROR: Value is Null.[/shake][/color]"
 msgstr ""
+"Dies ersetzt unser übliches Personal aufgrund "
+"[color=#46323232][i]print(REPLACEMENT_REASON)[/i][/color] [color=#c35e5e]["
+"shake rate=5 level=10]ERROR: Value is Null.[/shake][/color]"
 
 #: ../places/lobby/assistants/placeholder/dialog.json:29
 msgid ""
@@ -1743,7 +1747,7 @@ msgid ""
 "[wave freq=3][rainbow freq=0.4]F U N[/rainbow][/wave][/b]!"
 msgstr ""
 "Bitte finde dich bei einer unserer Arkade-Maschinen ein, sodass wir mir dem "
-"[b][wave freq=3][rainbow freq=0.4]S P A ß[/rainbow][/wave][/b] beginnen "
+"[b][wave freq=3][rainbow freq=0.4]S P A ß[/rainbow][/wave][/b] beginnen "
 "können!"
 
 #: ../places/lobby/assistants/placeholder/dialog.json:43
@@ -1751,8 +1755,8 @@ msgid ""
 "Comeback whenever your [b][wave freq=3][rainbow freq=0.4]F U N[/rainbow][/"
 "wave][/b] needs a recharge!"
 msgstr ""
-"Komm immer zurück, wenn du eine Ladung [b][wave freq=3][rainbow freq=0.4]S P "
-"A ß[/rainbow][/wave][/b] benötigst!"
+"Komm immer zurück, wenn du eine Ladung [b][wave freq=3][rainbow freq=0.4]S P "
+"A ß[/rainbow][/wave][/b] benötigst!"
 
 #: ../places/lobby/assistants/placeholder/dialog.json:48
 msgid "This hopes its service were of decent quality."
@@ -1763,15 +1767,19 @@ msgid ""
 "Let the [b][wave freq=3][rainbow freq=0.4]F U N[/rainbow][/wave][/b] "
 "procedure commence!"
 msgstr ""
-"Lass uns die [b][wave freq=3][rainbow freq=0.4]S P A ß[/rainbow][/wave][/b] "
+"Lass uns die [b][wave freq=3][rainbow freq=0.4]S P A ß[/rainbow][/wave][/b] "
 "Prozedur beginnen!"
 
 #: ../places/lobby/assistants/placeholder/dialog.json:62
+#, fuzzy
 msgid ""
 "This hopes you enjoy the new [color=#46323232][i]print(product_name)[/i][/"
 "color] [color=#c35e5e][shake rate=5 level=10]ERROR: Value is Int.[/shake][/"
 "color] you purchased!"
 msgstr ""
+"Hoffe, dass du das neue [color=#46323232][i]print(product_name)[/i][/color] "
+"[color=#c35e5e][shake rate=5 level=10]ERROR: Value is Int.[/shake][/color] "
+"genießen, das du gekauft hast!"
 
 #: ../places/lobby/assistants/placeholder/dialog.json:69
 msgid ""
@@ -1913,15 +1921,13 @@ msgid "German"
 msgstr "Deutsch"
 
 msgid "English"
-msgstr ""
+msgstr "Englisch"
 
 msgid "Dutch"
-msgstr ""
+msgstr "Niederländisch"
 
-#, fuzzy
-#| msgid "Portuguese"
 msgid "Portuguese (Brazil)"
-msgstr "Portugiesisch"
+msgstr "Portugiesisch (Brasilien)"
 
 #~ msgid ""
 #~ "This program is [url=https://www.gnu.org/philosophy/free-sw.html]free "
