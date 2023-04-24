@@ -31,6 +31,49 @@
     <url type="translate">https://translate.codeberg.org/projects/librerama/</url>
     <launchable type="desktop-id">page.codeberg.yeldham.Librerama.desktop</launchable>
     <releases>
+        <release version="0.6.0" date="2023-04-24">
+            <description>
+                <p><em>Added</em></p>
+                <ul>
+                    <li>Add lobby! This will be the entrance point to the rest of the game, and where you will be able to buy nanogames (and more in the future), or just talk with the staff (position that for now is solely occupied by a lovable placeholder).</li>
+                    <li>Add option to pick a specific control type in the control settings.</li>
+                    <li>Add tutorial section to the arcade menu.</li>
+                    <li>Add help button to the search bar in the nanogame selection screen, which shows a popup explaining the search features. This should hopefully make them more discoverable.</li>
+                    <li>Add asynchronous shader compilation for the desktop. This will help avoid the micro-stutters that occur when particles appear for the first time.</li>
+                    <li>Add Dutch translation (thanks to Vistaus).</li>
+                    <li>Add keyboard shortcut ("/") to quickly focus the search bar across menus.</li>
+                </ul>
+                <p><em>Changed</em></p>
+                <ul>
+                    <li>Change the initial quantity of nanogames given at the start to 6. More can be bought with tickets in the new lobby.</li>
+                    <li>Allow binding the joysticks in the control settings.</li>
+                    <li>Make nanogame inputs use the left joystick by default when using a joypad.</li>
+                    <li>Nanogames:</li>
+                    <li>- Anagogic Clock: Allow a margin of error of 1 minute in both hour and minute hands on all difficulties.</li>
+                    <li>- Buzzing Lunch: Vertically increase the tongue's hitbox to avoid potential cases where collisions won't register on higher speeds.</li>
+                    <li>Take into account the joystick deadzone on some areas.</li>
+                    <li>Hide pause button when using a joypad.</li>
+                    <li>Add best scores that haven't beat any previous ones if there's still space in the statistics screen.</li>
+                    <li>Keep popup dialogs centered when the screen size is changed.</li>
+                    <li>Stop the community nanogames warning from appearing at the start when community nanogames were enabled before.</li>
+                    <li>Better center status icons in the nanogame HUD.</li>
+                    <li>Give a more subtle appearance to the nanogame description panel in the pause screen.</li>
+                </ul>
+                <p><em>Fixed</em></p>
+                <ul>
+                    <li>Fix overuse of VRAM.</li>
+                    <li>Nanogames:</li>
+                    <li>- Countin' Candy: Fix one of the answers sometimes showing a less than 1 value in difficulty 3.</li>
+                    <li>- Woozy Chomper: Fix Woozy's body segments still moving once the nanogame is over.</li>
+                    <li>Fix actions from joypad inputs and touch buttons not triggering if they were held before a nanogame is listening for inputs.</li>
+                    <li>Fix cases where a selected nanogame button couldn't be pressed when using the randomize feature in the nanogame selection screen.</li>
+                    <li>Fix search bars with text changing size when the window is resized.</li>
+                    <li>Fix rare, yet insistent bug in the nanogame selection screen when typing too fast, again...</li>
+                    <li>Fix best scores not being updated if a new one has the same points as the others.</li>
+                    <li>Fix being able to pause just as the gates in the nanogame HUD close at the start, which caused problems with the music.</li>
+                </ul>
+            </description>
+        </release>
         <release version="0.5.0" date="2021-11-20">
             <description>
                 <p><em>Added</em></p>
