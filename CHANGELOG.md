@@ -35,6 +35,8 @@ bought with tickets in the new lobby.
   - Buzzing Lunch: Vertically increase the tongue's hitbox to avoid potential
   cases where collisions won't register on higher speeds.
 - Take into account the joystick deadzone on some areas.
+- Make use of multithreading when switching scenes and loading nanogames (if
+the platform allows it).
 - Hide pause button when using a joypad.
 - Add best scores that haven't beat any previous ones if there's still space in
 the statistics screen.

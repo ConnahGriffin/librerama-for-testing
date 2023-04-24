@@ -197,7 +197,7 @@ func _notification(what: int) -> void:
 					"game_settings/mute_focus_lost"):
 				AudioServer.set_bus_mute(0, true)
 		NOTIFICATION_WM_QUIT_REQUEST:
-			if _scene_loader.is_active():
+			if OS.can_use_threads() and _scene_loader.is_active():
 				_scene_loader.wait_to_finish()
 		NOTIFICATION_TRANSLATION_CHANGED:
 			if not _is_turning_locale_system_default:
@@ -217,18 +217,22 @@ func _process(delta: float) -> void:
 
 
 func switch_main_scene(path: String) -> void:
-	if _scene_loader.is_active():
+	var has_threading = OS.can_use_threads()
+	if has_threading and _scene_loader.is_active():
 		push_error("The game manager is already switching the main scene.")
 
 		return
 
 	fade_in()
 
-	# warning-ignore:return_value_discarded
-	_scene_loader.start(self, "_load_scene", path)
+	if has_threading:
+		# warning-ignore:return_value_discarded
+		_scene_loader.start(self, "_load_scene", path)
 
 	yield(self, "faded_in")
-	var scene: PackedScene = _scene_loader.wait_to_finish()
+	var scene: PackedScene = _scene_loader.wait_to_finish() if has_threading\
+			else _load_scene(path)
+
 	if scene != null:
 		_previous_scene_name = get_tree().current_scene.get_name()
 
@@ -279,7 +283,7 @@ func save_settings() -> void:
 
 
 func fade_in() -> void:
-	if _scene_loader.is_active():
+	if OS.can_use_threads() and _scene_loader.is_active():
 		push_warning("The game manager has fading priority when switching " +\
 				"the main scene.")
 
@@ -306,7 +310,7 @@ func fade_in() -> void:
 
 
 func fade_out() -> void:
-	if _scene_loader.is_active():
+	if OS.can_use_threads() and _scene_loader.is_active():
 		push_warning("The game manager has fading priority when switching " +\
 				"the main scene.")
 

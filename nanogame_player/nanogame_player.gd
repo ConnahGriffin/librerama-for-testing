@@ -139,7 +139,8 @@ func _notification(what: int) -> void:
 			if _nanogame_translation != null:
 				TranslationServer.add_translation(_nanogame_translation)
 		NOTIFICATION_WM_QUIT_REQUEST:
-			if _nanogame_scene_instantiator.is_active():
+			if  OS.can_use_threads() and\
+					_nanogame_scene_instantiator.is_active():
 				_nanogame_scene_instantiator.wait_to_finish()
 
 			# Avoid getting an error in case the nanogame has something that
@@ -291,7 +292,7 @@ func stop() -> void:
 
 	_is_playing = false
 
-	if _nanogame_scene_instantiator.is_active():
+	if OS.can_use_threads() and _nanogame_scene_instantiator.is_active():
 		_nanogame_scene_instantiator.wait_to_finish()
 
 	if _nanogame_current != null:
@@ -494,9 +495,10 @@ func _next_nanogame() -> void:
 	_joycursor_position = rect_size / 2
 
 	if yield_nanogame_swapping:
-		# warning-ignore:return_value_discarded
-		_nanogame_scene_instantiator.start(
-				self, "_instantiate_nanogame_scene", _nanogame_current)
+		if OS.can_use_threads():
+			# warning-ignore:return_value_discarded
+			_nanogame_scene_instantiator.start(
+					self, "_instantiate_nanogame_scene", _nanogame_current)
 
 		# warning-ignore:function_may_yield
 		_yield = _yield_state()
@@ -508,13 +510,16 @@ func _next_nanogame() -> void:
 		if not _is_playing:
 			return
 
-		if _nanogame_scene_instantiator.is_active():
-			_nanogame_scene = _nanogame_scene_instantiator.wait_to_finish()
-			if _nanogame_scene == null:
-				emit_signal("error_occured", _nanogame_current)
-				stop()
+		_nanogame_scene = _nanogame_scene_instantiator.wait_to_finish()\
+				if OS.can_use_threads() and\
+				_nanogame_scene_instantiator.is_active() else\
+				_instantiate_nanogame_scene(_nanogame_current)
 
-				return
+		if _nanogame_scene == null:
+			emit_signal("error_occured", _nanogame_current)
+			stop()
+
+			return
 	else:
 		_nanogame_scene = _instantiate_nanogame_scene(_nanogame_current)
 		if _nanogame_scene == null:

@@ -52,6 +52,7 @@
                     <li>- Anagogic Clock: Allow a margin of error of 1 minute in both hour and minute hands on all difficulties.</li>
                     <li>- Buzzing Lunch: Vertically increase the tongue's hitbox to avoid potential cases where collisions won't register on higher speeds.</li>
                     <li>Take into account the joystick deadzone on some areas.</li>
+                    <li>Make use of multithreading when switching scenes and loading nanogames (if the platform allows it).</li>
                     <li>Hide pause button when using a joypad.</li>
                     <li>Add best scores that haven't beat any previous ones if there's still space in the statistics screen.</li>
                     <li>Keep popup dialogs centered when the screen size is changed.</li>
