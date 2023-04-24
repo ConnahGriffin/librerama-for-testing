@@ -31,7 +31,7 @@
     <url type="translate">https://translate.codeberg.org/projects/librerama/</url>
     <launchable type="desktop-id">page.codeberg.yeldham.Librerama.desktop</launchable>
     <releases>
-        <release version="0.6.0" date="2023-04-24">
+        <release version="0.6.0" date="2023-04-25">
             <description>
                 <p><em>Added</em></p>
                 <ul>
