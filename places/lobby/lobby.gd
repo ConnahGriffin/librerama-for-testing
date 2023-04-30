@@ -75,6 +75,9 @@ func _ready() -> void:
 		backpack.disabled = true
 		backpack.theme_type_variation = "ButtonLocked"
 
+	if OS.has_feature("web"):
+		$Menu/Quit.hide()
+
 	if GameManager.get_previous_scene_name() == "Intro":
 		($Door as AudioStreamPlayer).play()
 

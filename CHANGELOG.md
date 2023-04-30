@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to
 [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- Fix "Quit" button being shown in the lobby when playing on the browser.
+
 ## [0.6.0] - 2023-04-25
 
 ### Added
@@ -268,6 +274,7 @@ This error is very easy to encounter on Android.
 - Fix some areas not updating their texts when changing the language.
 - Fix incorrect source link in "Anagogic Clock" nanogame.
 
+[Unreleased]: https://codeberg.org/Librerama/librerama/compare/v0.6.0...master
 [0.6.0]: https://codeberg.org/Librerama/librerama/compare/v0.5.0...v0.6.0
 [0.5.0]: https://codeberg.org/Librerama/librerama/compare/v0.4.1...v0.5.0
 [0.4.1]: https://codeberg.org/Librerama/librerama/compare/v0.4.0...v0.4.1
