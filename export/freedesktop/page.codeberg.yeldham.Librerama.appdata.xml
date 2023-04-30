@@ -25,6 +25,7 @@
         <category>Game</category>
         <category>ArcadeGame</category>
     </categories>
+    <url type="homepage">https://librerama.codeberg.page/</url>
     <url type="bugtracker">https://codeberg.org/Librerama/librerama/issues</url>
     <url type="donation">https://liberapay.com/Yeldham</url>
     <url type="help">https://codeberg.org/Librerama/librerama/wiki</url>
