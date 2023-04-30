@@ -10,6 +10,7 @@ and this project adheres to
 
 ### Fixed
 
+- Fix focus and visibility problems with the speech buttons in the lobby.
 - Fix "Quit" button being shown in the lobby when playing on the browser.
 
 ## [0.6.0] - 2023-04-25

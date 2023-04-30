@@ -206,6 +206,9 @@ func _start_dialog(topic: String, is_forcing_yield:=false) -> void:
 	var skip := $Speech/Skip as Button
 	var next := $Speech/Next as Button
 
+	skip.hide()
+	next.hide()
+
 	for i in dialog_size:
 		var element = dialog[i]
 		var text := ""
@@ -228,10 +231,11 @@ func _start_dialog(topic: String, is_forcing_yield:=false) -> void:
 			skip.show()
 			skip.grab_focus()
 			yield(_speak_dialog_text(text), "completed")
-			skip.hide()
 
 			next.show()
-			next.grab_focus()
+			if skip.has_focus():
+				next.grab_focus()
+			skip.hide()
 			yield(next, "pressed")
 		elif is_forcing_yield:
 			set_process_input(true)
