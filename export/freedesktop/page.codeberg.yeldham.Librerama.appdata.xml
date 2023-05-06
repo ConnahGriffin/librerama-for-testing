@@ -32,6 +32,15 @@
     <url type="translate">https://translate.codeberg.org/projects/librerama/</url>
     <launchable type="desktop-id">page.codeberg.yeldham.Librerama.desktop</launchable>
     <releases>
+        <release version="0.6.1" date="2023-05-06">
+            <description>
+                <p><em>Fixed</em></p>
+                <ul>
+                    <li>Fix focus and visibility problems with the speech buttons in the lobby.</li>
+                    <li>Fix "Quit" button being shown in the lobby when playing on the browser.</li>
+                </ul>
+            </description>
+        </release>
         <release version="0.6.0" date="2023-04-25">
             <description>
                 <p><em>Added</em></p>
