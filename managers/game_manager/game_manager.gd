@@ -40,7 +40,7 @@ enum ControlTypes {
 	KEYBOARD,
 }
 
-const VERSION = "0.6.1"
+const VERSION = "0.7.0"
 
 const SETTINGS_PATH = "user://settings.ini"
 
