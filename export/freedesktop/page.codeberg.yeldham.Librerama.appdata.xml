@@ -27,9 +27,10 @@
     </categories>
     <url type="homepage">https://librerama.codeberg.page/</url>
     <url type="bugtracker">https://codeberg.org/Librerama/librerama/issues</url>
-    <url type="donation">https://liberapay.com/Yeldham</url>
     <url type="help">https://codeberg.org/Librerama/librerama/wiki</url>
+    <url type="donation">https://liberapay.com/Yeldham</url>
     <url type="translate">https://translate.codeberg.org/projects/librerama/</url>
+    <url type="vcs-browser">https://codeberg.org/Librerama/librerama</url>
     <launchable type="desktop-id">page.codeberg.yeldham.Librerama.desktop</launchable>
     <releases>
         <release version="0.6.1" date="2023-05-06">
@@ -266,6 +267,7 @@
     <developer_name>Michael Alexsander</developer_name>
     <requires>
         <display_length compare="ge">360</display_length>
+        <internet>offline-only</internet>
     </requires>
     <recommends>
         <control>gamepad</control>
