@@ -1,8 +1,12 @@
 # Godot
 .import/
+addons/*
 
 # Librerama
+!addons/export_helper/
 tools/nanogame_debugger/debug_session.ini
+_export/*
+!_export/.gdignore
 
 # Mono
 .mono/

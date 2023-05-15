@@ -70,6 +70,10 @@ window/stretch/aspect="keep_height"
 
 search_in_file_extensions=PoolStringArray( "gd", "gdshader", "json" )
 
+[editor_plugins]
+
+enabled=PoolStringArray( "res://addons/export_helper/plugin.cfg" )
+
 [filesystem]
 
 import/open_asset_import/use_fbx=false
