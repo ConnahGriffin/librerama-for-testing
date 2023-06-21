@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Librerama\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2023-04-21 19:31+0000\n"
-"Last-Translator: Yeldham <michaelalexsander@protonmail.com>\n"
+"PO-Revision-Date: 2023-06-20 20:02+0000\n"
+"Last-Translator: Frederik Zorn <federdaemn@mail.de>\n"
 "Language-Team: German <https://translate.codeberg.org/projects/librerama/"
 "librerama/de/>\n"
 "Language: de\n"
@@ -11,7 +11,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.16.4\n"
+"X-Generator: Weblate 4.17\n"
 
 #: ../dialogs/settings_dialog/settings_dialog.gd:51
 msgid "Language:"
@@ -937,8 +937,8 @@ msgstr ""
 "ein bösartiges programmiertes Nanospiel könnte mit deinem Gerät bösartige "
 "Dinge tun.\n"
 "\n"
-"Stell sicher, dass die Gemeinschaftsnanospiele, die du spielst, von einer "
-"vertrauenswürdigen Quelle stammen.\n"
+"[b]Stell sicher, dass die Gemeinschaftsnanospiele, die du spielst, von einer "
+"vertrauenswürdigen Quelle stammen.[/b]\n"
 "\n"
 "Außerdem gibt es keine Tickets für das Spielen."
 
@@ -1707,7 +1707,6 @@ msgstr ""
 "Begleiter für heute sein."
 
 #: ../places/lobby/assistants/placeholder/dialog.json:25
-#, fuzzy
 msgid ""
 "This is replacing our usual staff due to [color=#46323232]"
 "[i]print(REPLACEMENT_REASON)[/i][/color] [color=#c35e5e][shake rate=5 "
@@ -1715,7 +1714,7 @@ msgid ""
 msgstr ""
 "Dies ersetzt unser übliches Personal aufgrund "
 "[color=#46323232][i]print(REPLACEMENT_REASON)[/i][/color] [color=#c35e5e]["
-"shake rate=5 level=10]ERROR: Value is Null.[/shake][/color]"
+"shake rate=5 level=10]FEHLER: Wert ist Null.[/shake][/color]"
 
 #: ../places/lobby/assistants/placeholder/dialog.json:29
 msgid ""
@@ -1771,15 +1770,15 @@ msgstr ""
 "Prozedur beginnen!"
 
 #: ../places/lobby/assistants/placeholder/dialog.json:62
-#, fuzzy
 msgid ""
 "This hopes you enjoy the new [color=#46323232][i]print(product_name)[/i][/"
 "color] [color=#c35e5e][shake rate=5 level=10]ERROR: Value is Int.[/shake][/"
 "color] you purchased!"
 msgstr ""
-"Hoffe, dass du das neue [color=#46323232][i]print(product_name)[/i][/color] "
-"[color=#c35e5e][shake rate=5 level=10]ERROR: Value is Int.[/shake][/color] "
-"genießen, das du gekauft hast!"
+"Dies hofft, dass du das neue "
+"[color=#46323232][i]print(product_name)[/i][/color] [color=#c35e5e][shake "
+"rate=5 level=10]FEHLER: Wert ist Int.[/shake][/color] genießt, das du "
+"gekauft hast!"
 
 #: ../places/lobby/assistants/placeholder/dialog.json:69
 msgid ""

@@ -1,0 +1,1907 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Librerama\n"
+"PO-Revision-Date: 2023-06-21 13:34+0000\n"
+"Last-Translator: jorgesumle <jorgesumle@freakspot.net>\n"
+"Language-Team: Esperanto <https://translate.codeberg.org/projects/librerama/"
+"librerama/eo/>\n"
+"Language: eo\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 4.17\n"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:51
+msgid "Language:"
+msgstr "Lingvo:"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:62
+msgid "System Default"
+msgstr "Sisteme implicita"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:103
+msgid "Fullscreen Window"
+msgstr "Plenekrana fenestro"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:113
+msgid "Pause When the Game Loses Focus"
+msgstr "Paŭzigi, kiam la ludo malfokusiĝas"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:125
+msgid "Mute When the Game Loses Focus"
+msgstr "Silentigi, kiam la ludo malfokusiĝas"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:135
+msgid "Show Warning About Community Nanogames"
+msgstr "Montri averton pri komunumaj ludetetoj"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:145
+msgid "General"
+msgstr "Ĝenerala"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:157
+msgid "Main Control:"
+msgstr "Ĉefa kontrolilo:"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:166
+msgid "Automatic"
+msgstr "Aŭtomata"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:169
+msgid "Touchscreen"
+msgstr "Tuŝekrano"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:171
+msgid "Joypad"
+msgstr "Ludregilo"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:173
+msgid "Joypad and Touchscreen"
+msgstr "Ludregilo kaj tuŝekrano"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:176
+msgid "Keyboard and Mouse"
+msgstr "Klavaro kaj muso"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:192
+msgid "Switch Touch Controls Positions"
+msgstr "Ŝanĝi tuŝekranajn poziciojn de kontroliloj"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:206
+msgid "Up:"
+msgstr "Supren:"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:208
+msgid "Down:"
+msgstr "Malsupren:"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:210
+msgid "Left:"
+msgstr "Maldekstren:"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:212
+msgid "Right:"
+msgstr "Dekstren:"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:214
+msgid "Action:"
+msgstr "Ago:"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:254
+msgid "Controls"
+msgstr "Regiloj"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:270
+msgid "Everything:"
+msgstr "Ĉio:"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:271
+msgid "Music:"
+msgstr "Muziko:"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:272
+msgid "Effects:"
+msgstr "Efektoj:"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:298
+msgid "Volume"
+msgstr "Laŭteco"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:334
+#: ../dialogs/settings_dialog/input_dialog.gd:118
+msgid "Up"
+msgstr "Supren"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:335
+#: ../dialogs/settings_dialog/input_dialog.gd:119
+msgid "Down"
+msgstr "Malsupren"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:336
+#: ../dialogs/settings_dialog/input_dialog.gd:120
+msgid "Left"
+msgstr "Maldekstren"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:337
+#: ../dialogs/settings_dialog/input_dialog.gd:121
+msgid "Right"
+msgstr "Dekstren"
+
+#: ../dialogs/settings_dialog/settings_dialog.gd:342
+#: ../dialogs/settings_dialog/input_dialog.gd:125
+msgid "Spacebar"
+msgstr "Spacoklavo"
+
+#: ../dialogs/settings_dialog/input_dialog.gd:93
+msgid "Invalid input, try another."
+msgstr "Nevalida enigo, provu alian."
+
+#: ../dialogs/settings_dialog/input_dialog.gd:96
+msgid "Press the desired new input in your joypad."
+msgstr "Premu la deziratan novan enigon en via ludregilo."
+
+#: ../dialogs/settings_dialog/input_dialog.gd:97
+msgid "Press the desired new input in your keyboard."
+msgstr "Premu la deziratan novan enigon en via klavaro."
+
+#: ../dialogs/settings_dialog/input_dialog.gd:106
+msgid "[Invalid Input]"
+msgstr "[Nevalida enigo]"
+
+#: ../dialogs/settings_dialog/input_dialog.gd:110
+msgid "[None Selected]"
+msgstr "[Neniu elektita]"
+
+#: ../dialogs/simple_dialog/simple_dialog.tscn:37
+msgid "Cancel"
+msgstr "Nuligi"
+
+#: ../dialogs/simple_dialog/simple_dialog.tscn:50
+#: ../dialogs/simple_dialog/simple_dialog.gd:59
+#: ../dialogs/tab_dialog/tab_dialog.tscn:39
+msgid "Close"
+msgstr "Malfermi"
+
+#: ../dialogs/simple_dialog/simple_dialog.gd:60 ../places/intro/intro.tscn:46
+msgid "OK"
+msgstr "Bone"
+
+#: ../managers/game_manager/game_manager.gd:416
+msgid "Left Stick Up"
+msgstr "Maldekstra stango supren"
+
+#: ../managers/game_manager/game_manager.gd:417
+msgid "Left Stick Down"
+msgstr "Maldekstra stango malsupren"
+
+#: ../managers/game_manager/game_manager.gd:418
+msgid "Left Stick Left"
+msgstr "Maldekstra stango maldekstren"
+
+#: ../managers/game_manager/game_manager.gd:419
+msgid "Left Stick Right"
+msgstr "Maldekstra stango dekstren"
+
+#: ../managers/game_manager/game_manager.gd:420
+msgid "Right Stick Up"
+msgstr "Dekstra stango supren"
+
+#: ../managers/game_manager/game_manager.gd:421
+msgid "Right Stick Down"
+msgstr "Dekstra stango malsupren"
+
+#: ../managers/game_manager/game_manager.gd:422
+msgid "Right Stick Left"
+msgstr "Dekstra stango maldekstren"
+
+#: ../managers/game_manager/game_manager.gd:423
+msgid "Right Stick Right"
+msgstr "Dekstra stango dekstren"
+
+#: ../managers/game_manager/game_manager.gd:424
+msgid "DPAD Up"
+msgstr "Ikso-regilo supren"
+
+#: ../managers/game_manager/game_manager.gd:425
+msgid "DPAD Down"
+msgstr "Ikso-regilo malsupren"
+
+#: ../managers/game_manager/game_manager.gd:426
+msgid "DPAD Left"
+msgstr "Ikso-regilo maldekstren"
+
+#: ../managers/game_manager/game_manager.gd:427
+msgid "DPAD Right"
+msgstr "Ikso-regilo dekstren"
+
+#: ../managers/game_manager/game_manager.gd:428
+msgid "Face Button Top"
+msgstr "Supra fronta butono"
+
+#: ../managers/game_manager/game_manager.gd:429
+msgid "Face Button Bottom"
+msgstr "Malsupra fronta butono"
+
+#: ../managers/game_manager/game_manager.gd:430
+msgid "Face Button Left"
+msgstr "Maldekstra fronta butono"
+
+#: ../managers/game_manager/game_manager.gd:431
+msgid "Face Button Right"
+msgstr "Dekstra fronta butono"
+
+#: ../nanogame_player/nanogame.gd:397
+msgid "%s, %s"
+msgstr "%s, %s"
+
+#: ../nanogame_player/nanogame.gd:446
+msgid "Navigation"
+msgstr "Navigado"
+
+#: ../nanogame_player/nanogame.gd:449
+msgid "Action"
+msgstr "Ago"
+
+#: ../nanogame_player/nanogame.gd:452
+msgid "Navigation and Action"
+msgstr "Navigado kaj ago"
+
+#: ../nanogame_player/nanogame.gd:455
+msgid "Drag and Drop"
+msgstr "Ŝovi kaj demeti"
+
+#: ../nanogame_player/nanogame.gd:464
+msgid "Objective"
+msgstr "Celo"
+
+#: ../nanogame_player/nanogame.gd:467
+msgid "Survival"
+msgstr "Supervivo"
+
+#: ../nanogame_player/nanogame.gd:476
+msgid "Unknown"
+msgstr "Nekonata"
+
+#: ../nanogame_player/nanogame.gd:526
+msgid "Public Domain"
+msgstr "Publika havaĵo"
+
+#: ../nanogame_player/nanogame.gd:530
+msgid "Non-Free"
+msgstr "Proprieta"
+
+#: ../nanogames/anagogic_clock/nanogame.json:2
+msgid "Anagogic Clock"
+msgstr "Analoga horloĝo"
+
+#: ../nanogames/anagogic_clock/nanogame.json:3
+msgid "ADJUST!"
+msgstr "ĜUSTIGU!"
+
+#: ../nanogames/anagogic_clock/nanogame.json:4
+msgid ""
+"This peculiar clock seems broken, but its center panel can help you put the "
+"hands where they should be, as long as you know how analog clocks work. You "
+"DO know, right?"
+msgstr ""
+"Ĉi tiu neordinara horloĝo ŝajnas rompita, sed ĝia centra panelo povas helpi "
+"al vi meti la indikilojn, kie ili devas esti, se vi scias kiel analoga "
+"horloĝo funkcias. Vi SCIAS, ĉu ne?"
+
+#: ../nanogames/anagogic_clock/nanogame.json:9
+msgid "Analog"
+msgstr "Analoga"
+
+#: ../nanogames/anagogic_clock/nanogame.json:9
+msgid "Time"
+msgstr "Tempo"
+
+#: ../nanogames/ballkeep/nanogame.json:2
+msgid "Ballkeep"
+msgstr "Pilkokonservado"
+
+#: ../nanogames/ballkeep/nanogame.json:3
+msgid "KEEP IN!"
+msgstr "ENTENU!"
+
+#: ../nanogames/ballkeep/nanogame.json:4
+msgid ""
+"That metal ball really wants to get out this place. Why is that? I would "
+"worry more about keeping it within the paddle area until the timer runs out "
+"if I were you."
+msgstr ""
+"Tiu metala pilko ege volas eliri el ĉi tiu loko. Kial? Mi zorgus pli pri la "
+"konservado de ĝi ene de la langeta areo ĝis la tempmezurilo elĉerpiĝas, se "
+"mi estus vi."
+
+#: ../nanogames/ballkeep/nanogame.json:9
+msgid "Paddle"
+msgstr "Langeto"
+
+#: ../nanogames/buzzing_lunch/nanogame.json:2
+msgid "Buzzing Lunch"
+msgstr "Zumanta tagmanĝo"
+
+#: ../nanogames/buzzing_lunch/nanogame.json:3
+msgid "EAT!"
+msgstr "MANĜU!"
+
+#: ../nanogames/buzzing_lunch/nanogame.json:4
+msgid ""
+"Did you know that large frogs, such as the Bullfrog, can eat small "
+"marsupials and even other frogs? This one is small however, so just worry "
+"about eating those tasty flies, and avoiding the more indigestible ones."
+msgstr ""
+"Ĉu vi sciis, ke grandaj ranoj, kiel la taŭra rano, povas manĝi malgrandajn "
+"marsupiulojn kaj eĉ aliajn ranojn? Ĉi tiu estas tamen malgranda, do nur "
+"zorgu pri manĝi tiujn bongustajn muŝojn kaj eviti la pli nedigesteblajn."
+
+#: ../nanogames/buzzing_lunch/nanogame.json:9
+msgid "Flies"
+msgstr "Muŝoj"
+
+#: ../nanogames/buzzing_lunch/nanogame.json:9
+msgid "Frog"
+msgstr "Rano"
+
+#: ../nanogames/buzzing_lunch/nanogame.json:9
+msgid "Swamp"
+msgstr "Marĉo"
+
+#: ../nanogames/carnival_shootout/nanogame.json:2
+msgid "Carnival Shootout"
+msgstr "Foira pafado"
+
+#: ../nanogames/carnival_shootout/nanogame.json:3
+msgid "HIT!"
+msgstr "TRAFU!"
+
+#: ../nanogames/carnival_shootout/nanogame.json:4
+msgid ""
+"The carnival has come to town, and with it, the skill and completely not "
+"rigged game of hitting the targets! Sharp your aim and go for the good ones, "
+"while avoiding the bad."
+msgstr ""
+"La foiro venis al la urbo, kaj kun ĝi la lerteca kaj tute ne trompita ludo "
+"trafi la celojn! Alĝustigu vian celadon kaj pafu la bonajn dum vi evitas la "
+"malbonajn."
+
+#: ../nanogames/carnival_shootout/nanogame.json:9
+msgid "Target"
+msgstr "Celo"
+
+#: ../nanogames/countin_candy/nanogame.json:2
+msgid "Countin' Candy"
+msgstr "Nombrante dolĉaĵojn"
+
+#: ../nanogames/countin_candy/nanogame.json:3
+msgid "COUNT!"
+msgstr "NOMBRU!"
+
+#: ../nanogames/countin_candy/nanogame.json:4
+msgid ""
+"Oh, the horror! Look at all those sweets being dumped right into the floor! "
+"HOW MANY DELICIOUS TREATS WERE MERCILESSLY WASTED?! Well, that's up to you "
+"to answer."
+msgstr ""
+"Ho, terure! Rigardu ĉiujn tiujn dolĉaĵojn deĵetatajn al la planko! KIOM DA "
+"BONGUSTEGAJ DOLĈAĴOJ ESTIS SENINDULGE MALŜPARITAJ?! Bone, vi devos respondi "
+"tion."
+
+#: ../nanogames/countin_candy/nanogame.json:9
+msgid "Counting"
+msgstr "Nombrado"
+
+#: ../nanogames/countin_candy/nanogame.json:9
+msgid "Numbers"
+msgstr "Nombroj"
+
+#: ../nanogames/countin_candy/nanogame.json:9
+msgid "Sweet"
+msgstr "Dolĉa"
+
+#: ../nanogames/countin_candy/main.tscn:267
+msgid "× ??"
+msgstr "× ??"
+
+#: ../nanogames/digital_warp/nanogame.json:2
+msgid "Digital Warp"
+msgstr "Cifereca distordo"
+
+#: ../nanogames/digital_warp/nanogame.json:3
+msgid "EVADE!"
+msgstr "EVITU!"
+
+#: ../nanogames/digital_warp/nanogame.json:4
+msgid ""
+"The digital world is a place without the limitations of the real one, but "
+"only represented in basic shapes for some reason. Circumvent the incoming "
+"obstacles (Corrupt data? Hackers?) approaching your vessel (Spaceship? "
+"Avatar? Whatever)."
+msgstr ""
+"La cifereca mondo estas mondo sen la limigoj de la vera, sed nur prezentita "
+"per bazaj formoj ial. Evitu la obstaklojn (koruptajn datenojn?, "
+"kodrompistojn?), kiuj proksimiĝas al via veturilo (kosmoŝipo?, uzantobildo?, "
+"kio ajn)."
+
+#: ../nanogames/digital_warp/nanogame.json:9
+msgid "Synth"
+msgstr "Artefarita"
+
+#: ../nanogames/digital_warp/nanogame.json:9
+msgid "Virtual"
+msgstr "Virtuala"
+
+#: ../nanogames/gadget_inspection/nanogame.json:2
+msgid "Gadget Inspection"
+msgstr "Inspektado de ilo"
+
+#: ../nanogames/gadget_inspection/nanogame.json:3
+msgid "CALIBRATE!"
+msgstr "ALĜUSTIGU!"
+
+#: ../nanogames/gadget_inspection/nanogame.json:4
+msgid ""
+"Machinery needs calibration from time to time, and this one is no different. "
+"Stop the pointer on the mark enough times, so this hunk of metal can go back "
+"to do... Whatever it's supposed to be doing."
+msgstr ""
+"Maŝinoj bezonas alĝustigon de tempo al tempo, kaj ĉi tiu ne estas escepto. "
+"Haltigu la montrilon sufiĉe da fojoj, por ke ĉi tiu peco de metalo denove "
+"faru... kion ajn ĝi devas fari."
+
+#: ../nanogames/gadget_inspection/nanogame.json:9
+msgid "Machine"
+msgstr "Maŝino"
+
+#: ../nanogames/gadget_inspection/nanogame.json:9
+msgid "Timing"
+msgstr "Altempigo"
+
+#: ../nanogames/garden_thyme/nanogame.json:2
+msgid "Garden Thyme"
+msgstr "Ĝardenaj timianoj"
+
+#: ../nanogames/garden_thyme/nanogame.json:3
+msgid "WATER!"
+msgstr "AKVUMU!"
+
+#: ../nanogames/garden_thyme/nanogame.json:4
+msgid ""
+"What a beautiful day outside! Perfect timing to give those thirsty flowers "
+"some well deserved water. Just watch out for your, erm, dog(?)... He really "
+"does not like being wet."
+msgstr ""
+"Kia bela tago ekstere! Perfekta tempo por doni al tiuj soifaj floroj la "
+"akvon, kiun ili meritas. Nur atentu pri via... hundo(?)... Li vere ne ŝatas "
+"esti akvumita."
+
+#: ../nanogames/garden_thyme/nanogame.json:9
+msgid "Dog"
+msgstr "Hundo"
+
+#: ../nanogames/garden_thyme/nanogame.json:9
+msgid "Flowers"
+msgstr "Floroj"
+
+#: ../nanogames/gem_enchantment/nanogame.json:2
+msgid "Gem Enchantment"
+msgstr "Gemo-sorĉo"
+
+#: ../nanogames/gem_enchantment/nanogame.json:3
+msgid "ENCHANT!"
+msgstr "SORĈU!"
+
+#: ../nanogames/gem_enchantment/nanogame.json:4
+msgid ""
+"The gems of Katrak, follow the pattern to make them reveal their true magic "
+"power and- No, for the last time, grandpa, those are NOT demonic symbols!"
+msgstr ""
+"La gemoj de Katrak, sekvu la ŝablonon, por igi, ke ili rivelu sian veran "
+"magian povon kaj... ne, lastfoje, avĉjo, tiuj NE estas demonaj simboloj!"
+
+#: ../nanogames/gem_enchantment/nanogame.json:9
+msgid "Magic"
+msgstr "Magio"
+
+#: ../nanogames/gem_enchantment/nanogame.json:9
+#: ../nanogames/input_flow/nanogame.json:9
+msgid "Match"
+msgstr "Kongruigi"
+
+#: ../nanogames/gem_enchantment/nanogame.json:9
+#: ../nanogames/input_flow/nanogame.json:9
+#: ../nanogames/suitcase_by_case/nanogame.json:9
+msgid "Memory"
+msgstr "Memoro"
+
+#: ../nanogames/gravity_shift/nanogame.json:2
+msgid "Gravity Shift"
+msgstr "Gravita ŝanĝo"
+
+#: ../nanogames/gravity_shift/nanogame.json:3
+msgid "SHIFT!"
+msgstr "MOVIĜU!"
+
+#: ../nanogames/gravity_shift/nanogame.json:4
+msgid ""
+"The law of gravity may dictate that objects with mass attract each other, "
+"unless you have the power of [insert technobabble here]! So make sure to use "
+"it to evade the lifting pillars, as the laws of motion are still very much "
+"in place."
+msgstr ""
+"La gravita leĝo eble diktas, ke aĵoj kun maso allogas unu la alian, krom se "
+"vi havas la povon de [enigu teknobabilon ĉi tie]! Do certigu uzi ĝin por "
+"eviti la kolonojn, kiuj levas sin, ĉar la leĝoj de moviĝoj ankoraŭ ekzistas."
+
+#: ../nanogames/gravity_shift/nanogame.json:9
+msgid "Robot"
+msgstr "Roboto"
+
+#: ../nanogames/hop_for_love/nanogame.json:2
+msgid "Hop for Love"
+msgstr "Saltu pro amo"
+
+#: ../nanogames/hop_for_love/nanogame.json:3
+msgid "CROSS!"
+msgstr "TRANSIRU!"
+
+#: ../nanogames/hop_for_love/nanogame.json:4
+msgid ""
+"Love can make you conquer anything, \"anything\" being a small stream of "
+"water in this case. Help this little rabbit hop across to unite these "
+"lovebunnies."
+msgstr ""
+"La amo povas igi, ke vi konkeru ĉion ajn, «ĉio» povas esti malgrandan akvan "
+"fluon ĉi-okaze. Helpu ĉi tiun kunikleton salti al la alia flanko por kunigi "
+"ĉi tiujn enamiĝintajn kuniklojn."
+
+#: ../nanogames/hop_for_love/nanogame.json:9
+msgid "Bunny"
+msgstr "Kunikleto"
+
+#: ../nanogames/hop_for_love/nanogame.json:9
+msgid "Rabbit"
+msgstr "Kuniklo"
+
+#: ../nanogames/hop_for_love/nanogame.json:9
+msgid "Water"
+msgstr "Akvo"
+
+#: ../nanogames/input_flow/nanogame.json:2
+msgid "Input Flow"
+msgstr "Fluo de enigoj"
+
+#: ../nanogames/input_flow/nanogame.json:3
+msgid "REPEAT!"
+msgstr "RIPETU!"
+
+#: ../nanogames/input_flow/nanogame.json:4
+msgid ""
+"Try to not get too distracted by the beat and pay attention to match the "
+"flow of inputs that appear in the screen."
+msgstr ""
+"Klopodu ne distriĝi per la batado kaj atentu por kongrui kun la fluo de "
+"enigoj, kiu aperas en la ekrano."
+
+#: ../nanogames/neo_highway/nanogame.json:2
+msgid "Neo Highway"
+msgstr "Novŝoseo"
+
+#: ../nanogames/neo_highway/nanogame.json:3
+msgid "DODGE!"
+msgstr "EVITU!"
+
+#: ../nanogames/neo_highway/nanogame.json:4
+msgid ""
+"The future is now, old man! Get in your hover car and drive away in the neo "
+"highway. Just be aware of your fellow drivers, which are so reckless that "
+"you could swear they are aiming at you."
+msgstr ""
+"La estonteco estas nun, maljunulo! Eniru en vian flugaŭton kaj veturu en la "
+"novŝoseo. Nur atentu pri la aliaj veturantoj, kiuj estas tiel neprudentaj, "
+"ke vi povus ĵuri, ke ili celas vin."
+
+#: ../nanogames/neo_highway/nanogame.json:9
+msgid "Car"
+msgstr "Aŭto"
+
+#: ../nanogames/neo_highway/nanogame.json:9
+msgid "City"
+msgstr "Urbo"
+
+#: ../nanogames/neo_highway/nanogame.json:9
+msgid "Future"
+msgstr "Estonteco"
+
+#: ../nanogames/papercuts/nanogame.json:2
+msgid "Papercuts"
+msgstr "Papertranĉoj"
+
+#: ../nanogames/papercuts/nanogame.json:3
+msgid "CUTOUT!"
+msgstr "TRANĈU!"
+
+#: ../nanogames/papercuts/nanogame.json:4
+msgid ""
+"How about letting your inner child artist express themselves by cutting a "
+"piece of paper into something barely recognizable? So grab a pair of "
+"scissors and get crafty! Just try to avoid running with them, alright?"
+msgstr ""
+"Kial ne lasi vian enan infanan artiston esprimi sin per tranĉado de peco de "
+"papero igante ĝin io apenaŭ rekonebla? Do prenu tranĉilon kaj faru arton! "
+"Nur klopodu eviti kuri kun ĝi, ĉu bone?"
+
+#: ../nanogames/papercuts/nanogame.json:9
+msgid "Crafts"
+msgstr "Metioj"
+
+#: ../nanogames/papercuts/nanogame.json:9
+msgid "Precision"
+msgstr "Precizeco"
+
+#: ../nanogames/punchbag_wallop/nanogame.json:2
+msgid "Punchbag Wallop"
+msgstr "Pugnoj al la sako"
+
+#: ../nanogames/punchbag_wallop/nanogame.json:3
+msgid "PUNCH!"
+msgstr "PUGNU!"
+
+#: ../nanogames/punchbag_wallop/nanogame.json:4
+msgid ""
+"Give those punching bags a good ol' pummeling by mashing the action button "
+"till they're torn apart! Careful though, some of them can swing in "
+"unexpected ways."
+msgstr ""
+"Donu al tiuj pugnosakoj bonan batadon per premado de la aga butono ĝis ili "
+"estas detruitaj! Tamen zorgu: iuj el ili povas neatendite svingi."
+
+#: ../nanogames/punchbag_wallop/nanogame.json:9
+msgid "Boxing"
+msgstr "Boksado"
+
+#: ../nanogames/punchbag_wallop/nanogame.json:9
+msgid "Old"
+msgstr "Malnova"
+
+#: ../nanogames/rope_hop/nanogame.json:2
+msgid "Rope Hop"
+msgstr "Ŝnuro-saltado"
+
+#: ../nanogames/rope_hop/nanogame.json:3
+msgid "JUMP!"
+msgstr "SALTU!"
+
+#: ../nanogames/rope_hop/nanogame.json:4
+msgid ""
+"What a better combination than rope jumping and the freestyle dancing of hip "
+"hop? Just worry about the rope first, but get ready for some challengers "
+"later."
+msgstr ""
+"Ĉu estas pli bona kunigo ol ŝnur-saltado kaj la liberstila hiphopa dancado? "
+"Nur zorgu pri la ŝnuro unue, sed pretiĝu por iuj defioj poste."
+
+#: ../nanogames/rope_hop/nanogame.json:9
+msgid "Hip Hop"
+msgstr "Hiphopo"
+
+#: ../nanogames/rope_hop/nanogame.json:9
+msgid "Jump Rope"
+msgstr "Salti ŝnuron"
+
+#: ../nanogames/shuffle_dance/nanogame.json:2
+msgid "Shuffle Dance"
+msgstr "Danco de miksado"
+
+#: ../nanogames/shuffle_dance/nanogame.json:3
+msgid "PAY ATTENTION!"
+msgstr "ATENTU!"
+
+#: ../nanogames/shuffle_dance/nanogame.json:4
+msgid ""
+"Eyes on the prize, baby! Follow where the first flipped card goes, and "
+"select it when all the shuffling is done. The thrill of testing basic "
+"attention span without losing your money!"
+msgstr ""
+"¡Rigardu la premion, karulo! Sekvu la komence renversitan karton kaj elektu "
+"ĝin, kiam oni finiĝu miksi. La emocio testi vian bazan atento-kapablon sen "
+"perdi vian monon!"
+
+#: ../nanogames/shuffle_dance/nanogame.json:9
+msgid "Cards"
+msgstr "Kartoj"
+
+#: ../nanogames/shuffle_dance/nanogame.json:9
+msgid "Deck"
+msgstr "Kartaro"
+
+#: ../nanogames/suitcase_by_case/nanogame.json:2
+msgid "Suitcase-by-Case"
+msgstr "Valizo post valizo"
+
+#: ../nanogames/suitcase_by_case/nanogame.json:3
+msgid "FIND!"
+msgstr "TROVU!"
+
+#: ../nanogames/suitcase_by_case/nanogame.json:4
+msgid ""
+"Now, where is that baggage? It was certainly blue, or maybe red? It was a "
+"briefcase, or was it actually a backpack?! It seems that your memory looks "
+"as good as the chances that your luggage was treated carefully."
+msgstr ""
+"Nu, kie estas tiun bagaĝon? Ĝi certe estis blua, aŭ eble ruĝa? Ĉu ĝi estis "
+"valizo aŭ dorsosako?! Ŝajnas, ke via memoro aspektas tiel bona kiel la "
+"ŝancoj, ke via bagaĝo estis zorge traktita."
+
+#: ../nanogames/suitcase_by_case/nanogame.json:9
+#: ../nanogames/thing_factory/nanogame.json:9
+msgid "Attention"
+msgstr "Atento"
+
+#: ../nanogames/suitcase_by_case/nanogame.json:9
+msgid "Baggage"
+msgstr "Bagaĝo"
+
+#: ../nanogames/thing_factory/nanogame.json:2
+msgid "Thing Factory"
+msgstr "Fabriko de aĵoj"
+
+#: ../nanogames/thing_factory/nanogame.json:3
+msgid "VALIDATE!"
+msgstr "KONTROLU!"
+
+#: ../nanogames/thing_factory/nanogame.json:4
+msgid ""
+"The thing is, things let's us do all sort of things. Our thing is to make "
+"things, so help eliminate the wrong things, because correctness is our kind "
+"of thing."
+msgstr ""
+"La afero estas, ke aferoj lasas al ni fari ĉiajn aferojn. Nia afero estas "
+"fari aferojn, do helpu forigi la malĝustajn aferojn, ĉar la ĝusteco estas "
+"nia speco de afero."
+
+#: ../nanogames/thing_factory/nanogame.json:9
+msgid "Conveyor"
+msgstr "Transportilo"
+
+#: ../nanogames/void_avoider/nanogame.json:2
+msgid "Void Avoider"
+msgstr "Vakuo-evitanto"
+
+#: ../nanogames/void_avoider/nanogame.json:3
+msgid "AVOID!"
+msgstr "EVITU!"
+
+#: ../nanogames/void_avoider/nanogame.json:4
+msgid ""
+"Space, the final frontier, and apparently filled with black holes that have "
+"no regard to the laws of physics. Make sure the spaceship stays out of their "
+"way!"
+msgstr ""
+"Spaco, la fina limo, kaj ŝajne plenigita per nigraj truoj, kiuj ne sekvas la "
+"fizikajn regulojn. Certigu, ke la kosmoŝipo estas for de ili!"
+
+#: ../nanogames/void_avoider/nanogame.json:9
+msgid "Alien"
+msgstr "Ekstertera"
+
+#: ../nanogames/void_avoider/nanogame.json:9
+msgid "Black Hole"
+msgstr "Nigra truo"
+
+#: ../nanogames/void_avoider/nanogame.json:9
+msgid "Dodge"
+msgstr "Eviti"
+
+#: ../nanogames/void_avoider/nanogame.json:9
+msgid "Space"
+msgstr "Kosmo"
+
+#: ../nanogames/woozy_chomper/nanogame.json:2
+msgid "Woozy Chomper"
+msgstr "Konfuzita manĝemulo"
+
+#: ../nanogames/woozy_chomper/nanogame.json:3
+msgid "CHOMP!"
+msgstr "MAĈU!"
+
+#: ../nanogames/woozy_chomper/nanogame.json:4
+msgid ""
+"Woozy hungry. Help Woozy eat fruit, yummy! Help Woozy not eat Woozy, not "
+"yummy!"
+msgstr ""
+"Konfuzulo malsatas. Helpu konfuzulon manĝi frukton, bonguste! Helpu "
+"konfuzulo ne manĝi konfuzulon, ne bonguste!"
+
+#: ../nanogames/woozy_chomper/nanogame.json:9
+msgid "Creature"
+msgstr "Estaĵo"
+
+#: ../nanogames/woozy_chomper/nanogame.json:9
+msgid "Fruit"
+msgstr "Frukto"
+
+#: ../places/arcade_machine/arcade_machine.gd:91 ../places/lobby/lobby.gd:73
+#: ../places/lobby/buy_menu/buy_menu.gd:44
+#: ../places/lobby/buy_menu/buy_menu.gd:52
+msgid "Coming Soon"
+msgstr "Venonta"
+
+#: ../places/arcade_machine/arcade_machine.gd:495
+msgid ""
+"An error occured while attempting to load the nanogame \"%s\", likely caused "
+"by it not being properly configured."
+msgstr ""
+"Eraro okazis dum la klopodo ŝarĝi la ludeteto «%s», probable kaŭzita de ĝia "
+"malĝusta agordado."
+
+#: ../places/arcade_machine/arcade_machine.gd:502
+msgid ""
+"\n"
+"\n"
+"Please open a bug report in the [url=%s]issue tracker[/url]."
+msgstr ""
+"\n"
+"\n"
+"Bonvolu malfermi erarraporton en la [url=%s]erarregistrilo[/url]."
+
+#: ../places/arcade_machine/arcade_machine.gd:507
+msgid ""
+"\n"
+"\n"
+"[b]Do not open a bug report in the issue tracker[/b], this is a community "
+"nanogame, so the bug should be reported to its creator(s). Check the "
+"nanogame's \"About\" information."
+msgstr ""
+"\n"
+"\n"
+"[b]Ne malfermu eraron en la erarregistrilo[/b], ĉi tio estas komunuma "
+"ludeteto, do la eraro devus esti raportita al ĝia(j) kreinto(j). Kontrolu la "
+"«Pri»-informon de la ludeteto."
+
+#: ../places/arcade_machine/arcade_machine.tscn:320
+msgid "Play"
+msgstr "Ludi"
+
+#: ../places/arcade_machine/arcade_machine.tscn:328
+msgid "Customize"
+msgstr "Tajlori"
+
+#: ../places/arcade_machine/arcade_machine.tscn:335
+msgid "Statistics"
+msgstr "Statistikoj"
+
+#: ../places/arcade_machine/arcade_machine.tscn:344
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1222
+#: ../places/lobby/lobby.tscn:260
+msgid "Settings"
+msgstr "Agordoj"
+
+#: ../places/arcade_machine/arcade_machine.tscn:355
+msgid "Exit"
+msgstr "Eliri"
+
+#: ../places/arcade_machine/arcade_machine.tscn:381
+#: ../places/lobby/buy_menu/buy_menu.tscn:68
+msgid "Go back."
+msgstr "Iri reen."
+
+#: ../places/arcade_machine/arcade_machine.tscn:405
+msgid "Start playing."
+msgstr "Komenci ludi."
+
+#: ../places/arcade_machine/arcade_machine.tscn:432
+#: ../places/lobby/buy_menu/buy_menu.tscn:93
+msgid "Ticket quantity."
+msgstr "Bileta kvanto."
+
+#: ../places/arcade_machine/arcade_machine.tscn:471
+msgid "See the basic tutorial."
+msgstr "Vidi la bazan instruilon."
+
+#: ../places/arcade_machine/arcade_machine.tscn:485
+msgid "Switch from official to community made nanogames."
+msgstr "Ŝanĝi oficialan kontraŭ komunume faritaj ludetetoj."
+
+#: ../places/arcade_machine/arcade_machine.tscn:486
+msgid "Community Mode"
+msgstr "Komunuma reĝimo"
+
+#: ../places/arcade_machine/arcade_machine.tscn:539
+msgid ""
+"[center][b]ATTENTION![/b][/center]\n"
+"\n"
+"Community nanogames are not sandboxed, so a misconfigured nanogame can crash "
+"the whole game, and a maliciously programmed one can do bad things to your "
+"device.\n"
+"\n"
+"[b]Make sure that the community nanogames you play come from a trusted "
+"source.[/b]\n"
+"\n"
+"Tickets will also not be awarded when playing them."
+msgstr ""
+"[center][b]ATENTU![/b][/center]\n"
+"\n"
+"Komunumaj ludetetoj ne estas izolitaj, do misagordita ludeteto povas paneigi "
+"la tutan ludon kaj iu malice programita povas fari malbonajn agojn en via "
+"aparato.\n"
+"\n"
+"[b]Certigu, ke la komunumaj ludetetoj, kiujn vi ludas, devenas de fidata "
+"fonto.[/b]\n"
+"\n"
+"Biletoj ankaŭ ne estos donitaj, kiam vi ludas ilin."
+
+#: ../places/arcade_machine/arcade_machine.tscn:550
+msgid ""
+"[center][b]Need Some Help?[/b][/center]\n"
+"\n"
+"Looks like it's your first time playing, you should probably [b]take a look "
+"at the tutorial[/b] first. You can access it anytime by clicking the "
+"[b]\"?\"[/b] button on the bottom-left."
+msgstr ""
+"[center][b]Ĉu vi bezonas helpon?[/b][/center]\n"
+"\n"
+"Ŝajnas, ke estas via unua fojo ludante; vi eble devus [b]rigardu la "
+"lernilon[/b] unue. Vi povas aliri ĝin iam ajn alklakante la [b]\"?\"[/b]-"
+"butonon en la malsupra maldekstro."
+
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:118
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:140
+#: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:114
+msgid "Input: %s"
+msgstr "Enigo: %s"
+
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:165
+msgid "Starting"
+msgstr "Komencante"
+
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:199
+msgid "Victory!"
+msgstr "Venko!"
+
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:236
+msgid "Failure!"
+msgstr "Fiasko!"
+
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:573
+msgid "Up Next:"
+msgstr "Sekvas:"
+
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:576
+#: ../places/arcade_machine/nanogame_selection/nanogame_selection.gd:166
+#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:136
+#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:248
+#: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:68
+#: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:152
+msgid "[No Name]"
+msgstr "[Neniu nomo]"
+
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:599
+#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:147
+#: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:76
+#: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:162
+msgid "[No Kickoff]"
+msgstr "[Neniu komenca frazo]"
+
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:617
+#: ../places/lobby/buy_menu/submenus/nanogames/type_dialog.gd:78
+msgid "Timer:"
+msgstr "Kronometro:"
+
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:647
+msgid "Game Over"
+msgstr "Ludo finita"
+
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:929
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:937
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1135
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1143
+msgid "Difficulty"
+msgstr "Facileco"
+
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:953
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:961
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1158
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1166
+msgid "Speed"
+msgstr "Rapideco"
+
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:977
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:985
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1181
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1189
+msgid "Energy"
+msgstr "Energio"
+
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1069
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1327
+msgid "Score:"
+msgstr "Poentoj:"
+
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1090
+msgid "Pause the nanogame."
+msgstr "Paŭzigi la ludeteton."
+
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1206
+msgid "Paused"
+msgstr "Paŭzigita"
+
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1230
+msgid "Continue"
+msgstr "Daŭrigi"
+
+#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1239
+msgid "Stop"
+msgstr "Halti"
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:3
+msgid "And so it begins!"
+msgstr "Kaj tiel ĝi komencas!"
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:4
+msgid "Better get ready!"
+msgstr "Pli bone pretiĝu!"
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:5
+msgid "Buckle up!"
+msgstr "Fermu vian sekurzono!"
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:6
+msgid "Here we go!"
+msgstr "Ekkomencu!"
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:7
+msgid "Let's begin!"
+msgstr "Ni komencu!"
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:8
+msgid "Lock and load!"
+msgstr "Ŝarĝu vian armilon!"
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:9
+msgid "Showtime!"
+msgstr "La spektaklo komenciĝas!"
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:12
+msgid "Don't get cocky!"
+msgstr "Ne iĝu aroganta!"
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:13
+msgid "Heck yes!"
+msgstr "Ho jes!"
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:14
+msgid "Keep it up!"
+msgstr "Daŭrigu!"
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:15
+msgid "Nailed it!"
+msgstr "Bonege farita!"
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:16
+msgid "Nice one!"
+msgstr "Bele!"
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:17
+msgid "Now we're talking!"
+msgstr "Nun jes!"
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:18
+msgid "Piece of cake!"
+msgstr "Facilegis!"
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:19
+msgid "There we go!"
+msgstr "Tio bonas!"
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:20
+msgid "You make it look easy!"
+msgstr "Vi igas, ke ĝi ŝajnu facila!"
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:21
+msgid "You're a natural!"
+msgstr "Vi naskiĝis por fari tion!"
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:24
+msgid "Alright, time to really test those skills!"
+msgstr "Bone, tempo por testi tiujn kapablojn!"
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:25
+msgid "Fine, let's crank it up a notch!"
+msgstr "Bone, ni pliigu la malfacilecon!"
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:26
+msgid "Good job, but how about this!"
+msgstr "Bona laboro, sed provu tion!"
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:27
+msgid "Too easy? Let's change that then!"
+msgstr "Tro facilas? Ni ŝanĝu tion do!"
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:30
+msgid "Could have gone better..."
+msgstr "Povintus fari pli bone..."
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:31
+msgid "Close, but no cigar..."
+msgstr "Preskaŭ, sed ne..."
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:32
+msgid "I felt that one..."
+msgstr "Tiu doloris min..."
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:33
+msgid "It happens..."
+msgstr "Tio okazas..."
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:34
+msgid "I'm sure nobody saw that..."
+msgstr "Mi certas, ke neniu vidis tion..."
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:35
+msgid "Keep it together..."
+msgstr "Tenu vin..."
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:36
+msgid "Not your finest moment..."
+msgstr "Ne estis via plej bona momento..."
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:37
+msgid "That gotta sting..."
+msgstr "Tio devas dolori..."
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:38
+msgid "Too bad..."
+msgstr "Bedaŭrinde..."
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:39
+msgid "Welp, that sucks..."
+msgstr "Uf, tio aĉas..."
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:42
+msgid "End of the line!"
+msgstr "Fino de la vojaĝo!"
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:43
+msgid "Good hustle!"
+msgstr "Bona laboro!"
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:44
+msgid "See you next round!"
+msgstr "Ĝis la venonta fojo!"
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:45
+msgid "Thanks for playing!"
+msgstr "Dankon pro ludi!"
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:46
+msgid "That's a wrap!"
+msgstr "Ĉi tio estis la fino!"
+
+#: ../places/arcade_machine/nanogame_hud/messages.json:47
+msgid "That's all, folks!"
+msgstr "Tio estis ĉio, amikoj!"
+
+#: ../places/arcade_machine/nanogame_selection/nanogame_selection.gd:54
+msgid "Inputs"
+msgstr "Enigoj"
+
+#: ../places/arcade_machine/nanogame_selection/nanogame_selection.gd:60
+msgid "Timers"
+msgstr "Kronometroj"
+
+#: ../places/arcade_machine/nanogame_selection/nanogame_selection.gd:330
+#: ../places/lobby/buy_menu/submenus/nanogames/specific_dialog.gd:69
+msgid "No nanogames found."
+msgstr "Neniu ludeteto trovita."
+
+#: ../places/arcade_machine/nanogame_selection/nanogame_selection.gd:333
+msgid "No nanogames available."
+msgstr "Neniu ludeteto disponebla."
+
+#: ../places/arcade_machine/nanogame_selection/nanogame_selection.gd:338
+msgid ""
+"Place them in the \"[url=%s]%s[/url]\" directory,\n"
+"then restart the game."
+msgstr ""
+"Metu ilin en la \"[url=%s]%s[/url]\"-dosierujon,\n"
+"poste restartigu la ludon."
+
+#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:40
+#: ../places/lobby/lobby.tscn:270 ../places/lobby/about_dialog.gd:78
+msgid "About"
+msgstr "Pri"
+
+#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:52
+msgid ""
+"The practice mode lets your sharpen your skills on a particular nanogame, "
+"without needing to worry about energy points.\n"
+"\n"
+"Be aware that tickets will not be given, and statistics will not be updated."
+msgstr ""
+"La praktika reĝimo lasas al vi akrigi viajn kapablojn en specifa ludeteto, "
+"sen ke vi devu zorgi pri energiaj poentoj.\n"
+"\n"
+"Sciu, ke biletoj ne estos donitaj kaj statistikoj ne estos ĝisdatigitaj."
+
+#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:66
+msgid "Choose Start Difficulty"
+msgstr "Elektu komencan facilecon"
+
+#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:77
+msgid "Practice Mode"
+msgstr "Praktika reĝimo"
+
+#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:93
+#: ../places/lobby/about_dialog.gd:100
+msgid "Third-party"
+msgstr "De eksteraj liverantoj"
+
+#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:146
+#: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:75
+msgid "\"%s\""
+msgstr "«%s»"
+
+#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:156
+#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:256
+#: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:84
+#: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:173
+#: ../places/lobby/about_dialog.gd:300
+msgid "By %s"
+msgstr "De %s"
+
+#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:157
+#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:257
+#: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:85
+#: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:174
+msgid "[No Author]"
+msgstr "[Sen aŭtoro]"
+
+#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:165
+#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:272
+#: ../places/lobby/about_dialog.gd:308
+msgid "Source"
+msgstr "Fonto"
+
+#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:170
+#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:276
+msgid "[No Source]"
+msgstr "[Sen fonto]"
+
+#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:181
+msgid "[No Description]"
+msgstr "[Sen priskribo]"
+
+#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:190
+msgid "[b]Input:[/b] %s"
+msgstr "[b]Enigo:[/b] %s"
+
+#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:196
+msgid "[b]Timer:[/b] %s"
+msgstr "[b]Kronometro:[/b] %s"
+
+#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:202
+msgid "[b]Tags:[/b] %s"
+msgstr "[b]Etikedoj:[/b] %s"
+
+#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:203
+msgid "[None]"
+msgstr "[Neniu]"
+
+#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:212
+msgid "[b]Code License:[/b] %s"
+msgstr "[b]Koda permesilo:[/b] %s"
+
+#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:222
+msgid "[b]Assets License:[/b] %s"
+msgstr "[b]Permesilo de havaĵoj:[/b] %s"
+
+#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:288
+msgid "No third-party resources used."
+msgstr "Neniu havaĵo de eksteraj liverantoj uzita."
+
+#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:304
+msgid "Difficulty %d"
+msgstr "Facileco %d"
+
+#: ../places/arcade_machine/nanogame_selection/nanogame_selection.tscn:56
+#: ../places/lobby/buy_menu/submenus/nanogames/specific_dialog.gd:51
+msgid "Search"
+msgstr "Serĉi"
+
+#: ../places/arcade_machine/nanogame_selection/nanogame_selection.tscn:79
+msgid "Filter"
+msgstr "Filtri"
+
+#: ../places/arcade_machine/nanogame_selection/nanogame_selection.tscn:87
+msgid ""
+"Select random nanogames based on filtered results.\n"
+"Available spots will be taken, but if it's full, everything\n"
+"is randomized."
+msgstr ""
+"Elektu hazardajn ludetetojn laŭ filtritaj rezultoj.\n"
+"Disponeblaj lokoj estos prenitaj sed se ĝi plenas, ĉio\n"
+"estas hazardita."
+
+#: ../places/arcade_machine/nanogame_selection/nanogame_selection.tscn:128
+msgid "Go to first page."
+msgstr "Iri al la unua paĝo."
+
+#: ../places/arcade_machine/nanogame_selection/nanogame_selection.tscn:136
+msgid "Go to previous page."
+msgstr "Iri al la antaŭa paĝo."
+
+#: ../places/arcade_machine/nanogame_selection/nanogame_selection.tscn:156
+msgid "Go to next page."
+msgstr "Iri al la sekva paĝo."
+
+#: ../places/arcade_machine/nanogame_selection/nanogame_selection.tscn:165
+msgid "Go to last page."
+msgstr "Iri al la lasta paĝo."
+
+#: ../places/arcade_machine/nanogame_selection/nanogame_selection.tscn:202
+msgid ""
+"[center][b]Search Help[/b][/center]\n"
+"\n"
+"[b]•[/b] Nanogames will be filtered from the keywords typed. A result is "
+"valid if the name, kickoff, tags, or author matches it.\n"
+"\n"
+"[b]•[/b] Multiple keywords can be used by separating words with "
+"\"[b],[/b]\". Any result that contains at least one of them will be valid by "
+"default.\n"
+"\n"
+"[b]•[/b] Putting \"[b]-[/b]\" at the start of a keyword will make results "
+"containing it be ignored.\n"
+"\n"
+"[b]•[/b] Putting \"[b]*[/b]\" at the start of a keyword will make so that "
+"all results must contain it to be valid."
+msgstr ""
+"[center][b]Serĉu helpon[/b][/center]\n"
+"\n"
+"[b]•[/b] Ludetetoj estos filtritaj per la serĉvortoj tajpitaj. Rezulto "
+"validas, se la nomo, komenca frazo, etikedoj aŭ aŭtoro kongruas kun ĝi.\n"
+"\n"
+"[b]•[/b] Multaj serĉvortoj povas esti uzitaj dividante vortojn per «[b],[/b]»"
+". Ĉiu ajn rezulto, kiu enhavas almenaŭ unu el ili implicite validos.\n"
+"\n"
+"[b]•[/b] Meti «[b]-[/b]» en la komenco de serĉvorto igos, ke la rezultoj, "
+"kiuj enhavas ĝin, estu ignoritaj.\n"
+"\n"
+"[b]•[/b] Meti «[b]*[/b]» en la komenco de serĉvorto igos, ke ĉiuj rezultoj "
+"devu enhavi ĝin por validi."
+
+#: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:130
+msgid "Timer: %s"
+msgstr "Kronometro: %s"
+
+#: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.tscn:111
+msgid ""
+"Show more information about the nanogame.\n"
+"Practice Mode can also be accessed here."
+msgstr ""
+"Montri pli da informo pri la ludeteto.\n"
+"Oni ankaŭ povas enigi trejnan reĝimon ĉi tie."
+
+#: ../places/arcade_machine/statistics/statistics.tscn:27
+msgid "Best Scores"
+msgstr "Plej bonaj poentaroj"
+
+#: ../places/arcade_machine/statistics/statistics.tscn:45
+msgid "1º:"
+msgstr "1a:"
+
+#: ../places/arcade_machine/statistics/statistics.tscn:53
+msgid "2º:"
+msgstr "2a:"
+
+#: ../places/arcade_machine/statistics/statistics.tscn:61
+msgid "3º:"
+msgstr "3a:"
+
+#: ../places/arcade_machine/statistics/statistics.tscn:109
+msgid "4º:"
+msgstr "4a:"
+
+#: ../places/arcade_machine/statistics/statistics.tscn:117
+msgid "5º:"
+msgstr "5a:"
+
+#: ../places/arcade_machine/statistics/statistics.tscn:125
+msgid "6º:"
+msgstr "6a:"
+
+#: ../places/arcade_machine/statistics/statistics.tscn:163
+msgid "Nanogames Played"
+msgstr "Ludetetoj luditaj"
+
+#: ../places/arcade_machine/statistics/statistics.tscn:181
+msgid "Total:"
+msgstr "Entute:"
+
+#: ../places/arcade_machine/statistics/statistics.tscn:189
+msgid "Won / Lost:"
+msgstr "Venkis / Malvenkis:"
+
+#: ../places/arcade_machine/statistics/statistics.tscn:197
+msgid "Best Win Streak:"
+msgstr "Plej bona sinsekvo de venkoj:"
+
+#: ../places/arcade_machine/tutorial/tutorial.tscn:39
+msgid ""
+"[b]Welcome to Librerama![/b] This tutorial will show you the basics on how "
+"play your nanogames (our special nickname for \"mini-games\").\n"
+"\n"
+"[b]Use the buttons below to navigate between pages[/b], and let's get started!"
+msgstr ""
+"[b]Bonvenon al Librerama![/b] Ĉi tiu gvidilo montros al vi la bazajn aferojn "
+"pri kiel ludi viajn ludetetojn (nia speciala kromnomo por «ludetetoj»).\n"
+"\n"
+"[b]Uzu la botonojn malsupre por moviĝi tra paĝoj[/b] kaj ni komenciĝu!"
+
+#: ../places/arcade_machine/tutorial/tutorial.tscn:52
+msgid ""
+"When you press the [b]\"Play\"[/b] button, this screen will appear. Here you "
+"will [b]pick the nanogames you want to play[/b] (all boxes on the right need "
+"to be filled), then press the top-right button to begin.\n"
+"\n"
+"[center][img]res://places/arcade_machine/tutorial/_assets/selecting_nanogames.png[/img][/center]"
+msgstr ""
+"Kiam vi premas la [b]«Ludi»[/b]-butonon, ĉi tiu ekrano aperos. Ĉi tie vi [b]"
+"elektos la ludetetojn, kiujn vi volas ludi[/b] (ĉiuj skatoloj maldekstre "
+"devas esti plenigitaj), poste premu la supran maldekstran butonon por "
+"komenci.\n"
+"\n"
+"[center][img]res://places/arcade_machine/tutorial/_assets/selecting_nanogames"
+".png[/img][/center]"
+
+#: ../places/arcade_machine/tutorial/tutorial.tscn:65
+msgid ""
+"Now the game truly begins! Each time [b]you will be shown what nanogame is "
+"coming next and its objective[/b]. The nanogames only last for a few "
+"seconds, so you need to think on your feet!\n"
+"\n"
+"[center][img]res://places/arcade_machine/tutorial/_assets/kickoff.png[/img][/center]"
+msgstr ""
+"Nun la lude vere komenciĝas! Ĉiufoje [b]oni montros al vi, kiu ludeteto "
+"venos, kaj ĝian celon[/b]. La ludetetoj nur daŭras kelkajn sekundojn, do vi "
+"devas pensi rapide!\n"
+"\n"
+"[center][img]res://places/arcade_machine/tutorial/_assets/kickoff."
+"png[/img][/center]"
+
+#: ../places/arcade_machine/tutorial/tutorial.tscn:78
+msgid ""
+"After winning (or losing) a nanogame, keep an eye at those indicators on the "
+"top. They indicate respectively: the [b]difficulty[/b], [b]speed[/b], and "
+"[b]energy[/b].\n"
+"\n"
+"Difficulty and speed increase as you win nanogames, and that means higher "
+"scores. Speed and energy decrease when you lose nanogames, and [b]if your "
+"energy reaches 0, the game is over[/b].\n"
+"\n"
+"[center][img]res://places/arcade_machine/tutorial/_assets/status_indicators.png[/img][/center]"
+msgstr ""
+"Post venki (aŭ malvenki) ludeteton, atentu pri tiuj indikiloj supre. Ili "
+"indikas respektive la [b]malfacilecon[/b], [b]rapidecon[/b] kaj "
+"[b]energion[/b].\n"
+"\n"
+"La malfacileco kaj rapideco pliiĝas, kiam vi venkas ludetetojn, kaj tio "
+"signifas pli da poentoj. Rapideco kaj energio malpliiĝas, kiam vi malvenkas "
+"ludetetojn, kaj [b]se via energio atingas 0, la ludo finiĝas[/b].\n"
+"\n"
+"[center][img]res://places/arcade_machine/tutorial/_assets/status_indicators."
+"png[/img][/center]"
+
+#: ../places/arcade_machine/tutorial/tutorial.tscn:95
+msgid ""
+"Once the inevitable happens and you get a game over (or just quit), [b]your "
+"score will be converted into tickets[/b]. They can be used to buy lots of "
+"stuff, including more nanogames for you to play!\n"
+"\n"
+"So what are you waiting for? [b]Go play some nanogames![/b]\n"
+"\n"
+"[center][img]res://places/arcade_machine/tutorial/_assets/ending.png[/img][/center]"
+msgstr ""
+"Kiam la ludo neeviteble finiĝas (aŭ vi simple eliras), [b]viaj poentoj estos "
+"konvertitaj en biletojn[/b]. Ili povas esti uzita por aĉeti multege da "
+"aferoj, inkludante pli da ludetetoj, por ke ludu ilin!\n"
+"\n"
+"\n"
+"Do kion vi atendas? [b]Ludu iujn ludetetojn![/b]\n"
+"\n"
+"[center][img]res://places/arcade_machine/tutorial/_assets/ending."
+"png[/img][/center]"
+
+#: ../places/intro/intro.gd:49
+msgid ""
+"[center][b]THIS IS A WORK IN PROGRESS![/b][/center]\n"
+"\n"
+"It's unfinished, has a very small catalog of nanogames, and it's rough "
+"around the edges. Please take this into consideration before judging it.\n"
+"\n"
+"...\n"
+"You are going to ignore everything I just wrote, aren’t you?"
+msgstr ""
+"[center][b]ĈI TIO ESTAS PROGRESANTA LABORO![/b][/center]\n"
+"\n"
+"Ĝi ne estas finita, havas tre malgrandan katalogon de ludetetoj kaj ne "
+"perfektas. Bonvolu konsideri tion antaŭ juĝi ĝin.\n"
+"\n"
+"...\n"
+"Vi ignoros ĉion, kion mi skribis, ĉu ne?"
+
+#: ../places/intro/intro.gd:63
+msgid ""
+"[center][b]Can't Access User Data Directory![/b][/center]\n"
+"\n"
+"The user data directory is non-persistent, this means that [b]saving data "
+"will not be possible[/b]."
+msgstr ""
+"[center][b]Ne eblas aliri uzula dosierujo de datenoj![/b][/center]\n"
+"\n"
+"La uzula dosierujo de datenoj estas nepersista. Tio signifas, ke [b]ne eblos "
+"konservi datenojn[/b]."
+
+#: ../places/intro/intro.gd:71
+msgid ""
+"Make sure that you have third-party cookies enabled and that you're not in "
+"privacy mode."
+msgstr ""
+"Certigu, ke vi ebligis kuketojn de eksteraj liverantoj kaj ke vi ne estas en "
+"privata reĝimo."
+
+#: ../places/lobby/lobby.gd:60
+msgid "Locked"
+msgstr "Blokita"
+
+#: ../places/lobby/lobby.tscn:191 ../places/lobby/buy_menu/buy_menu.tscn:78
+msgid "Buy"
+msgstr "Aĉeti"
+
+#: ../places/lobby/lobby.tscn:198
+msgid "Talk"
+msgstr "Babili"
+
+#: ../places/lobby/lobby.tscn:219
+msgid "Arcade"
+msgstr "Ludmaŝino"
+
+#: ../places/lobby/lobby.tscn:227
+msgid "Backpack"
+msgstr "Dorsosako"
+
+#: ../places/lobby/lobby.tscn:243
+msgid "Quit"
+msgstr "Foriri"
+
+#: ../places/lobby/about_dialog.gd:85
+msgid "Donate"
+msgstr "Donaci"
+
+#: ../places/lobby/about_dialog.gd:92
+msgid "Contributors"
+msgstr "Kontribuintoj"
+
+#: ../places/lobby/about_dialog.gd:144
+msgid "A free/libre fast-paced arcade collection of mini-games."
+msgstr "Libera rapida ludmaŝina kolekto de ludetetoj."
+
+#: ../places/lobby/about_dialog.gd:154
+msgid ""
+"This program is [url=%s]free software[/url]: you can redistribute it and/or "
+"modify it under the terms of the [url=%s]GNU General Public License[/url] as "
+"published by the Free Software Foundation, either version 3 of the License, "
+"or (at your option) any later version."
+msgstr ""
+"Ĉi tiu programo estas [url=%s]libera[/url]: vi povas redistribui ĝin kaj/aŭ "
+"modifi ĝin sub la kondiĉoj de la [url=%s]GNU General Public License[/url], "
+"kiel ĝi estis eldonita de la Free Software Foundation, aŭ la 3-a versio de "
+"la Licenco, aŭ (laŭ via elekto) iu ajn posta versio."
+
+#: ../places/lobby/about_dialog.gd:172
+msgid ""
+"The source code and assets can be found in its [url=%s]repository[/url]."
+msgstr "La fontkodo kaj havaĵoj troveblas en ĝia [url=%s]deponejo[/url]."
+
+#: ../places/lobby/about_dialog.gd:186
+msgid ""
+"Librerama is not just free as in [i]freedom[/i], but also free as in [i]free "
+"of charge[/i], so donations are very much welcomed!"
+msgstr ""
+"Librerama ne nur [i]liberas[/i], sed ankaŭ [i]senkostas[/i], do donacoj "
+"estas tre bonvenaj!"
+
+#: ../places/lobby/about_dialog.gd:198
+msgid ""
+"You can donate to me via [url=%s]Liberapay[/url]. The money will be used to "
+"help me put more work not just into this game, but also my general work in "
+"free/libre gaming."
+msgstr ""
+"Vi povas donaci al mi per [url=%s]Liberapay[/url]. La mono estos uzita por "
+"helpi al mi dediĉi pli da laboro ne nur al ĉi tiu ludo, sed ankaŭ al mia "
+"ĝenerala laboro pri liberaj ludoj."
+
+#: ../places/lobby/about_dialog.gd:214
+msgid ""
+"The wonderful people listed below offered sizable contributions to the game. "
+"Make sure to check them out."
+msgstr ""
+"La bonega homoj listigitaj malsupre oferis konsiderindajn kontribuojn al la "
+"ludo. Rigardu ilin."
+
+#: ../places/lobby/about_dialog.gd:226
+msgid "Music"
+msgstr "Muziko"
+
+#: ../places/lobby/about_dialog.gd:236
+msgid "Arcade Menu Theme and Jingles"
+msgstr "Etoso de la ludmaŝina menuo kaj ĵingloj"
+
+#: ../places/lobby/about_dialog.gd:250
+msgid "Translation"
+msgstr "Tradukado"
+
+#: ../places/lobby/about_dialog.gd:316
+msgid ""
+"For the licenses of the third-party components used by the nanogames "
+"themselves, check their respective \"About\" information."
+msgstr ""
+"Pri la licencoj de komponantoj de eksteraj liverantoj uzataj de la ludetetoj "
+"mem, kontrolu ilian respektivan «pri»-informon."
+
+#: ../places/lobby/assistants/placeholder/dialog.json:4
+msgid "This hopes that the time you've currently spent was enjoyable!"
+msgstr "Ĉi tio esperas, ke la tempo, kion vi ĵus pasigis estis amuza!"
+
+#: ../places/lobby/assistants/placeholder/dialog.json:7
+msgid "This is programmed to be happy in helping you at any time!"
+msgstr "Ĉi tio estis programita por bonvole helpi al vi kiam ajn!"
+
+#: ../places/lobby/assistants/placeholder/dialog.json:11
+msgid ""
+"Remember to take breaks from time to time, about "
+"[color=#46323232][i]print(SUGGESTED_TIME)[/i][/color] [color=#c35e5e][shake "
+"rate=5 level=10]ERROR: Value is NaN.[/shake][/color] minutes is ideal."
+msgstr ""
+"Memoru fari paŭzojn de tempo al tempo, ĉirkaŭ "
+"[color=#46323232][i]print(SUGGESTED_TIME)[/i][/color] [color=#c35e5e][shake "
+"rate=5 level=10]ERROR: Value is NaN.[/shake][/color] minutoj idealas."
+
+#: ../places/lobby/assistants/placeholder/dialog.json:18
+msgid "This also accepts rudeness as input for feedback. Thank you!"
+msgstr "Ĉi tio ankaŭ akceptas malĝentilecon kiel enigon por taksado. Dankon!"
+
+#: ../places/lobby/assistants/placeholder/dialog.json:23
+msgid ""
+"[color=#46323232][i]if not clients.has(client_new):\n"
+"\twelcome_new()[/i][/color]\n"
+"Welcome to the Librerama arcade, new customer! This will be your attendant "
+"for today."
+msgstr ""
+"[color=#46323232][i]if not clients.has(client_new):\n"
+"\twelcome_new()[/i][/color]\n"
+"Bonvenon al la Librerama-ludmaŝino, nova kliento! Ĉi tio estos via asistanto "
+"por hodiaŭ."
+
+#: ../places/lobby/assistants/placeholder/dialog.json:25
+msgid ""
+"This is replacing our usual staff due to "
+"[color=#46323232][i]print(REPLACEMENT_REASON)[/i][/color] "
+"[color=#c35e5e][shake rate=5 level=10]ERROR: Value is Null.[/shake][/color]"
+msgstr ""
+"Ĉi tio anstataŭigas nian kutiman oficistaron pro "
+"[color=#46323232][i]print(REPLACEMENT_REASON)[/i][/color] [color=#c35e5e]["
+"shake rate=5 level=10]ERROR: Value is Null.[/shake][/color]"
+
+#: ../places/lobby/assistants/placeholder/dialog.json:29
+msgid ""
+"We have a selection of multiple nanogames (mini-games) for you to enjoy, "
+"each a challenge of their own."
+msgstr ""
+"Ni elektis plurajn ludetetojn (miniludojn), por ke vi ĝuu ilin, ĉiu havas "
+"propran defion."
+
+#: ../places/lobby/assistants/placeholder/dialog.json:32
+msgid ""
+"You'll be given completely free of charge "
+"[color=#46323232][i]print(nanogame_count)[/i][/color] [b]6[/b] nanogames to "
+"start with."
+msgstr ""
+"Oni tute senkoste donos al vi "
+"[color=#46323232][i]print(nanogame_count)[/i][/color] [b]6[/b] ludetetojn "
+"komence."
+
+#: ../places/lobby/assistants/placeholder/dialog.json:33
+msgid ""
+"More nanogames and other niceties can be acquired through this at any time "
+"(extra costs apply)."
+msgstr ""
+"Pli da ludetetoj kaj aliaj belaĵoj povas esti aĉetitaj pere de ĉi tio kiam "
+"ajn (per kromaj kostoj)."
+
+#: ../places/lobby/assistants/placeholder/dialog.json:35
+msgid ""
+"Please direct yourself to one of our arcade machines, so we can begin the "
+"[b][wave freq=3][rainbow freq=0.4]F U N[/rainbow][/wave][/b]!"
+msgstr ""
+"Bonvolu iru al unu el niaj ludmaŝinoj, por ke ni povu komenci la [b][wave "
+"freq=3][rainbow freq=0.4]A M U Z O N[/rainbow][/wave][/b]!"
+
+#: ../places/lobby/assistants/placeholder/dialog.json:43
+msgid ""
+"Comeback whenever your [b][wave freq=3][rainbow "
+"freq=0.4]F U N[/rainbow][/wave][/b] needs a recharge!"
+msgstr ""
+"Revenu, kiam ajn via [b][wave freq=3][rainbow freq=0.4]A M U Z "
+"O[/rainbow][/wave][/b] bezonas reŝarĝadon!"
+
+#: ../places/lobby/assistants/placeholder/dialog.json:48
+msgid "This hopes its service were of decent quality."
+msgstr "Ĉi tio esperas, ke ĝia servo estis sufiĉe altkvalita."
+
+#: ../places/lobby/assistants/placeholder/dialog.json:54
+msgid ""
+"Let the [b][wave freq=3][rainbow freq=0.4]F U N[/rainbow][/wave][/b] "
+"procedure commence!"
+msgstr ""
+"La [b][wave freq=3][rainbow freq=0.4]A M U Z A[/rainbow][/wave][/b] procedo "
+"komenciĝu!"
+
+#: ../places/lobby/assistants/placeholder/dialog.json:62
+msgid ""
+"This hopes you enjoy the new "
+"[color=#46323232][i]print(product_name)[/i][/color] [color=#c35e5e][shake "
+"rate=5 level=10]ERROR: Value is Int.[/shake][/color] you purchased!"
+msgstr ""
+"Ĉi tio esperas, ke vi ĝuis la novan "
+"[color=#46323232][i]print(product_name)[/i][/color] [color=#c35e5e][shake "
+"rate=5 level=10]ERROR: Value is Int.[/shake][/color], kiun vi aĉetis!"
+
+#: ../places/lobby/assistants/placeholder/dialog.json:69
+msgid ""
+"[color=#46323232][ [color=#98fb98]OK[/color] ] Started System.\n"
+"[ [color=#98fb98]OK[/color] ] Loaded Dialog.[/color]\n"
+"Hello there, dear customer! This will be your attendant for today."
+msgstr ""
+"[color=#46323232][ [color=#98fb98]OK[/color] ] Sistemo startita.\n"
+"[ [color=#98fb98]OK[/color] ] Dialogo ŝarĝita.[/color]\n"
+"Saluton, kara kliento! Ĉi tio estos via asistanto por hodiaŭ."
+
+#: ../places/lobby/assistants/placeholder/dialog.json:74
+msgid ""
+"This is programmed to inform and remind you that [b]Librerama[/b] is [b]free "
+"software[/b]."
+msgstr ""
+"Ĉi tio estas programita por informi kaj memorigi al vi, ke [b]Librerama[/b] "
+"estas [b]libera programaro[/b]."
+
+#: ../places/lobby/assistants/placeholder/dialog.json:75
+msgid ""
+"This means that its code and assets can be:\n"
+"[b]0.[/b] Used for any purpose.\n"
+"[b]1.[/b] Studied and changed.\n"
+"[b]2.[/b] Copied and redistributed.\n"
+"[b]3.[/b] Further improved."
+msgstr ""
+"Ĉi tio signifas, ke ĝiaj kodo kaj havaĵoj povas esti:\n"
+"[b]0.[/b] Uzitaj por ĉio ajn.\n"
+"[b]1.[/b] Studitaj kaj modifitaj.\n"
+"[b]2.[/b] Kopiitaj kaj redistribuitaj.\n"
+"[b]3.[/b] Plibonigitaj."
+
+#: ../places/lobby/assistants/placeholder/dialog.json:76
+msgid ""
+"Said code and assets can be viewed and acquired in its "
+"[url=https://codeberg.org/Librerama/librerama]online repository[/url]."
+msgstr ""
+"Tiuj kodo kaj havaĵoj povas esti viditaj kaj aĉetitaj en ĝia "
+"[url=https://codeberg.org/Librerama/librerama]Interreta deponejo[/url]."
+
+#: ../places/lobby/assistants/placeholder/dialog.json:81
+msgid ""
+"[color=#46323232]if clients.has(client_new):\n"
+"\twelcome()[/color]\n"
+"Welcome once again to the Librerama arcade, dear customer! This will be your "
+"attendant for today."
+msgstr ""
+"[color=#46323232]if clients.has(client_new):\n"
+"\twelcome()[/color]\n"
+"Bonvenon denove al la Librerama-ludmaŝino, kara kliento! Ĉi tio estos via "
+"asistanto por hodiaŭ."
+
+#: ../places/lobby/buy_menu/buy_menu.gd:73
+msgid ""
+"[center][b]Confirm Purchase[/b][/center]\n"
+"\n"
+"Do you want to buy [b]\"%s\"[/b] for the price of [b]%d[/b] tickets? This "
+"will leave you with [b]%s[/b] tickets to spare."
+msgstr ""
+"[center][b]Konfirmi aĉeton[/b][/center]\n"
+"\n"
+"Ĉu vi volas aĉeti [b]«%»[/b] per la prezo de [b]%d[/b] biletoj? Post fari "
+"tion, vi havos [b]%s[/b] biletojn."
+
+#: ../places/lobby/buy_menu/submenus/nanogames/nanogames.gd:123
+msgid "Buy a Random Nanogame"
+msgstr "Aĉeti hazardan ludeteton"
+
+#: ../places/lobby/buy_menu/submenus/nanogames/nanogames.gd:127
+msgid "For those who aren't picky."
+msgstr "Por tiuj, kiuj ne estas elektemaj."
+
+#: ../places/lobby/buy_menu/submenus/nanogames/nanogames.gd:131
+#: ../places/lobby/buy_menu/submenus/nanogames/nanogames.gd:146
+#: ../places/lobby/buy_menu/submenus/nanogames/nanogames.gd:162
+msgid "[b]Cost:[/b] %d"
+msgstr "[b]Prezo:[/b] %d"
+
+#: ../places/lobby/buy_menu/submenus/nanogames/nanogames.gd:138
+msgid "Buy a Type of Nanogame"
+msgstr "Aĉeti specon de ludeteto"
+
+#: ../places/lobby/buy_menu/submenus/nanogames/nanogames.gd:142
+msgid "Everybody has a type, you know?"
+msgstr "Ĉiu havas sian specon, vi scias."
+
+#: ../places/lobby/buy_menu/submenus/nanogames/nanogames.gd:154
+msgid "Buy a Specific Nanogame"
+msgstr "Aĉeti specifan ludeteton"
+
+#: ../places/lobby/buy_menu/submenus/nanogames/nanogames.gd:158
+msgid "But I want THAT one!"
+msgstr "Sed mi volas TIUN!"
+
+#: ../places/lobby/buy_menu/submenus/nanogames/nanogames.gd:170
+msgid "A Random Nanogame"
+msgstr "Hazarda ludeteto"
+
+#: ../places/lobby/buy_menu/submenus/nanogames/nanogames.gd:183
+msgid "A Type of Nanogame"
+msgstr "Speco de ludeteto"
+
+#: ../places/lobby/buy_menu/submenus/nanogames/nanogames.tscn:127
+msgid ""
+"Congratulations! You have all nanogames (currently) available! If you want "
+"more, go check out some community nanogames."
+msgstr ""
+"Gratulon! Vi havas ĉiujn (nuntempe) disponeblajn ludetetojn! Se vi volas "
+"pli, rigardu iujn komunumajn ludetetojn."
+
+#: ../places/lobby/buy_menu/submenus/nanogames/type_dialog.gd:48
+msgid "Input:"
+msgstr "Enigo:"
+
+msgid "Cut"
+msgstr "Eltondi"
+
+msgid "Copy"
+msgstr "Kopii"
+
+msgid "Paste"
+msgstr "Alglui"
+
+msgid "Select All"
+msgstr "Elekti ĉion"
+
+msgid "Clear"
+msgstr "Purigi"
+
+msgid "Undo"
+msgstr "Malfari"
+
+msgid "Redo"
+msgstr "Refari"
+
+msgid "German"
+msgstr "Germana"
+
+msgid "English"
+msgstr "Angla"
+
+msgid "Dutch"
+msgstr "Nederlanda"
+
+msgid "Portuguese (Brazil)"
+msgstr "Portugala (brazila)"
