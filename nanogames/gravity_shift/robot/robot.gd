@@ -28,11 +28,9 @@ var _is_on_floor := true
 
 
 func _ready() -> void:
-	# warning-ignore:narrowing_conversion
-	_floor_spacing = NanogamePlayer.VIEW_SIZE.y - position.y
+	_floor_spacing = int(NanogamePlayer.VIEW_SIZE.y - position.y)
 
-	# warning-ignore:return_value_discarded
-	connect("area_entered", self, "_on_area_entered")
+	area_entered.connect(_on_area_entered)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -50,19 +48,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	animation_player.queue("land")
 	animation_player.queue("idle")
 
-	var tween := $Tween as Tween
+	var tween: Tween = create_tween()
 	# Shift between the floor and ceiling depeding where the player is.
-	# warning-ignore:return_value_discarded
-	tween.interpolate_property(
-			self, "position:y", position.y, _floor_spacing if _is_on_floor
+	tween.tween_property(self, "position:y", _floor_spacing if _is_on_floor
 			else int(NanogamePlayer.VIEW_SIZE.y - _floor_spacing),
 			animation_player.get_animation("shift").length)
-	# warning-ignore:return_value_discarded
-	tween.interpolate_callback(
-			self, animation_player.get_animation("shift").length,
-			"set_process_unhandled_input", true)
-	# warning-ignore:return_value_discarded
-	tween.start()
+	tween.tween_callback(set_process_unhandled_input.bind(true))
 
 	_is_on_floor = not _is_on_floor
 
@@ -72,10 +63,10 @@ func disable_hitbox() -> void:
 
 
 func _on_area_entered(_area: Area2D) -> void:
-	($ShiftScaler/Body as Sprite).hide()
-	($ShiftScaler/Spark as Sprite).hide()
+	($ShiftScaler/Body as Sprite2D).hide()
+	($ShiftScaler/Spark as Sprite2D).hide()
 
-	($ShiftScaler/Explosion as Particles2D).emitting = true
+	($ShiftScaler/Explosion as GPUParticles2D).emitting = true
 
 	# Defer it, to avoid error about flushing queries in physical objects.
 	($CollisionShape2D as CollisionShape2D).set_deferred("disabled", true)
@@ -85,4 +76,4 @@ func _on_area_entered(_area: Area2D) -> void:
 
 	($AnimationPlayer as AnimationPlayer).stop()
 
-	emit_signal("hit")
+	hit.emit()

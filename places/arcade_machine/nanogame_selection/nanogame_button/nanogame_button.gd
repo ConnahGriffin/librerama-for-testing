@@ -22,28 +22,15 @@ extends Button
 
 
 # Emitted by a signal from the "AboutNanogame" button.
-# warning-ignore:unused_signal
 signal about_nanogame_pressed
 
-# Extra padding to workaround Godot's current lack of kerning in dynamic fonts.
-const ELLIPSIS_PADDING_WORKAROUD = 12
+var nanogame: Nanogame: set = set_nanogame
 
-var nanogame: Nanogame setget set_nanogame
+var author_visible := true: set = set_author_visible
 
-var author_visible := true setget set_author_visible
-
-var highlight := false setget set_highlight
+var highlight := false: set = set_highlight
 
 var _is_ignoring_theme_notification := false
-
-
-func _ready() -> void:
-	# Delay the ellipsis update, otherwise the check will be incorrect.
-	# warning-ignore:return_value_discarded
-	connect("resized", $EllipsisUpdateDelay as Timer, "start")
-
-	if nanogame != null:
-		($EllipsisUpdateDelay as Timer).start()
 
 
 func _notification(what: int) -> void:
@@ -65,36 +52,30 @@ func set_nanogame(new_nanogame: Nanogame) -> void:
 			if new_nanogame.get_icon() != null else\
 			preload("res://places/_assets/unknown.svg")
 
-	# translation-extract:"[No Name]"
-	($Contents/Information/Main/Text/Name/Label as Label).text =\
-			new_nanogame.get_name(true)\
-			if not new_nanogame.get_name().empty() else "[No Name]"
-	($Contents/Information/Main/Text/Name as HBoxContainer).modulate = ColorN(
-			"white" if not new_nanogame.get_name().empty() else "silver")
+	($Contents/Information/Main/Text/Name as Label).text =\
+			new_nanogame.get_nanogame_name(true)\
+			if not new_nanogame.get_nanogame_name().is_empty() else\
+			tr("[No Name]")
+	($Contents/Information/Main/Text/Name as Label).modulate =\
+			Color.WHITE if not new_nanogame.get_nanogame_name().is_empty()\
+			else Color.SILVER
 
-	# translation-extract:'"%s"'
-	# translation-extract:"[No Kickoff]"
-	($Contents/Information/Main/Text/Kickoff/Label as Label).text =\
-			tr('"%s"') % tr(new_nanogame.get_kickoff(true))\
-			if not new_nanogame.get_kickoff().empty() else "[No Kickoff]"
-	($Contents/Information/Main/Text/Kickoff as HBoxContainer).modulate =\
-			ColorN("white" if not new_nanogame.get_kickoff().empty()
-			else "silver")
+	($Contents/Information/Main/Text/Kickoff as Label).text = tr('"%s"') %\
+			tr(new_nanogame.get_kickoff(true)) if not new_nanogame.\
+			get_kickoff().is_empty() else tr("[No Kickoff]")
+	($Contents/Information/Main/Text/Kickoff as Label).modulate =\
+			Color.WHITE if not new_nanogame.get_kickoff().is_empty()\
+			else Color.SILVER
 
-	# translation-extract:"By %s"
-	# translation-extract:"[No Author]"
-	($Contents/Information/Extra/Author/Label as Label).text =\
-			(tr("By %s") % new_nanogame.get_author())\
-			if not new_nanogame.get_author().empty() else "[No Author]"
-	($Contents/Information/Extra/Author as HBoxContainer).modulate = ColorN(
-			"white" if not new_nanogame.get_author().empty() else "silver")
-
-	if is_inside_tree():
-		_update_label_ellipsis()
+	(%Author as Label).text = (tr("By %s") % new_nanogame.get_author())\
+			if not new_nanogame.get_author().is_empty() else tr("[No Author]")
+	(%Author as Label).modulate =\
+			Color.WHITE if not new_nanogame.get_author().is_empty()\
+			else Color.SILVER
 
 	### Input Icon ###
 
-	var input_icon: StreamTexture
+	var input_icon: CompressedTexture2D
 	match new_nanogame.get_input():
 		Nanogame.Inputs.NAVIGATION:
 			input_icon = preload(
@@ -109,17 +90,15 @@ func set_nanogame(new_nanogame: Nanogame) -> void:
 			input_icon = preload(
 					"res://places/_assets/input_types_small/drag_drop.svg")
 
-	($Contents/Information/Extra/Input as TextureRect).texture =\
-			input_icon
-	# translation-extract:"Input: %s"
-	($Contents/Information/Extra/Input as TextureRect).hint_tooltip =\
-			tr("Input: %s") %\
-			tr(Nanogame.get_input_name(new_nanogame.get_input()))
+	($Contents/Information/Extra/Input as TextureRect).texture = input_icon
+	($Contents/Information/Extra/Input as TextureRect).tooltip_text =\
+			tr("Input: %s") % tr(Nanogame.get_input_name(
+					new_nanogame.get_input()))
 
 
 	### Timer Icons ###
 
-	var timer_icon: StreamTexture
+	var timer_icon: CompressedTexture2D
 	match new_nanogame.get_timer():
 		Nanogame.Timers.OBJECTIVE:
 			timer_icon = preload("res://places/_assets/timer_objective.svg")
@@ -127,16 +106,15 @@ func set_nanogame(new_nanogame: Nanogame) -> void:
 			timer_icon = preload("res://places/_assets/timer_survival.svg")
 
 	($Contents/Information/Extra/Timer as TextureRect).texture = timer_icon
-	# translation-extract:"Timer: %s"
-	($Contents/Information/Extra/Timer as TextureRect).hint_tooltip =\
-			tr("Timer: %s") %\
-			tr(Nanogame.get_timer_name(new_nanogame.get_timer()))
+	($Contents/Information/Extra/Timer as TextureRect).tooltip_text =\
+			tr("Timer: %s") % tr(Nanogame.get_timer_name(
+					new_nanogame.get_timer()))
 
 
-func set_author_visible(is_visible: bool) -> void:
-	author_visible = is_visible
+func set_author_visible(is_author_visible: bool) -> void:
+	author_visible = is_author_visible
 
-	($Contents/Information/Extra/Author as HBoxContainer).visible = is_visible
+	(%Author as Label).visible = is_author_visible
 
 
 func set_highlight(is_highlighted: bool) -> void:
@@ -144,57 +122,20 @@ func set_highlight(is_highlighted: bool) -> void:
 	_update_styleboxes()
 
 
-func _update_label_ellipsis() -> void:
-	var font: Font = get_font("font")
-
-	var name_ellipsis := $Contents/Information/Main/Text/Name/Ellipsis as Label
-	var name_label := $Contents/Information/Main/Text/Name/Label as Label
-	# translation-extract:"[No Name]"
-	name_ellipsis.visible = font.get_string_size((tr(nanogame.get_name(true)))\
-			if not nanogame.get_name().empty() else tr("[No Name]")).x +\
-			ELLIPSIS_PADDING_WORKAROUD > name_label.rect_size.x +\
-			(name_ellipsis.rect_size.x if name_ellipsis.visible else 0.0)
-	name_label.hint_tooltip = name_label.text if name_ellipsis.visible else ""
-
-	var kickoff_ellipsis :=\
-			$Contents/Information/Main/Text/Kickoff/Ellipsis as Label
-	var kickoff_label := $Contents/Information/Main/Text/Kickoff/Label as Label
-	# translation-extract:"[No Kickoff]"
-	kickoff_ellipsis.visible = font.get_string_size((tr(nanogame.get_kickoff(
-			true))) if not nanogame.get_kickoff().empty() else\
-			tr("[No Kickoff]")).x + ELLIPSIS_PADDING_WORKAROUD >\
-			kickoff_label.rect_size.x + (kickoff_ellipsis.rect_size.x
-					if kickoff_ellipsis.visible else 0.0)
-	kickoff_label.hint_tooltip =\
-			kickoff_label.text if kickoff_ellipsis.visible else ""
-
-	var author_ellipsis := $Contents/Information/Extra/Author/Ellipsis as Label
-	var author_label := $Contents/Information/Extra/Author/Label as Label
-	# translation-extract:"By %s"
-	# translation-extract:"[No Author]"
-	author_ellipsis.visible = font.get_string_size(tr("By %s") %\
-			nanogame.get_author() if not nanogame.get_author().empty()
-			else tr("[No Author]")).x + ELLIPSIS_PADDING_WORKAROUD >\
-			author_label.rect_size.x + (author_ellipsis.rect_size.x
-			if author_ellipsis.visible else 0.0)
-	author_label.hint_tooltip =\
-			author_label.text if author_ellipsis.visible else ""
-
-
 func _update_styleboxes() -> void:
 	_is_ignoring_theme_notification = true
 
-	add_stylebox_override(
-			"normal", get_stylebox("normal", "ButtonHighlight")
+	add_theme_stylebox_override(
+			"normal", get_theme_stylebox("normal", "ButtonHighlight")
 			if highlight else null)
-	add_stylebox_override(
-			"hover", get_stylebox("hover", "ButtonHighlight")
+	add_theme_stylebox_override(
+			"hover", get_theme_stylebox("hover", "ButtonHighlight")
 			if highlight else null)
-	add_stylebox_override(
-			"pressed", get_stylebox("pressed", "ButtonHighlight")
+	add_theme_stylebox_override(
+			"pressed", get_theme_stylebox("pressed", "ButtonHighlight")
 			if highlight else null)
-	add_stylebox_override(
-			"disabled", get_stylebox("disabled", "ButtonHighlight")
+	add_theme_stylebox_override(
+			"disabled", get_theme_stylebox("disabled", "ButtonHighlight")
 			if highlight else null)
 
 	_is_ignoring_theme_notification = false

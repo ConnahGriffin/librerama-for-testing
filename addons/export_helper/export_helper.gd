@@ -18,7 +18,7 @@
 # along with Librerama.  If not, see <http://www.gnu.org/licenses/>.          #
 ###############################################################################
 
-tool
+@tool
 extends EditorPlugin
 
 

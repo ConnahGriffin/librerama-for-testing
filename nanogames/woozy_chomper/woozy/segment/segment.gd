@@ -23,7 +23,7 @@ extends Area2D
 
 func show_segment(is_skipping_animation:=false) -> void:
 	if is_skipping_animation:
-		($Sprite as Sprite).scale = Vector2(1, 1)
+		($Sprite2D as Sprite2D).scale = Vector2(1, 1)
 		($CollisionShape2D as CollisionShape2D).disabled = false
 
 		return
@@ -36,4 +36,5 @@ func bloat() -> void:
 
 
 func get_hitbox_radius() -> float:
-	return ($CollisionShape2D as CollisionShape2D).shape.radius
+	return (($CollisionShape2D as CollisionShape2D).shape as CircleShape2D).\
+			radius

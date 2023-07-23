@@ -21,7 +21,7 @@
 extends Node2D
 
 
-signal ended(has_won)
+signal ended(has_won: bool)
 
 const SPAWN_WIDTH = 700
 
@@ -33,81 +33,22 @@ const CANDY_OTHER_QUANTITY_MIN = 2
 
 const CANDIES_TEXTURE = preload("_assets/candies.png")
 
+var _difficulty := 0
+
 var _candy_quantity_answer := 0
 
-var answer_hovered := 0
+var _answer_hovered := 0
 
 
 func nanogame_prepare(difficulty: int, debug_code: int) -> void:
+	_difficulty = difficulty
+
 	_candy_quantity_answer = CANDY_QUANTITY_BASE
 	if difficulty > 1:
 		_candy_quantity_answer *= 2
 	_candy_quantity_answer += randi() % CANDY_QUANTITY_BASE + 1
 
-	var candies := []
-	if difficulty < 3:
-		for i in _candy_quantity_answer:
-			candies.append(0)
-
-		($GUI/Fade/CandyCounter/Result/Type as TextureRect).texture =\
-				preload("_assets/peppermint.png")
-	else:
-		var candy_other_quantity := int(max(
-				CANDY_OTHER_QUANTITY_MIN, randi() % _candy_quantity_answer))
-		for i in candy_other_quantity:
-			candies.append(1)
-
-		_candy_quantity_answer -= candy_other_quantity
-		for i in _candy_quantity_answer:
-			candies.append(0)
-
-		candies.shuffle()
-
-		if randi() % 2 == 0:
-			($GUI/Fade/CandyCounter/Result/Type as TextureRect).texture =\
-					preload("_assets/peppermint.png")
-		else:
-			_candy_quantity_answer = candy_other_quantity
-
-			($GUI/Fade/CandyCounter/Result/Type as TextureRect).texture =\
-					preload("_assets/chocolate.png")
-
-	### Candy Spawn ###
-
-	var tween := $Tween as Tween
-	# warning-ignore:integer_division
-	var spawn_width_adjusted: int =\
-			SPAWN_WIDTH - CANDIES_TEXTURE.get_width() / 2
-	# warning-ignore:integer_division
-	var spawn_position := Vector2(($Jar as Sprite).position.x -
-			spawn_width_adjusted / 2.0, -CANDIES_TEXTURE.get_height() / 2)
-	# warning-ignore:integer_division
-	# warning-ignore:narrowing_conversion
-	var spawn_end: int =\
-			NanogamePlayer.VIEW_SIZE.y + CANDIES_TEXTURE.get_height() / 2
-	var spawn_interval: float = CANDY_COUNTING_TIME / candies.size()
-	for i in candies.size():
-		var candy := Sprite.new()
-		candy.texture = CANDIES_TEXTURE
-		candy.hframes = 2
-		candy.frame = candies[i]
-
-		candy.position = spawn_position
-		candy.position.x += randi() % spawn_width_adjusted
-
-		add_child(candy)
-
-		# warning-ignore:return_value_discarded
-		tween.interpolate_property(candy, "position:y", candy.position.y,
-				spawn_end, CANDY_FALL_DURATION, Tween.TRANS_LINEAR,
-				Tween.EASE_IN_OUT, spawn_interval * i)
-		# warning-ignore:return_value_discarded
-		tween.interpolate_property(candy, "rotation", 0,
-				(TAU if randi() % 2 == 0 else -TAU) / 2, CANDY_FALL_DURATION,
-				Tween.TRANS_LINEAR, Tween.EASE_IN_OUT, spawn_interval * i)
-
-
-	var answers := [_candy_quantity_answer, _candy_quantity_answer,
+	var answers: Array[int] = [_candy_quantity_answer, _candy_quantity_answer,
 			_candy_quantity_answer]
 
 	# Offset the first two answers in a way that the correct one's value isn't
@@ -123,33 +64,89 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 
 	answers.shuffle()
 
-	for i in ($GUI/Fade/CandyCounter/Answers as HBoxContainer).get_children():
+	for i in ($GUI/Fade/CandyCounter/Answers as HBoxContainer).get_children()\
+			as Array[Label]:
 		i.text = str(answers.pop_front())
 
 		if debug_code == 1 and int(i.text) == _candy_quantity_answer:
-			i.self_modulate = ColorN("cornflower")
+			i.self_modulate = Color.CORNFLOWER_BLUE
 
 	($AnimationPlayer as AnimationPlayer).queue("jar_shake")
 
 
 func nanogame_start() -> void:
-	# warning-ignore:return_value_discarded
-	($Tween as Tween).start()
+	var candies: Array[int] = []
+	if _difficulty < 3:
+		for i in _candy_quantity_answer:
+			candies.append(0)
+
+		(%Type as TextureRect).texture = preload("_assets/peppermint.png")
+	else:
+		var candy_other_quantity := int(max(
+				CANDY_OTHER_QUANTITY_MIN, randi() % _candy_quantity_answer))
+		for i in candy_other_quantity:
+			candies.append(1)
+
+		_candy_quantity_answer -= candy_other_quantity
+		for i in _candy_quantity_answer:
+			candies.append(0)
+
+		candies.shuffle()
+
+		if randi() % 2 == 0:
+			(%Type as TextureRect).texture = preload("_assets/peppermint.png")
+		else:
+			_candy_quantity_answer = candy_other_quantity
+
+			(%Type as TextureRect).texture = preload("_assets/chocolate.png")
+
+	### Candy Spawn ###
+
+	var candy_quantity: int = candies.size()
+	@warning_ignore("integer_division")
+	var spawn_width_adjusted: int =\
+			SPAWN_WIDTH - CANDIES_TEXTURE.get_width() / 2
+	@warning_ignore("integer_division")
+	var spawn_position := Vector2(($Jar as Sprite2D).position.x -
+			spawn_width_adjusted / 2.0, -CANDIES_TEXTURE.get_height() / 2)
+	@warning_ignore("integer_division")
+	var spawn_end :=\
+			int(NanogamePlayer.VIEW_SIZE.y + CANDIES_TEXTURE.get_height() / 2)
+	var spawn_interval: float = CANDY_COUNTING_TIME / candy_quantity
+	for i in candy_quantity:
+		var candy := Sprite2D.new()
+		candy.texture = CANDIES_TEXTURE
+		candy.hframes = 2
+		candy.frame = candies[i]
+
+		candy.position = spawn_position
+		candy.position.x += randi() % spawn_width_adjusted
+
+		add_child(candy)
+
+		var tween: Tween = create_tween()
+		tween.tween_interval(spawn_interval * i)
+		tween.tween_property(
+				candy, "position:y", spawn_end, CANDY_FALL_DURATION)
+		tween.set_parallel()
+		tween.tween_property(candy, "rotation",
+				(TAU if randi() % 2 == 0 else -TAU) / 2, CANDY_FALL_DURATION)
+
+		if i == candy_quantity - 1:
+			tween.chain().tween_callback(_show_answers)
 
 	# Stop the jar shaking animation.
-	# warning-ignore:return_value_discarded
-	get_tree().create_timer(CANDY_COUNTING_TIME).connect(
-			"timeout", $AnimationPlayer as AnimationPlayer, "stop")
+	get_tree().create_timer(CANDY_COUNTING_TIME).timeout.connect(
+			($AnimationPlayer as AnimationPlayer).stop)
 
 
-func _on_Tween_tween_all_completed() -> void:
+func _show_answers() -> void:
 	($GUI/Fade as ColorRect).show()
 
 	($AnimationPlayer as AnimationPlayer).play("show_answers")
 
 
-func _on_Answer_input_event(
-		_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+func _on_answer_input_event(_viewport: Node, event: InputEvent) -> void:
 	if not event is InputEventMouseButton or not event.is_pressed():
 		return
 
@@ -157,22 +154,22 @@ func _on_Answer_input_event(
 			"× %02d" % _candy_quantity_answer
 
 	var label := ($GUI/Fade/CandyCounter/Answers as HBoxContainer).get_child(
-			answer_hovered) as Label
+			_answer_hovered) as Label
 	if int(label.text) == _candy_quantity_answer:
-		label.self_modulate = ColorN("lightgreen")
+		label.self_modulate = Color.LIME_GREEN
 
 		($Result as AudioStreamPlayer).stream = preload("_assets/crunch.wav")
 
-		emit_signal("ended", true)
+		ended.emit(true)
 	else:
-		label.self_modulate = ColorN("tomato")
+		label.self_modulate = Color.TOMATO
 
 		($Result as AudioStreamPlayer).stream = preload("_assets/cough.wav")
 
-		emit_signal("ended", false)
+		ended.emit(false)
 
 	($Result as AudioStreamPlayer).play()
 
 
-func _on_Answer_mouse_entered(index: int) -> void:
-	answer_hovered = index
+func _on_answer_mouse_entered(index: int) -> void:
+	_answer_hovered = index

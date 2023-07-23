@@ -21,23 +21,23 @@
 extends TabDialog
 
 
-const FONT_BOLD = preload("res://fonts/font_bold.tres")
-
 var _language_button := OptionButton.new()
 
 var _inputs_section := VBoxContainer.new()
 var _control_type_button := OptionButton.new()
 var _input_buttons := ButtonGroup.new()
 var _input_dialog :=\
-		preload("res://dialogs/simple_dialog/simple_dialog.tscn").instance()\
-		as SimpleDialog
+		preload("res://dialogs/simple_dialog/simple_dialog.tscn").\
+		instantiate() as SimpleDialog
 
 var _switch_touch_controls := CheckBox.new()
 
-var _volume_buttons := []
+var _volume_buttons: Array[CheckButton] = []
 
 
 func _ready() -> void:
+	super._ready()
+
 	var is_not_mobile: bool = not OS.has_feature("mobile")
 
 	### General ###
@@ -48,19 +48,17 @@ func _ready() -> void:
 	general.add_child(language_container)
 
 	var language_label := Label.new()
-	# translation-extract:"Language:"
-	language_label.text = "Language:"
-	language_label.valign = Label.VALIGN_CENTER
+	language_label.text = tr("Language:")
+	language_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	language_label.clip_text = true
-	language_label.size_flags_horizontal = SIZE_EXPAND_FILL
-	language_label.size_flags_vertical = SIZE_FILL
-	language_label.add_font_override("font", FONT_BOLD)
+	language_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	language_label.size_flags_vertical = Control.SIZE_FILL
+	language_label.theme_type_variation = "LabelBold"
 	language_container.add_child(language_label)
 
 	_language_button.clip_text = true
-	_language_button.rect_min_size.x = 400
-	# translation-extract:"System Default"
-	_language_button.add_item("System Default")
+	_language_button.custom_minimum_size.x = 400
+	_language_button.add_item(tr("System Default"))
 	_language_button.add_separator()
 
 	var translations := []
@@ -76,7 +74,7 @@ func _ready() -> void:
 			for j in translations:
 				if j.locale == i:
 					var locale_name: String = j.get_message(item_name)
-					if not locale_name.empty():
+					if not locale_name.is_empty():
 						item_name = locale_name
 
 					break
@@ -94,56 +92,43 @@ func _ready() -> void:
 		_language_button.selected = 0
 
 	language_container.add_child(_language_button)
-	# warning-ignore:return_value_discarded
-	_language_button.connect(
-			"item_selected", self, "_on_language_button_item_selected")
+	_language_button.item_selected.connect(_on_language_button_item_selected)
 
 	if is_not_mobile:
 		var fullscreen_window := CheckBox.new()
-		# translation-extract:"Fullscreen Window"
-		fullscreen_window.text = "Fullscreen Window"
+		fullscreen_window.text = tr("Fullscreen Window")
 		fullscreen_window.clip_text = true
-		fullscreen_window.pressed = OS.window_fullscreen
+		fullscreen_window.button_pressed =\
+				get_tree().root.mode == Window.MODE_EXCLUSIVE_FULLSCREEN
 		general.add_child(fullscreen_window)
-		# warning-ignore:return_value_discarded
-		fullscreen_window.connect(
-				"toggled", self, "_on_fullscreen_window_toggled")
+		fullscreen_window.toggled.connect(_on_fullscreen_window_toggled)
 
 	var pause_focus_lost := CheckBox.new()
-	# translation-extract:"Pause When the Game Loses Focus"
-	pause_focus_lost.text = "Pause When the Game Loses Focus"
+	pause_focus_lost.text = tr("Pause When the Game Loses Focus")
 	pause_focus_lost.clip_text = true
-	pause_focus_lost.pressed =\
+	pause_focus_lost.button_pressed =\
 			ProjectSettings.get_setting("game_settings/pause_focus_lost")
 	general.add_child(pause_focus_lost)
-	# warning-ignore:return_value_discarded
-	pause_focus_lost.connect(
-			"toggled", self, "_on_pause_focus_lost_toggled")
+	pause_focus_lost.toggled.connect(_on_pause_focus_lost_toggled)
 
 	if is_not_mobile:
 		var mute_focus_lost := CheckBox.new()
-		# translation-extract:"Mute When the Game Loses Focus"
-		mute_focus_lost.text = "Mute When the Game Loses Focus"
+		mute_focus_lost.text = tr("Mute When the Game Loses Focus")
 		mute_focus_lost.clip_text = true
-		mute_focus_lost.pressed =\
+		mute_focus_lost.button_pressed =\
 				ProjectSettings.get_setting("game_settings/mute_focus_lost")
 		general.add_child(mute_focus_lost)
-		# warning-ignore:return_value_discarded
-		mute_focus_lost.connect("toggled", self, "_on_mute_focus_lost_toggled")
+		mute_focus_lost.toggled.connect(_on_mute_focus_lost_toggled)
 
 	var show_community_warning := CheckBox.new()
-	# translation-extract:"Show Warning About Community Nanogames"
-	show_community_warning.text = "Show Warning About Community Nanogames"
+	show_community_warning.text = tr("Show Warning About Community Nanogames")
 	show_community_warning.clip_text = true
-	show_community_warning.pressed =\
+	show_community_warning.button_pressed =\
 			ProjectSettings.get_setting("game_settings/show_community_warning")
 	general.add_child(show_community_warning)
-	# warning-ignore:return_value_discarded
-	show_community_warning.connect(
-			"toggled", self, "_on_show_community_warning_toggled")
+	show_community_warning.toggled.connect(_on_show_community_warning_toggled)
 
-	# translation-extract:"General"
-	add_tab("General", general)
+	add_tab(tr("General"), general)
 
 
 	### Controls ###
@@ -154,27 +139,21 @@ func _ready() -> void:
 	controls.add_child(control_type_container)
 
 	var control_type_label := Label.new()
-	# translation-extract:"Main Control:"
-	control_type_label.text = "Main Control:"
+	control_type_label.text = tr("Main Control:")
 	control_type_label.clip_text = true
-	control_type_label.size_flags_horizontal = SIZE_EXPAND_FILL
-	control_type_label.add_font_override("font", FONT_BOLD)
+	control_type_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	control_type_label.theme_type_variation = "LabelBold"
 	control_type_container.add_child(control_type_label)
 
-	_control_type_button.size_flags_horizontal = SIZE_EXPAND_FILL
+	_control_type_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
-	# translation-extract:"Automatic"
-	_control_type_button.add_item("Automatic")
+	_control_type_button.add_item(tr("Automatic"))
 	_control_type_button.add_separator()
-	# translation-extract:"Touchscreen"
-	_control_type_button.add_item("Touchscreen")
-	# translation-extract:"Joypad"
-	_control_type_button.add_item("Joypad")
-	# translation-extract:"Joypad and Touchscreen"
-	_control_type_button.add_item("Joypad and Touchscreen")
+	_control_type_button.add_item(tr("Touchscreen"))
+	_control_type_button.add_item(tr("Joypad"))
+	_control_type_button.add_item(tr("Joypad and Touchscreen"))
 	if is_not_mobile:
-		# translation-extract:"Keyboard and Mouse"
-		_control_type_button.add_item("Keyboard and Mouse")
+		_control_type_button.add_item(tr("Keyboard and Mouse"))
 
 	var main_control: int = GameManager.main_control
 	# Skip the separator ID if necessary.
@@ -182,37 +161,28 @@ func _ready() -> void:
 			main_control if main_control == 0 else main_control + 1
 
 	control_type_container.add_child(_control_type_button)
-	# warning-ignore:return_value_discarded
-	_control_type_button.connect(
-			"item_selected", self, "_on_control_type_button_item_selected")
+	_control_type_button.item_selected.connect(
+			_on_control_type_button_item_selected)
 
 	var control_separator := HSeparator.new()
 	controls.add_child(control_separator)
 
-	# translation-extract:"Switch Touch Controls Positions"
-	_switch_touch_controls.text = "Switch Touch Controls Positions"
+	_switch_touch_controls.text = tr("Switch Touch Controls Positions")
 	_switch_touch_controls.clip_text = true
-	_switch_touch_controls.pressed = ProjectSettings.get_setting(
+	_switch_touch_controls.button_pressed = ProjectSettings.get_setting(
 			"game_settings/switch_touch_controls")
 	_switch_touch_controls.hide()
 	controls.add_child(_switch_touch_controls)
-	# warning-ignore:return_value_discarded
-	_switch_touch_controls.connect(
-			"toggled", self, "_on_switch_touch_controls_toggled")
+	_switch_touch_controls.toggled.connect(_on_switch_touch_controls_toggled)
 
-	var nanogame_input_actions: Array =\
+	var nanogame_input_actions: Array[String] =\
 			GameManager.get_nanogame_input_actions()
 	var inputs := {
-		# translation-extract:"Up:"
-		"Up:": nanogame_input_actions[0],
-		# translation-extract:"Down:"
-		"Down:": nanogame_input_actions[1],
-		# translation-extract:"Left:"
-		"Left:": nanogame_input_actions[2],
-		# translation-extract:"Right:"
-		"Right:": nanogame_input_actions[3],
-		# translation-extract:"Action:"
-		"Action:": nanogame_input_actions[4],
+		tr("Up:"): nanogame_input_actions[0],
+		tr("Down:"): nanogame_input_actions[1],
+		tr("Left:"): nanogame_input_actions[2],
+		tr("Right:"): nanogame_input_actions[3],
+		tr("Action:"): nanogame_input_actions[4],
 	}
 
 	var input_buttons_container := GridContainer.new()
@@ -222,19 +192,18 @@ func _ready() -> void:
 	for i in inputs.keys():
 		var label := Label.new()
 		label.text = i
-		label.clip_text = true
-		label.size_flags_horizontal = SIZE_EXPAND_FILL
-		label.add_font_override("font", FONT_BOLD)
+		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		label.theme_type_variation = "LabelBold"
 		input_buttons_container.add_child(label)
 
 		var input_button := Button.new()
+		input_button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		input_button.toggle_mode = true
-		input_button.group = _input_buttons
-		input_button.size_flags_horizontal = SIZE_EXPAND_FILL
+		input_button.button_group = _input_buttons
+		input_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		input_button.set_meta("action", inputs[i])
 		input_buttons_container.add_child(input_button)
-		# warning-ignore:return_value_discarded
-		input_button.connect("pressed", _input_dialog, "popup_centered")
+		input_button.pressed.connect(_input_dialog.popup_centered)
 
 	_inputs_section.hide()
 	controls.add_child(_inputs_section)
@@ -242,17 +211,14 @@ func _ready() -> void:
 	_input_dialog.set_script(
 			preload("res://dialogs/settings_dialog/input_dialog.gd"))
 	_inputs_section.add_child(_input_dialog)
-	# warning-ignore:return_value_discarded
-	_input_dialog.connect("ok_pressed", self, "_on_input_dialog_ok_pressed")
-	# warning-ignore:return_value_discarded
-	_input_dialog.connect("hide", self, "_on_input_dialog_hide")
+	_input_dialog.ok_pressed.connect(_on_input_dialog_ok_pressed)
+	_input_dialog.closed.connect(_on_input_dialog_closed)
+	_input_dialog.hide()
 
-	# warning-ignore:return_value_discarded
-	GameManager.connect("control_type_changed", self, "_update_inputs_section")
+	GameManager.control_type_changed.connect(_update_inputs_section)
 	_update_inputs_section()
 
-	# translation-extract:"Controls"
-	add_tab("Controls", controls)
+	add_tab(tr("Controls"), controls)
 
 
 	### Volume ###
@@ -272,41 +238,37 @@ func _ready() -> void:
 		# translation-extract:"Effects:"
 		label.text = AudioServer.get_bus_name(i) + ":"
 		label.clip_text = true
-		label.size_flags_horizontal = SIZE_EXPAND_FILL
-		label.add_font_override("font", FONT_BOLD)
+		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		label.theme_type_variation = "LabelBold"
 		volume_button_container.add_child(label)
 
 		var volume_button := CheckButton.new()
-		volume_button.pressed = not AudioServer.is_bus_mute(i)
+		volume_button.button_pressed = not AudioServer.is_bus_mute(i)
 		_volume_buttons.append(volume_button)
 		volume_button_container.add_child(volume_button)
-		# warning-ignore:return_value_discarded
-		volume_button.connect(
-				"toggled", self, "_on_volume_button_toggled", [i])
+		volume_button.toggled.connect(_on_volume_button_toggled.bind(i))
 
 		var slider := HSlider.new()
 		slider.max_value = 1
 		slider.step = 0.01
-		slider.value = db2linear(AudioServer.get_bus_volume_db(i))
+		slider.value = db_to_linear(AudioServer.get_bus_volume_db(i))
 		volume.add_child(slider)
-		# warning-ignore:return_value_discarded
-		slider.connect(
-				"value_changed", self, "_on_volume_slider_value_changed", [i])
+		slider.value_changed.connect(_on_volume_slider_value_changed.bind(i))
 
 	_update_volume_buttons()
 
-	# translation-extract:"Volume"
-	add_tab("Volume", volume)
+	add_tab(tr("Volume"), volume)
 
 
-	# warning-ignore:return_value_discarded
-	connect("tab_changed", self, "_on_tab_changed")
+	tab_changed.connect(_on_tab_changed)
+
+
+func _notification(what: int):
+	if what == NOTIFICATION_TRANSLATION_CHANGED:
+		_update_inputs_section()
 
 
 func _update_inputs_section() -> void:
-	if _input_dialog.visible:
-		_input_dialog.hide()
-
 	var control_type: int = GameManager.get_control_type()
 
 	_switch_touch_controls.visible =\
@@ -318,16 +280,21 @@ func _update_inputs_section() -> void:
 
 	var has_joypad: bool = GameManager.is_using_joypad()
 	for i in _input_buttons.get_buttons():
-		for j in InputMap.get_action_list(i.get_meta("action")):
+		for j in InputMap.action_get_events(i.get_meta("action")):
 			if has_joypad:
 				if not j is InputEventJoypadButton and\
 						not j is InputEventJoypadMotion:
 					continue
 
-				if j is InputEventJoypadButton:
-					i.text = Input.get_joy_button_string(j.button_index)
-				else:
-					i.text = GameManager.get_joystick_name(j)
+				# translation-extract:"D-pad Up"
+				# translation-extract:"D-pad Down"
+				# translation-extract:"D-pad Left"
+				# translation-extract:"D-pad Right"
+				# translation-extract:"Top Action"
+				# translation-extract:"Bottom Action"
+				# translation-extract:"Left Action"
+				# translation-extract:"Right Action"
+				i.text = _input_dialog.format_joypad_input_text(j)
 
 				break
 			elif j is InputEventKey:
@@ -335,22 +302,17 @@ func _update_inputs_section() -> void:
 				# translation-extract:"Down"
 				# translation-extract:"Left"
 				# translation-extract:"Right"
-				i.text = OS.get_scancode_string(j.scancode)
+				i.text = j.as_text_keycode()
 
-				# TODO: Remove this on Godot 4 and use translation context
-				# instead.
-				# translation-extract:"Spacebar"
 				if i.text == "Space":
-					i.text += "bar"
+					i.text = tr("Space", "Keyboard")
 
 				break
-
-	_inputs_section.show()
 
 
 func _update_volume_buttons() -> void:
 	for i in _volume_buttons.size():
-		_volume_buttons[i].text = str(int(db2linear(
+		_volume_buttons[i].text = str(int(db_to_linear(
 				AudioServer.get_bus_volume_db(i + 1)) * 100)) + "%"
 
 
@@ -376,7 +338,8 @@ func _on_language_button_item_selected(id: int) -> void:
 
 
 func _on_fullscreen_window_toggled(button_pressed: bool) -> void:
-	OS.window_fullscreen = button_pressed
+	get_tree().root.mode = Window.MODE_EXCLUSIVE_FULLSCREEN if button_pressed\
+			else Window.MODE_WINDOWED
 
 	GameManager.save_settings()
 
@@ -428,7 +391,7 @@ func _on_volume_button_toggled(button_pressed: bool, bus: int) -> void:
 
 
 func _on_volume_slider_value_changed(value: float, bus: int) -> void:
-	AudioServer.set_bus_volume_db(bus, linear2db(value))
+	AudioServer.set_bus_volume_db(bus, linear_to_db(value))
 
 	_update_volume_buttons()
 
@@ -440,11 +403,15 @@ func _on_input_dialog_ok_pressed() -> void:
 
 	var action_name: String = input_button.get_meta("action")
 	if GameManager.get_control_type() == GameManager.ControlTypes.KEYBOARD:
-		InputMap.get_action_list(action_name)[0].scancode =\
-				_input_dialog.get_input().scancode
+		var events: Array[InputEvent] = InputMap.action_get_events(action_name)
+		InputMap.action_erase_events(action_name)
+
+		events[0].keycode = _input_dialog.get_input().keycode
+		for i in events:
+			InputMap.action_add_event(action_name, i)
 	else:
 		InputMap.action_erase_event(
-				action_name, InputMap.get_action_list(action_name)[1])
+				action_name, InputMap.action_get_events(action_name)[1])
 		InputMap.action_add_event(action_name, _input_dialog.get_input())
 
 	input_button.text = _input_dialog.get_input_name()
@@ -452,5 +419,5 @@ func _on_input_dialog_ok_pressed() -> void:
 	GameManager.save_settings()
 
 
-func _on_input_dialog_hide() -> void:
-	_input_buttons.get_pressed_button().pressed = false
+func _on_input_dialog_closed() -> void:
+	_input_buttons.get_pressed_button().button_pressed = false

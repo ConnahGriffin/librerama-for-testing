@@ -21,7 +21,7 @@
 extends Node2D
 
 
-signal ended(has_won)
+signal ended(has_won: bool)
 
 const HIT_OBJECTIVE = 6
 
@@ -101,12 +101,12 @@ func _on_target_hit(type: int) -> void:
 
 				($AnimationPlayer as AnimationPlayer).play("blink_lights")
 
-				emit_signal("ended", true)
+				ended.emit(true)
 		target_sample.Types.BAD:
 			if _hit_count > 0:
 				_hit_count -= 1
 		target_sample.Types.UGLY:
 			_hit_count = 0
 
-	($Score/Lights as TextureRect).rect_size.x =\
-			($Score as TextureRect).rect_size.x / HIT_OBJECTIVE * _hit_count
+	($Score/Lights as TextureRect).size.x =\
+			($Score as TextureRect).size.x / HIT_OBJECTIVE * _hit_count

@@ -1,13 +1,14 @@
 [remap]
 
 importer="wav"
-type="AudioStreamSample"
-path="res://.import/shift.wav-f54fcba7b7c27ae8b3eaf711f0e8748b.sample"
+type="AudioStreamWAV"
+uid="uid://d1sh4vu17fc0r"
+path="res://.godot/imported/shift.wav-f54fcba7b7c27ae8b3eaf711f0e8748b.sample"
 
 [deps]
 
 source_file="res://nanogames/gravity_shift/robot/_assets/shift.wav"
-dest_files=[ "res://.import/shift.wav-f54fcba7b7c27ae8b3eaf711f0e8748b.sample" ]
+dest_files=["res://.godot/imported/shift.wav-f54fcba7b7c27ae8b3eaf711f0e8748b.sample"]
 
 [params]
 
@@ -17,5 +18,7 @@ force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false
 edit/normalize=false
-edit/loop=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
 compress/mode=0

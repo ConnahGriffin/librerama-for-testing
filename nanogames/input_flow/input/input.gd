@@ -21,11 +21,8 @@
 extends TextureRect
 
 
-# Emitted by the respective animations.
-# warning-ignore:unused_signal
 signal animation_show_finished
-# warning-ignore:unused_signal
-signal animation_match_finished
+signal animation_pick_finished
 
 var _action := ""
 
@@ -35,25 +32,25 @@ func show_input() -> void:
 		0:
 			_action = "nanogame_up"
 			texture = load("res://nanogames/input_flow/input/_assets/" +
-					"direction_vertical.svg")
+					"direction_vertical.svg") as CompressedTexture2D
 		1:
 			_action = "nanogame_down"
 			texture = load("res://nanogames/input_flow/input/_assets/" +
-					"direction_vertical.svg")
+					"direction_vertical.svg") as CompressedTexture2D
 			flip_v = true
 		2:
 			_action = "nanogame_left"
 			texture = load("res://nanogames/input_flow/input/_assets/" +
-					"direction_horizontal.svg")
+					"direction_horizontal.svg") as CompressedTexture2D
 		3:
 			_action = "nanogame_right"
 			texture = load("res://nanogames/input_flow/input/_assets/" +
-					"direction_horizontal.svg")
+					"direction_horizontal.svg") as CompressedTexture2D
 			flip_h = true
 		4:
 			_action = "nanogame_action"
-			texture =\
-					load("res://nanogames/input_flow/input/_assets/action.svg")
+			texture = load("res://nanogames/input_flow/input/_assets/" +
+					"action.svg") as CompressedTexture2D
 
 	($Beat as AudioStreamPlayer2D).play()
 
@@ -61,13 +58,19 @@ func show_input() -> void:
 
 
 func try_input(event: InputEvent) -> bool:
-	if not event.is_action_pressed(_action):
-		($AnimationPlayer as AnimationPlayer).play("fail")
+	($AnimationPlayer as AnimationPlayer).play("pick")
 
+	if not event.is_action_pressed(_action):
 		return false
 
 	($Beat as AudioStreamPlayer2D).play()
 
-	($AnimationPlayer as AnimationPlayer).play("match")
-
 	return true
+
+
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	match anim_name:
+		"show":
+			animation_show_finished.emit()
+		"pick":
+			animation_pick_finished.emit()

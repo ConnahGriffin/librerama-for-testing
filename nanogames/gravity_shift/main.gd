@@ -21,16 +21,16 @@
 extends Node2D
 
 
-signal ended(has_won)
+signal ended(has_won: bool)
 
 const DIRECTION_WEIGHT_MAX = 2
 
-const _OBSTACLE_EASY := preload("obstacles/easy/obstacle.tscn")
-const _OBSTACLES_MEDIUM := [
+const _OBSTACLE_EASY = preload("obstacles/easy/obstacle.tscn")
+const _OBSTACLES_MEDIUM: Array[PackedScene] = [
 	preload("obstacles/medium/obstacle_1.tscn"),
 	preload("obstacles/medium/obstacle_2.tscn"),
 ]
-const _OBSTACLES_HARD := [
+const _OBSTACLES_HARD: Array[PackedScene] = [
 	preload("obstacles/hard/obstacle_1.tscn"),
 	preload("obstacles/hard/obstacle_2.tscn"),
 ]
@@ -56,16 +56,16 @@ func _spawn_obstacle() -> void:
 	var obstacle: Area2D
 	match _difficulty:
 		1:
-			obstacle = _OBSTACLE_EASY.instance()
+			obstacle = _OBSTACLE_EASY.instantiate() as Area2D
 		2:
 			obstacle = _OBSTACLES_MEDIUM[\
-					randi() % _OBSTACLES_MEDIUM.size()].instance()
+					randi() % _OBSTACLES_MEDIUM.size()].instantiate() as Area2D
 		3:
 			obstacle = _OBSTACLES_HARD[\
-					randi() % _OBSTACLES_HARD.size()].instance()
+					randi() % _OBSTACLES_HARD.size()].instantiate() as Area2D
 
 	add_child(obstacle)
-	obstacle.position = ($ObstaclePosition as Position2D).position
+	obstacle.position = ($ObstaclePosition as Marker2D).position
 
 	# Randomly switch rotation so the obstacle comes from the top or bottom,
 	# or the opposite of the last direction if it happened too many times.
@@ -84,10 +84,10 @@ func _spawn_obstacle() -> void:
 	obstacle.activate()
 
 
-func _on_Robot_hit() -> void:
+func _on_robot_hit() -> void:
 	# Make the robot's scrap be shown above the foreground elements.
 	var robot := $Robot as Area2D
 	remove_child(robot)
 	($Foreground/RobotPivot as Control).add_child(robot)
 
-	emit_signal("ended", false)
+	ended.emit(false)

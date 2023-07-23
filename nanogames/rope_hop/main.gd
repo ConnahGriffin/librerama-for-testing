@@ -21,7 +21,7 @@
 extends Node2D
 
 
-signal ended(has_won)
+signal ended(has_won: bool)
 
 var _jumps := 0
 
@@ -34,8 +34,8 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 	_difficulty = difficulty
 
 	if difficulty > 1:
-		($Enemy as InstancePlaceholder).replace_by_instance()
-		($Enemy2 as InstancePlaceholder).replace_by_instance()
+		($Enemy as InstancePlaceholder).create_instance(true)
+		($Enemy2 as InstancePlaceholder).create_instance(true)
 
 	if debug_code == 1:
 		($Jumper as Area2D).disable_hitbox()
@@ -92,4 +92,4 @@ func _on_Jumper_hit() -> void:
 
 	($BoomBoxAnimation as AnimationPlayer).play("stop")
 
-	emit_signal("ended", false)
+	ended.emit(false)

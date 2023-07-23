@@ -21,13 +21,13 @@
 extends Control
 
 
-signal purchase_requested(item_name, cost)
+signal purchase_requested(item_name: String, cost: int, callback: Callable)
 
 const COST_RANDOM = 50
 const COST_TYPE = COST_RANDOM * 1.5
 const COST_SPECIFIC = COST_RANDOM * 2
 
-var _nanogames_available := []
+var _nanogames_available: Array[Nanogame] = []
 
 var _nanogame_in_purchase: Nanogame
 
@@ -39,7 +39,7 @@ func _ready() -> void:
 	_nanogames_available = ArcadeManager.get_official_nanogames()
 	_nanogames_available.shuffle()
 
-	var nanogame_types := []
+	var nanogame_types: Array[Array] = []
 	for i in Nanogame.Inputs.size():
 		nanogame_types.append([])
 		for j in Nanogame.Timers.size():
@@ -47,12 +47,13 @@ func _ready() -> void:
 
 	# Cache the nanogames available for purchase and set the input/timer count
 	# at the start, to avoid doing it every time the player buys one.
-	var nanogames_owned: Array = ArcadeManager.get_owned_official_nanogames()
+	var nanogames_owned: Array[Nanogame] =\
+			ArcadeManager.get_owned_official_nanogames()
 	var index := 0
 	while true:
 		var nanogame: Nanogame = _nanogames_available[index]
 		if nanogames_owned.has(nanogame):
-			_nanogames_available.remove(index)
+			_nanogames_available.remove_at(index)
 		else:
 			nanogame_types[nanogame.get_input()][nanogame.get_timer()] += 1
 
@@ -69,17 +70,15 @@ func _ready() -> void:
 	($SpecificDialog as SimpleDialog).set_nanogames(
 			_nanogames_available.duplicate())
 
-	# warning-ignore:return_value_discarded
-	ArcadeManager.connect(
-			"tickets_removed", self, "_on_ArcadeManager_tickets_removed")
+	ArcadeManager.tickets_removed.connect(_on_ArcadeManager_tickets_removed)
 	_on_ArcadeManager_tickets_removed()
 
 
 func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_VISIBILITY_CHANGED:
-			if visible:
-				($Buttons/BuyRandom as Button).grab_focus()
+			if visible and is_node_ready():
+				(%BuyRandom as Button).grab_focus()
 		NOTIFICATION_TRANSLATION_CHANGED:
 			_update_text()
 
@@ -103,7 +102,7 @@ func _update_buttons() -> void:
 			ArcadeManager.get_official_nanogames().size():
 		return
 
-	($Buttons/BuyRandom as Button).hide()
+	(%BuyRandom as Button).hide()
 	($Buttons/BuyType as Button).hide()
 	($Buttons/BuySpecific as Button).hide()
 
@@ -120,55 +119,43 @@ func _update_text() -> void:
 	var random_info := $Buttons/BuyRandom/HBoxContainer/Info as RichTextLabel
 	random_info.clear()
 	random_info.push_bold()
-	# translation-extract:"Buy a Random Nanogame"
 	random_info.add_text(tr("Buy a Random Nanogame"))
 	random_info.pop()
 	random_info.newline()
-	# translation-extract:"For those who aren't picky."
 	random_info.add_text(tr("For those who aren't picky."))
 	random_info.newline()
-	random_info.push_align(RichTextLabel.ALIGN_RIGHT)
-	# translation-extract:"[b]Cost:[/b] %d"
-	# warning-ignore:return_value_discarded
-	random_info.append_bbcode(tr("Cost: [b]%d[/b]") % COST_RANDOM)
+	random_info.push_paragraph(HORIZONTAL_ALIGNMENT_RIGHT)
+	random_info.append_text(tr("Cost: [b]%d[/b]") % COST_RANDOM)
 
 	var type_info := $Buttons/BuyType/HBoxContainer/Info as RichTextLabel
 	type_info.clear()
 	type_info.push_bold()
-	# translation-extract:"Buy a Type of Nanogame"
 	type_info.add_text(tr("Buy a Type of Nanogame"))
 	type_info.pop()
 	type_info.newline()
-	# translation-extract:"Everybody has a type, you know?"
 	type_info.add_text(tr("Everybody has a type, you know?"))
 	type_info.newline()
-	type_info.push_align(RichTextLabel.ALIGN_RIGHT)
-	# translation-extract:"[b]Cost:[/b] %d"
-	# warning-ignore:return_value_discarded
-	type_info.append_bbcode(tr("Cost: [b]%d[/b]") % COST_TYPE)
+	type_info.push_paragraph(HORIZONTAL_ALIGNMENT_RIGHT)
+	type_info.append_text(tr("Cost: [b]%d[/b]") % COST_TYPE)
 
 	var specific_info :=\
 			$Buttons/BuySpecific/HBoxContainer/Info as RichTextLabel
 	specific_info.clear()
 	specific_info.push_bold()
-	# translation-extract:"Buy a Specific Nanogame"
 	specific_info.add_text(tr("Buy a Specific Nanogame"))
 	specific_info.pop()
 	specific_info.newline()
-	# translation-extract:"But I want THAT one!"
 	specific_info.add_text(tr("But I want THAT one!"))
 	specific_info.newline()
-	specific_info.push_align(RichTextLabel.ALIGN_RIGHT)
-	# translation-extract:"[b]Cost:[/b] %d"
-	# warning-ignore:return_value_discarded
-	specific_info.append_bbcode(tr("Cost: [b]%d[/b]") % COST_SPECIFIC)
+	specific_info.push_paragraph(HORIZONTAL_ALIGNMENT_RIGHT)
+	specific_info.append_text(tr("Cost: [b]%d[/b]") % COST_SPECIFIC)
 
 
 func _on_BuyRandom_pressed() -> void:
 	_nanogame_in_purchase = _nanogames_available.front()
 
-	# translation-extract:"A Random Nanogame"
-	emit_signal("purchase_requested", "A Random Nanogame", COST_RANDOM, self)
+	purchase_requested.emit(
+			tr("A Random Nanogame"), COST_RANDOM, confirm_purchase)
 
 
 func _on_TypeDialog_ok_pressed() -> void:
@@ -180,15 +167,15 @@ func _on_TypeDialog_ok_pressed() -> void:
 
 			break
 
-	# translation-extract:"A Type of Nanogame"
-	emit_signal("purchase_requested", "A Type of Nanogame", COST_TYPE, self)
+	purchase_requested.emit(
+			tr("A Type of Nanogame"), COST_TYPE, confirm_purchase)
 
 
 func _on_SpecificDialog_nanogame_selected(nanogame: Nanogame) -> void:
 	_nanogame_in_purchase = nanogame
 
-	emit_signal("purchase_requested", _nanogame_in_purchase.get_name(true),
-			COST_SPECIFIC, self)
+	purchase_requested.emit(_nanogame_in_purchase.get_nanogame_name(true),
+			COST_SPECIFIC, confirm_purchase)
 
 
 func _on_ArcadeManager_tickets_removed() -> void:
@@ -199,4 +186,4 @@ func _on_ArcadeManager_tickets_removed() -> void:
 			($Buttons/BuyType as Button).disabled = true
 
 			if ArcadeManager.tickets < COST_RANDOM:
-				($Buttons/BuyRandom as Button).disabled = true
+				(%BuyRandom as Button).disabled = true

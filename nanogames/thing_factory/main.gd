@@ -21,13 +21,13 @@
 extends Node2D
 
 
-signal ended(has_won)
+signal ended(has_won: bool)
 
 const Thing = preload("thing/thing.tscn")
 
 var _difficulty := 0
 
-onready var _thing_correct := $ThingSign/ThingCorrect as Area2D
+@onready var _thing_correct := $ThingSign/ThingCorrect as Area2D
 
 
 func nanogame_prepare(difficulty: int, debug_code: int) -> void:
@@ -37,27 +37,25 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 
 	if difficulty > 1:
 		($CanvasLayer/Conveyors/Conveyor2 as InstancePlaceholder).\
-				replace_by_instance()
+				create_instance(true)
 
 		if debug_code != 1:
 			# Connect signals in-script, as `InstancePlaceholder`s don't store
 			# connections for later.
-			# warning-ignore:return_value_discarded
-			($CanvasLayer/Conveyors/Conveyor2 as TextureRect).connect(
-					"end_reached", self, "_on_conveyor_end_reached")
+			($CanvasLayer/Conveyors/Conveyor2 as TextureRect).\
+					end_reached.connect(_on_conveyor_end_reached)
 
 		if difficulty == 3:
 			($CanvasLayer/Conveyors/Conveyor3 as InstancePlaceholder).\
-					replace_by_instance()
+					create_instance(true)
 
 			if debug_code != 1:
-				# warning-ignore:return_value_discarded
-				($CanvasLayer/Conveyors/Conveyor3 as TextureRect).connect(
-						"end_reached", self, "_on_conveyor_end_reached")
+				($CanvasLayer/Conveyors/Conveyor3 as TextureRect).\
+						end_reached.connect(_on_conveyor_end_reached)
 
 	if debug_code == 1:
-		($CanvasLayer/Conveyors/Conveyor as TextureRect).disconnect(
-				"end_reached", self, "_on_conveyor_end_reached")
+		($CanvasLayer/Conveyors/Conveyor as TextureRect).\
+				end_reached.disconnect(_on_conveyor_end_reached)
 
 
 	_thing_correct.thing_index =\
@@ -71,7 +69,7 @@ func nanogame_start() -> void:
 
 
 func _spawn_things() -> void:
-	var conveyors: Array =\
+	var conveyors: Array[Node] =\
 			($CanvasLayer/Conveyors as VBoxContainer).get_children()
 	if _difficulty < 3:
 		# Remove placeholders.
@@ -83,7 +81,7 @@ func _spawn_things() -> void:
 
 	var conveyor_wrong: int = randi() % conveyors.size()
 	for i in conveyors:
-		var thing := Thing.instance() as Area2D
+		var thing := Thing.instantiate() as Area2D
 
 		var thing_index = randi() % thing.get_thing_index_size()
 		if _difficulty > 1:
@@ -99,8 +97,7 @@ func _spawn_things() -> void:
 
 		i.place_thing(thing)
 
-		# warning-ignore:return_value_discarded
-		thing.connect("destroyed", self, "_on_thing_destroyed")
+		thing.destroyed.connect(_on_thing_destroyed)
 
 
 func _fail() -> void:
@@ -116,7 +113,7 @@ func _fail() -> void:
 
 	($AnimationPlayer as AnimationPlayer).play("fail")
 
-	emit_signal("ended", false)
+	ended.emit(false)
 
 
 func _on_conveyor_end_reached(thing: Area2D) -> void:

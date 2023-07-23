@@ -50,11 +50,11 @@ func hit() -> bool:
 		_can_be_hit = false
 
 		($AnimationPlayer as AnimationPlayer).play("break")
-		emit_signal("broke")
+		broke.emit()
 
 	return true
 
 
-func _on_AnimationPlayer_animation_finished(anim_name: String) -> void:
+func _on_animation_player_animation_finished(anim_name: String) -> void:
 	if anim_name == "flinch_away":
 		_can_be_hit = true

@@ -21,14 +21,14 @@
 extends Node2D
 
 
-signal ended(has_won)
+signal ended(has_won: bool)
 
 var _debug_code := 0
 
 
 func _ready() -> void:
 	($Hopper as Area2D).position_limit =\
-			($Bunbun/HopperLimit as Position2D).global_position.x
+			($Bunbun/HopperLimit as Marker2D).global_position.x
 
 	($Hopper as Area2D).goal_area = $Bunbun as Area2D
 
@@ -39,13 +39,13 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 		($PlatformPosition/Platform/CollisionShape2D as CollisionShape2D).\
 				disabled = true
 		($PlatformPosition/MovingPlatform as InstancePlaceholder).\
-				replace_by_instance()
+				create_instance(true)
 	if difficulty == 3:
 		($PlatformPosition2/Platform as Area2D).hide()
 		($PlatformPosition2/Platform/CollisionShape2D as CollisionShape2D).\
 				disabled = true
 		($PlatformPosition2/MovingPlatform as InstancePlaceholder).\
-				replace_by_instance()
+				create_instance(true)
 
 	_debug_code = debug_code
 	if debug_code == 1:
@@ -56,22 +56,22 @@ func nanogame_start() -> void:
 	($Hopper as Area2D).activate_target()
 
 
-func _on_Hopper_landed(area: Area2D) -> void:
+func _on_hopper_landed(area: Area2D) -> void:
 	if area == null:
 		if _debug_code != 1:
 			($Bunbun as Area2D).laugh()
 
-			emit_signal("ended", false)
-	else:
-		area.monitorable = false
+			ended.emit(false)
 
-		if area == $Bunbun as Area2D:
-			($Bunbun as Area2D).love()
+		return
 
-			emit_signal("ended", true)
-		elif area.has_method("move"): # Check if it's a moving platform.
-			area.move(($Hopper as Area2D).get_path())
+	area.monitorable = false
 
-			# warning-ignore:return_value_discarded
-			($Hopper as Area2D).connect(
-					"jumped", area, "stop", [], CONNECT_ONESHOT)
+	if area == ($Bunbun as Area2D):
+		($Bunbun as Area2D).love()
+
+		ended.emit(true)
+	elif area.has_method("move"): # Check if it's a moving platform.
+		area.move(($Hopper as Area2D).get_path())
+
+		($Hopper as Area2D).jumped.connect(area.stop, CONNECT_ONE_SHOT)

@@ -39,8 +39,9 @@ func set_target_position(target_position: Vector2) -> void:
 
 
 func get_hitbox_radius() -> float:
-	return ($CollisionShape2D as CollisionShape2D).shape.radius
+	return (($CollisionShape2D as CollisionShape2D).\
+			shape as CircleShape2D).radius
 
 
-func _on_AnimationPlayer_animation_finished(_anim_name: String) -> void:
+func _on_animation_player_animation_finished() -> void:
 	($AnimationPlayer as AnimationPlayer).play("pulse")

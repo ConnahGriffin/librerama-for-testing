@@ -21,23 +21,23 @@
 extends Node2D
 
 
-# Emitted via `call_deferred()`.
-# warning-ignore:unused_signal
-signal eat()
+signal eat
 
-const SPEED = 100
+const SPEED = 1.75
 const ANIMATION_LENGTH = 0.2
 const SIZE_MAX = 1000
-const ROTATION_MIN = rad2deg(PI * 0.75)
-const ROTATION_MAX = rad2deg(PI * 1.25)
+const ROTATION_MIN = PI * 0.75
+const ROTATION_MAX = PI * 1.25
 
 var last_fly := false
 
-var _direction_speed := 0
+var _direction_speed := 0.0
 
-var _fly_caught: KinematicBody2D
+var _fly_caught: CharacterBody2D
 
-onready var _tongue := $Tongue as NinePatchRect
+var _tween: Tween
+
+@onready var _tongue := $Tongue as NinePatchRect
 
 
 func _unhandled_input(_event: InputEvent) -> void:
@@ -46,8 +46,7 @@ func _unhandled_input(_event: InputEvent) -> void:
 	# capture inputs when it shouldn't.
 	_direction_speed = int(Input.get_axis("nanogame_left", "nanogame_right"))
 
-	if Input.is_action_just_pressed("nanogame_action") and\
-			not ($Tween as Tween).is_active():
+	if Input.is_action_just_pressed("nanogame_action") and _tween == null:
 		_launch_tongue()
 
 		# Double speed to facilitate targetting good flies behind bad ones.
@@ -60,20 +59,15 @@ func _physics_process(delta: float) -> void:
 	if _direction_speed == 0:
 		return
 
-	_tongue.rect_rotation += _direction_speed * delta
-	_tongue.rect_rotation =\
-			clamp(_tongue.rect_rotation, ROTATION_MIN, ROTATION_MAX)
+	_tongue.rotation += _direction_speed * delta
+	_tongue.rotation =\
+			clamp(_tongue.rotation, ROTATION_MIN, ROTATION_MAX)
 
 
 func _launch_tongue() -> void:
-	var tween := $Tween as Tween
-	# warning-ignore:return_value_discarded
-	tween.interpolate_property(_tongue, "rect_size:y", _tongue.rect_size.y,
-			SIZE_MAX, ANIMATION_LENGTH)
-	# warning-ignore:return_value_discarded
-	tween.interpolate_callback(self, ANIMATION_LENGTH, "_retreat_tongue")
-	# warning-ignore:return_value_discarded
-	tween.start()
+	_tween = create_tween()
+	_tween.tween_property(_tongue, "size:y", SIZE_MAX, ANIMATION_LENGTH)
+	_tween.tween_callback(_retreat_tongue)
 
 	($Tongue/Anchor/FlyHitbox/Slurp as AudioStreamPlayer2D).play()
 
@@ -82,69 +76,61 @@ func _launch_tongue() -> void:
 
 
 func _retreat_tongue() -> void:
-	var animation_length_adjusted: float = (_tongue.rect_size.y -
-			_tongue.rect_min_size.y) / SIZE_MAX * ANIMATION_LENGTH
+	var animation_length_adjusted: float = (_tongue.size.y -
+			_tongue.custom_minimum_size.y) / SIZE_MAX * ANIMATION_LENGTH
 
-	var tween := $Tween as Tween
-	# warning-ignore:return_value_discarded
-	tween.remove_all()
+	if _tween != null:
+		_tween.kill()
 
-	# warning-ignore:return_value_discarded
-	tween.interpolate_property(_tongue, "rect_size:y", _tongue.rect_size.y,
-			_tongue.rect_min_size.y, animation_length_adjusted)
+	_tween = create_tween()
+	_tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+
+	_tween.tween_property(_tongue, "size:y", _tongue.custom_minimum_size.y,
+			animation_length_adjusted)
 
 	var is_fly_bad := false
 	if _fly_caught != null:
 		($Tongue/Anchor/FlyHitbox/FlyFollow as RemoteTransform2D).\
 				remote_path = _fly_caught.get_path()
 
-		# warning-ignore:return_value_discarded
-		tween.interpolate_callback(
-				_fly_caught, animation_length_adjusted, "queue_free")
+		_tween.set_parallel()
+		_tween.tween_interval(animation_length_adjusted)
+		_tween.set_parallel(false)
 
-		if _fly_caught.has_meta("bad"):
+		_tween.tween_callback(_fly_caught.queue_free)
+
+		if _fly_caught.has_meta("poison"):
 			is_fly_bad = true
 
-			# warning-ignore:return_value_discarded
-			tween.interpolate_callback(self, animation_length_adjusted, "set",
-					"_direction_speed", 0)
+			_tween.tween_callback(set.bind("_direction_speed", 0))
 
-			# warning-ignore:return_value_discarded
-			tween.interpolate_callback(self, animation_length_adjusted,
-					"set_physics_process", false)
-			# warning-ignore:return_value_discarded
-			tween.interpolate_callback(self, animation_length_adjusted,
-					"set_process_unhandled_input", false)
+			_tween.tween_callback(set_physics_process.bind(false))
+			_tween.tween_callback(set_process_unhandled_input.bind(false))
 
-			# warning-ignore:return_value_discarded
-			tween.interpolate_callback($FrogAnimation as AnimationPlayer,
-					animation_length_adjusted, "play", "sicken")
+			_tween.tween_callback(
+					($FrogAnimation as AnimationPlayer).play.bind("sicken"))
 		else:
 			if last_fly:
 				set_physics_process(false)
 
-				# warning-ignore:return_value_discarded
-				tween.interpolate_callback($FrogAnimation as AnimationPlayer,
-						animation_length_adjusted, "queue", "lick_lips")
+				_tween.tween_callback(($FrogAnimation as AnimationPlayer).
+						queue.bind("lick_lips"))
 
 			# Defer it, so the tweens are set first.
-			call_deferred("emit_signal", "eat")
+			emit_signal.call_deferred("eat")
 
 	if (not last_fly or _fly_caught == null) and not is_fly_bad:
-		# warning-ignore:return_value_discarded
-		tween.interpolate_callback($IndicatorAnimation as AnimationPlayer,
-				animation_length_adjusted, "play", "fade_in")
+		_tween.tween_callback(
+				($IndicatorAnimation as AnimationPlayer).play.bind("fade_in"))
 
-	# warning-ignore:return_value_discarded
-	tween.interpolate_callback(
-			$Tongue/Anchor/FlyHitbox/CollisionShape2D as CollisionShape2D,
-			animation_length_adjusted, "set_disabled", false)
+	_tween.tween_callback(
+			($Tongue/Anchor/FlyHitbox/CollisionShape2D as CollisionShape2D).
+			set_disabled.bind(false))
 
-	# warning-ignore:return_value_discarded
-	tween.start()
+	_tween.tween_callback(_tween.queue_free)
 
 
-func _on_FlyHitbox_body_entered(body: KinematicBody2D) -> void:
+func _on_fly_hitbox_body_entered(body: CharacterBody2D) -> void:
 	if _fly_caught != null:
 		return
 
@@ -161,7 +147,7 @@ func _on_FlyHitbox_body_entered(body: KinematicBody2D) -> void:
 	set_deferred("_fly_caught", null)
 
 
-func _on_FrogAnimation_animation_finished(anim_name: String) -> void:
+func _on_frog_animation_animation_finished(anim_name: String) -> void:
 	if anim_name != "sicken":
 		return
 

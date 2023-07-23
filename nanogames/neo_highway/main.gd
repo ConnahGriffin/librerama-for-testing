@@ -21,7 +21,7 @@
 extends Node2D
 
 
-signal ended(has_won)
+signal ended(has_won: bool)
 
 var _difficulty := 0
 
@@ -38,12 +38,11 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 	if difficulty == 3:
 		var top_obstacle := $Scenery/TopObstacle as TextureRect
 		top_obstacle.show()
-		_border_top = int(top_obstacle.rect_size.y * top_obstacle.rect_scale.y)
+		_border_top = int(top_obstacle.size.y * top_obstacle.scale.y)
 
 		var bottom_obstacle := $Scenery/BottomObstacle as TextureRect
 		bottom_obstacle.show()
-		_border_bottom -=\
-				int(bottom_obstacle.rect_size.y * bottom_obstacle.rect_scale.y)
+		_border_bottom -= int(bottom_obstacle.size.y * bottom_obstacle.scale.y)
 
 		movement_line = Vector2(_border_top, _border_bottom)
 
@@ -54,7 +53,7 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 
 
 func nanogame_start() -> void:
-	($Foreground/Warning/TextureRect as TextureRect).visible = true
+	(%WarningTexture as TextureRect).visible = true
 
 	_spawn_enemy()
 
@@ -64,49 +63,47 @@ func _spawn_enemy() -> void:
 	# Define the enemy position at the "Driver"'s current position randomly
 	# offsetted by the "Driver"'s height, avoiding the top and bottom obstacles.
 	var enemy_position := int(clamp(($Driver as Area2D).position.y +
-			rand_range(-driver_height, driver_height),
+			randf_range(-driver_height, driver_height),
 			_border_top + driver_height, _border_bottom - driver_height))
 
-	($Foreground/Warning as Control).rect_position.y = enemy_position
+	(%WarningAnchor as Control).position.y = enemy_position
 
 	if _difficulty == 1 or randi() % 2 == 0:
-		($Foreground/Warning as Control).anchor_left = 1
-		($Foreground/Warning as Control).anchor_right = 1
+		(%WarningAnchor as Control).anchor_left = 1
+		(%WarningAnchor as Control).anchor_right = 1
 
-		($Foreground/Warning/TextureRect as TextureRect).flip_h = false
-		($Foreground/Warning/TextureRect as TextureRect).rect_pivot_offset.x =\
-				52
+		(%WarningTexture as TextureRect).flip_h = false
+		(%WarningTexture as TextureRect).pivot_offset.x = 52
 	else:
-		($Foreground/Warning as Control).anchor_left = 0
-		($Foreground/Warning as Control).anchor_right = 0
+		(%WarningAnchor as Control).anchor_left = 0
+		(%WarningAnchor as Control).anchor_right = 0
 
-		($Foreground/Warning/TextureRect as TextureRect).flip_h = true
-		($Foreground/Warning/TextureRect as TextureRect).rect_pivot_offset.x =\
-				-5
+		(%WarningTexture as TextureRect).flip_h = true
+		(%WarningTexture as TextureRect).pivot_offset.x = -5
 
-	($Foreground/Warning/Alarm as AudioStreamPlayer2D).play()
+	(%WarningAnchor/Alarm as AudioStreamPlayer2D).play()
 
 	($EnemySpawn as Timer).start()
 
 
-func _on_Driver_hit() -> void:
+func _on_driver_hit() -> void:
 	($Music as AudioStreamPlayer).stop()
 
 	($AnimationPlayer as AnimationPlayer).play("crash")
 
 	($EnemySpawn as Timer).stop()
 
-	emit_signal("ended", false)
+	ended.emit(false)
 
 
-func _on_EnemySpawn_timeout() -> void:
+func _on_enemy_spawn_timeout() -> void:
 	($CrashHitbox/CollisionShape2D as CollisionShape2D).position.y =\
-			($Foreground/Warning as Control).rect_position.y
+			(%WarningAnchor as Control).position.y
 
 	($Foreground/Enemy as TextureRect).flip_h =\
-			not ($Foreground/Warning/TextureRect as TextureRect).flip_h
-	($Foreground/Enemy as TextureRect).rect_position.y =\
-			($Foreground/Warning as Control).rect_position.y
+			not (%WarningTexture as TextureRect).flip_h
+	($Foreground/Enemy as TextureRect).position.y =\
+			(%WarningAnchor as Control).position.y
 
 	($AnimationPlayer as AnimationPlayer).play("enemy_move")
 

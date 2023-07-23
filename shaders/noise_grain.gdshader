@@ -22,5 +22,5 @@ shader_type canvas_item;
 
 void fragment() {
 	// Quick and dirty 2D white noise adapted from "The Book of Shaders".
-	COLOR.rgb = vec3(fract(sin(dot(UV, vec2(TIME, 78.233))) * 43758.5453));
+	COLOR.rgb *= vec3(fract(sin(dot(UV, vec2(TIME, 78.233))) * 43758.5453));
 }

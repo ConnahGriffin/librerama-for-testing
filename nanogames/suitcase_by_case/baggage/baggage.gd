@@ -21,7 +21,7 @@
 extends Area2D
 
 
-signal picked(baggage)
+signal picked(baggage: Area2D)
 
 const _COLORS = [
 	Color(0.78, 0.21, 0.21),
@@ -46,24 +46,16 @@ const LOOKS_INDEX_MAX = 3
 
 
 func _input_event(
-		_viewport: Object, event: InputEvent, _shape_idx: int) -> void:
+		_viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.is_pressed() and\
-			event.button_mask == BUTTON_LEFT:
-		emit_signal("picked", self)
-
-		# Workaround a Godot bug that makes `Light2D` masks stop working when
-		# they overlap.
-		($Mask as Light2D).range_item_cull_mask = 4
-		($Pattern as TextureRect).light_mask = 4
-		($ColorblindHelper as ColorRect).light_mask = 4
-		($ColorblindHelper/StripSecond as ColorRect).light_mask = 4
-		($Decoration as Sprite).light_mask = 4
+			event.button_mask == MOUSE_BUTTON_LEFT:
+		picked.emit(self)
 
 
-func generate(looks_correct:=[], imitate:=0) -> void:
-	var imitate_order := [false, false, false, false]
+func generate(looks_correct:Array[int]=[], imitate:=0) -> void:
+	var imitate_order: Array[bool] = [false, false, false, false]
 
-	if not looks_correct.empty():
+	if not looks_correct.is_empty():
 		if looks_correct.size() != LOOKS_TYPE_SIZE:
 			push_error('`looks_correct` array must be of size "' +
 					str(LOOKS_TYPE_SIZE) + '".')
@@ -76,9 +68,8 @@ func generate(looks_correct:=[], imitate:=0) -> void:
 			return
 
 		for i in looks_correct:
-			if not i is int or i < 0 or i >= LOOKS_INDEX_MAX:
-				push_error("`looks_correct` array has non-integer contents " +
-						"or their indexes are invalid.")
+			if i < 0 or i >= LOOKS_INDEX_MAX:
+				push_error("Invalid indexes inside the `looks_correct` array.")
 
 				return
 
@@ -90,29 +81,31 @@ func generate(looks_correct:=[], imitate:=0) -> void:
 	else:
 		looks_correct = [-1, -1, -1, -1]
 
-	($Base as Sprite).frame = _decide_index(looks_correct[0])\
+	($Base as Sprite2D).frame = _decide_index(looks_correct[0])\
 			if not imitate_order[0] else looks_correct[0]
-	($Mask as Light2D).texture = _MASKS[($Base as Sprite).frame]
+	($Mask as Sprite2D).texture = _MASKS[($Base as Sprite2D).frame]
 
-	($Pattern as TextureRect).texture = _PATTERNS[_decide_index(
+	(%Pattern as TextureRect).texture = _PATTERNS[_decide_index(
 			looks_correct[1]) if not imitate_order[1] else looks_correct[1]]
 
 	var color: Color = _COLORS[_decide_index(looks_correct[2])\
 			if not imitate_order[2] else looks_correct[2]]
-	($Pattern as TextureRect).self_modulate = color
+	(%Pattern as TextureRect).self_modulate = color
 
-	($ColorblindHelper as ColorRect).visible =\
+	($Mask/ColorblindHelper as ColorRect).visible =\
 			color == _COLORS[1] or color == _COLORS[2]
-	($ColorblindHelper/StripSecond as ColorRect).visible = color == _COLORS[2]
+	($Mask/ColorblindHelper/StripSecond as ColorRect).visible =\
+			color == _COLORS[2]
 
-	($Decoration as Sprite).frame = _decide_index(looks_correct[3])\
+	($Mask/Decoration as Sprite2D).frame = _decide_index(looks_correct[3])\
 			if not imitate_order[3] else looks_correct[3]
 
 
-func get_looks() -> Array:
-	return [($Base as Sprite).frame, _PATTERNS.find(($Pattern as TextureRect).\
-			texture), _COLORS.find(($Pattern as TextureRect).self_modulate),
-			($Decoration as Sprite).frame]
+func get_looks() -> Array[int]:
+	return [($Base as Sprite2D).frame, _PATTERNS.find(
+			(%Pattern as TextureRect).texture), _COLORS.find(
+					(%Pattern as TextureRect).self_modulate),
+					($Mask/Decoration as Sprite2D).frame]
 
 
 func _decide_index(avoid: int) -> int:

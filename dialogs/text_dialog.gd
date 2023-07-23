@@ -22,26 +22,26 @@ class_name TextDialog
 extends SimpleDialog
 
 
-signal meta_clicked(meta)
+signal meta_clicked(meta: String)
 
-export(String, MULTILINE) var text setget set_text
-export var update_on_translation_change := true
+@export_multiline var text := "": set = set_text
+@export var update_on_translation_change := true
 
-onready var _rich_text_label := RichTextLabel.new()
+@onready var _rich_text_label := RichTextLabel.new()
 
 
 func _ready() -> void:
+	super._ready()
+
 	_rich_text_label.bbcode_enabled = true
-	_rich_text_label.size_flags_vertical = SIZE_EXPAND_FILL
+	_rich_text_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	add_control(_rich_text_label)
 
-	# warning-ignore:return_value_discarded
-	_rich_text_label.connect(
-			"meta_clicked", self, "_on_RichTextLabel_meta_clicked")
+	_rich_text_label.meta_clicked.connect(_on_rich_text_label_meta_clicked)
 
 	if update_on_translation_change:
-		yield(get_tree(), "idle_frame")
-		_rich_text_label.bbcode_text = tr(text)
+		await get_tree().process_frame
+		_rich_text_label.text = tr(text)
 
 
 func _notification(what: int) -> void:
@@ -50,18 +50,18 @@ func _notification(what: int) -> void:
 		return
 
 	if _rich_text_label == null:
-		yield(self, "ready")
+		await ready
 
-	_rich_text_label.bbcode_text = tr(text)
+	_rich_text_label.text = tr(text)
 
 
 func set_text(new_text: String) -> void:
 	if _rich_text_label == null:
-		yield(self, "ready")
+		await ready
 
 	text = new_text
-	_rich_text_label.bbcode_text = new_text
+	_rich_text_label.text = new_text
 
 
-func _on_RichTextLabel_meta_clicked(meta) -> void:
-	emit_signal("meta_clicked", meta)
+func _on_rich_text_label_meta_clicked(meta: String) -> void:
+	meta_clicked.emit(meta)

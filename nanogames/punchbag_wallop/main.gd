@@ -21,7 +21,7 @@
 extends Node2D
 
 
-signal ended(has_won)
+signal ended(has_won: bool)
 
 var _punching_bag: Node2D
 
@@ -30,22 +30,21 @@ func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 	match difficulty:
 		1:
 			_punching_bag = load("res://nanogames/punchbag_wallop/" +\
-					"punching_bags/bag_1/bag_1.tscn").instance() as Node2D
+					"punching_bags/bag_1/bag_1.tscn").instantiate() as Node2D
 		2:
 			_punching_bag = load("res://nanogames/punchbag_wallop/" +\
-					"punching_bags/bag_2/bag_2.tscn").instance() as Node2D
+					"punching_bags/bag_2/bag_2.tscn").instantiate() as Node2D
 		3:
 			_punching_bag = load("res://nanogames/punchbag_wallop/" +\
-					"punching_bags/bag_3/bag_3.tscn").instance() as Node2D
+					"punching_bags/bag_3/bag_3.tscn").instantiate() as Node2D
 
-	($BagPosition as Position2D).add_child(_punching_bag)
+	($BagPosition as Marker2D).add_child(_punching_bag)
 
-	# warning-ignore:return_value_discarded
-	_punching_bag.connect("broke", self, "_on_punching_bag_broke")
+	_punching_bag.broke.connect(_on_punching_bag_broke)
 
 
 func _on_punching_bag_broke() -> void:
-	emit_signal("ended", true)
+	ended.emit(true)
 
 	($Effects as AudioStreamPlayer).stream = preload("_assets/applause.wav")
 	($Effects as AudioStreamPlayer).play()
@@ -53,5 +52,5 @@ func _on_punching_bag_broke() -> void:
 	($Boxer as Node2D).celebrate()
 
 
-func _on_Boxer_punched() -> void:
+func _on_boxer_punched() -> void:
 	($Boxer as Node2D).set_punch_hit(_punching_bag.hit())

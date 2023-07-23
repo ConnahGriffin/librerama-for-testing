@@ -1,13 +1,14 @@
 [remap]
 
 importer="wav"
-type="AudioStreamSample"
-path="res://.import/birds.wav-0d973d663f580d6a083ea7ebd57d7e96.sample"
+type="AudioStreamWAV"
+uid="uid://dra7ttr6a4mai"
+path="res://.godot/imported/birds.wav-0d973d663f580d6a083ea7ebd57d7e96.sample"
 
 [deps]
 
 source_file="res://nanogames/garden_thyme/_assets/birds.wav"
-dest_files=[ "res://.import/birds.wav-0d973d663f580d6a083ea7ebd57d7e96.sample" ]
+dest_files=["res://.godot/imported/birds.wav-0d973d663f580d6a083ea7ebd57d7e96.sample"]
 
 [params]
 
@@ -17,5 +18,7 @@ force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false
 edit/normalize=false
-edit/loop=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
 compress/mode=0

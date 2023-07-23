@@ -95,23 +95,24 @@ var _tags := ""
 var _license_code: int = Licenses.UNKNOWN
 var _license_assets: int = Licenses.UNKNOWN
 var _source := ""
-var _third_party := []
+var _third_party: Array[Dictionary] = []
 var _translations := {}
 
 
-func _init() -> void:
-	resource_name = "Nanogame"
+func _to_string() -> String:
+	return "[Nanogame: " + (_name if not _name.is_empty() else "(Empty)") + "]"
 
 
-func load_data(path: String, is_official:=false) -> int:
+func load_data(path: String, is_nanogame_official:=false) -> int:
 	if _is_instantiating_scene:
 		push_error("Forbidden from replacing data while it's scene is being " +
 				"instantiated.")
 
 		return FAILED
 
-	var file := File.new()
-	var error_code: int = file.open(path.plus_file("nanogame.json"), File.READ)
+	var file: FileAccess =\
+			FileAccess.open(path.path_join("nanogame.json"), FileAccess.READ)
+	var error_code: int = FileAccess.get_open_error()
 	if error_code != OK:
 		push_error('Unable to load nanogame data at path "' + path +
 				'". Error code: ' + str(error_code))
@@ -123,71 +124,78 @@ func load_data(path: String, is_official:=false) -> int:
 
 	### File Validation ###
 
-	if not validate_json(info_text).empty():
+	var json = JSON.new()
+	error_code = json.parse(info_text)
+	if error_code != OK:
 		push_error('Unable to load nanogame data at path "' + path +
 				"\". Nanogame file doesn't contain valid JSON.")
 
-		return ERR_PARSE_ERROR
-	var info_json = parse_json(info_text)
-	if not info_json is Dictionary:
+		return error_code
+
+	json.parse(info_text)
+	if not json.data is Dictionary:
 		push_error('Unable to load nanogame data at path "' + path +
 				"\". JSON contents aren't in a dictionary format.")
 
 		return ERR_INVALID_DATA
 
-	if not file.file_exists(path.plus_file("main.tscn")):
+	if not FileAccess.file_exists(path.path_join("main.tscn")):
 		push_error('Unable to load nanogame data at path "' + path +
 				'". Main scene file is missing.')
 
 		return ERR_FILE_NOT_FOUND
 
+
+	var validate_key: Callable = func(source: Dictionary, key: String,
+			type: int, internal_source:={}) -> bool:
+		return source.has(key) and typeof(source[key]) == type and\
+				(internal_source.is_empty() or\
+						internal_source.has(source[key]))
+
 	### Information Extraction ###
 
-	if not _validate_key(info_json, "name", TYPE_STRING) or\
-			not _validate_key(info_json, "kickoff", TYPE_STRING) or\
-			not _validate_key(info_json, "description", TYPE_STRING) or\
-			not _validate_key(info_json, "author", TYPE_STRING) or\
-			not _validate_key(info_json, "input", TYPE_STRING, Inputs) or\
-			not _validate_key(info_json, "inputModifier", TYPE_STRING,
+	if not validate_key.call(json.data, "name", TYPE_STRING) or\
+			not validate_key.call(json.data, "kickoff", TYPE_STRING) or\
+			not validate_key.call(json.data, "description", TYPE_STRING) or\
+			not validate_key.call(json.data, "author", TYPE_STRING) or\
+			not validate_key.call(json.data, "input", TYPE_STRING, Inputs) or\
+			not validate_key.call(json.data, "inputModifier", TYPE_STRING,
 					InputModifiers) or\
-			not _validate_key(info_json, "timer", TYPE_STRING, Timers) or\
-			not _validate_key(info_json, "tags", TYPE_STRING) or\
-			not _validate_key(
-					info_json, "licenseCode", TYPE_STRING, Licenses) or\
-			not _validate_key(
-					info_json, "licenseAssets", TYPE_STRING, Licenses) or\
-			not _validate_key(info_json, "source", TYPE_STRING):
+			not validate_key.call(json.data, "timer", TYPE_STRING, Timers) or\
+			not validate_key.call(json.data, "tags", TYPE_STRING) or\
+			not validate_key.call(
+					json.data, "licenseCode", TYPE_STRING, Licenses) or\
+			not validate_key.call(
+					json.data, "licenseAssets", TYPE_STRING, Licenses) or\
+			not validate_key.call(json.data, "source", TYPE_STRING):
 		push_error('Unable to load nanogame data at path "' + path +
 				"\". Nanogame file doesn't have all properties necessary, " +
 				"or their values are incorrect.")
 
 		return ERR_INVALID_PARAMETER
 
-	_name = info_json["name"]
-	_kickoff = info_json["kickoff"]
-	_description = info_json["description"]
-	_author = info_json["author"]
-	_input = Inputs.get(info_json["input"])
-	_input_modifier = InputModifiers.get(info_json["inputModifier"])
-	_timer = Timers.get(info_json["timer"])
-	_tags = info_json["tags"]
-	_license_code = Licenses.get(info_json["licenseCode"])
-	_license_assets = Licenses.get(info_json["licenseAssets"])
-	_source = info_json["source"]
+	_name = json.data["name"]
+	_kickoff = json.data["kickoff"]
+	_description = json.data["description"]
+	_author = json.data["author"]
+	_input = Inputs.get(json.data["input"])
+	_input_modifier = InputModifiers.get(json.data["inputModifier"])
+	_timer = Timers.get(json.data["timer"])
+	_tags = json.data["tags"]
+	_license_code = Licenses.get(json.data["licenseCode"])
+	_license_assets = Licenses.get(json.data["licenseAssets"])
+	_source = json.data["source"]
 
-	if file.file_exists(path.plus_file("icon.png.import")):
-		_icon_path = path.plus_file("icon.png")
-	elif file.file_exists(path.plus_file("icon.svg.import")):
-		_icon_path = path.plus_file("icon.svg")
+	if FileAccess.file_exists(path.path_join("icon.png.import")):
+		_icon_path = path.path_join("icon.png")
+	elif FileAccess.file_exists(path.path_join("icon.svg.import")):
+		_icon_path = path.path_join("icon.svg")
 	elif _has_data:
 		_icon_path = ""
 
-
-	resource_name = "Nanogame: " + _name
-
 	_directory_path = path
 
-	_is_official = is_official
+	_is_official = is_nanogame_official
 
 	if _has_data:
 		_third_party.clear()
@@ -197,15 +205,16 @@ func load_data(path: String, is_official:=false) -> int:
 
 	### Thirdparty Assets ###
 
-	if info_json.has("thirdParty") and info_json["thirdParty"] is Array:
-		for i in info_json["thirdParty"]:
+	if json.data.has("thirdParty") and json.data["thirdParty"] is Array:
+		for i in json.data["thirdParty"]:
 			if not i is Dictionary:
 				continue
 
-			if not _validate_key(i, "name", TYPE_STRING) or\
-					not _validate_key(i, "author", TYPE_STRING) or\
-					not _validate_key(i, "license", TYPE_STRING, Licenses) or\
-					not _validate_key(i, "source", TYPE_STRING):
+			if not validate_key.call(i, "name", TYPE_STRING) or\
+					not validate_key.call(i, "author", TYPE_STRING) or\
+					not validate_key.call(
+							i, "license", TYPE_STRING, Licenses) or\
+					not validate_key.call(i, "source", TYPE_STRING):
 				push_error("Invalid third-party information in nanogame " +
 						'file at path "' + path + '". ' +
 						"It either doesn't have all properties necessary, " +
@@ -220,32 +229,21 @@ func load_data(path: String, is_official:=false) -> int:
 				"source": i["source"],
 			})
 
-
 	### Translations ###
 
-	if not is_official:
-		var directory := Directory.new()
-		# warning-ignore:return_value_discarded
-		directory.open(path.plus_file("translations"))
-		# warning-ignore:return_value_discarded
-		directory.list_dir_begin(true, true)
-		var file_name: String = directory.get_next()
-		while not file_name.empty():
-			if file_name.get_extension() == "po" or\
-					file_name.get_extension() == "translation":
-				var translation = load(
-						path.plus_file("translations/" + file_name))
+	if not is_nanogame_official and\
+			DirAccess.dir_exists_absolute(path.path_join("translations")):
+		var dir := DirAccess.open(path.path_join("translations"))
+		for i in dir.get_files() as PackedStringArray:
+			if i.get_extension() == "po" or i.get_extension() == "csv":
+				var translation =\
+						load(path.path_join("translations".path_join(i)))
 				if translation is Translation and not TranslationServer.\
-						get_locale_name(translation.get_locale()).empty():
+						get_locale_name(translation.get_locale()).is_empty():
 					_translations[translation.locale] = translation
 				else:
-					push_error('Unable to load translation file "' +
-							file_name + '" of nanogame at path "' + path +
-							'".')
-
-			file_name = directory.get_next()
-
-		directory.list_dir_end()
+					push_error('Unable to load translation file "' + i +
+							'" of nanogame at path "' + path + '".')
 
 
 	return OK
@@ -263,7 +261,7 @@ func instantiate_scene() -> Node:
 
 		return null
 
-	var nanogame_scene = load(_directory_path.plus_file("main.tscn"))
+	var nanogame_scene = load(_directory_path.path_join("main.tscn"))
 	if nanogame_scene == null:
 		push_error('Unable to load nanogame scene at path "' +
 				_directory_path + '". Unable to load main scene file.')
@@ -281,7 +279,7 @@ func instantiate_scene() -> Node:
 
 		return null
 
-	var scene: Node = nanogame_scene.instance()
+	var scene: Node = nanogame_scene.instantiate()
 
 	_is_instantiating_scene = false
 
@@ -296,15 +294,15 @@ func is_official() -> bool:
 	return _is_official
 
 
-func get_path() -> String:
+func get_nanogame_path() -> String:
 	return _directory_path
 
 
-func get_icon() -> StreamTexture:
-	if _icon_path.empty():
+func get_icon() -> CompressedTexture2D:
+	if _icon_path.is_empty():
 		return null
 
-	var icon: StreamTexture = load(_icon_path)
+	var icon: CompressedTexture2D = load(_icon_path)
 
 	if icon == null:
 		push_error('Unable to load icon file for nanogame at path "' +
@@ -322,13 +320,13 @@ func get_icon() -> StreamTexture:
 	return icon
 
 
-func get_name(is_translated:=false) -> String:
+func get_nanogame_name(is_translated:=false) -> String:
 	if not is_official() and is_translated and\
 			get_current_translation() != null:
-		var translation: String =\
+		var position: String =\
 				get_current_translation().get_message(_name)
-		if not translation.empty():
-			return translation
+		if not position.is_empty():
+			return position
 
 	return _name if not is_translated else tr(_name)
 
@@ -336,10 +334,10 @@ func get_name(is_translated:=false) -> String:
 func get_kickoff(is_translated:=false) -> String:
 	if not is_official() and is_translated and\
 			get_current_translation() != null:
-		var translation: String =\
+		var position: String =\
 				get_current_translation().get_message(_kickoff)
-		if not translation.empty():
-			return translation
+		if not position.is_empty():
+			return position
 
 	return _kickoff if not is_translated else tr(_kickoff)
 
@@ -347,10 +345,10 @@ func get_kickoff(is_translated:=false) -> String:
 func get_description(is_translated:=false) -> String:
 	if not is_official() and is_translated and\
 			get_current_translation() != null:
-		var translation: String =\
+		var position: String =\
 				get_current_translation().get_message(_description)
-		if not translation.empty():
-			return translation
+		if not position.is_empty():
+			return position
 
 	return _description if not is_translated else tr(_description)
 
@@ -386,7 +384,7 @@ func get_tags(is_translated:=false) -> String:
 
 	for i in tags:
 		var tag: String = tr(i) if is_translation_internal\
-				else current_translation.get_message(i)
+				else str(current_translation.get_message(i))
 		# Check for repeats, as different tags can have the same translation
 		# depending on the language.
 		if not tags_translated.has(tag):
@@ -394,14 +392,13 @@ func get_tags(is_translated:=false) -> String:
 
 	tags_translated.sort()
 
-	# translation-extract:"%s, %s"
-	var translation: String =\
+	var position: String =\
 			str(tags_translated).replace(", ", tr("%s, %s").replace("%s", ""))
 
-	translation.erase(0, 1)
-	translation.erase(translation.length() - 1, 1)
+	position = position.erase(0)
+	position = position.erase(position.length() - 1)
 
-	return translation
+	return position
 
 
 func get_license_code() -> int:
@@ -430,8 +427,8 @@ func get_current_translation() -> Translation:
 
 	var locale: String = TranslationServer.get_locale()
 	if not _translations.keys().has(locale):
-		var locale_bits: PoolStringArray = locale.split("_")
-		if not locale_bits.empty() and\
+		var locale_bits: PackedStringArray = locale.split("_")
+		if not locale_bits.is_empty() and\
 				_translations.keys().has(locale_bits[0]):
 			return _translations[locale_bits[0]]
 
@@ -580,9 +577,3 @@ static func get_license_link(license: int) -> String:
 
 		_:
 			return ""
-
-
-func _validate_key(source: Dictionary, key: String, type: int,
-		internal_source:={}) -> bool:
-	return source.has(key) and typeof(source[key]) == type and\
-			(internal_source.empty() or internal_source.has(source[key]))

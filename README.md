@@ -30,14 +30,13 @@ The game is made using the
 needed to both edit the project and to export binaries to be played across
 multiple platforms. Suffice to say, knowledge in how to use it is necessary.
 
-The *minimum* engine version expected is **3.5.0**, but it's *recommended* to
-use the latest **3.5.\*** version if possible.
+The *minimum* engine version expected is **4.1.0**, but it's *recommended* to
+use the latest **4.1.\*** version if possible.
 
 ## Documentation
 
-Information on how to make custom nanogames (including some designing tips) and
-how to help with translating the game to other languages can be found in the
-repository's internal
+Information on how to make your own custom nanogames (including some general
+design tips) can be found in the repository's internal
 [wiki](https://codeberg.org/Librerama/librerama/wiki/_pages).
 
 ## Community

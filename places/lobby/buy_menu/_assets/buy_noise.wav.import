@@ -1,13 +1,14 @@
 [remap]
 
 importer="wav"
-type="AudioStreamSample"
-path="res://.import/buy_noise.wav-393d98253f2e794e701500de24b6a588.sample"
+type="AudioStreamWAV"
+uid="uid://c461aubadof2h"
+path="res://.godot/imported/buy_noise.wav-393d98253f2e794e701500de24b6a588.sample"
 
 [deps]
 
 source_file="res://places/lobby/buy_menu/_assets/buy_noise.wav"
-dest_files=[ "res://.import/buy_noise.wav-393d98253f2e794e701500de24b6a588.sample" ]
+dest_files=["res://.godot/imported/buy_noise.wav-393d98253f2e794e701500de24b6a588.sample"]
 
 [params]
 

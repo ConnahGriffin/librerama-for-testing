@@ -21,7 +21,7 @@
 extends Node2D
 
 
-signal ended(has_won)
+signal ended(has_won: bool)
 
 var _difficulty := 0
 
@@ -40,12 +40,12 @@ func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 func nanogame_start() -> void:
 	match _difficulty:
 		1, 2:
-			($Ball as KinematicBody2D).direct_to(rand_range(0, TAU))
+			($Ball as CharacterBody2D).direct_to(randf_range(0, TAU))
 		3:
-			($Ball as KinematicBody2D).direct_to(rand_range(PI / 2, PI * 1.5))
+			($Ball as CharacterBody2D).direct_to(randf_range(PI / 2, PI * 1.5))
 
 
-func _on_Stay_body_exited(_body: Node) -> void:
+func _on_stay_body_exited() -> void:
 	# Avoid it spinning wildly if the player is still moving them.
 	($Paddle as StaticBody2D).set_physics_process(false)
 

@@ -21,7 +21,7 @@
 extends Node2D
 
 
-signal ended(has_won)
+signal ended(has_won: bool)
 
 const RUNE_DISTANCE = 280
 
@@ -31,15 +31,15 @@ const COLOR_CORRECT = Color(0.22, 0.54, 0.71)
 const COLOR_WRONG = Color(0.55, 0.18, 0.18)
 const COLOR_VICTORY = Color(0, 0.66, 0.49)
 
-var _gems_untouched := []
+var _gems_untouched: Array[Node] = []
 
 var _is_gem_touched := false
 
 var _debug_code := 0
 
-onready var _trail := $Trail as Line2D
-onready var _trail_end := $TrailEnd as Particles2D
-onready var _trajectory := $Trajectory as Line2D
+@onready var _trail := $Trail as Line2D
+@onready var _trail_end := $TrailEnd as GPUParticles2D
+@onready var _trajectory := $Trajectory as Line2D
 
 func _ready() -> void:
 	_trail.self_modulate = COLOR_CORRECT
@@ -50,7 +50,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not _is_gem_touched or not event is InputEventMouse:
 		return
 
-	if event.button_mask != BUTTON_LEFT:
+	if event.button_mask != MOUSE_BUTTON_LEFT:
 		_is_gem_touched = false
 
 		if _trail.get_point_count() > 2:
@@ -82,21 +82,19 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 		1:
 			_gems_untouched.resize(4)
 		2, 3:
-			_gems_untouched[4].replace_by_instance()
+			_gems_untouched[4].create_instance(true)
 
 			if difficulty == 3:
-				_gems_untouched[5].replace_by_instance()
+				_gems_untouched[5].create_instance(true)
 
 			_gems_untouched = ($Gems as Node2D).get_children()
 
 			# Connect signals in-script, as `InstancePlaceholder`s don't store
 			# connections for later.
-			# warning-ignore:return_value_discarded
-			_gems_untouched[4].connect("touched", self, "_on_gem_touched")
+			_gems_untouched[4].touched.connect(_on_gem_touched)
 
 			if difficulty == 3:
-				# warning-ignore:return_value_discarded
-				_gems_untouched[5].connect("touched", self, "_on_gem_touched")
+				_gems_untouched[5].touched.connect(_on_gem_touched)
 			else:
 				_gems_untouched.resize(5)
 
@@ -104,48 +102,38 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 	for i in _gems_untouched.size():
 		_gems_untouched[i].position =\
 				Vector2.UP.rotated(rotation_slice * i) * RUNE_DISTANCE
-		_gems_untouched[i].rotation = rand_range(0, TAU)
+		_gems_untouched[i].rotation = randf_range(0, TAU)
 
 	_gems_untouched.shuffle()
 
 
 func nanogame_start() -> void:
 	var trajectory_noise := $TrajectoryNoise as AudioStreamPlayer2D
-	var tween := $Tween as Tween
 	for i in _gems_untouched:
 		_trajectory.add_point(
 				_trajectory.points[_trajectory.get_point_count() - 1]
-				if not _trajectory.points.empty() else i.global_position)
+				if not _trajectory.points.is_empty() else i.global_position)
 
 		if _trajectory.get_point_count() > 1:
 			trajectory_noise.play()
 
-			# warning-ignore:return_value_discarded
-			tween.interpolate_method(self, "_update_trajectory",
+			var tween: Tween = create_tween().set_parallel()
+			tween.tween_method(_update_trajectory,
 					_trajectory.points[_trajectory.get_point_count() - 1],
 					i.global_position, ANIMATION_LENGTH)
-			# warning-ignore:return_value_discarded
-			tween.interpolate_property(trajectory_noise, "position",
-					_trajectory.points[_trajectory.get_point_count() - 1],
+			tween.tween_property(trajectory_noise, "position",
 					i.global_position, ANIMATION_LENGTH)
 
-			# warning-ignore:return_value_discarded
-			tween.start()
-			yield(tween, "tween_all_completed")
+			await tween.finished
 
 	for i in _gems_untouched:
 		i.input_pickable = true
 
 	trajectory_noise.stop()
 
-	if _debug_code == 1:
-		return
-
-	# warning-ignore:return_value_discarded
-	tween.interpolate_property(
-			_trajectory, "self_modulate:a", 1, 0, ANIMATION_LENGTH)
-	# warning-ignore:return_value_discarded
-	tween.start()
+	if _debug_code != 1:
+		create_tween().tween_property(
+				_trajectory, "self_modulate:a", 0, ANIMATION_LENGTH)
 
 
 func _update_trajectory(point_position: Vector2) -> void:
@@ -154,28 +142,20 @@ func _update_trajectory(point_position: Vector2) -> void:
 
 
 func _light_gems(index: int, color: Color) -> void:
-	var tween := $Tween as Tween
+	var tween: Tween = create_tween().set_parallel()
 	if index == -1:
-		tween.interpolate_property(_trail, "self_modulate",
-				_trail.self_modulate, color, ANIMATION_LENGTH)
-		tween.interpolate_property(_trail_end, "self_modulate",
-				_trail_end.self_modulate, color, ANIMATION_LENGTH)
+		tween.tween_property(_trail, "self_modulate", color, ANIMATION_LENGTH)
+		tween.tween_property(
+				_trail_end, "self_modulate", color, ANIMATION_LENGTH)
 
 		for i in ($Gems as Node2D).get_children():
 			if i is InstancePlaceholder:
 				break
 
-			# warning-ignore:return_value_discarded
-			tween.interpolate_property(
-					i, "gem_color", i.gem_color, color, ANIMATION_LENGTH)
+			tween.tween_property(i, "gem_color", color, ANIMATION_LENGTH)
 	else:
-		# warning-ignore:return_value_discarded
-		tween.interpolate_property(($Gems as Node2D).get_child(index),
-				"gem_color", ($Gems as Node2D).get_child(index).gem_color,
-				color, ANIMATION_LENGTH)
-
-	# warning-ignore:return_value_discarded
-	tween.start()
+		tween.tween_property(($Gems as Node2D).get_child(index) as Area2D,
+				"gem_color", color, ANIMATION_LENGTH)
 
 
 func _lose(gem_index: int) -> void:
@@ -183,20 +163,15 @@ func _lose(gem_index: int) -> void:
 
 	_light_gems(gem_index, COLOR_WRONG)
 
-	($Gems as Node2D).get_child(gem_index).play_sound(1.5)
+	(($Gems as Node2D).get_child(gem_index) as Area2D).play_sound(1.5)
 
 	get_viewport().set_input_as_handled()
 
-	emit_signal("ended", false)
+	ended.emit(false)
 
-	if _debug_code == 1:
-		return
-
-	# warning-ignore:return_value_discarded
-	($Tween as Tween).interpolate_property(
-			_trajectory, "self_modulate:a", 0, 1, ANIMATION_LENGTH)
-	# warning-ignore:return_value_discarded
-	($Tween as Tween).start()
+	if _debug_code != 1:
+		create_tween().tween_property(
+			_trajectory, "self_modulate:a", 1, ANIMATION_LENGTH)
 
 
 func _on_gem_touched(index: int) -> void:
@@ -209,7 +184,7 @@ func _on_gem_touched(index: int) -> void:
 
 		_is_gem_touched = true
 
-		if _trail.points.empty():
+		if _trail.points.is_empty():
 			_trail.add_point(gem.global_position)
 	else:
 		_trail.set_point_position(
@@ -232,7 +207,7 @@ func _on_gem_touched(index: int) -> void:
 
 			get_viewport().set_input_as_handled()
 
-			emit_signal("ended", true)
+			ended.emit(true)
 
 			return
 

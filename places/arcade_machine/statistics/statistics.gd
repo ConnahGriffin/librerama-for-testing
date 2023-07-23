@@ -28,9 +28,7 @@ var _was_highlight_shown := false
 
 
 func _ready() -> void:
-	# warning-ignore:return_value_discarded
-	ArcadeManager.connect(
-			"best_scores_changed", self, "_update_best_scores")
+	ArcadeManager.best_scores_changed.connect(_update_best_scores)
 	_update_best_scores()
 
 	update_played_nanogames()
@@ -45,10 +43,10 @@ func _notification(what: int) -> void:
 
 		for i in ($Contents/Scores/Values as VBoxContainer).get_children() +\
 				($Contents/Scores/Values2 as VBoxContainer).get_children():
-			i.self_modulate = ColorN("white")
+			i.self_modulate = Color.WHITE
 
 		($Contents/Nanogames/Values/BestWinStreak as Label).self_modulate =\
-				ColorN("white")
+				Color.WHITE
 	elif ArcadeManager.is_statistics_highlighted() and is_visible_in_tree():
 		_was_highlight_shown = true
 
@@ -72,13 +70,13 @@ func update_played_nanogames() -> void:
 
 	if ArcadeManager.is_best_win_streak_highlighted():
 		($Contents/Nanogames/Values/BestWinStreak as Label).self_modulate =\
-				ColorN("yellow")
+				Color.YELLOW
 
 
 func _update_best_scores() -> void:
-	var best_scores = ArcadeManager.get_best_scores()
+	var best_scores: Array[int] = ArcadeManager.get_best_scores()
 	var best_scores_size: int = best_scores.size()
-	var best_scores_highlighted: Array =\
+	var best_scores_highlighted: Array[bool] =\
 			ArcadeManager.get_highlighted_best_scores()
 	var best_scores_highlighted_size: int = best_scores_highlighted.size()
 	var score_value_nodes: Array =\
@@ -88,7 +86,7 @@ func _update_best_scores() -> void:
 		score_value_nodes[i].text = str(best_scores[i])
 
 		if i <= best_scores_highlighted_size and best_scores_highlighted[i]:
-			score_value_nodes[i].self_modulate = ColorN("yellow")
+			score_value_nodes[i].self_modulate = Color.YELLOW
 
 	for i in ArcadeManager.BEST_SCORES_SIZE_MAX - best_scores_size:
 		score_value_nodes[i + best_scores_size].text = "-"

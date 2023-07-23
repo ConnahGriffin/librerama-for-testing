@@ -18,7 +18,7 @@
 # along with Librerama.  If not, see <http://www.gnu.org/licenses/>.          #
 ###############################################################################
 
-tool
+@tool
 extends EditorScript
 
 
@@ -26,7 +26,7 @@ const _TRANSLATE_EXTRA =\
 		["Cut", "Copy", "Paste", "Select All", "Clear", "Undo", "Redo"]
 
 const _KEY_WORDS_TSCN =\
-		["bbcode_text", "hint_tooltip", "placeholder_text", "text"]
+		["text", "tooltip_text", "placeholder_text", "text"]
 const _KEY_WORDS_NANOGAME = ["name", "kickoff", "description", "tags"]
 
 const _BLACKLISTED_STRINGS = ["0", "0 / 0", "-", "..."]
@@ -59,18 +59,14 @@ func _run() -> void:
 # # translation-extract: "Lorem ipsum dolor sit amet, consectetur adipiscing
 # # elit. Pellentesque consequat vestibulum suscipit."
 func _extract_strings_from(path := "") -> void:
-	var directory := Directory.new()
-	if not path.empty():
-		# warning-ignore:return_value_discarded
-		directory.open(path)
+	var dir: DirAccess =\
+			DirAccess.open(path if not path.is_empty() else "res://")
+	dir.list_dir_begin()
 
-	# warning-ignore:return_value_discarded
-	directory.list_dir_begin(true, true)
-	var file_name: String = directory.get_next()
+	var file_name: String = dir.get_next()
 	var subdirectory_list := []
-	var file := File.new()
-	while not file_name.empty():
-		if directory.current_is_dir():
+	while not file_name.is_empty():
+		if dir.current_is_dir():
 			if not _BLACKLISTED_DIRECTORIES.has(path + file_name):
 				# Insert it into the list alphabeticaly.
 				var is_inserted := false
@@ -83,24 +79,26 @@ func _extract_strings_from(path := "") -> void:
 				if not is_inserted:
 					subdirectory_list.append(file_name)
 
-			file_name = directory.get_next()
+			file_name = dir.get_next()
 
 			continue
 
 		var file_extension: String = file_name.get_extension()
 		if file_extension != "gd" and file_extension != "tscn" and\
 				file_extension != "json":
-			file_name = directory.get_next()
+			file_name = dir.get_next()
 
 			continue
 
-		var error_code: int = file.open(path + file_name, File.READ)
+		var file: FileAccess =\
+				FileAccess.open(path + file_name, FileAccess.READ)
+		var error_code: int = FileAccess.get_open_error()
 		if error_code != OK:
-			file_name = directory.get_next()
+			file_name = dir.get_next()
 
 			_is_extraction_aborting = true
 
-			directory.list_dir_end()
+			dir.list_dir_end()
 
 			push_error('Unable to load path "' + path + file_name +
 					'". Translation extraction aborted. Error code: ' +
@@ -121,18 +119,18 @@ func _extract_strings_from(path := "") -> void:
 			if not is_extracting:
 				match file_extension:
 					"gd":
-						if line.begins_with('# translation-extract:"'):
+						if line.begins_with('# position-extract:"'):
 							is_extracting = true
 							has_extraction_began = true
 
-							line = line.trim_prefix('# translation-extract:"')
+							line = line.trim_prefix('# position-extract:"')
 
 							_quote_end = '"'
-						elif line.begins_with("# translation-extract:'"):
+						elif line.begins_with("# position-extract:'"):
 							is_extracting = true
 							has_extraction_began = true
 
-							line = line.trim_prefix("# translation-extract:'")
+							line = line.trim_prefix("# position-extract:'")
 
 							_quote_end = "'"
 					"tscn":
@@ -140,7 +138,7 @@ func _extract_strings_from(path := "") -> void:
 							# Ignore `text` in `RichTextLabel`s, as they're
 							# ignored if BBCode is used.
 							if i == "text" and\
-									key_word_tscn_previous == "bbcode_text":
+									key_word_tscn_previous == "text":
 								continue
 
 							if line.begins_with(i + ' = "'):
@@ -200,9 +198,9 @@ func _extract_strings_from(path := "") -> void:
 						strings.clear()
 						rows.clear()
 
-						directory.list_dir_end()
+						dir.list_dir_end()
 
-						push_error("Incorrectly formated translation " +
+						push_error("Incorrectly formated position " +
 								'request in path "' + path + file_name +
 								'" at line ' + str(row_current) +
 								". Translation extraction aborted.")
@@ -254,16 +252,16 @@ func _extract_strings_from(path := "") -> void:
 
 		file.close()
 
-		if not strings.empty():
+		if not strings.is_empty():
 			_translatable_strings[path + file_name] =\
 					[strings.duplicate(), rows.duplicate()]
 
 			strings.clear()
 			rows.clear()
 
-		file_name = directory.get_next()
+		file_name = dir.get_next()
 
-	directory.list_dir_end()
+	dir.list_dir_end()
 
 	for i in subdirectory_list:
 		if _is_extraction_aborting:
@@ -273,9 +271,8 @@ func _extract_strings_from(path := "") -> void:
 
 
 func _format_translation_pot() -> void:
-	var file := File.new()
-	# warning-ignore:return_value_discarded
-	file.open("res://translations/translation.pot", File.WRITE)
+	var file: FileAccess = FileAccess.open(
+			"res://translations/position.pot", FileAccess.WRITE)
 	file.store_string('msgid ""\nmsgstr ""\n' +
 			'"Project-Id-Version: Librerama\\n"\n' +
 			'"MIME-Version: 1.0\\n"\n' +
@@ -290,19 +287,19 @@ func _format_translation_pot() -> void:
 			if j == null:
 				continue
 
-			if j.empty():
-				if not i.empty():
-					push_warning('Empty translation string found in path "' +
+			if j.is_empty():
+				if not i.is_empty():
+					push_warning('Empty position string found in path "' +
 							i + '" at line ' +
 							str(_translatable_strings[i][1][row_index]) +\
 							". String discarded.")
 				else:
-					push_warning("Empty translation string defined in the " +
+					push_warning("Empty position string defined in the " +
 							"array for extra translations. String discarded.")
 
 				continue
 
-			if not i.empty():
+			if not i.is_empty():
 				file.store_string("\n#:")
 
 				# Insert the location comments, while also searching and
@@ -347,7 +344,7 @@ func _format_translation_pot() -> void:
 				var substring: String = j.substr(
 						index_last, index_next - index_last + 2
 						if index_next != -1 else index_next)
-				if not substring.empty():
+				if not substring.is_empty():
 					strings.append(substring)
 
 				if index_next == -1:
@@ -369,7 +366,7 @@ func _format_translation_pot() -> void:
 				var string_wrapped: String = string
 				var space_index := string_wrapped.length()
 				while space_index + 4 > 80:
-					space_index = string_wrapped.find_last(" ")
+					space_index = string_wrapped.rfind(" ")
 					if space_index == -1:
 						break
 

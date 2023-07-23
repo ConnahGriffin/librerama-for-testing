@@ -23,7 +23,7 @@ extends Area2D
 
 const SPEED = 250
 
-export var flipped := false
+@export var flipped := false
 
 var _direction_speed := 0
 
@@ -32,11 +32,10 @@ func _ready() -> void:
 	set_physics_process(false)
 
 	if flipped:
-		($CollisionShape2D/Sprite as Sprite).offset.x *= -1
-		($CollisionShape2D/Sprite as Sprite).flip_h = true
+		($CollisionShape2D/Sprite2D as Sprite2D).offset.x *= -1
+		($CollisionShape2D/Sprite2D as Sprite2D).flip_h = true
 
-	# warning-ignore:return_value_discarded
-	connect("area_entered", self, "_on_area_entered")
+	area_entered.connect(_on_area_entered.unbind(1))
 
 
 func _physics_process(delta: float) -> void:
@@ -51,7 +50,7 @@ func jump(direction: int) -> void:
 	($AnimationPlayer as AnimationPlayer).queue("idle")
 
 
-func _on_area_entered(_area: Area2D) -> void:
+func _on_area_entered() -> void:
 	set_physics_process(false)
 
 	($AnimationPlayer as AnimationPlayer).play("fall")

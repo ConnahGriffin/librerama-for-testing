@@ -21,41 +21,40 @@
 extends Node2D
 
 
-signal ended(has_won)
+signal ended(has_won: bool)
 
 var _flowers_watered := 0
 
 
 func nanogame_prepare(difficulty: int, debug_code: int) -> void:
-	var fence_height: float = ($Background/Fence as TextureRect).rect_size.y
+	var fence_height: float = ($Background/Fence as TextureRect).size.y
 	var playable_area :=\
 			Rect2(Vector2(0, fence_height), Vector2(NanogamePlayer.VIEW_SIZE.x,
 					NanogamePlayer.VIEW_SIZE.y - fence_height))
 
-	($YSort/WateringCan as Area2D).set_movement_area(playable_area)
+	($Sort/WateringCan as Area2D).set_movement_area(playable_area)
 
 	# Avoid any other stuff entering the start area.
 	playable_area.size.y -= fence_height
 
-	var flowers: Array = ($Flowers as Node2D).get_children()
-	var avoidables: Array = flowers.duplicate()
+	var flowers: Array[Node] = ($Flowers as Node2D).get_children()
+	var avoidables: Array[Node] = flowers.duplicate()
 
 	if difficulty > 1:
-		($YSort/Dog as InstancePlaceholder).replace_by_instance()
-		var dog := $YSort/Dog as Area2D
+		var dog := ($Sort/Dog as InstancePlaceholder).\
+				create_instance(true) as Area2D
 
 		# Connect signals in-script, as `InstancePlaceholder`s don't store
 		# connections for later.
-		# warning-ignore:return_value_discarded
-		dog.connect("area_entered", self, "_on_Dog_area_entered")
+		dog.area_entered.connect(_on_dog_area_entered.unbind(1))
 
 		var dog_extents: Vector2 = dog.get_hitbox_extents()
 		var dog_spawn_area: Vector2 = playable_area.size / 1.7
 		# Choose a random location for it to spawn.
-		dog.position.x = randi() % int(dog_spawn_area.x - dog_extents.x * 2)
-		dog.position.y = randi() % int(dog_spawn_area.y - dog_extents.y * 2)
+		dog.position.x = randi() % int(dog_spawn_area.x - dog_extents.x)
+		dog.position.y = randi() % int(dog_spawn_area.y - dog_extents.y)
 		dog.position +=\
-				dog_spawn_area / 2 + playable_area.position + dog_extents
+				dog_spawn_area / 2 + playable_area.position + dog_extents / 2
 
 		if difficulty == 3:
 			dog.enable_walk(Rect2(dog_spawn_area / 2 + playable_area.position,
@@ -68,8 +67,8 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 			dog.disable_hitbox()
 
 	var flower_extents: Vector2 = flowers[0].get_hitbox_extents()
-	var flower_spawn_area: Vector2 = playable_area.size - flower_extents * 2
-	var avoidable_distance: Vector2 = flower_extents * 3
+	var flower_spawn_area: Vector2 = playable_area.size - flower_extents
+	var avoidable_distance: Vector2 = flower_extents * 1.5
 	for i in flowers:
 		var spawn_position := Vector2()
 		while true:
@@ -77,7 +76,7 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 			spawn_position.x = randi() % int(flower_spawn_area.x)
 			spawn_position.y = randi() % int(flower_spawn_area.y)
 
-			spawn_position += playable_area.position + flower_extents
+			spawn_position += playable_area.position + flower_extents / 2
 
 			var is_valid := true
 			# Avoid spawning it inside other stuff.
@@ -86,14 +85,15 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 					break
 
 				# Check if the rectangles overlap.
+				var size_half: Vector2 = j.get_hitbox_extents() / 2
 				if spawn_position.x + avoidable_distance.x >\
-						j.position.x - j.get_hitbox_extents().x and\
+						j.position.x - size_half.x and\
 						spawn_position.x - avoidable_distance.x <\
-						j.position.x + j.get_hitbox_extents().x and\
+						j.position.x + size_half.x and\
 						spawn_position.y + avoidable_distance.y >\
-						j.position.y - j.get_hitbox_extents().y and\
+						j.position.y - size_half.y and\
 						spawn_position.y - avoidable_distance.y <\
-						j.position.y + j.get_hitbox_extents().y:
+						j.position.y + size_half.y:
 					is_valid = false
 
 					break
@@ -104,28 +104,28 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 		i.position = spawn_position
 
 
-func _on_Flower_area_entered(_area: Area2D) -> void:
+func _on_flower_area_entered() -> void:
 	_flowers_watered += 1
 	if _flowers_watered < ($Flowers as Node2D).get_child_count():
 		return
 
-	($YSort/WateringCan as Area2D).disappear()
+	($Sort/WateringCan as Area2D).disappear()
 
 	# Avoid hose from continuing moving after the game ends.
-	($YSort/WateringCan as Area2D).set_physics_process(false)
+	($Sort/WateringCan as Area2D).set_physics_process(false)
 
 	($Victory as AudioStreamPlayer).play()
 	($AnimationPlayer as AnimationPlayer).play("win")
 
-	emit_signal("ended", true)
+	ended.emit(true)
 
 
-func _on_Dog_area_entered(_area: Area2D) -> void:
-	($YSort/WateringCan as Area2D).disappear()
+func _on_dog_area_entered() -> void:
+	($Sort/WateringCan as Area2D).disappear()
 
 	# Avoid hose from continuing moving after the game ends.
-	($YSort/WateringCan as Area2D).set_physics_process(false)
+	($Sort/WateringCan as Area2D).set_physics_process(false)
 
 	($AnimationPlayer as AnimationPlayer).play("lose")
 
-	emit_signal("ended", false)
+	ended.emit(false)

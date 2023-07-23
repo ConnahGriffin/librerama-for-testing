@@ -21,7 +21,7 @@
 extends Node2D
 
 
-signal hit(type)
+signal hit(type: Types)
 
 enum Types {
 	NONE,
@@ -38,7 +38,7 @@ const REGION_BACK = 384
 var _type: int = Types.NONE
 
 
-func renew_target(type: int) -> void:
+func renew_target(type: Types) -> void:
 	if type >= Types.size():
 		push_error('Invalid target type of index "' + str(type) + '".')
 
@@ -61,25 +61,24 @@ func renew_target(type: int) -> void:
 
 func _change_to_target_texture(is_back:=false) -> void:
 	if is_back:
-		($Base/Hitbox/Target as Sprite).region_rect.position.x = REGION_BACK
+		($Base/Hitbox/Target as Sprite2D).region_rect.position.x = REGION_BACK
 
 		return
 
 	match _type:
 		Types.GOOD:
-			($Base/Hitbox/Target as Sprite).region_rect.position.x =\
+			($Base/Hitbox/Target as Sprite2D).region_rect.position.x =\
 					REGION_GOOD
 		Types.BAD:
-			($Base/Hitbox/Target as Sprite).region_rect.position.x = REGION_BAD
+			($Base/Hitbox/Target as Sprite2D).region_rect.position.x = REGION_BAD
 		Types.UGLY:
-			($Base/Hitbox/Target as Sprite).region_rect.position.x =\
+			($Base/Hitbox/Target as Sprite2D).region_rect.position.x =\
 					REGION_UGLY
 
 
-func _on_Hitbox_input_event(
-		_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+func _on_hitbox_input_event(_viewport: Node ,event: InputEvent) -> void:
 	if not event is InputEventMouseButton or not event.is_pressed() or\
-			event.button_mask != BUTTON_LEFT:
+			event.button_mask != MOUSE_BUTTON_LEFT:
 		return
 
 	($Base/Hitbox/CollisionShape2D as CollisionShape2D).disabled = true
@@ -90,4 +89,4 @@ func _on_Hitbox_input_event(
 			if event.position.x - get_canvas_transform().origin.x >\
 					global_position.x else "hit_left")
 
-	emit_signal("hit", _type)
+	hit.emit(_type)

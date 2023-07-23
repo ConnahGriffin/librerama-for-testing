@@ -21,34 +21,34 @@
 extends Area2D
 
 
-signal touched(index)
+signal touched(index: int)
 
-var gem_color := Color(1, 1, 1) setget set_gem_color
+var gem_color := Color.WHITE: set = set_gem_color
 
 var _is_touched := false
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _is_touched and event is InputEventMouse and\
-			event.button_mask != BUTTON_LEFT:
+			event.button_mask != MOUSE_BUTTON_LEFT:
 		_is_touched = false
 
 
 func _input_event(
-		_viewport: Object, event: InputEvent, _shape_idx: int) -> void:
+		_viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:
 	if _is_touched or not event is InputEventMouse or\
-			event.button_mask != BUTTON_LEFT:
+			event.button_mask != MOUSE_BUTTON_LEFT:
 		return
 
 	_is_touched = true
 
-	emit_signal("touched", get_index())
+	touched.emit(get_index())
 
 
 func set_gem_color(color: Color) -> void:
 	gem_color = color
 
-	($Gem as Sprite).self_modulate = color
+	($Gem as Sprite2D).self_modulate = color
 
 
 func play_sound(pitch:=1.0) -> void:

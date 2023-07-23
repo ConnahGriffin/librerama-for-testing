@@ -30,8 +30,7 @@ var _movement_area := Rect2()
 
 
 func _ready() -> void:
-	# warning-ignore:return_value_discarded
-	connect("area_entered", self, "_on_area_entered")
+	area_entered.connect(_on_area_entered.unbind(1))
 
 
 func _unhandled_input(_event: InputEvent) -> void:
@@ -55,7 +54,7 @@ func _unhandled_input(_event: InputEvent) -> void:
 
 	_direction_speed = _direction_speed.normalized() * SPEED
 
-	($Trail as Particles2D).emitting = _direction_speed != Vector2.ZERO
+	($Trail as GPUParticles2D).emitting = _direction_speed != Vector2.ZERO
 
 
 func _physics_process(delta: float) -> void:
@@ -84,10 +83,11 @@ func set_movement_area(area: Rect2) -> void:
 
 
 func get_hitbox_radius() -> float:
-	return ($CollisionShape2D as CollisionShape2D).shape.radius
+	return (($CollisionShape2D as CollisionShape2D).shape as CircleShape2D).\
+			radius
 
 
-func _on_area_entered(_area: Area2D) -> void:
+func _on_area_entered() -> void:
 	set_physics_process(false)
 
 	# Defer it, to avoid error about flushing queries in physical objects.
@@ -96,4 +96,4 @@ func _on_area_entered(_area: Area2D) -> void:
 	($Die as AudioStreamPlayer2D).play()
 	($AnimationPlayer as AnimationPlayer).play("die")
 
-	emit_signal("hit")
+	hit.emit()

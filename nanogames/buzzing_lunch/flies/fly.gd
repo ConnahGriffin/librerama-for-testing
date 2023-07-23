@@ -18,15 +18,15 @@
 # along with Librerama.  If not, see <http://www.gnu.org/licenses/>.          #
 ###############################################################################
 
-extends KinematicBody2D
+extends CharacterBody2D
 
 
-const SPEED = 200
+const SPEED = 100
 
 var _direction_speed := Vector2()
 var _movement_area := Rect2()
 
-onready var _body := $Body as Sprite
+@onready var _body := $Body as Sprite2D
 
 
 func _ready() -> void:
@@ -34,23 +34,20 @@ func _ready() -> void:
 
 	_body.scale.x = 1 if randi() % 2 == 0 else -1
 
-	set_meta("bad", true)
-
-	($Body/Wings as AnimatedSprite).play()
+	($Body/Wings as AnimatedSprite2D).play()
 
 	# Prevent movement cycle being identical with other flies.
-	# warning-ignore:return_value_discarded
-	get_tree().create_timer(randf()).connect(
-			"timeout", $MoveSwitch as Timer, "start")
+	get_tree().create_timer(
+			randf()).timeout.connect(($MoveSwitch as Timer).start)
 
 
 func _physics_process(_delta: float) -> void:
-	# warning-ignore:return_value_discarded
-	move_and_slide(_direction_speed)
-	if get_slide_count() > 0:
+	set_velocity(_direction_speed)
+	move_and_slide()
+	if get_slide_collision_count() > 0:
 		# Bounce flies off each other.
 		_direction_speed =\
-				_direction_speed.bounce(get_slide_collision(0).normal)
+				_direction_speed.bounce(get_slide_collision(0).get_normal())
 
 		_body.scale.x = -1 if _direction_speed.x < 0 else 1
 
@@ -90,8 +87,8 @@ func stop() -> void:
 
 
 func set_movement_area(area: Rect2) -> void:
-	var hitbox_radius: float =\
-			($CollisionShape2D as CollisionShape2D).shape.radius
+	var hitbox_radius: float = (($CollisionShape2D as CollisionShape2D).
+			shape as CircleShape2D).radius
 	area.position.x += hitbox_radius
 	area.position.y += hitbox_radius
 	area.size.x -= hitbox_radius * 2
@@ -101,14 +98,18 @@ func set_movement_area(area: Rect2) -> void:
 
 
 func get_hitbox_radius() -> float:
-	return ($CollisionShape2D as CollisionShape2D).shape.radius
+	return (($CollisionShape2D as CollisionShape2D).shape as CircleShape2D).\
+			radius
 
 
-func _on_MoveSwitch_timeout() -> void:
+func _on_move_switch_timeout() -> void:
 	set_physics_process(not is_physics_processing())
 
 	if is_physics_processing():
 		_direction_speed = Vector2.UP.rotated(TAU * randf()) * SPEED
+		if has_meta("poison"):
+			_direction_speed *= 2
+
 		_body.scale.x = -1 if _direction_speed.x < 0 else 1
 
 		($AnimationPlayer as AnimationPlayer).play(

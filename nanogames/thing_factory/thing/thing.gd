@@ -21,33 +21,33 @@
 extends Area2D
 
 
-signal destroyed(index)
+signal destroyed(index: int)
 
-var thing_index := 0 setget set_thing_index
+var thing_index := 0: set = set_thing_index
 
 
 func _input_event(
-		_viewport: Object, event: InputEvent, _shape_idx: int) -> void:
+		_viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:
 	if not event is InputEventMouseButton or not event.is_pressed() or\
-			event.button_mask != BUTTON_LEFT:
+			event.button_mask != MOUSE_BUTTON_LEFT:
 		return
 
-	($Sprite as Sprite).hide()
-	($Explosion as Particles2D).emitting = true
+	($Sprite2D as Sprite2D).hide()
+	($Explosion as GPUParticles2D).emitting = true
 	($CollisionShape2D as CollisionShape2D).disabled = true
 	($Destroy as AudioStreamPlayer2D).play()
 
-	emit_signal("destroyed", thing_index)
+	destroyed.emit(thing_index)
 
 
 func set_thing_index(index: int) -> void:
-	if index < 0 or index >= ($Sprite as Sprite).hframes:
+	if index < 0 or index >= ($Sprite2D as Sprite2D).hframes:
 		push_error('Invalid thing of index "' + str(thing_index) + '".')
 
 		return
 
 	thing_index = index
-	($Sprite as Sprite).frame = index
+	($Sprite2D as Sprite2D).frame = index
 
 
 func is_destroyed() -> bool:
@@ -55,4 +55,4 @@ func is_destroyed() -> bool:
 
 
 func get_thing_index_size() -> int:
-	return ($Sprite as Sprite).hframes
+	return ($Sprite2D as Sprite2D).hframes

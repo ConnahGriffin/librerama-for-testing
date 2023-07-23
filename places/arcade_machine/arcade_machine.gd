@@ -31,6 +31,7 @@ const TWEEN_SPEED_INTERPOLATION = 2
 const ICON_PARTICLES_COLUMN_MAX = 16
 const ICON_PARTICLES_NANOGAME_MAX = ICON_PARTICLES_COLUMN_MAX * 2
 const ICON_PARTICLES_AMOUNT_MAX = 12
+@warning_ignore("integer_division")
 const ICON_PARTICLES_AMOUNT_INCREASE =\
 		ICON_PARTICLES_NANOGAME_MAX / ICON_PARTICLES_AMOUNT_MAX
 
@@ -40,26 +41,24 @@ var _time_left := 0.0
 
 var _score := 0
 
-var _was_paused := false
-
 var _is_player_starting := false
 var _was_player_error := false
 
 var _is_user_new := false
 
-var _button_focus_last: Control
-
 var _has_joypad := false
 var _joycursor_position_old := Vector2()
 
-onready var _nanogame_player := $NanogamePlayer as NanogamePlayer
-onready var _nanogame_hud := $NanogameHUD as Control
+var _button_focus_last: Control
+
+@onready var _nanogame_player := $NanogamePlayer as NanogamePlayer
+@onready var _nanogame_hud := $NanogameHUD as Control
 
 
 # Add nanogames at the first playthrough here instead of in `_ready()` so it's
 # done before the nanogame selection screen checks for them.
 func _init() -> void:
-	if not ArcadeManager.get_owned_official_nanogames().empty():
+	if not ArcadeManager.get_owned_official_nanogames().is_empty():
 		return
 
 	_is_user_new = true
@@ -88,8 +87,7 @@ func _ready() -> void:
 #			ArcadeManager.THEMES_UNLOCK_NANOGAME_QUANTITY:
 	if true:
 		var customize := $MainMenu/Main/Customize as Button
-		# translation-extract:"Coming Soon"
-		customize.text = "Coming Soon"
+		customize.text = tr("Coming Soon")
 		customize.disabled = true
 		customize.theme_type_variation = "ButtonLocked"
 
@@ -97,11 +95,10 @@ func _ready() -> void:
 		var community_mode := $CommunityMode as CheckButton
 		# Avoid shoving a popup in the player's face at the start.
 		community_mode.set_block_signals(true)
-		community_mode.pressed = true
+		community_mode.button_pressed = true
 		community_mode.set_block_signals(false)
 	elif ArcadeManager.has_highlighted_owned_nanogames():
-		($MainMenu/Main/Play as Button).theme_type_variation =\
-				"ButtonHighlight"
+		(%Play as Button).theme_type_variation = "ButtonHighlight"
 
 	($SubmenuContext/Submenus/NanogameSelection as Control).set_start_quantity(
 			START_QUANTITY)
@@ -112,30 +109,23 @@ func _ready() -> void:
 		var statistics_button := $MainMenu/Main/Statistics as Button
 		statistics_button.theme_type_variation = "ButtonHighlight"
 
-		# warning-ignore:return_value_discarded
-		statistics_button.connect("pressed", statistics_button,
-				"set_theme_type_variation", [""], CONNECT_ONESHOT)
+		statistics_button.pressed.connect(
+			statistics_button.set_theme_type_variation.bind(""),
+			CONNECT_ONE_SHOT)
 
-	# warning-ignore:return_value_discarded
-	GameManager.connect("faded_out", self, "_on_GameManager_faded_out")
+	GameManager.faded_out.connect(_on_GameManager_faded_out)
 
-	# warning-ignore:return_value_discarded
-	GameManager.connect("control_type_changed", self,
-			"_on_GameManager_control_type_changed")
+	GameManager.control_type_changed.connect(
+			_on_GameManager_control_type_changed)
 	_on_GameManager_control_type_changed()
 
-	# warning-ignore:return_value_discarded
-	GameManager.connect("dim_changed", $MenuNoise as AudioStreamPlayer, "play")
+	GameManager.dim_changed.connect(($MenuNoise as AudioStreamPlayer).play)
 
 	if _is_user_new:
-		# warning-ignore:return_value_discarded
-		($TutorialOffer as TextDialog).connect(
-				"modal_closed", $MainMenu/Main/Play as Button, "grab_focus",
-				[], CONNECT_ONESHOT)
+		($TutorialOffer as TextDialog).closed.connect(
+				(%Play as Button).grab_focus, CONNECT_ONE_SHOT)
 	else:
-		# warning-ignore:return_value_discarded
-		GameManager.connect(
-				"faded_out", $MainMenu/Main/Play as Button, "grab_focus")
+		GameManager.faded_out.connect((%Play as Button).grab_focus)
 
 
 func _notification(what: int) -> void:
@@ -143,14 +133,14 @@ func _notification(what: int) -> void:
 		NOTIFICATION_PAUSED, NOTIFICATION_UNPAUSED:
 			if _nanogame_player.is_playing():
 				($MenuNoise as AudioStreamPlayer).play()
-		NOTIFICATION_WM_FOCUS_OUT:
+		NOTIFICATION_APPLICATION_FOCUS_OUT:
 			if _nanogame_player.is_playing() and ProjectSettings.get_setting(
 					"game_settings/pause_focus_lost"):
 				get_tree().paused = true
 
 
 func _input(event: InputEvent) -> void:
-	if _is_player_starting or get_viewport().gui_has_modal_stack():
+	if _is_player_starting or not get_viewport().has_focus():
 		return
 
 	if event.is_action_pressed("menu_back") and\
@@ -161,7 +151,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _process(_delta: float) -> void:
-	var time_adjusted: float = stepify(_nanogame_player.get_time(), 0.1)
+	var time_adjusted: float = snapped(_nanogame_player.get_time(), 0.1)
 	if _time_left != time_adjusted:
 		_time_left = time_adjusted
 
@@ -181,7 +171,7 @@ func _show_submenu(index: int, title: String, is_showing_start:=false) -> void:
 	if _is_user_new:
 		return # Let the tutorial dialog appear first.
 
-	_button_focus_last = get_focus_owner()
+	_button_focus_last = get_viewport().gui_get_focus_owner()
 
 	($IconParticles as Control).hide()
 	($MainMenu as VBoxContainer).hide()
@@ -191,11 +181,10 @@ func _show_submenu(index: int, title: String, is_showing_start:=false) -> void:
 
 	($SubmenuContext/TopBar/Back as Button).grab_focus()
 	($SubmenuContext/TopBar/Title as Label).text = title
-	($SubmenuContext/TopBar/Start as Button).self_modulate.a =\
-			float(is_showing_start)
+	(%Start as Button).self_modulate.a = float(is_showing_start)
 	# Make it ignore the mouse so the tooltip doesn't appear on hover.
-	($SubmenuContext/TopBar/Start as Button).mouse_filter =\
-			MOUSE_FILTER_STOP if is_showing_start else MOUSE_FILTER_IGNORE
+	(%Start).mouse_filter = MOUSE_FILTER_STOP if is_showing_start\
+			else MOUSE_FILTER_IGNORE
 
 	($SubmenuContext/Submenus as TabContainer).current_tab = index
 
@@ -209,7 +198,7 @@ func _hide_submenu(is_hiding_main_menu := false) -> void:
 		return
 
 	($SubmenuContext as VBoxContainer).hide()
-	($SubmenuContext/TopBar/Start as Button).disabled = true
+	(%Start as Button).disabled = true
 
 	if is_hiding_main_menu:
 		return
@@ -239,14 +228,14 @@ func _finish_player_start() -> void:
 	($Background as TextureRect).hide()
 	($Music as AudioStreamPlayer).stop()
 
-	yield(_nanogame_hud, "animation_finished")
+	await _nanogame_hud.animation_finished
 	if not _nanogame_player.is_playing():
 		return
 
 	_nanogame_hud.animate_nanogame_start(
 			_nanogame_player.get_current_nanogame())
 
-	yield(_nanogame_hud, "gates_changed")
+	await _nanogame_hud.gates_changed
 	if _nanogame_player.is_playing():
 		_nanogame_hud.set_time(_nanogame_player.get_time())
 
@@ -254,10 +243,10 @@ func _finish_player_start() -> void:
 
 
 func _update_icon_particles() -> void:
-	var particles_left := $IconParticles/Left as Particles2D
+	var particles_left := $IconParticles/Left as GPUParticles2D
 	particles_left.hide() # Prevent the particles from flickering.
 	particles_left.restart()
-	var particles_right := $IconParticles/Anchor/Right as Particles2D
+	var particles_right := $IconParticles/Anchor/Right as GPUParticles2D
 	particles_right.hide() # Same as above.
 	particles_right.restart()
 
@@ -265,7 +254,7 @@ func _update_icon_particles() -> void:
 			if not ArcadeManager.community_mode else\
 			ArcadeManager.get_community_nanogames()
 
-	if nanogames.empty():
+	if nanogames.is_empty():
 		particles_left.emitting = false
 		particles_right.emitting = false
 
@@ -284,15 +273,11 @@ func _update_icon_particles() -> void:
 		columns = nanogames_size_max
 	else:
 		rows = 2 if nanogames_size_max % 2 == 0 else 3
-		# warning-ignore:integer_division
+		@warning_ignore("integer_division")
 		columns = nanogames_size_max / rows
 
-	var sheet_texture := ImageTexture.new()
-	var sheet_image := Image.new()
-	# warning-ignore:narrowing_conversion
-	# warning-ignore:narrowing_conversion
-	sheet_image.create(Nanogame.ICON_SIZE.x * columns,
-			Nanogame.ICON_SIZE.y * rows, false, Image.FORMAT_RGBA8)
+	var sheet_image: Image = Image.create(int(Nanogame.ICON_SIZE.x * columns),
+			int(Nanogame.ICON_SIZE.y * rows), false, Image.FORMAT_RGBA8)
 
 	var offset := Vector2()
 	var sheet_width_limit :=\
@@ -300,7 +285,7 @@ func _update_icon_particles() -> void:
 	for i in nanogames_size_max:
 		var icon: Image = (nanogames[i].get_icon()
 				if nanogames[i].get_icon() != null else
-				preload("res://places/_assets/unknown.svg")).get_data()
+				preload("res://places/_assets/unknown.svg")).get_image()
 		sheet_image.blit_rect(
 				icon, Rect2(Vector2(), Nanogame.ICON_SIZE), offset)
 
@@ -310,12 +295,13 @@ func _update_icon_particles() -> void:
 			offset.x = 0
 			offset.y += Nanogame.ICON_SIZE.y
 
-	sheet_texture.create_from_image(sheet_image)
+	var sheet_texture: ImageTexture =\
+			ImageTexture.create_from_image(sheet_image)
 
 	particles_left.texture = sheet_texture
-	# warning-ignore:integer_division
+	@warning_ignore("integer_division")
 	particles_left.amount =\
-			int(max(1, nanogames_size_max / ICON_PARTICLES_AMOUNT_INCREASE))
+			max(1, nanogames_size_max / ICON_PARTICLES_AMOUNT_INCREASE)
 	particles_left.emitting = true
 	particles_right.texture = sheet_texture
 	particles_right.amount = particles_left.amount
@@ -323,7 +309,7 @@ func _update_icon_particles() -> void:
 
 	# Workaround a Godot bug that prevent those values from being set. Rarely
 	# happens on PC, but frequently on mobile.
-	yield(get_tree(), "idle_frame")
+	await get_tree().process_frame
 	particles_left.material.particles_anim_h_frames = columns
 	particles_left.material.particles_anim_v_frames = rows
 
@@ -339,7 +325,7 @@ func _on_NanogamePlayer_stopped() -> void:
 	_nanogame_player.clear_nanogames()
 
 	if not _was_player_error:
-		yield(_nanogame_hud, "gates_changed")
+		await _nanogame_hud.gates_changed
 	($Background as TextureRect).show()
 	($IconParticles as Control).show()
 	($MainMenu as VBoxContainer).show()
@@ -358,7 +344,7 @@ func _on_NanogamePlayer_stopped() -> void:
 		_nanogame_hud.force_clear()
 
 	if _nanogame_hud.practice_mode:
-		yield(_nanogame_hud, "animation_finished")
+		await _nanogame_hud.animation_finished
 
 		_nanogame_player.energy_lock = false
 		_nanogame_hud.practice_mode = false
@@ -366,7 +352,7 @@ func _on_NanogamePlayer_stopped() -> void:
 		return
 
 	if not ArcadeManager.community_mode:
-		# warning-ignore:integer_division
+		@warning_ignore("integer_division")
 		ArcadeManager.tickets += _score / SCORE_BASE
 
 		if ArcadeManager.has_highlighted_owned_nanogames():
@@ -374,8 +360,7 @@ func _on_NanogamePlayer_stopped() -> void:
 					clear_selected_highlight()
 
 			if not ArcadeManager.has_highlighted_owned_nanogames():
-				($MainMenu/Main/Play as Button).theme_type_variation =\
-						"ButtonPositive"
+				(%Play as Button).theme_type_variation = "ButtonPositive"
 
 	if _score > 0:
 		ArcadeManager.claim_best_score(_score)
@@ -388,13 +373,13 @@ func _on_NanogamePlayer_stopped() -> void:
 
 	var statistics_button := $MainMenu/Main/Statistics as Button
 	if ArcadeManager.is_statistics_highlighted() and\
-			not statistics_button.is_connected(
-					"pressed", statistics_button, "set_theme_type_variation"):
+			not statistics_button.pressed.is_connected(
+					statistics_button.set_theme_type_variation):
 		statistics_button.theme_type_variation = "ButtonHighlight"
 
-		# warning-ignore:return_value_discarded
-		statistics_button.connect("pressed", statistics_button,
-				"set_theme_type_variation", [""], CONNECT_ONESHOT)
+		statistics_button.pressed.connect(
+				statistics_button.set_theme_type_variation.bind(""),
+				CONNECT_ONE_SHOT)
 
 	_score = 0
 
@@ -405,35 +390,22 @@ func _on_NanogamePlayer_stopped() -> void:
 	if ArcadeManager.tickets == tickets_old:
 		return
 
-	yield(_nanogame_hud, "animation_finished")
-	var tween := $Tween as Tween
-
-	# warning-ignore:return_value_discarded
-	tween.interpolate_property($Tickets/Icon as TextureRect, "self_modulate",
-			ColorN("white"), ColorN("limegreen"), TWEEN_SPEED_TRANSITION)
-	# warning-ignore:return_value_discarded
-	tween.interpolate_property($Tickets/Icon as TextureRect, "self_modulate",
-			ColorN("limegreen"), ColorN("white"), TWEEN_SPEED_TRANSITION,
-			Tween.TRANS_LINEAR, Tween.EASE_IN_OUT,
-			TWEEN_SPEED_INTERPOLATION + TWEEN_SPEED_TRANSITION)
-
-	# warning-ignore:return_value_discarded
-	tween.interpolate_method(self, "_set_tickets_label", tickets_old,
-			ArcadeManager.tickets, TWEEN_SPEED_INTERPOLATION,
-			Tween.TRANS_LINEAR, Tween.EASE_IN_OUT, TWEEN_SPEED_TRANSITION)
+	await _nanogame_hud.animation_finished
 
 	var gain := $Tickets/Quantity/Gain as Label
 	gain.text = "+ " + str(ArcadeManager.tickets - tickets_old)
-	# warning-ignore:return_value_discarded
-	tween.interpolate_property(
-			gain, "self_modulate:a", 0, 1, TWEEN_SPEED_TRANSITION)
-	# warning-ignore:return_value_discarded
-	tween.interpolate_property(gain, "self_modulate:a", 1, 0,
-			TWEEN_SPEED_TRANSITION, Tween.TRANS_LINEAR, Tween.EASE_IN_OUT,
-			TWEEN_SPEED_INTERPOLATION + TWEEN_SPEED_TRANSITION)
 
-	# warning-ignore:return_value_discarded
-	tween.start()
+	var tween: Tween = create_tween().set_parallel()
+	tween.tween_property($Tickets/Icon as TextureRect, "self_modulate",
+			Color.LIME_GREEN, TWEEN_SPEED_TRANSITION)
+
+	tween.tween_method(_set_tickets_label, tickets_old, ArcadeManager.tickets,
+			TWEEN_SPEED_INTERPOLATION)
+	tween.tween_property(gain, "self_modulate:a", 1, TWEEN_SPEED_TRANSITION)
+
+	tween.chain().tween_property($Tickets/Icon as TextureRect, "self_modulate",
+			Color.WHITE, TWEEN_SPEED_TRANSITION)
+	tween.tween_property(gain, "self_modulate:a", 0, TWEEN_SPEED_TRANSITION)
 
 
 func _on_NanogamePlayer_nanogame_won() -> void:
@@ -474,7 +446,7 @@ func _on_NanogamePlayer_next_nanogame_yielded() -> void:
 	if _is_player_starting:
 		return
 
-	yield(_nanogame_hud, "gates_changed")
+	await _nanogame_hud.gates_changed
 	# Check if still playing, in case the player is stopped before the gates
 	# actually change.
 	if _nanogame_player.is_playing():
@@ -484,7 +456,7 @@ func _on_NanogamePlayer_next_nanogame_yielded() -> void:
 
 
 func _on_NanogamePlayer_free_nanogame_yielded() -> void:
-	yield(_nanogame_hud, "gates_changed")
+	await _nanogame_hud.gates_changed
 	# Check if still playing, in case the player is stopped before the gates
 	# actually change.
 	if _nanogame_player.is_playing():
@@ -495,29 +467,21 @@ func _on_NanogamePlayer_error_occured(nanogame: Nanogame) -> void:
 	_was_player_error = true
 
 	var _nanogame_error := $NanogameError as TextDialog
-	# translation-extract:'An error occured while attempting to load the
-	# nanogame "%s", likely caused by it not being properly configured.'
 	_nanogame_error.text = tr("An error occured while attempting to load " +
 			'the nanogame "%s", likely caused by it not being properly ' +
-			"configured.") % nanogame.get_name(true)
+			"configured.") % nanogame.get_nanogame_name(true)
 
 	if not ArcadeManager.community_mode:
-		# translation-extract:"\n\nPlease open a bug report in
-		# the [url=%s]issue tracker[/url]."
 		_nanogame_error.text += tr("\n\nPlease open a bug report in " +
 				"the [url=%s]issue tracker[/url].") % ISSUE_TRACKER_LINK
 	else:
-		# translation-extract:'\n\n[b]Do not open a bug report
-		# in the issue tracker[/b], this is a community nanogame,
-		# so the bug should be reported to its creator(s).
-		# Check the nanogame's "About" information.'
 		_nanogame_error.text += tr("\n\n[b]Do not open a bug report " +
 				"in the issue tracker[/b], this is a community nanogame, " +
 				"so the bug should be reported to its creator(s). " +
 				'Check the nanogame\'s "About" information.')
 
 	# Delay popup to ensure the close button grabs the focus.
-	yield(get_tree(), "idle_frame")
+	await get_tree().idle_frame
 	_nanogame_error.popup_centered()
 
 
@@ -537,11 +501,11 @@ func _on_Start_pressed() -> void:
 
 	_nanogame_hud.animate_player_start(_nanogame_player.get_current_nanogame())
 
-	yield(_nanogame_hud, "gates_changed")
+	await _nanogame_hud.gates_changed
 	_finish_player_start()
 
 
-func _on_NanogameSelection_practice_mode_started(
+func _on_nanogame_selection_practice_mode_started(
 		nanogame: Nanogame, difficulty: int) -> void:
 	_is_player_starting = true
 
@@ -554,7 +518,7 @@ func _on_NanogameSelection_practice_mode_started(
 	_nanogame_hud.animate_player_start(nanogame)
 	_nanogame_hud.set_difficulty(difficulty)
 
-	yield(_nanogame_hud, "gates_changed")
+	await _nanogame_hud.gates_changed
 	_nanogame_hud.update_status_labels()
 
 	_finish_player_start()
@@ -568,30 +532,21 @@ func _on_CommunityMode_toggled(is_enabled: bool) -> void:
 	ArcadeManager.community_mode = is_enabled
 	ArcadeManager.save_data()
 
-	($MainMenu/Main/Play as Button).theme_type_variation = "ButtonHighlight"\
+	(%Play as Button).theme_type_variation = "ButtonHighlight"\
 			if not ArcadeManager.community_mode and ArcadeManager.\
 			has_highlighted_owned_nanogames() else "ButtonPositive"
 
 	### Icon Particles Switch Fade ###
 
-	var tween := $Tween as Tween
-	# warning-ignore:return_value_discarded
-	tween.stop_all()
-	# warning-ignore:return_value_discarded
-	tween.interpolate_property($IconParticles as Control, "modulate:a",
-			($IconParticles as Control).modulate.a, 0, TWEEN_SPEED_TRANSITION)
-	# warning-ignore:return_value_discarded
-	tween.interpolate_callback(
-			self, TWEEN_SPEED_TRANSITION, "_update_icon_particles")
-	# warning-ignore:return_value_discarded
-	tween.interpolate_callback($IconParticles as Control,
-			TWEEN_SPEED_TRANSITION, "set_modulate", ColorN("white"))
-	# warning-ignore:return_value_discarded
-	tween.start()
+	var tween: Tween = create_tween().set_parallel()
+	tween.tween_property(
+			$IconParticles as Control, "modulate:a", 0, TWEEN_SPEED_TRANSITION)
+	tween.chain().tween_callback(_update_icon_particles)
+	tween.tween_callback(
+			($IconParticles as Control).set_modulate.bind(Color.WHITE))
 
 
 func _on_NanogameError_meta_clicked(meta: String) -> void:
-	# warning-ignore:return_value_discarded
 	OS.shell_open(meta)
 
 
@@ -606,7 +561,8 @@ func _on_GameManager_control_type_changed() -> void:
 	_has_joypad = GameManager.is_using_joypad()
 
 	if _has_joypad:
-		var focus_joypad: StyleBox = theme.get_stylebox("focus_joypad", "Misc")
+		var focus_joypad: StyleBox =\
+				theme.get_stylebox("focus_joypad", "Focus")
 		theme.set_stylebox("focus", "Button", focus_joypad)
 		theme.set_stylebox("focus", "LineEdit", focus_joypad)
 		theme.set_stylebox("focus", "RichTextLabel", focus_joypad)
@@ -615,7 +571,7 @@ func _on_GameManager_control_type_changed() -> void:
 
 		if not OS.has_feature("mobile"):
 			theme.set_stylebox(
-					"focus", "Button", theme.get_stylebox("focus", "Misc"))
+					"focus", "Button", theme.get_stylebox("focus", "Focus"))
 		else:
 			theme.set_stylebox("focus", "Button", style_empty)
 

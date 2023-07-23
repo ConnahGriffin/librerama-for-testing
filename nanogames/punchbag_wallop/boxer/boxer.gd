@@ -62,7 +62,7 @@ func set_punch_hit(has_hit: bool) -> void:
 		($Effects as AudioStreamPlayer).play()
 		($AnimationPlayer as AnimationPlayer).play("punch_fail")
 
-		emit_signal("punch_missed")
+		punch_missed.emit()
 
 
 func _punch() -> void:
@@ -70,7 +70,7 @@ func _punch() -> void:
 
 	_is_waiting_hit_status = true
 
-	emit_signal("punched")
+	punched.emit()
 
 
 func _on_AnimationPlayer_finished(anim_name: String) -> void:

@@ -21,7 +21,7 @@
 extends Node2D
 
 
-signal ended(has_won)
+signal ended(has_won: bool)
 
 const SHAPE_SECTION_SIZE = 2
 
@@ -34,12 +34,12 @@ var _cut_position_start := Vector2()
 var _cut_position_current := Vector2()
 var _is_cutting := false
 
-var _area_inner_points := []
+var _area_inner_points := PackedVector2Array()
 
 var _mouse_position_correct := Vector2()
 
-onready var _cut_marks := $CutMarks as Line2D
-onready var _scissors_noise := $ScissorsNoise as AudioStreamPlayer2D
+@onready var _cut_marks := $CutMarks as Line2D
+@onready var _scissors_noise := $ScissorsNoise as AudioStreamPlayer2D
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -69,28 +69,28 @@ func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 
 	_cut_position_start = shape.polygon[start_index]
 	_cut_position_current = _cut_position_start
-	($StartIndicator as Sprite).position = _cut_position_start
+	($StartIndicator as Sprite2D).position = _cut_position_start
 
-	($ScissorsIndicator as Sprite).position = _cut_position_start
-	($ScissorsIndicator as Sprite).rotation =\
+	($ScissorsIndicator as Sprite2D).position = _cut_position_start
+	($ScissorsIndicator as Sprite2D).rotation =\
 			_cut_position_start.angle_to_point(shape.polygon[start_index + 1
 			if start_index < shape.polygon.size() - 1 else 0])
 	_cut_marks.add_point(_cut_position_start)
 
 	_area_inner_points =\
-			Geometry.offset_polygon_2d(shape.polygon, -POLYGON_OFFSET).front()
+			Geometry2D.offset_polygon(shape.polygon, -POLYGON_OFFSET).front()
 	# Avoid using `front()` to get the first element, as it causes a crash on
 	# release builds due to a Godot bug.
 	_area_inner_points.append(_area_inner_points[0])
 	($AreaValidVisual/ValidOutlineIn as Line2D).points = _area_inner_points
 
 	var area_outer_points: Array =\
-			Geometry.offset_polygon_2d(shape.polygon, POLYGON_OFFSET).front()
+			Geometry2D.offset_polygon(shape.polygon, POLYGON_OFFSET).front()
 	area_outer_points.append(area_outer_points[0]) # Same as above.
 
 	($AreaValidVisual/ValidOutlineOut as Line2D).points = area_outer_points
 
-	_area_inner_points.invert()
+	_area_inner_points.reverse()
 	# Workaround a Godot bug that makes the `array_1 += array_2` operation be
 	# ignored in this instance.
 	for i in _area_inner_points:
@@ -109,7 +109,7 @@ func _miscut() -> void:
 
 	_cut_marks.add_point(_mouse_position_correct)
 
-	var scissors_indicator := $ScissorsIndicator as Sprite
+	var scissors_indicator := $ScissorsIndicator as Sprite2D
 	scissors_indicator.texture = preload("_assets/mistake.svg")
 	scissors_indicator.position = _mouse_position_correct
 	scissors_indicator.rotation = 0
@@ -121,7 +121,7 @@ func _miscut() -> void:
 
 	get_viewport().set_input_as_handled()
 
-	emit_signal("ended", false)
+	ended.emit(false)
 
 
 func _get_polygon_size(polygon: Array) -> float:
@@ -135,28 +135,28 @@ func _get_polygon_size(polygon: Array) -> float:
 	return size
 
 
-func _on_AreaValid_input_event(
-		_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+func _on_area_valid_input_event(
+		_viewport: Viewport, event: InputEvent) -> void:
 	if not event is InputEventMouse:
 		return
 
 	event.position.x -= get_canvas_transform().origin.x
-	if not _is_cutting and event.button_mask == BUTTON_LEFT:
+	if not _is_cutting and event.button_mask == MOUSE_BUTTON_LEFT:
 		if event.position.distance_to(_cut_position_current) >\
 				INDICATOR_RADIUS:
 			return
 
 		_is_cutting = true
 
-		($StartIndicator as Sprite).show()
+		($StartIndicator as Sprite2D).show()
 
-		($ScissorsIndicator as Sprite).hide()
+		($ScissorsIndicator as Sprite2D).hide()
 		($AnimationPlayer as AnimationPlayer).stop()
-	elif event.button_mask != BUTTON_LEFT:
+	elif event.button_mask != MOUSE_BUTTON_LEFT:
 		if _is_cutting:
 			_is_cutting = false
 
-			var scissor_indicator := $ScissorsIndicator as Sprite
+			var scissor_indicator := $ScissorsIndicator as Sprite2D
 			scissor_indicator.position = _cut_position_current
 			scissor_indicator.rotation =\
 					_cut_marks.points[-1].angle_to_point(event.position)
@@ -169,22 +169,22 @@ func _on_AreaValid_input_event(
 	# Once the cursor is in the cutting start area, check if the cutting
 	# outline covers the invalid area shape.
 	if event.position.distance_to(_cut_position_start) <= INDICATOR_RADIUS and\
-			Geometry.clip_polygons_2d(
-					_area_inner_points, _cut_marks.points).empty():
+			Geometry2D.clip_polygons(
+					_area_inner_points, _cut_marks.points).is_empty():
 		_is_cutting = false
 
-		var polygon_main: Array = _cut_marks.points
-		if not Geometry.is_polygon_clockwise(polygon_main):
-			polygon_main.invert()
+		var polygon_main: PackedVector2Array = _cut_marks.points
+		if not Geometry2D.is_polygon_clockwise(polygon_main):
+			polygon_main.reverse()
 
 		# Find self-intersections, removing them from the main polygon, but
 		# keeping the biggest one to check if it's bigger than the main one.
 		var polygon_index := 0
-		var polygon_biggest := []
+		var polygon_biggest := PackedVector2Array()
 		var area_biggest := 0.0
 		while polygon_index < polygon_main.size() - 1:
 			for j in range(polygon_index + 2, polygon_main.size() - 1):
-				var intersection = Geometry.segment_intersects_segment_2d(
+				var intersection = Geometry2D.segment_intersects_segment(
 						polygon_main[polygon_index],
 						polygon_main[polygon_index + 1], polygon_main[j],
 						polygon_main[j + 1])
@@ -197,7 +197,7 @@ func _on_AreaValid_input_event(
 
 						polygon_biggest = polygon
 
-					var polygon_fixed := []
+					var polygon_fixed := PackedVector2Array()
 					if polygon_index - 1 > 0:
 						polygon_fixed = polygon_main.slice(0, polygon_index)
 
@@ -221,7 +221,7 @@ func _on_AreaValid_input_event(
 		# Give a slightly larger version of the inner outline as a fallback, in
 		# case the points from the cutout still result in an invalid polygon.
 		($Foreground/Center/Fallback as Polygon2D).polygon =\
-				Geometry.offset_polygon_2d(
+				Geometry2D.offset_polygon(
 						($AreaValidVisual/ValidOutlineIn as Line2D).points,
 						POLYGON_OFFSET / 2.0).front()
 
@@ -231,7 +231,7 @@ func _on_AreaValid_input_event(
 
 		get_viewport().set_input_as_handled()
 
-		emit_signal("ended", true)
+		ended.emit(true)
 
 		return
 
@@ -242,7 +242,7 @@ func _on_AreaValid_input_event(
 		var points: Array = _area_inner_points
 		points.append(_area_inner_points[0])
 		for i in points.size() - 1:
-			if Geometry.segment_intersects_segment_2d(_cut_position_current,
+			if Geometry2D.segment_intersects_segment(_cut_position_current,
 					event.position, points[i], points[i + 1]) != null:
 				_miscut()
 

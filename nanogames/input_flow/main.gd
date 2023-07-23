@@ -21,24 +21,23 @@
 extends Node2D
 
 
-signal ended(has_won)
+signal ended(has_won: bool)
 
 const PARTICLE_QUANTITY_DIVISOR = 100
 
-var _inputs := []
+var _inputs: Array[Node] = []
 
 
 func _ready() -> void:
 	set_process_unhandled_input(false)
 
 	# Delay the play area update, otherwise the values will be incorrect.
-	# warning-ignore:return_value_discarded
-	get_viewport().connect("size_changed", $ResizeDelay as Timer, "start")
-	_on_ResizeDelay_timeout()
+	get_viewport().size_changed.connect(($ResizeDelay as Timer).start)
+	_on_resize_delay_timeout()
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _inputs.empty() or not event.is_action_type() or\
+	if _inputs.is_empty() or not event.is_action_type() or\
 			(not event.is_action_pressed("nanogame_up") and
 					not event.is_action_pressed("nanogame_down") and
 					not event.is_action_pressed("nanogame_left") and
@@ -48,25 +47,25 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	var input: TextureRect = _inputs.pop_front()
 	if not input.try_input(event):
-		($ParticlesTop as Particles2D).emitting = false
-		($ParticlesBottom as Particles2D).emitting = false
+		($ParticlesTop as GPUParticles2D).emitting = false
+		($ParticlesBottom as GPUParticles2D).emitting = false
 
 		($Music as AudioStreamPlayer).stop()
 
 		($AnimationPlayer as AnimationPlayer).play("fail")
 
-		emit_signal("ended", false)
+		ended.emit(false)
 	else:
-		if _inputs.empty():
-			($ParticlesTop as Particles2D).lifetime *= 2
-			($ParticlesTop as Particles2D).speed_scale *= 2
+		if _inputs.is_empty():
+			($ParticlesTop as GPUParticles2D).lifetime *= 2
+			($ParticlesTop as GPUParticles2D).speed_scale *= 2
 
-			($ParticlesBottom as Particles2D).lifetime *= 2
-			($ParticlesBottom as Particles2D).speed_scale *= 2
+			($ParticlesBottom as GPUParticles2D).lifetime *= 2
+			($ParticlesBottom as GPUParticles2D).speed_scale *= 2
 
-			emit_signal("ended", true)
+			ended.emit(true)
 
-			yield(input, "animation_match_finished")
+			await input.animation_pick_finished
 
 			($Music as AudioStreamPlayer).stop()
 
@@ -78,24 +77,25 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
-	_inputs = ($Inputs/Top as HBoxContainer).get_children() +\
-			($Inputs/Bottom as HBoxContainer).get_children()
+	_inputs = (($Inputs/Top as HBoxContainer).get_children() +
+			($Inputs/Bottom as HBoxContainer).get_children()) as Array[Node]
 
 	match difficulty:
 		1:
-			_inputs.remove(5)
-			_inputs.remove(2)
+			_inputs.remove_at(5)
+			_inputs.remove_at(2)
 		2, 3:
-			_inputs[2].replace_by_instance()
+			_inputs[2].create_instance(true)
 
 			if difficulty == 3:
-				_inputs[5].replace_by_instance()
+				_inputs[5].create_instance(true)
 
-			_inputs = ($Inputs/Top as HBoxContainer).get_children() +\
-					($Inputs/Bottom as HBoxContainer).get_children()
+			_inputs = (($Inputs/Top as HBoxContainer).get_children() +
+					($Inputs/Bottom as HBoxContainer).get_children())\
+					as Array[Node]
 
 			if difficulty < 3:
-				_inputs.remove(5)
+				_inputs.remove_at(5)
 
 	_inputs.shuffle()
 
@@ -111,20 +111,21 @@ func nanogame_start() -> void:
 
 		animation_player.play("show_input")
 
-		yield(i, "animation_show_finished")
+		await i.animation_show_finished
 
 	set_process_unhandled_input(true)
 
 	animation_player.play("start")
 
 
-func _on_ResizeDelay_timeout() -> void:
+func _on_resize_delay_timeout() -> void:
 	var display_width_half := int(get_viewport_rect().size.x / 2)
-	# warning-ignore:integer_division
-	($ParticlesTop as Particles2D).amount =\
+	@warning_ignore("integer_division")
+	($ParticlesTop as GPUParticles2D).amount =\
 			display_width_half / PARTICLE_QUANTITY_DIVISOR
-	($ParticlesTop as Particles2D).process_material.emission_box_extents.x =\
-			display_width_half
-	# warning-ignore:integer_division
-	($ParticlesBottom as Particles2D).amount =\
+	(($ParticlesTop as GPUParticles2D).
+			process_material as ParticleProcessMaterial).\
+			emission_box_extents.x = display_width_half
+	@warning_ignore("integer_division")
+	($ParticlesBottom as GPUParticles2D).amount =\
 			display_width_half / PARTICLE_QUANTITY_DIVISOR

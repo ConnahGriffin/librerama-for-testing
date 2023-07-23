@@ -21,10 +21,10 @@
 extends Node2D
 
 
-signal ended(has_won)
+signal ended(has_won: bool)
 
 const FLY_GOAL = 4
-const FLY_BAD_QUANTITY = 2
+const FLY_POISON_QUANTITY = 2
 
 const Fly = preload("res://nanogames/buzzing_lunch/flies/fly/fly.tscn")
 const FlyPoison = preload(\
@@ -34,17 +34,17 @@ var _flies_eaten := 0
 
 
 func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
-	var flies := []
+	var flies: Array[CharacterBody2D] = []
 	for i in FLY_GOAL:
-		flies.append(Fly.instance())
+		flies.append(Fly.instantiate())
 
 	match difficulty:
 		2:
-			for i in FLY_BAD_QUANTITY:
-				flies.append(FlyPoison.instance())
+			for i in FLY_POISON_QUANTITY:
+				flies.append(FlyPoison.instantiate())
 		3:
-			for i in FLY_BAD_QUANTITY * 2:
-				flies.append(FlyPoison.instance())
+			for i in FLY_POISON_QUANTITY * 2:
+				flies.append(FlyPoison.instantiate())
 
 	var spawn_area :=\
 			Vector2(NanogamePlayer.VIEW_SIZE.x, NanogamePlayer.VIEW_SIZE.y / 2)
@@ -80,10 +80,10 @@ func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 		i.position = spawn_position
 
 
-func _on_Frog_eat() -> void:
+func _on_frog_eat() -> void:
 	_flies_eaten += 1
 
 	if _flies_eaten == FLY_GOAL:
-		emit_signal("ended", true)
+		ended.emit(true)
 	elif _flies_eaten == FLY_GOAL - 1:
 		($Frog as Node2D).last_fly = true

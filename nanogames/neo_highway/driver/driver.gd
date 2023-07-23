@@ -31,8 +31,7 @@ var _movement_line := Vector2()
 
 
 func _ready() -> void:
-	# warning-ignore:return_value_discarded
-	connect("area_entered", self, "_on_area_entered")
+	area_entered.connect(_on_area_entered.unbind(1))
 
 
 func _unhandled_input(_event: InputEvent) -> void:
@@ -62,9 +61,9 @@ func disable_hitbox() -> void:
 
 
 func set_movement_line(line: Vector2) -> void:
-	# warning-ignore:integer_division
-	var height_half := int(($Sprite as Sprite).texture.get_height() / 2 *\
-			($Sprite as Sprite).scale.y)
+	@warning_ignore("integer_division")
+	var height_half := ($Sprite2D as Sprite2D).texture.get_height() / 2 *\
+			($Sprite2D as Sprite2D).scale.y
 	line.x += height_half
 	line.y -= height_half
 
@@ -76,7 +75,7 @@ func get_height() -> int:
 			($CollisionShape2D as CollisionShape2D).shape.b.y
 
 
-func _on_area_entered(_area: Area2D) -> void:
+func _on_area_entered() -> void:
 	set_physics_process(false)
 
-	emit_signal("hit")
+	hit.emit()

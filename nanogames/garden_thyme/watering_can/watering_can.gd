@@ -68,8 +68,8 @@ func disappear() -> void:
 
 
 func set_movement_area(area: Rect2) -> void:
-	var hitbox_extents: Vector2 =\
-			($CollisionShape2D as CollisionShape2D).shape.extents
+	var hitbox_extents: Vector2 = (($CollisionShape2D as CollisionShape2D).
+			shape as RectangleShape2D).size
 	area.position.x += hitbox_extents.x
 	area.position.y += hitbox_extents.y
 	area.size.x -= hitbox_extents.x * 2
@@ -79,4 +79,5 @@ func set_movement_area(area: Rect2) -> void:
 
 
 func get_hitbox_extents() -> Vector2:
-	return ($CollisionShape2D as CollisionShape2D).shape.extents
+	return (($CollisionShape2D as CollisionShape2D).
+			shape as RectangleShape2D).size

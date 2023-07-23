@@ -21,9 +21,11 @@
 extends TextureRect
 
 
-signal end_reached(thing)
+signal end_reached(thing: Area2D)
 
 const THING_MOVE_DURATION = 2.5
+
+var _tweens: Array[Tween] = []
 
 
 func place_thing(thing: Area2D) -> void:
@@ -33,23 +35,26 @@ func place_thing(thing: Area2D) -> void:
 		return
 
 	add_child(thing)
-	thing.position = ($SpawnStart as Position2D).position
+	thing.position = ($SpawnStart as Marker2D).position
 
-	# warning-ignore:return_value_discarded
-	($Tween as Tween).interpolate_property(
-			thing, "position:x", thing.position.x,
-			($SpawnEnd as Position2D).position.x, THING_MOVE_DURATION)
-	# warning-ignore:return_value_discarded
-	($Tween as Tween).start()
+	var tween: Tween = create_tween()
+	tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	tween.tween_property(thing, "position:x",
+			($SpawnEnd as Marker2D).position.x, THING_MOVE_DURATION)
+
+	tween.finished.connect(_on_tween_finished.bind(thing))
+
+	_tweens.append(tween)
 
 
 func stop_things() -> void:
-	# warning-ignore:return_value_discarded
-	($Tween as Tween).stop_all()
+	for i in _tweens:
+		i.kill()
 
 
-func _on_Tween_tween_completed(object: Object, _key: NodePath) -> void:
-	if not object.is_destroyed():
-		emit_signal("end_reached", object)
+func _on_tween_finished(thing: Area2D) -> void:
+	if not thing.is_destroyed():
+		end_reached.emit(thing)
 
-	object.queue_free()
+	_tweens.pop_front()
+	thing.queue_free()

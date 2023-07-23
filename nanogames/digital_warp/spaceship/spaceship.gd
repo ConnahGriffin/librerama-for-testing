@@ -30,12 +30,11 @@ const MOVE_FADE_LENTGH = 0.1
 var _direction_speed := 0
 
 var _has_moved := false
-onready var _move := $CollisionShape2D/Move as AudioStreamPlayer2D
+@onready var _move := $CollisionShape2D/Move as AudioStreamPlayer2D
 
 
 func _ready() -> void:
-	# warning-ignore:return_value_discarded
-	connect("area_entered", self, "_on_area_entered")
+	area_entered.connect(_on_area_entered)
 
 
 func _unhandled_input(_event: InputEvent) -> void:
@@ -44,34 +43,25 @@ func _unhandled_input(_event: InputEvent) -> void:
 	# capture inputs when it shouldn't.
 	_direction_speed = int(Input.get_axis("nanogame_right", "nanogame_left"))
 
+	var tween: Tween = create_tween()
+	hit.connect(tween.kill)
+
 	# Toggle particles and fade in/out the movement volume.
 	if not _has_moved:
 		if _direction_speed != 0:
 			_has_moved = true
 
-			($CollisionShape2D/Trail as Particles2D).emitting = true
+			($CollisionShape2D/Trail as GPUParticles2D).emitting = true
 
-			var tween := $Tween as Tween
-			# warning-ignore:return_value_discarded
-			tween.stop_all()
-			# warning-ignore:return_value_discarded
-			tween.interpolate_method(self, "_update_move_volume",
-					db2linear(_move.volume_db), 1, MOVE_FADE_LENTGH)
-			# warning-ignore:return_value_discarded
-			tween.start()
+			tween.tween_method(_update_move_volume,
+					db_to_linear(_move.volume_db), 1, MOVE_FADE_LENTGH)
 	elif _direction_speed == 0:
 		_has_moved = false
 
-		($CollisionShape2D/Trail as Particles2D).emitting = false
+		($CollisionShape2D/Trail as GPUParticles2D).emitting = false
 
-		var tween := $Tween as Tween
-		# warning-ignore:return_value_discarded
-		tween.stop_all()
-		# warning-ignore:return_value_discarded
-		tween.interpolate_method(self, "_update_move_volume",
-				db2linear(_move.volume_db), 0, MOVE_FADE_LENTGH)
-		# warning-ignore:return_value_discarded
-		tween.start()
+		tween.tween_method(_update_move_volume,
+				db_to_linear(_move.volume_db), 0, MOVE_FADE_LENTGH)
 
 	_direction_speed *= SPEED
 
@@ -86,7 +76,7 @@ func disable_hitbox() -> void:
 
 
 func _update_move_volume(volume: float) -> void:
-	_move.volume_db = linear2db(volume)
+	_move.volume_db = linear_to_db(volume)
 
 
 func _on_area_entered(_area: Area2D) -> void:
@@ -95,14 +85,11 @@ func _on_area_entered(_area: Area2D) -> void:
 	# Defer it, to avoid error about flushing queries in physical objects.
 	($CollisionShape2D as CollisionShape2D).set_deferred("disabled", true)
 
-	($CollisionShape2D/Trail as Particles2D).emitting = true
+	($CollisionShape2D/Trail as GPUParticles2D).emitting = true
 
 	_move.stop()
 
 	($CollisionShape2D/Die as AudioStreamPlayer2D).play()
 	($AnimationPlayer as AnimationPlayer).play("die")
 
-	# warning-ignore:return_value_discarded
-	($Tween as Tween).stop_all()
-
-	emit_signal("hit")
+	hit.emit()

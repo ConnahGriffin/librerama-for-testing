@@ -19,28 +19,53 @@
 ###############################################################################
 
 class_name SimpleDialog
-extends PopupDialog
+extends Window
 
 
+signal closed
 signal ok_pressed
 
-export var confirmation_mode := false setget set_confirmation_mode
-export var ok_enabled := true setget set_ok_enabled
-export var hide_on_ok_pressed := true
+@export var confirmation_mode := false: set = set_confirmation_mode
+@export var ok_enabled := true: set = set_ok_enabled
+@export var hide_on_ok_pressed := true
 
 
 func _ready() -> void:
-	# warning-ignore:return_value_discarded
-	get_viewport().connect("size_changed", self, "_on_viewport_size_changed")
+	set_process_input(false)
+
+	get_tree().root.size_changed.connect(_on_root_size_changed)
 
 
 func _notification(what: int) -> void:
-	match what:
-		NOTIFICATION_POST_POPUP:
-			GameManager.dim = true
-		NOTIFICATION_POPUP_HIDE:
-			if not get_viewport().gui_has_modal_stack():
-				GameManager.dim = false
+	if what != NOTIFICATION_VISIBILITY_CHANGED:
+		return
+
+	if visible:
+		set_process_input(true)
+
+		give_close_focus()
+
+#		GameManager.dim = true
+
+		return
+
+	set_process_input(false)
+
+	closed.emit()
+
+#	GameManager.dim = false
+
+
+func _input(event: InputEvent) -> void:
+	if has_focus() and event.is_action_pressed("menu_back"):
+		hide()
+
+
+func give_close_focus() -> void:
+	if confirmation_mode:
+		($VBoxContainer/HBoxContainer/Cancel as Button).grab_focus()
+	else:
+		(%CloseOK as Button).grab_focus()
 
 
 func add_control(control: Control) -> void:
@@ -56,25 +81,21 @@ func set_confirmation_mode(is_enabled: bool) -> void:
 	($VBoxContainer/HBoxContainer/Cancel as Button).visible = is_enabled
 	($VBoxContainer/HBoxContainer/Space as Control).visible = is_enabled
 
-	# translation-extract:"Close"
-	# translation-extract:"OK"
-	($VBoxContainer/HBoxContainer/CloseOK as Button).text =\
-			"Close" if not is_enabled else "OK"
-	($VBoxContainer/HBoxContainer/CloseOK as Button).disabled =\
-				not ok_enabled if confirmation_mode else false
+	(%CloseOK as Button).text = tr("Close") if not is_enabled else tr("OK")
+	(%CloseOK as Button).disabled =\
+			not ok_enabled if confirmation_mode else false
 
 
 func set_ok_enabled(is_enabled: bool) -> void:
 	ok_enabled = is_enabled
 
 	if confirmation_mode:
-		($VBoxContainer/HBoxContainer/CloseOK as Button).disabled =\
-				not is_enabled
+		(%CloseOK as Button).disabled = not is_enabled
 
 
-func _on_CloseOK_pressed() -> void:
+func _on_close_ok_pressed() -> void:
 	if confirmation_mode:
-		emit_signal("ok_pressed")
+		ok_pressed.emit()
 
 		if not hide_on_ok_pressed:
 			return
@@ -82,7 +103,8 @@ func _on_CloseOK_pressed() -> void:
 	hide()
 
 
-func _on_viewport_size_changed() -> void:
+func _on_root_size_changed() -> void:
 	if visible:
 		# Keep the dialog centered on the screen.
-		rect_position = (get_viewport_rect().size - rect_size) / 2
+		position =\
+				(get_tree().root.get_visible_rect().size - Vector2(size)) / 2

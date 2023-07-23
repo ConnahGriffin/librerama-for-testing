@@ -21,7 +21,7 @@
 extends Node2D
 
 
-signal ended(has_won)
+signal ended(has_won: bool)
 
 const BAGGAGE_CORRECT_MIN = 4
 const BAGGAGE_CORRECT_LENGTH = 8
@@ -38,18 +38,16 @@ var _baggage_correct_target := 0
 var _difficulty := 0
 var _debug_code := 0
 
-onready var _baggages := $Conveyor/Baggages
-
-onready var _baggage_correct :=\
-		$ToughtBubble/BaggageShader/Viewport/BaggageCorrect as Area2D
+@onready var _baggage_correct :=\
+		$ToughtBubble/BaggageShader/SubViewport/BaggageCorrect as Area2D
 
 
 func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 	_difficulty = difficulty
 	_debug_code = debug_code
 
-	(($ToughtBubble/BaggageShader as ViewportContainer).\
-			material as ShaderMaterial).set_shader_param(
+	(($ToughtBubble/BaggageShader as SubViewportContainer).\
+			material as ShaderMaterial).set_shader_parameter(
 					"waves", BAGGAGE_SHADER_WAVES_BASE * difficulty)
 
 	_baggage_correct_target =\
@@ -68,47 +66,39 @@ func nanogame_start() -> void:
 func _spawn_baggage() -> void:
 	_baggage_count += 1
 
-	var baggage := Baggage.instance() as Area2D
+	var baggage := Baggage.instantiate() as Area2D
 	baggage.generate(
 			_baggage_correct.get_looks(), _baggage_correct.LOOKS_TYPE_SIZE
 			if _baggage_count == _baggage_correct_target else _difficulty)
 
 	($Conveyor/Baggages as Control).add_child(baggage)
-	baggage.global_position = ($SpawnStart as Position2D).position
+	baggage.global_position = ($SpawnStart as Marker2D).position
 
-	# warning-ignore:return_value_discarded
-	baggage.connect("picked", self, "_on_baggage_picked")
+	baggage.picked.connect(_on_baggage_picked)
 
-	# warning-ignore:return_value_discarded
-	($Tween as Tween).interpolate_property(
-			baggage, "position:x", baggage.position.x,
-			($SpawnEnd as Position2D).position.x, BAGGAGE_MOVE_DURATION)
-	# warning-ignore:return_value_discarded
-	($Tween as Tween).interpolate_callback(
-			baggage, BAGGAGE_MOVE_DURATION, "queue_free")
-	# warning-ignore:return_value_discarded
-	($Tween as Tween).start()
+	var tween: Tween = create_tween()
+	tween.tween_property(baggage, "position:x",
+			($SpawnEnd as Marker2D).position.x, BAGGAGE_MOVE_DURATION)
+	tween.tween_callback(baggage.queue_free)
+
+	baggage.set_meta("tween", tween)
 
 
 func _on_baggage_picked(baggage: Area2D) -> void:
-	var tween := $Tween as Tween
-	# warning-ignore:return_value_discarded
-	tween.remove(baggage)
+	baggage.get_meta("tween").kill()
 
 	var baggage_position_old: Vector2 = baggage.global_position
 	($Conveyor/Baggages as Control).remove_child(baggage)
 	add_child(baggage)
 	baggage.global_position = baggage_position_old
 
-	# warning-ignore:return_value_discarded
-	var thought_bubble := $ToughtBubble as Particles2D
-	tween.interpolate_property(thought_bubble, "position:x",
-			thought_bubble.position.x, thought_bubble.position.x - 200, 0.2)
+	var tween: Tween = create_tween().set_parallel()
+	var thought_bubble := $ToughtBubble as GPUParticles2D
 
-	# warning-ignore:return_value_discarded
-	tween.interpolate_property(baggage, "position", baggage_position_old,
-			Vector2(($Camera2D as Camera2D).position.x + 200,
-					thought_bubble.position.y), 0.2)
+	tween.tween_property(
+			thought_bubble, "position:x", thought_bubble.position.x - 200, 0.2)
+	tween.tween_property(baggage, "position", Vector2(($Camera2D as Camera2D).\
+			position.x + 200, thought_bubble.position.y), 0.2)
 
 	if not ($ThoughtVanish as Timer).is_stopped():
 		($ThoughtVanish as Timer).stop()
@@ -116,20 +106,18 @@ func _on_baggage_picked(baggage: Area2D) -> void:
 	($AnimationPlayer as AnimationPlayer).play_backwards("thought_transition")
 
 	if baggage.get_looks().hash() == _baggage_correct.get_looks().hash():
-		# warning-ignore:return_value_discarded
-		tween.interpolate_property(thought_bubble, "self_modulate",
-				ColorN("white"), ColorN("springgreen"), 0.5)
+		tween.tween_property(
+				thought_bubble, "self_modulate", Color.SPRING_GREEN, 0.5)
 
 		($Results as AudioStreamPlayer).stream = preload("_assets/correct.wav")
 
-		emit_signal("ended", true)
+		ended.emit(true)
 	else:
-		# warning-ignore:return_value_discarded
-		tween.interpolate_property(thought_bubble, "self_modulate",
-				ColorN("white"), ColorN("crimson"), 0.5)
+		tween.tween_property(
+				thought_bubble, "self_modulate", Color.CRIMSON, 0.5)
 
 		($Results as AudioStreamPlayer).stream = preload("_assets/wrong.wav")
 
-		emit_signal("ended", false)
+		ended.emit(false)
 
 	($Results as AudioStreamPlayer).play()

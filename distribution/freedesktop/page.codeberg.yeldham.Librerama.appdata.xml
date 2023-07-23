@@ -3,23 +3,11 @@
     <id>page.codeberg.yeldham.Librerama</id>
     <metadata_license>CC-BY-SA-4.0</metadata_license>
     <name>Librerama</name>
-    <summary>A free/libre fast-paced arcade collection of mini-games</summary>
-    <summary xml:lang="de">Eine freie hektische Arkadesammlung von Minispielen</summary>
-    <summary xml:lang="nl">Een gratis, vrije verzameling minispellen boordebol vermaak</summary>
-    <summary xml:lang="pt_BR">Uma livre coleção de mini jogos de ritmo acelerado</summary>
+    <summary>A free/libre collection of fast-paced mini-games</summary>
     <description>
-        <p>
-            Librerama is an arcade compilation of small fast-paced games, with the overall objective being to play a series of mini-games which progressively increase in speed and difficulty.
-        </p>
-        <p xml:lang="de">
-            Librerama ist eine Arkadesammlung aus kleinen schnellen Spielen, bei denen das übergeordnete Ziel ist, eine Serie von Minispielen zu spielen, die nach und nach hektischer und schwieriger werden.
-        </p>
-         <p xml:lang="nl">
-             Librerama bevat een verzameling minispellen. Het doel is om zoveel mogelijk spellen achter elkaar te spelen. Na elke winst nemen de snelheid en moeilijkheidsgraad toe.
-        </p>
-        <p xml:lang="pt_BR">
-            Librerama é uma compilação de jogos de ritmo acelerado, com o objetivo sendo jogar uma série de mini games os quais progressivamente aumentam em velocidade e dificuldade.
-        </p>
+        <p>Librerama is an arcade compilation of very small, fast-paced mini-games (nicknamed "nanogames"), with the main objective being to rack up the highest score possible by winning the most nanogames you can before getting a game over, while they progressively increase in both speed and difficulty.</p>
+        <p>While the game itself comes with its own collection of nanogames, custom ones can also be made and played.</p>
+        <p>This game is a work-in-progress! Which means that a lot of things are missing, and what is present can change at any moment.</p>
     </description>
     <categories>
         <category>Game</category>

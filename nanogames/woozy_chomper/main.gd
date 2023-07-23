@@ -21,13 +21,13 @@
 extends Node2D
 
 
-signal ended(has_won)
+signal ended(has_won: bool)
 
 const FRUIT_GOAL = 3
 const Fruit := preload("fruit/fruit.tscn")
 
 var _fruit_eaten := 0
-var _fruit_queue := []
+var _fruit_queue: Array[Area2D] = []
 
 
 func nanogame_prepare(difficulty: int, debug_code: int) -> void:
@@ -35,10 +35,10 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 		($Woozy as Area2D).double_segment_gain = true
 
 		if difficulty == 3:
-			($ArrowUp as Sprite).hide()
-			($ArrowDown as Sprite).hide()
-			($ArrowLeft as Sprite).hide()
-			($ArrowRight as Sprite).hide()
+			($ArrowUp as Sprite2D).hide()
+			($ArrowDown as Sprite2D).hide()
+			($ArrowLeft as Sprite2D).hide()
+			($ArrowRight as Sprite2D).hide()
 
 			($Edges/WallUp as TextureRect).show()
 			($Edges/WallDown as TextureRect).show()
@@ -62,9 +62,9 @@ func nanogame_start() -> void:
 
 func _queue_fruit() -> void:
 	# Avoid error about flushing queries in physical objects.
-	yield(get_tree(), "idle_frame")
+	await get_tree().process_frame
 
-	var fruit := Fruit.instance() as Area2D
+	var fruit := Fruit.instantiate() as Area2D
 	# Make the fruit appear above the creature's segments for visibility.
 	fruit.z_index = 1
 	add_child(fruit)
@@ -75,7 +75,7 @@ func _queue_fruit() -> void:
 
 	var spawn_position := Vector2()
 	var woozy := $Woozy as Area2D
-	var segments: Array = woozy.get_segments()
+	var segments: Array[Node] = woozy.get_segments()
 	var segment_radius: float = segments.front().get_hitbox_radius()
 	while true:
 		# Choose a random location for it to spawn.
@@ -86,7 +86,7 @@ func _queue_fruit() -> void:
 				woozy.HEAD_RADIUS + fruit_radius * 2:
 			continue
 
-		if not _fruit_queue.empty() and spawn_position.distance_to(
+		if not _fruit_queue.is_empty() and spawn_position.distance_to(
 				_fruit_queue.front().position) < fruit_radius * 3:
 			continue
 
@@ -105,10 +105,10 @@ func _queue_fruit() -> void:
 	_fruit_queue.append(fruit)
 
 
-func _on_Woozy_eat() -> void:
+func _on_woozy_eat() -> void:
 	_fruit_eaten += 1
 	if _fruit_eaten == FRUIT_GOAL:
-		emit_signal("ended", true)
+		ended.emit(true)
 
 		return
 
@@ -121,5 +121,5 @@ func _on_Woozy_eat() -> void:
 		_queue_fruit()
 
 
-func _on_Woozy_damaged() -> void:
-	emit_signal("ended", false)
+func _on_woozy_damaged() -> void:
+	ended.emit(false)

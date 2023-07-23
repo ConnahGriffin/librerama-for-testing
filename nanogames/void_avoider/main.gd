@@ -21,9 +21,7 @@
 extends Node2D
 
 
-# Emitted by a signal from the "Spaceship" when hit.
-# warning-ignore:unused_signal
-signal ended(has_won)
+signal ended(has_won: bool)
 
 const SmallHole = preload("black_holes/small_hole/small_hole.tscn")
 const BigHole = preload("black_holes/big_hole/big_hole.tscn")
@@ -40,8 +38,7 @@ var _difficulty := 0
 
 func _ready() -> void:
 	# Delay the play area update, otherwise the values will be incorrect.
-	# warning-ignore:return_value_discarded
-	get_viewport().connect("size_changed", $ResizeDelay as Timer, "start")
+	get_viewport().size_changed.connect(($ResizeDelay as Timer).start)
 
 
 func nanogame_prepare(difficulty: int, debug_code: int) -> void:
@@ -62,14 +59,14 @@ func nanogame_start() -> void:
 func _spawn_black_hole() -> void:
 	var black_hole: Area2D
 	if _interval_current < SPAWN_BIG_HOLE_INTERVAL:
-		black_hole = SmallHole.instance() as Area2D
+		black_hole = SmallHole.instantiate() as Area2D
 		# Make the "SmallHole"'s always be above "BigHole"'s for visibility.
 		black_hole.z_index = 1
 
 		if _difficulty == 3:
 			_interval_current += 1
 	else:
-		black_hole = BigHole.instance() as Area2D
+		black_hole = BigHole.instantiate() as Area2D
 
 		_interval_current = 0
 
@@ -77,7 +74,7 @@ func _spawn_black_hole() -> void:
 
 	var spawn_position := Vector2()
 	var viewport_size: Vector2 = get_viewport_rect().size
-	var canvas_origin = get_canvas_transform().origin
+	var canvas_origin: Vector2 = get_canvas_transform().origin
 	var spaceship := $Spaceship as Area2D
 	var no_spawn_radius: float = spaceship.get_hitbox_radius() *\
 			SPAWN_RADIUS_DISTANCE + black_hole.get_hitbox_radius()
@@ -88,8 +85,8 @@ func _spawn_black_hole() -> void:
 		spawn_position -= canvas_origin
 
 		# Avoid spawning it right where the player is.
-		if not Geometry.is_point_in_circle(spawn_position,
-				spaceship.position, no_spawn_radius):
+		if not Geometry2D.is_point_in_circle(
+				spawn_position, spaceship.position, no_spawn_radius):
 			break
 	black_hole.position = spawn_position
 
@@ -101,7 +98,7 @@ func _update_play_area() -> void:
 	display_area.position -= get_canvas_transform().origin
 	display_area.size = get_viewport_rect().size
 
-	var stars := $Stars as Particles2D
+	var stars := $Stars as GPUParticles2D
 	stars.amount = int(ceil(display_area.size.x / STAR_QUANTITY_DIVISOR))
 	stars.process_material.emission_box_extents.x = display_area.size.x / 2
 	stars.process_material.emission_box_extents.y = display_area.size.y / 2
@@ -115,3 +112,7 @@ func _update_play_area() -> void:
 			($BlackHoleSpawn as Timer).wait_time *= 2
 		2:
 			($BlackHoleSpawn as Timer).wait_time *= 1.25
+
+
+func _on_spaceship_hit() -> void:
+	ended.emit(false)

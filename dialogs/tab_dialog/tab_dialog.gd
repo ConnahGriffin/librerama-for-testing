@@ -19,79 +19,77 @@
 ###############################################################################
 
 class_name TabDialog
-extends PopupDialog
+extends Window
 
 
-signal tab_changed(tab)
+signal closed
 
-var _is_ignoring_theme_notification := false
+signal tab_changed(tab: int)
 
 
 func _ready() -> void:
 	set_process_input(false)
 
-	# warning-ignore:return_value_discarded
-	get_viewport().connect("size_changed", self, "_on_viewport_size_changed")
+	get_tree().root.size_changed.connect(_on_root_size_changed)
 
 
 func _notification(what: int) -> void:
-	match what:
-		NOTIFICATION_POST_POPUP:
-			set_process_input(true)
+	if what != NOTIFICATION_VISIBILITY_CHANGED:
+		return
 
-			GameManager.dim = true
-		NOTIFICATION_POPUP_HIDE:
-			# Prevent switching tabs while hidden when using a joypad.
-			set_process_input(false)
+	if visible:
+		set_process_input(true)
 
-			if not get_viewport().gui_has_modal_stack():
-				GameManager.dim = false
-		NOTIFICATION_THEME_CHANGED:
-			if not _is_ignoring_theme_notification:
-				_is_ignoring_theme_notification = true
+#		GameManager.dim = true
 
-				add_stylebox_override(
-						"panel", get_stylebox("panel", "TabDialog"))
-				($VBoxContainer/TabContainer as TabContainer).\
-						add_stylebox_override("panel", get_stylebox(
-								"tab_panel", "TabDialog"))
+		return
 
-				_is_ignoring_theme_notification = false
+	set_process_input(false)
+
+	closed.emit()
+
+#	GameManager.dim = false
 
 
 func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("menu_back"):
+		hide()
+
+		return
+
 	var tab_direction := 0
 	if event.is_action_pressed("menu_tab_left"):
 		tab_direction -= 1
 	elif event.is_action_pressed("menu_tab_right"):
 		tab_direction += 1
 
-	if tab_direction == 0 or get_viewport().get_modal_stack_top() != self:
+	if tab_direction == 0:
 		return
 
-	var tab_container := $VBoxContainer/TabContainer as TabContainer
+	var tab_container := %TabContainer as TabContainer
 	tab_container.current_tab = wrapi(tab_container.current_tab +
 			tab_direction, 0, tab_container.get_tab_count())
 
 
 func add_tab(tab_name: String, control: Control) -> void:
-	var tab_container := $VBoxContainer/TabContainer as TabContainer
+	var tab_container := %TabContainer as TabContainer
 	tab_container.add_child(control)
 	tab_container.set_tab_title(tab_container.get_child_count() - 1, tab_name)
 
 
 func reset() -> void:
-	($VBoxContainer/TabContainer as TabContainer).current_tab = 0
+	(%TabContainer as TabContainer).current_tab = 0
 
 
-func _on_TabContainer_tab_changed(tab: int) -> void:
+func _on_tab_container_tab_changed(tab: int) -> void:
 	if visible and ($VBoxContainer/Close as Button).is_inside_tree():
 		($VBoxContainer/Close as Button).grab_focus()
 
-	emit_signal("tab_changed", tab)
+	tab_changed.emit(tab)
 
 
-func _on_viewport_size_changed() -> void:
+func _on_root_size_changed() -> void:
 	if visible:
 		# Keep the dialog centered on the screen.
-		rect_position = (get_viewport_rect().size - rect_size) / 2
+		position =\
+				(get_tree().root.get_visible_rect().size - Vector2(size)) / 2

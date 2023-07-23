@@ -25,11 +25,7 @@ signal control_type_changed
 
 signal dim_changed
 
-# Emitted in `fade_in()`.
-# warning-ignore:unused_signal
 signal faded_in
-# Emitted in `fade_out()`.
-# warning-ignore:unused_signal
 signal faded_out
 
 enum ControlTypes {
@@ -48,7 +44,7 @@ const REPOSITORY_LINK = "https://codeberg.org/Librerama/librerama"
 
 const FADE_SPEED = 0.6
 
-const _NANOGAME_INPUT_ACTIONS = [
+const _NANOGAME_INPUT_ACTIONS: Array[String] = [
 	"nanogame_up",
 	"nanogame_down",
 	"nanogame_left",
@@ -58,9 +54,9 @@ const _NANOGAME_INPUT_ACTIONS = [
 
 const JOYSTICK_SCROLL_SPEED = 500
 
-var main_control: int = ControlTypes.AUTOMATIC setget set_main_control
+var main_control: int = ControlTypes.AUTOMATIC: set = set_main_control
 
-var dim := false setget set_dim
+var dim := false: set = set_dim
 
 var _scene_loader := Thread.new()
 
@@ -77,10 +73,10 @@ var _rtl_focused: RichTextLabel
 func _ready() -> void:
 	set_process(false)
 
-	OS.min_window_size = Vector2(133, 100)
+	get_window().min_size = Vector2(133, 100)
 
-	AudioServer.set_bus_volume_db(1, linear2db(0.5))
-	AudioServer.set_bus_volume_db(2, linear2db(0.8))
+	AudioServer.set_bus_volume_db(1, linear_to_db(0.5))
+	AudioServer.set_bus_volume_db(2, linear_to_db(0.8))
 
 	if OS.has_feature("release"):
 		randomize()
@@ -99,8 +95,8 @@ func _ready() -> void:
 		return
 
 	if config.has_section_key("general", "language"):
-		var value = config.get_value("general", "language", null)
-		if value != null and value is String and not value.empty() and\
+		var value = config.get_value("general", "language")
+		if value is String and not value.is_empty() and\
 				ProjectSettings.get_setting(
 						"locale/locale_filter")[1].has(value):
 			TranslationServer.set_locale(value)
@@ -110,48 +106,50 @@ func _ready() -> void:
 		set_locale_system_default()
 
 	if config.has_section_key("general", "fullscreen_window"):
-		var value = config.get_value("general", "fullscreen_window", null)
-		if value != null and value is bool:
-			OS.window_fullscreen = value
+		var value = config.get_value("general", "fullscreen_window")
+		if value is bool:
+			get_window().mode = Window.MODE_EXCLUSIVE_FULLSCREEN if value\
+					else Window.MODE_WINDOWED
 
 	for i in ["pause_focus_lost", "mute_focus_lost", "show_community_warning"]:
 		if config.has_section_key("general", i):
-			var value = config.get_value("general", i, null)
-			if value != null and value is bool:
-				ProjectSettings.set_setting("game_settings/" + i, value)
+			var value = config.get_value("general", i)
+			if value is bool:
+				ProjectSettings.set_setting(
+						"game_settings".path_join(i), value)
 
 	if config.has_section_key("controls", "main_control"):
-		var value = config.get_value("controls", "main_control", null)
-		if value != null and value is int and value >= 0 and\
-				value < ControlTypes.size():
+		var value = config.get_value("controls", "main_control")
+		if value is int and value >= 0 and value < ControlTypes.size():
 			set_main_control(value)
 
 	for i in _NANOGAME_INPUT_ACTIONS:
-		var input_events: Array = InputMap.get_action_list(i)
+		var input_events: Array[InputEvent] = InputMap.action_get_events(i)
+		InputMap.action_erase_events(i)
 
 		if config.has_section_key("controls", i + "_keyboard"):
-			var value = config.get_value("controls", i + "_keyboard", null)
-			if value != null and value is int and\
-					OS.get_scancode_string(value) != "":
-				input_events[0].scancode = value
+			var value = config.get_value("controls", i + "_keyboard")
+			if value is int and not OS.get_keycode_string(value).is_empty():
+				input_events[0].keycode = value
 
 		if config.has_section_key("controls", i + "_joypad"):
-			var value = config.get_value("controls", i + "_joypad", null)
+			var value = config.get_value("controls", i + "_joypad")
 			if value != null:
-				if value is Vector2 and value.x >= 0 and value.x <\
-						JOY_AXIS_MAX and (value.y == -1 or value.y == 1):
-					input_events[1].axis = value.x
-					input_events[1].axis_value = value.y
+				if value is Vector2:
+					if value.x >= 0 and value.x < JOY_AXIS_MAX and\
+							(value.y == -1 or value.y == 1):
+						input_events[1].axis = value.x
+						input_events[1].axis_value = value.y
 				elif value is int and value >= 0 and value <= JOY_BUTTON_MAX:
-					InputMap.action_erase_event(i, input_events[1])
+					input_events[1] = InputEventJoypadButton.new()
+					input_events[1].button_index = value
 
-					var input := InputEventJoypadButton.new()
-					input.button_index = value
-					InputMap.action_add_event(i, input)
+		for j in input_events:
+			InputMap.action_add_event(i, j)
 
 	if config.has_section_key("controls", "switch_touch_controls"):
-		var value = config.get_value("controls", "switch_touch_controls", null)
-		if value != null and value is bool:
+		var value = config.get_value("controls", "switch_touch_controls")
+		if value is bool:
 			ProjectSettings.set_setting(
 					"game_settings/switch_touch_controls", value)
 
@@ -162,42 +160,39 @@ func _ready() -> void:
 		var bus_name: String = AudioServer.get_bus_name(i).to_lower()
 
 		if config.has_section_key("audio", bus_name + "_mute"):
-			var value = config.get_value("audio", bus_name + "_mute", null)
-			if value != null and value is bool:
+			var value = config.get_value("audio", bus_name + "_mute")
+			if value is bool:
 				AudioServer.set_bus_mute(i, value)
 
 		if config.has_section_key("audio", bus_name + "_volume"):
-			var value = config.get_value("audio", bus_name + "_volume", null)
-			if value != null and value is float and value >= 0 and value <= 1:
-				AudioServer.set_bus_volume_db(i, linear2db(value))
+			var value = config.get_value("audio", bus_name + "_volume")
+			if value is float and value >= 0 and value <= 1:
+				AudioServer.set_bus_volume_db(i, linear_to_db(value))
 
 
 	save_settings()
 
-	# warning-ignore:return_value_discarded
-	get_viewport().connect(
-			"gui_focus_changed", self, "_on_viewport_gui_focus_changed")
+	get_viewport().gui_focus_changed.connect(_on_viewport_gui_focus_changed)
 
-	# warning-ignore:return_value_discarded
-	Input.connect(
-			"joy_connection_changed", self, "_on_Input_joy_connection_changed")
+	Input.joy_connection_changed.connect(
+			_on_input_joy_connection_changed.unbind(2))
 
 
 func _notification(what: int) -> void:
 	match what:
-		NOTIFICATION_WM_FOCUS_IN:
+		NOTIFICATION_APPLICATION_FOCUS_IN:
 			if not OS.has_feature("mobile") and ProjectSettings.get_setting(
 					"game_settings/mute_focus_lost"):
 				AudioServer.set_bus_mute(0, false)
 
 			if _is_locale_system_default and _system_locale != OS.get_locale():
 				set_locale_system_default()
-		NOTIFICATION_WM_FOCUS_OUT:
+		NOTIFICATION_APPLICATION_FOCUS_OUT:
 			if not OS.has_feature("mobile") and ProjectSettings.get_setting(
 					"game_settings/mute_focus_lost"):
 				AudioServer.set_bus_mute(0, true)
-		NOTIFICATION_WM_QUIT_REQUEST:
-			if OS.can_use_threads() and _scene_loader.is_active():
+		NOTIFICATION_WM_CLOSE_REQUEST:
+			if _scene_loader.is_started():
 				_scene_loader.wait_to_finish()
 		NOTIFICATION_TRANSLATION_CHANGED:
 			if not _is_turning_locale_system_default:
@@ -217,27 +212,22 @@ func _process(delta: float) -> void:
 
 
 func switch_main_scene(path: String) -> void:
-	var has_threading = OS.can_use_threads()
-	if has_threading and _scene_loader.is_active():
+	if _scene_loader.is_started():
 		push_error("The game manager is already switching the main scene.")
 
 		return
 
 	fade_in()
 
-	if has_threading:
-		# warning-ignore:return_value_discarded
-		_scene_loader.start(self, "_load_scene", path)
+	_scene_loader.start(_load_scene.bind(path))
 
-	yield(self, "faded_in")
-	var scene: PackedScene = _scene_loader.wait_to_finish() if has_threading\
-			else _load_scene(path)
+	await faded_in
+	var scene: PackedScene = _scene_loader.wait_to_finish()
 
 	if scene != null:
 		_previous_scene_name = get_tree().current_scene.get_name()
 
-		# warning-ignore:return_value_discarded
-		get_tree().change_scene_to(scene)
+		get_tree().change_scene_to_packed(scene)
 
 	fade_out()
 
@@ -247,17 +237,19 @@ func save_settings() -> void:
 	config.set_value("general", "language", TranslationServer.get_locale()
 			if not _is_locale_system_default else "")
 
-	config.set_value("general", "fullscreen_window", OS.window_fullscreen)
+	config.set_value("general", "fullscreen_window",
+			get_window().mode == Window.MODE_EXCLUSIVE_FULLSCREEN)
 
 	for i in ["pause_focus_lost", "mute_focus_lost", "show_community_warning"]:
 		config.set_value("general", i,
-				ProjectSettings.get_setting("game_settings/" + i))
+				ProjectSettings.get_setting("game_settings".path_join(i)))
 
 	config.set_value("controls", "main_control", main_control)
 
 	for i in _NANOGAME_INPUT_ACTIONS:
-		var input_events: Array = InputMap.get_action_list(i)
-		config.set_value("controls", i + "_keyboard", input_events[0].scancode)
+		var input_events: Array = InputMap.action_get_events(i)
+		config.set_value(
+				"controls", i + "_keyboard", input_events[0].keycode)
 		config.set_value(
 				"controls", i + "_joypad", input_events[1].button_index
 				if input_events[1] is InputEventJoypadButton else
@@ -274,7 +266,7 @@ func save_settings() -> void:
 		config.set_value(
 				"audio", bus_name + "_mute", AudioServer.is_bus_mute(i))
 		config.set_value("audio", bus_name + "_volume",
-				db2linear(AudioServer.get_bus_volume_db(i)))
+				db_to_linear(AudioServer.get_bus_volume_db(i)))
 
 	var error_code: int = config.save(SETTINGS_PATH)
 	if error_code != OK:
@@ -283,7 +275,7 @@ func save_settings() -> void:
 
 
 func fade_in() -> void:
-	if OS.can_use_threads() and _scene_loader.is_active():
+	if _scene_loader.is_started():
 		push_warning("The game manager has fading priority when switching " +\
 				"the main scene.")
 
@@ -293,47 +285,32 @@ func fade_in() -> void:
 
 	# Avoid UI interaction while the player is being blinded.
 	fade.mouse_filter = Control.MOUSE_FILTER_STOP
-	if fade.get_focus_owner() != null:
-		fade.get_focus_owner().release_focus();
+	if fade.get_viewport().gui_get_focus_owner() != null:
+		fade.get_viewport().gui_get_focus_owner().release_focus();
 
-	var tween := $Tween as Tween
-	# warning-ignore:return_value_discarded
-	tween.remove_all()
-	# warning-ignore:return_value_discarded
-	tween.interpolate_property(fade, "color:a", 0, 1, FADE_SPEED)
-	# warning-ignore:return_value_discarded
-	tween.interpolate_method(self, "_update_volume_fade", 1, 0, FADE_SPEED)
-	# warning-ignore:return_value_discarded
-	tween.interpolate_callback(self, FADE_SPEED, "emit_signal", "faded_in")
-	# warning-ignore:return_value_discarded
-	tween.start()
+	var tween: Tween = create_tween().set_parallel()
+	tween.tween_property(fade, "color:a", 1, FADE_SPEED)
+	tween.tween_method(_update_volume_fade, 1.0, 0, FADE_SPEED)
+	tween.chain().tween_callback(emit_signal.bind("faded_in"))
 
 
 func fade_out() -> void:
-	if OS.can_use_threads() and _scene_loader.is_active():
+	if _scene_loader.is_started():
 		push_warning("The game manager has fading priority when switching " +\
 				"the main scene.")
 
 		return
 
-	var tween := $Tween as Tween
+	var tween: Tween = create_tween().set_parallel()
 	var fade := $Fade as ColorRect
-	# warning-ignore:return_value_discarded
-	tween.remove_all()
-	# warning-ignore:return_value_discarded
-	tween.interpolate_property(fade, "color:a", 1, 0, FADE_SPEED)
-	# warning-ignore:return_value_discarded
-	tween.interpolate_method(self, "_update_volume_fade", 0, 1, FADE_SPEED)
+	tween.tween_property(fade, "color:a", 0, FADE_SPEED)
+	tween.tween_method(_update_volume_fade, 0.0, 1, FADE_SPEED)
 
 	if fade.mouse_filter == Control.MOUSE_FILTER_STOP:
-		# warning-ignore:return_value_discarded
-		tween.interpolate_callback(fade, FADE_SPEED, "set_mouse_filter",
-				Control.MOUSE_FILTER_IGNORE)
+		tween.tween_callback(
+				fade.set_mouse_filter.bind(Control.MOUSE_FILTER_IGNORE))
 
-	# warning-ignore:return_value_discarded
-	tween.interpolate_callback(self, FADE_SPEED, "emit_signal", "faded_out")
-	# warning-ignore:return_value_discarded
-	tween.start()
+	tween.chain().tween_callback(emit_signal.bind("faded_out"))
 
 
 func set_main_control(control: int) -> void:
@@ -348,20 +325,17 @@ func set_main_control(control: int) -> void:
 	main_control = control
 
 	if control_type != get_control_type():
-		emit_signal("control_type_changed")
+		control_type_changed.emit()
 
 
-func set_dim(is_visible: bool) -> void:
-	if dim == is_visible:
+func set_dim(is_dimmed: bool) -> void:
+	if dim == is_dimmed:
 		return
 
-	dim = is_visible
+	dim = is_dimmed
+	$Dim.visible = is_dimmed
 
-	if get_tree().current_scene is CanvasItem:
-		get_tree().current_scene.modulate =\
-				ColorN("dimgray" if is_visible else "white")
-
-	emit_signal("dim_changed")
+	dim_changed.emit()
 
 
 func set_locale_system_default() -> void:
@@ -374,14 +348,14 @@ func set_locale_system_default() -> void:
 	if languages.has(_system_locale):
 		TranslationServer.set_locale(_system_locale)
 	else:
-		var locale_bits: PoolStringArray = _system_locale.split("_")
-		if not locale_bits.empty() and languages.has(locale_bits[0]):
+		var locale_bits: PackedStringArray = _system_locale.split("_")
+		if not locale_bits.is_empty() and languages.has(locale_bits[0]):
 			TranslationServer.set_locale(locale_bits[0])
 		else:
 			TranslationServer.set_locale("en")
 
 	# Wait for the translation change notification to blow off first.
-	yield(get_tree(), "idle_frame")
+	await get_tree().process_frame
 	_is_turning_locale_system_default = false
 
 
@@ -395,7 +369,7 @@ func is_using_joypad() -> bool:
 			control_type == ControlTypes.JOYPAD_TOUCH
 
 
-func get_nanogame_input_actions() -> Array:
+func get_nanogame_input_actions() -> Array[String]:
 	return _NANOGAME_INPUT_ACTIONS.duplicate()
 
 
@@ -403,45 +377,16 @@ func get_control_type() -> int:
 	if main_control != ControlTypes.AUTOMATIC:
 		return main_control
 
-	if Input.get_connected_joypads().empty() and OS.has_touchscreen_ui_hint():
+	if Input.get_connected_joypads().is_empty() and\
+			DisplayServer.is_touchscreen_available():
 		return ControlTypes.TOUCH
 
-	if not Input.get_connected_joypads().empty():
-		return ControlTypes.JOYPAD_TOUCH if OS.has_touchscreen_ui_hint()\
-				else ControlTypes.JOYPAD
+	if not Input.get_connected_joypads().is_empty():
+		return ControlTypes.JOYPAD_TOUCH\
+				if DisplayServer.is_touchscreen_available() else\
+				ControlTypes.JOYPAD
 
 	return ControlTypes.KEYBOARD
-
-
-func get_joystick_name(joystick: InputEventJoypadMotion) -> String:
-	# translation-extract:"Left Stick Up"
-	# translation-extract:"Left Stick Down"
-	# translation-extract:"Left Stick Left"
-	# translation-extract:"Left Stick Right"
-	# translation-extract:"Right Stick Up"
-	# translation-extract:"Right Stick Down"
-	# translation-extract:"Right Stick Left"
-	# translation-extract:"Right Stick Right"
-	# translation-extract:"DPAD Up"
-	# translation-extract:"DPAD Down"
-	# translation-extract:"DPAD Left"
-	# translation-extract:"DPAD Right"
-	# translation-extract:"Face Button Top"
-	# translation-extract:"Face Button Bottom"
-	# translation-extract:"Face Button Left"
-	# translation-extract:"Face Button Right"
-
-	var joystick_name: String = Input.get_joy_axis_string(joystick.axis)
-	# Remove the "X"/"Y".
-	joystick_name = joystick_name.left(joystick_name.length() - 1)
-
-	match joystick.axis:
-		JOY_ANALOG_LX, JOY_ANALOG_RX:
-			joystick_name += "Left" if joystick.axis_value < 0 else "Right"
-		JOY_ANALOG_LY, JOY_ANALOG_RY:
-			joystick_name += "Up" if joystick.axis_value < 0 else "Down"
-
-	return joystick_name
 
 
 func get_previous_scene_name() -> String:
@@ -451,7 +396,7 @@ func get_previous_scene_name() -> String:
 func _load_scene(path: String) -> PackedScene:
 	var scene = load(path)
 	if not scene is PackedScene:
-		push_error('Path "' + path + '" is not a scene to be switched to.')
+		push_error('Path3D "' + path + '" is not a scene to be switched to.')
 
 		return null
 
@@ -459,15 +404,33 @@ func _load_scene(path: String) -> PackedScene:
 
 
 func _update_volume_fade(volume: float) -> void:
-	AudioServer.set_bus_volume_db(0, linear2db(volume))
+	AudioServer.set_bus_volume_db(0, linear_to_db(volume))
 
 
 func _on_viewport_gui_focus_changed(node: Control) -> void:
 	_rtl_focused = node if node is RichTextLabel else null
 
 
-func _on_Input_joy_connection_changed(_device: int, _connected: bool) -> void:
-	if main_control != ControlTypes.AUTOMATIC:
-		return
+func _on_input_joy_connection_changed() -> void:
+	if main_control == ControlTypes.AUTOMATIC:
+		control_type_changed.emit()
 
-	emit_signal("control_type_changed")
+
+class Yielder:
+	signal resumed
+
+	var _is_active := false
+
+
+	func activate() -> void:
+		_is_active = true
+
+
+	func resume() -> void:
+		if _is_active:
+			_is_active = false
+			resumed.emit()
+
+
+	func is_active() -> bool:
+		return _is_active

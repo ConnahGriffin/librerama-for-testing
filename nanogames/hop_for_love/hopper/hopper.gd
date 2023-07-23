@@ -22,7 +22,7 @@ extends Area2D
 
 
 signal jumped
-signal landed(area)
+signal landed(area: Area2D)
 
 const JUMP_DISTANCE_MIN = 150
 const JUMP_DISTANCE_MAX = 400
@@ -46,7 +46,10 @@ var goal_area: Area2D
 var _target_arc_start_current := 0.0
 var _target_arc_end_current := 0.0
 
-onready var _target := $Target as CollisionShape2D
+var _tween_hop: Tween
+var _tween_target: Tween
+
+@onready var _target := $Target as CollisionShape2D
 
 
 func _ready() -> void:
@@ -62,65 +65,61 @@ func _unhandled_input(event: InputEvent) -> void:
 	set_process(false)
 	set_process_unhandled_input(false)
 
-	update()
+	queue_redraw()
 
 	_target.disabled = true
 	_target.hide()
-
-	var tween := $Tween as Tween
-	tween.repeat = false
-	# warning-ignore:return_value_discarded
-	tween.remove_all()
 
 	var distance: float = min(_target.position.x, position_limit - position.x)
 	var animation_length: float =\
 			JUMP_ANIMATION_LENGTH / JUMP_DISTANCE_MAX * distance
 
-	# warning-ignore:return_value_discarded
-	tween.interpolate_property(self, "position:x", position.x,
-			position.x + distance, animation_length)
-	# warning-ignore:return_value_discarded
-	tween.interpolate_property(
-			self, "position:y", position.y, position.y - distance / 2,
-			animation_length / 2, Tween.TRANS_CIRC, Tween.EASE_OUT)
-	# warning-ignore:return_value_discarded
-	tween.interpolate_property(self, "position:y", position.y - distance / 2,
-			position.y, animation_length / 2, Tween.TRANS_CIRC, Tween.EASE_IN,
-			animation_length / 2)
+	_tween_hop = create_tween()
+	_tween_hop.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+
+	_tween_hop.tween_property(
+			self, "position:x", position.x + distance, animation_length)
 
 	var land_area: Area2D
-	if not get_overlapping_areas().empty():
+	if not get_overlapping_areas().is_empty():
 		land_area = get_overlapping_areas().front()
-	# warning-ignore:return_value_discarded
-	tween.interpolate_callback(self, animation_length, "_land", land_area)
 
-	# warning-ignore:return_value_discarded
-	tween.start()
+	_tween_hop.tween_callback(_land.bind(land_area))
+
+	var tween: Tween = create_tween()
+	tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+
+	tween.set_trans(Tween.TRANS_CIRC)
+	tween.set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "position:y", position.y - distance / 2,
+			animation_length / 2)
+
+	tween.set_ease(Tween.EASE_IN)
+	tween.tween_property(self, "position:y",position.y, animation_length / 2)
 
 	($Noises as AudioStreamPlayer2D).play()
 
-	($AnimationPlayer as AnimationPlayer).playback_speed =\
+	($AnimationPlayer as AnimationPlayer).speed_scale =\
 			JUMP_ANIMATION_LENGTH / animation_length
 	($AnimationPlayer as AnimationPlayer).play("jump")
 
-	emit_signal("jumped")
+	jumped.emit()
 
 
 func _process(_delta: float) -> void:
-	update()
+	queue_redraw()
 
 
 func _draw() -> void:
-	if not is_processing():
-		return
-
-	draw_arc(_target.position / 2, _target.position.x / 2,
-			_target_arc_start_current, _target_arc_end_current, 16,
-			TARGET_COLOR, 2, true)
+	if is_processing():
+		draw_arc(_target.position / 2, _target.position.x / 2,
+				_target_arc_start_current, _target_arc_end_current, 16,
+				TARGET_COLOR, 2, true)
 
 
 func activate_target() -> void:
-	if not is_processing() and ($Tween as Tween).tell() == 0:
+	if not is_processing() and\
+			(_tween_hop == null or not _tween_hop.is_running()):
 		set_process(true)
 
 		_target.show()
@@ -128,48 +127,39 @@ func activate_target() -> void:
 
 
 func _move_target() -> void:
-	var tween := $Tween as Tween
-	tween.repeat = true
-	# warning-ignore:return_value_discarded
-	tween.remove_all()
+	_target.position.x = JUMP_DISTANCE_MIN
+	_target_arc_start_current = TARGET_ARC_START_MIN
+	_target_arc_end_current = TARGET_ARC_END_MIN
 
-	# warning-ignore:return_value_discarded
-	tween.interpolate_property(_target, "position:x", JUMP_DISTANCE_MIN,
-			JUMP_DISTANCE_MAX, TARGET_ANIMATION_LENGTH_HALF)
-	# warning-ignore:return_value_discarded
-	tween.interpolate_property(
-			_target, "position:x", JUMP_DISTANCE_MAX, JUMP_DISTANCE_MIN,
-			TARGET_ANIMATION_LENGTH_HALF, Tween.TRANS_LINEAR,
-			Tween.EASE_IN_OUT, TARGET_ANIMATION_LENGTH_HALF)
+	if _tween_target != null:
+		_tween_target.kill()
 
-	### Target Arc Animation ###
+	_tween_target = create_tween()
+	_tween_target.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	_tween_target.set_parallel()
+	_tween_target.set_loops(-1)
 
-	# warning-ignore:return_value_discarded
-	tween.interpolate_property(self, "_target_arc_start_current",
-			TARGET_ARC_START_MIN, TARGET_ARC_START_MAX,
+	_tween_target.tween_property(_target, "position:x", JUMP_DISTANCE_MAX,
 			TARGET_ANIMATION_LENGTH_HALF)
-	# warning-ignore:return_value_discarded
-	tween.interpolate_property(self, "_target_arc_start_current",
-			TARGET_ARC_START_MAX, TARGET_ARC_START_MIN,
-			TARGET_ANIMATION_LENGTH_HALF, Tween.TRANS_LINEAR,
-			Tween.EASE_IN_OUT, TARGET_ANIMATION_LENGTH_HALF)
-	# warning-ignore:return_value_discarded
-	tween.interpolate_property(self, "_target_arc_end_current",
-			TARGET_ARC_END_MIN, TARGET_ARC_END_MAX,
+
+	_tween_target.tween_property(self, "_target_arc_start_current",
+			TARGET_ARC_START_MAX, TARGET_ANIMATION_LENGTH_HALF)
+	_tween_target.tween_property(self, "_target_arc_end_current",
+			TARGET_ARC_END_MAX, TARGET_ANIMATION_LENGTH_HALF)
+
+	_tween_target.chain()
+
+	_tween_target.tween_property(_target, "position:x", JUMP_DISTANCE_MIN,
 			TARGET_ANIMATION_LENGTH_HALF)
-	# warning-ignore:return_value_discarded
-	tween.interpolate_property(self, "_target_arc_end_current",
-			TARGET_ARC_END_MAX, TARGET_ARC_END_MIN,
-			TARGET_ANIMATION_LENGTH_HALF, Tween.TRANS_LINEAR,
-			Tween.EASE_IN_OUT, TARGET_ANIMATION_LENGTH_HALF)
 
-
-	# warning-ignore:return_value_discarded
-	tween.start()
+	_tween_target.tween_property(self, "_target_arc_start_current",
+			TARGET_ARC_START_MIN, TARGET_ANIMATION_LENGTH_HALF)
+	_tween_target.tween_property(self, "_target_arc_end_current",
+			TARGET_ARC_END_MIN, TARGET_ANIMATION_LENGTH_HALF)
 
 
 func _land(area:Area2D=null):
-	($AnimationPlayer as AnimationPlayer).playback_speed = 1
+	($AnimationPlayer as AnimationPlayer).speed_scale = 1
 
 	if area != null or is_never_splashing:
 		if goal_area != null and area == goal_area:
@@ -190,4 +180,4 @@ func _land(area:Area2D=null):
 	else:
 		($AnimationPlayer as AnimationPlayer).play("splash")
 
-	emit_signal("landed", area)
+	landed.emit(area)

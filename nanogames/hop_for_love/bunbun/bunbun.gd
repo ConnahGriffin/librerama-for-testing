@@ -22,7 +22,7 @@ extends Area2D
 
 
 func love() -> void:
-	($Hearts as Particles2D).emitting = true
+	($Hearts as GPUParticles2D).emitting = true
 	($Flourish as AudioStreamPlayer2D).play()
 
 	($AnimationPlayer as AnimationPlayer).play("blush")

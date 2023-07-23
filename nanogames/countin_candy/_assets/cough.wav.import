@@ -1,13 +1,14 @@
 [remap]
 
 importer="wav"
-type="AudioStreamSample"
-path="res://.import/cough.wav-182f907b9299f8106fbad2af15ab262c.sample"
+type="AudioStreamWAV"
+uid="uid://b30hmqfo2nndu"
+path="res://.godot/imported/cough.wav-182f907b9299f8106fbad2af15ab262c.sample"
 
 [deps]
 
 source_file="res://nanogames/countin_candy/_assets/cough.wav"
-dest_files=[ "res://.import/cough.wav-182f907b9299f8106fbad2af15ab262c.sample" ]
+dest_files=["res://.godot/imported/cough.wav-182f907b9299f8106fbad2af15ab262c.sample"]
 
 [params]
 
@@ -17,5 +18,7 @@ force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false
 edit/normalize=false
-edit/loop=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
 compress/mode=0

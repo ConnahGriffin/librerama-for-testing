@@ -26,62 +26,61 @@ signal released
 
 var _is_grabbed := false
 
-onready var _turn := $Turn as AudioStreamPlayer
-onready var _turn_stop := $TurnStop as Timer
+var _tween: Tween
+
+@onready var _turn := $Turn as AudioStreamPlayer
+@onready var _turn_stop := $TurnStop as Timer
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not _is_grabbed or not event is InputEventMouse:
 		return
 
-	if event.button_mask != BUTTON_LEFT:
+	if event.button_mask != MOUSE_BUTTON_LEFT:
 		_is_grabbed = false
 
 		_switch_grab_effect()
 
-		emit_signal("released")
+		released.emit()
 
 		return
 
 	event.position.x -= get_canvas_transform().origin.x
 
 	var rotation_old = rotation
-	rotation = position.angle_to_point(event.position) - PI / 2
+	rotation = position.angle_to_point(event.position) + PI / 2
 	if rotation != rotation_old:
 		if not _turn.playing:
 			_turn.play()
 
 		_turn_stop.start()
 
+
 func _input_event(
-		_viewport: Object, event: InputEvent, _shape_idx: int) -> void:
+		_viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:
 	if _is_grabbed or not event is InputEventMouse or\
-			event.button_mask != BUTTON_LEFT:
+			event.button_mask != MOUSE_BUTTON_LEFT:
 		return
 
 	_is_grabbed = true
 
 	_switch_grab_effect()
 
-	emit_signal("grabbed")
+	grabbed.emit()
 
 
 func energize() -> void:
-	# warning-ignore:return_value_discarded
-	($Tween as Tween).interpolate_property($Handle/Glow as Sprite,
-			"self_modulate:a", ($Handle/Glow as Sprite).self_modulate.a, 1,
-			0.1)
-	# warning-ignore:return_value_discarded
-	($Tween as Tween).start()
+	create_tween().tween_property(
+			$Handle/Glow as Sprite2D, "self_modulate:a", 1, 0.1)
 
 
 func _switch_grab_effect() -> void:
 	if _is_grabbed:
-		($Handle/Grab).play()
+		($Handle/Grab as AudioStreamPlayer2D).play()
 
-	# warning-ignore:return_value_discarded
-	($Tween as Tween).interpolate_property($Handle/Glow as Sprite,
-			"self_modulate:a", ($Handle/Glow as Sprite).self_modulate.a,
+	if _tween != null:
+		_tween.kill()
+
+	_tween = create_tween()
+	_tween.tween_property($Handle/Glow as Sprite2D, "self_modulate:a",
 			float(_is_grabbed) / 2, 0.1)
-	# warning-ignore:return_value_discarded
-	($Tween as Tween).start()

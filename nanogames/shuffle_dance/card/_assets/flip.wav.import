@@ -1,13 +1,14 @@
 [remap]
 
 importer="wav"
-type="AudioStreamSample"
-path="res://.import/flip.wav-f0fdaaea3d27bdf49caac06a13a44ceb.sample"
+type="AudioStreamWAV"
+uid="uid://c51kyy1hmabmp"
+path="res://.godot/imported/flip.wav-f0fdaaea3d27bdf49caac06a13a44ceb.sample"
 
 [deps]
 
 source_file="res://nanogames/shuffle_dance/card/_assets/flip.wav"
-dest_files=[ "res://.import/flip.wav-f0fdaaea3d27bdf49caac06a13a44ceb.sample" ]
+dest_files=["res://.godot/imported/flip.wav-f0fdaaea3d27bdf49caac06a13a44ceb.sample"]
 
 [params]
 
@@ -17,5 +18,7 @@ force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false
 edit/normalize=false
-edit/loop=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
 compress/mode=0

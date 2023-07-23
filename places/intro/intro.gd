@@ -21,7 +21,7 @@
 extends Control
 
 
-var _warnings := []
+var _warnings: Array[String] = []
 var _warning_index := 0
 
 
@@ -32,9 +32,8 @@ func _ready() -> void:
 
 	($Contents/OK as Button).grab_focus()
 
-	# warning-ignore:return_value_discarded
-	GameManager.connect("control_type_changed", self,
-			"_on_GameManager_control_type_changed")
+	GameManager.control_type_changed.connect(
+			_on_GameManager_control_type_changed)
 	_on_GameManager_control_type_changed()
 
 
@@ -46,10 +45,6 @@ func _notification(what: int) -> void:
 func _update_warnings() -> void:
 	_warnings.clear()
 
-	# translation-extract:"[center][b]THIS IS A WORK IN PROGRESS![/b][/center]
-	#\n\nIt's unfinished, has a very small catalog of nanogames, and it's rough
-	# around the edges. Please take this into consideration before judging it.
-	#\n\n...\nYou are going to ignore everything I just wrote, aren’t you?"
 	var text := tr("[center][b]THIS IS A WORK IN PROGRESS![/b][/center]\n\n" +
 			"It's unfinished, has a very small catalog of nanogames, and " +
 			"it's rough around the edges. Please take this into " +
@@ -57,42 +52,36 @@ func _update_warnings() -> void:
 			"ignore everything I just wrote, aren’t you?")
 	_warnings.append(text)
 
-	($Contents/Warning as RichTextLabel).bbcode_text = text
+	($Contents/Warning as RichTextLabel).text = text
 
 	if not OS.is_userfs_persistent():
-		# translation-extract:"[center][b]Can't Access User Data Directory![/b]
-		#[/center]\n\nThe user data directory is non-persistent, this means
-		# that [b]saving data will not be possible[/b]."
-		text = tr("[center][b]Can't Access User Data Directory![/b][/center]" +
+		text = tr("[center][b]Can't Access User Data DirAccess![/b][/center]" +
 				"\n\nThe user data directory is non-persistent, this means " +
 				"that [b]saving data will not be possible[/b].")
 
 		if OS.has_feature("web"):
-			# translation-extract:"Make sure that you have third-party cookies
-			# enabled and that you're not in privacy mode."
 			text += "\n\n" + tr("Make sure that you have third-party " +
 					"cookies enabled and that you're not in privacy mode.")
 
 		_warnings.append(text)
 
-	($Contents/Warning as RichTextLabel).bbcode_text =\
-			_warnings[_warning_index]
+	($Contents/Warning as RichTextLabel).text = _warnings[_warning_index]
 
 
-func _on_OK_pressed() -> void:
+func _on_ok_pressed() -> void:
 	if _warning_index == _warnings.size() - 1:
 		GameManager.switch_main_scene("res://places/lobby/lobby.tscn")
 
 		return
 
-	($Contents/Warning as RichTextLabel).bbcode_text =\
-			_warnings[_warning_index]
+	($Contents/Warning as RichTextLabel).text = _warnings[_warning_index]
 	_warning_index += 1
 
 
 func _on_GameManager_control_type_changed() -> void:
 	if GameManager.is_using_joypad():
-		var focus_joypad: StyleBox = theme.get_stylebox("focus_joypad", "Misc")
+		var focus_joypad: StyleBox =\
+				theme.get_stylebox("focus_joypad", "Focus")
 		theme.set_stylebox("focus", "Button", focus_joypad)
 		theme.set_stylebox("focus", "RichTextLabel", focus_joypad)
 	else:
@@ -100,7 +89,7 @@ func _on_GameManager_control_type_changed() -> void:
 
 		if not OS.has_feature("mobile"):
 			theme.set_stylebox(
-					"focus", "Button", theme.get_stylebox("focus", "Misc"))
+					"focus", "Button", theme.get_stylebox("focus", "Focus"))
 		else:
 			theme.set_stylebox("focus", "Button", style_empty)
 

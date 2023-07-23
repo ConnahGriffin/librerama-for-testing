@@ -22,28 +22,18 @@ extends PanelContainer
 
 
 func _ready() -> void:
-	for i in ($Contents/Pages as TabContainer).get_children():
-		i.set_meta("text_original", i.bbcode_text)
-
-	_update_texts()
 	_update_page_buttons()
 
 
 func _notification(what: int) -> void:
-	match what:
-		NOTIFICATION_VISIBILITY_CHANGED:
-			if is_visible_in_tree():
-				if not ($Contents/PageButtons/Next as Button).disabled:
-					($Contents/PageButtons/Next as Button).grab_focus()
-				else:
-					($Contents/PageButtons/Previous as Button).grab_focus()
-		NOTIFICATION_TRANSLATION_CHANGED:
-			_update_texts()
+	if what != NOTIFICATION_VISIBILITY_CHANGED:
+		return
 
-
-func _update_texts() -> void:
-	for i in ($Contents/Pages as TabContainer).get_children():
-		i.bbcode_text = tr(i.get_meta("text_original"))
+	if is_visible_in_tree():
+		if not ($Contents/PageButtons/Next as Button).disabled:
+			($Contents/PageButtons/Next as Button).grab_focus()
+		else:
+			($Contents/PageButtons/Previous as Button).grab_focus()
 
 
 func _update_page_buttons() -> void:

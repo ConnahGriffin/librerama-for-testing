@@ -44,23 +44,21 @@ var _movement_area := Rect2()
 var _is_outside := false
 var _is_outside_restricted := false
 
-onready var _segments := $Segments as Node
-onready var _tween := $Tween as Tween
+@onready var _segments := $Segments as Node
 
 
 func _ready() -> void:
 	set_physics_process(false)
 
-	var head_size: Vector2 = Vector2(HEAD_RADIUS, HEAD_RADIUS)
+	var head_size := Vector2(HEAD_RADIUS, HEAD_RADIUS)
 	_movement_area.position -= head_size
 	_movement_area.size = NanogamePlayer.VIEW_SIZE + head_size * 2
 
-	for i in ($Segments as Node).get_children():
+	for i in get_segments():
 		i.position = position
 		i.show_segment(true)
 
-	# warning-ignore:return_value_discarded
-	connect("area_entered", self, "_on_area_entered")
+	area_entered.connect(_on_area_entered)
 
 
 func _unhandled_input(_event: InputEvent) -> void:
@@ -125,15 +123,16 @@ func restrict_outside() -> void:
 
 
 
-func get_segments() -> Array:
-	return ($Segments as Node).get_children()
+func get_segments() -> Array[Node]:
+	return ($Segments as Node).get_children() as Array[Node]
 
 
 func _die() -> void:
 	set_physics_process(false)
 
-	# warning-ignore:return_value_discarded
-	_tween.stop_all()
+	for i in get_segments():
+		if i.has_meta("tween"):
+			i.get_meta("tween").kill()
 
 	# Defer it, to avoid error about flushing queries in physical objects.
 	($CollisionShape2D as CollisionShape2D).set_deferred("disabled", true)
@@ -143,12 +142,12 @@ func _die() -> void:
 
 	($AnimationPlayer as AnimationPlayer).play("die")
 
-	emit_signal("damaged")
+	damaged.emit()
 
 
 func _on_area_entered(area: Area2D) -> void:
 	var segments := $Segments as Node
-	if segments.is_a_parent_of(area):
+	if segments.is_ancestor_of(area):
 		if damage_enabled:
 			_die()
 
@@ -156,13 +155,14 @@ func _on_area_entered(area: Area2D) -> void:
 
 	area.eat()
 
-	($Saliva as Particles2D).emitting = true
+	($Saliva as GPUParticles2D).emitting = true
 
 	if last_fruit:
 		set_physics_process(false)
 
-		# warning-ignore:return_value_discarded
-		_tween.stop_all()
+		for i in get_segments():
+			if i.has_meta("tween"):
+				i.get_meta("tween").kill()
 
 		($Noises as AudioStreamPlayer2D).stop()
 		($Noises as AudioStreamPlayer2D).stream =\
@@ -174,10 +174,10 @@ func _on_area_entered(area: Area2D) -> void:
 		for i in _segments.get_children():
 			i.bloat()
 	else:
-		# Yield it, to avoid errors about flushing queries in physical objects.
-		yield(get_tree(), "idle_frame")
+		# Wait to avoid errors about flushing queries in physical objects.
+		await get_tree().process_frame
 		for i in SEGMENT_GAIN * (2 if double_segment_gain else 1):
-			var segment_new: Area2D = Segment.instance()
+			var segment_new: Area2D = Segment.instantiate()
 			segments.add_child(segment_new)
 
 			segment_new.position =\
@@ -188,18 +188,25 @@ func _on_area_entered(area: Area2D) -> void:
 	($AnimationPlayer as AnimationPlayer).play("eat")
 	($AnimationPlayer as AnimationPlayer).queue("idle")
 
-	emit_signal("eat")
+	eat.emit()
 
 
-func _on_SegmentsUpdate_timeout() -> void:
+func _on_segments_update_timeout() -> void:
 	var segment_previous: Area2D = self
+
+	var tween: Tween = create_tween()
+	tween.set_parallel()
+	tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	for i in _segments.get_children():
 		if not segment_previous.has_meta("teleport"):
-			# warning-ignore:return_value_discarded
-			_tween.interpolate_property(i, "position", i.position,
-					segment_previous.position, SEGMENT_DELAY_BASE)
+			tween.tween_property(i, "position", segment_previous.position,
+					SEGMENT_DELAY_BASE)
+			i.set_meta("tween", tween)
 		else:
 			segment_previous.remove_meta("teleport")
+
+			if i.has_meta("tween"):
+				i.get_meta("tween").kill()
 
 			# Defer it, so the following segments are teleported properly one
 			# at each update.
@@ -208,18 +215,10 @@ func _on_SegmentsUpdate_timeout() -> void:
 
 		segment_previous = i
 
-	# warning-ignore:return_value_discarded
-	_tween.start()
 
-
-func _on_EyesAnimate_timeout() -> void:
-	# warning-ignore:return_value_discarded
-	_tween.interpolate_property($Head/EyeLeft as Sprite, "rotation",
-			($Head/EyeLeft as Sprite).rotation, rand_range(-PI / 2, PI / 2),
-			0.5)
-	# warning-ignore:return_value_discarded
-	_tween.interpolate_property($Head/EyeRight as Sprite, "rotation",
-			($Head/EyeRight as Sprite).rotation, rand_range(-PI / 2, PI / 2),
-			0.5)
-	# warning-ignore:return_value_discarded
-	_tween.start()
+func _on_eyes_animate_timeout() -> void:
+	var tween: Tween = create_tween().set_parallel()
+	tween.tween_property($Head/EyeLeft as Sprite2D, "rotation",
+			randf_range(-PI / 2, PI / 2), 0.5)
+	tween.tween_property($Head/EyeRight as Sprite2D, "rotation",
+			randf_range(-PI / 2, PI / 2), 0.5)

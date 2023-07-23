@@ -22,12 +22,12 @@ extends Area2D
 
 
 func _ready() -> void:
-	# warning-ignore:return_value_discarded
-	connect("area_entered", self, "_on_area_entered")
+	area_entered.connect(_on_area_entered)
 
 
 func get_hitbox_extents() -> Vector2:
-	return ($CollisionShape2D as CollisionShape2D).shape.extents
+	return (($CollisionShape2D as CollisionShape2D).shape
+			as RectangleShape2D).size
 
 
 func _on_area_entered(_area: Area2D):

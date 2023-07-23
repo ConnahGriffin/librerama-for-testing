@@ -27,18 +27,17 @@ const SPEED = 600
 
 var _direction_speed := 0
 
-onready var _collision_width_half: int =\
-		($CollisionShape2D as CollisionShape2D).shape.extents.x
+@onready var _collision_width_half: int = (($CollisionShape2D
+		as CollisionShape2D).shape as RectangleShape2D).size.x
 
-onready var _sprite_offset_x: int =\
-		($CollisionShape2D/Sprite as Sprite).offset.x
+@onready var _sprite_offset_x :=\
+		int(($CollisionShape2D/Sprite2D as Sprite2D).offset.x)
 
 
 func _ready() -> void:
 	set_physics_process(false)
 
-	# warning-ignore:return_value_discarded
-	connect("area_entered", self, "_on_area_entered")
+	area_entered.connect(_on_area_entered.unbind(1))
 
 
 func _unhandled_input(_event: InputEvent) -> void:
@@ -52,9 +51,10 @@ func _unhandled_input(_event: InputEvent) -> void:
 		($AnimationPlayer as AnimationPlayer).queue("idle")
 
 	if _direction_speed != 0:
-		($CollisionShape2D/Sprite as Sprite).offset.x =\
+		($CollisionShape2D/Sprite2D as Sprite2D).offset.x =\
 				abs(_sprite_offset_x) * _direction_speed
-		($CollisionShape2D/Sprite as Sprite).flip_h = _direction_speed == -1
+		($CollisionShape2D/Sprite2D as Sprite2D).flip_h =\
+				_direction_speed == -1
 
 	_direction_speed *= SPEED
 
@@ -72,7 +72,7 @@ func disable_hitbox() -> void:
 	($CollisionShape2D as CollisionShape2D).disabled = true
 
 
-func _on_area_entered(_area: Area2D) -> void:
+func _on_area_entered() -> void:
 	set_physics_process(false)
 
 	($AnimationPlayer as AnimationPlayer).play("fall")

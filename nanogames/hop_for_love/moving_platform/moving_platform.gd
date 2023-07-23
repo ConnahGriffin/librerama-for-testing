@@ -27,7 +27,8 @@ func move(remote_target: NodePath) -> void:
 
 	# Make transformer act from the position of the target's landing.
 	($CollisionShape2D/RemoteTransform2D as RemoteTransform2D).position.x =\
-			get_node(remote_target).global_position.x - global_position.x
+			(get_node(remote_target) as Area2D).\
+			global_position.x - global_position.x
 
 	($CollisionShape2D/RemoteTransform2D as RemoteTransform2D).remote_path =\
 			remote_target
@@ -42,4 +43,4 @@ func stop() -> void:
 	($CollisionShape2D/RemoteTransform2D as RemoteTransform2D).remote_path =\
 			NodePath()
 
-	($AnimationPlayer as AnimationPlayer).stop(false)
+	($AnimationPlayer as AnimationPlayer).stop(true)

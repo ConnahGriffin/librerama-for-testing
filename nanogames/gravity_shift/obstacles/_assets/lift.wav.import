@@ -1,13 +1,14 @@
 [remap]
 
 importer="wav"
-type="AudioStreamSample"
-path="res://.import/lift.wav-a4c0748bdd9b8fd1441461b0f0493281.sample"
+type="AudioStreamWAV"
+uid="uid://biq52ivlr1aqs"
+path="res://.godot/imported/lift.wav-a4c0748bdd9b8fd1441461b0f0493281.sample"
 
 [deps]
 
 source_file="res://nanogames/gravity_shift/obstacles/_assets/lift.wav"
-dest_files=[ "res://.import/lift.wav-a4c0748bdd9b8fd1441461b0f0493281.sample" ]
+dest_files=["res://.godot/imported/lift.wav-a4c0748bdd9b8fd1441461b0f0493281.sample"]
 
 [params]
 
@@ -17,5 +18,7 @@ force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false
 edit/normalize=false
-edit/loop=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
 compress/mode=0

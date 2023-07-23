@@ -41,10 +41,10 @@ var _was_purchase_made := false
 
 var _dialog_text_current := ""
 
+var _yielder := GameManager.Yielder.new()
 var _dialog_tree: Dictionary
-var _yield: GDScriptFunctionState
 
-onready var _music := $Music as AudioStreamPlayer
+@onready var _music := $Music as AudioStreamPlayer
 
 
 func _ready() -> void:
@@ -56,13 +56,12 @@ func _ready() -> void:
 			ArcadeManager.get_owned_official_nanogames().size()
 
 	if nanogames_owned == 0:
-		var arcade := $Menu/Play/Arcade as Button
-		# translation-extract:"Locked"
-		arcade.text = "Locked"
+		var arcade := %Arcade as Button
+		arcade.text = tr("Locked")
 		arcade.disabled = true
 		arcade.theme_type_variation = "ButtonLocked"
 	else:
-		($Menu/Play/Arcade as Button).theme_type_variation = "ButtonHighlight"\
+		(%Arcade as Button).theme_type_variation = "ButtonHighlight"\
 				if ArcadeManager.has_highlighted_owned_nanogames() or\
 				ArcadeManager.is_statistics_highlighted() else "ButtonPositive"
 
@@ -70,8 +69,7 @@ func _ready() -> void:
 #	if nanogames_owned < ArcadeManager.PRIZES_UNLOCK_NANOGAME_QUANTITY:
 	if true:
 		var backpack := $Menu/Play/Backpack as Button
-		# translation-extract:"Coming Soon"
-		backpack.text = "Coming Soon"
+		backpack.text = tr("Coming Soon")
 		backpack.disabled = true
 		backpack.theme_type_variation = "ButtonLocked"
 
@@ -81,26 +79,22 @@ func _ready() -> void:
 	if GameManager.get_previous_scene_name() == "Intro":
 		($Door as AudioStreamPlayer).play()
 
-	# warning-ignore:return_value_discarded
-	GameManager.connect("control_type_changed", self,
-			"_on_GameManager_control_type_changed")
-	_on_GameManager_control_type_changed()
+	GameManager.control_type_changed.connect(
+			_on_game_manager_control_type_changed)
+	_on_game_manager_control_type_changed()
 
-	# warning-ignore:return_value_discarded
-	GameManager.connect("dim_changed", $MenuNoise as AudioStreamPlayer, "play")
+	GameManager.dim_changed.connect(($MenuNoise as AudioStreamPlayer).play)
+	GameManager.faded_out.connect(_on_game_manager_faded_out)
 
-	# warning-ignore:return_value_discarded
-	GameManager.connect("faded_out", self, "_on_GameManager_faded_out")
-
-	# warning-ignore:return_value_discarded
-	ArcadeManager.connect(
-			"tickets_removed", self, "set", ["_was_purchase_made", true])
+	ArcadeManager.tickets_removed.connect(set.bind("_was_purchase_made", true))
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_TRANSLATION_CHANGED:
-		($Speech/Bubble/Text as RichTextLabel).bbcode_text =\
-				tr(_dialog_text_current)
+	match what:
+		NOTIFICATION_TRANSLATION_CHANGED:
+			(%Text as RichTextLabel).text = tr(_dialog_text_current)
+		NOTIFICATION_LAYOUT_DIRECTION_CHANGED:
+			($Assistant as TextureRect).flip_h = is_layout_rtl()
 
 
 # Only active when yielding is forced in the last bit of dialog.
@@ -109,12 +103,12 @@ func _input(event: InputEvent) -> void:
 			event is InputEventJoypadButton:
 		set_process_input(false)
 
-		_resume_yield()
+		_yielder.resume()
 
 
 func _update_day_state() -> void:
-	var time: Dictionary = OS.get_time()
-	($DayColor as ColorRect).color = DAY_COLOR.interpolate(
+	var time: Dictionary = Time.get_time_dict_from_system()
+	($DayColor as ColorRect).color = DAY_COLOR.sample(
 			1.0 / DAY_MINUTES * (time.hour * 60 + time.minute))
 
 	# TODO: Handle multiple staff once they are available.
@@ -122,81 +116,80 @@ func _update_day_state() -> void:
 	if assistant_name == _assistant_name:
 		return
 
-	_assistant_path = "res://places/lobby/assistants/" + assistant_name + "/"
+	_assistant_path =\
+			"res://places/lobby/assistants".path_join(assistant_name)
 
-	var file := File.new()
-	# warning-ignore:return_value_discarded
-	file.open(_assistant_path + "dialog.json", File.READ)
-	_dialog_tree = parse_json(file.get_as_text())
+	var file: FileAccess = FileAccess.open(
+			_assistant_path.path_join("dialog.json"), FileAccess.READ)
+	_dialog_tree = JSON.parse_string(file.get_as_text())
+	file.close()
 
 	_can_talk = true
-	($Speech/Talk as Button).show()
+	(%Talk as Button).show()
 
 	var assistant := $Assistant as TextureRect
 
 	# Update assistant immediately if there's no name set, as that means
 	# none was loaded before.
-	if _assistant_name.empty():
+	if _assistant_name.is_empty():
 		_assistant_name = assistant_name
 
-		assistant.texture = load(_assistant_path + "_assets/poses/idle.png")
+		assistant.texture =\
+				load(_assistant_path.path_join("_assets/poses/idle.png"))
 
-		_music.stream = load(_assistant_path + "_assets/music.ogg")
+		_music.stream = load(_assistant_path.path_join("_assets/music.ogg"))
 		_music.play()
 
-		($AssistantNoise as AudioStreamPlayer).stream.audio_stream =\
-				load(_assistant_path + "_assets/noise.wav")
+		($AssistantNoise as AudioStreamPlayer).stream.set_stream(
+				0, load(_assistant_path.path_join("_assets/noise.wav")))
 
 		return
 
 	# TODO: Uncomment once there's more staff.
 #	_assistant_name = assistant_name
 #
-#	_resume_yield()
+#	_yielder.resume()
 #	($Speech as VBoxContainer).hide()
 #
 #	var tween := $Tween as Tween
-#	# warning-ignore:return_value_discarded
-#	tween.remove_all()
-#
-#	# warning-ignore:return_value_discarded
 #	tween.interpolate_method(
 #			assistant, "self_modulate:a", 1, 0, ASSISTANT_FADE_LENGTH)
-#	# warning-ignore:return_value_discarded
 #	tween.interpolate_callback(assistant, ASSISTANT_FADE_LENGTH,
 #			"set_texture", load(_assistant_path + "_assets/poses/idle.png"))
-#	# warning-ignore:return_value_discarded
 #	tween.interpolate_method(assistant, "self_modulate:a", 0, 1,
 #			ASSISTANT_FADE_LENGTH, Tween.TRANS_LINEAR, Tween.EASE_IN_OUT,
 #			ASSISTANT_FADE_LENGTH)
 #
-#	# warning-ignore:return_value_discarded
 #	tween.interpolate_method(
 #			self, "_set_volume_music", 1, 0, ASSISTANT_FADE_LENGTH)
-#	# warning-ignore:return_value_discarded
 #	tween.interpolate_callback(_music, ASSISTANT_FADE_LENGTH, "set_stream",
 #			load(_assistant_path + "_assets/music.ogg"))
-#	# warning-ignore:return_value_discarded
 #	tween.interpolate_method(self, "_set_volume_music", 0, 1,
 #			ASSISTANT_FADE_LENGTH, Tween.TRANS_LINEAR, Tween.EASE_IN_OUT,
 #			ASSISTANT_FADE_LENGTH)
 #
-#	# warning-ignore:return_value_discarded
 #	tween.interpolate_callback(
 #			self, ASSISTANT_FADE_LENGTH, "_start_dialog", "replacedAssistant")
-#	# warning-ignore:return_value_discarded
 #	tween.interpolate_callback(
 #			$Speech as VBoxContainer, ASSISTANT_FADE_LENGTH, "show")
-#
-#	# warning-ignore:return_value_discarded
-#	tween.start()
 
 
-func _start_dialog(topic: String, is_forcing_yield:=false) -> void:
+func _start_dialog(topic: String, is_leaving:=false) -> void:
+	var next := $Speech/Next as Button
+
+	# Finish off the previous dialog if it's in an `await` state.
+	if _is_dialog_happening:
+		_is_dialog_happening = false
+
+		if _yielder.is_active():
+			_yielder.resume()
+		elif next.visible:
+			next.pressed.emit()
+
 	_is_dialog_happening = true
 
-	($Speech/Buy as Button).hide()
-	($Speech/Talk as Button).hide()
+	(%Buy as Button).hide()
+	(%Talk as Button).hide()
 
 	var dialog: Array =\
 			_dialog_tree[topic][randi() % _dialog_tree[topic].size()]
@@ -204,7 +197,6 @@ func _start_dialog(topic: String, is_forcing_yield:=false) -> void:
 
 	var assistant := $Assistant as TextureRect
 	var skip := $Speech/Skip as Button
-	var next := $Speech/Next as Button
 
 	skip.hide()
 	next.hide()
@@ -219,32 +211,41 @@ func _start_dialog(topic: String, is_forcing_yield:=false) -> void:
 			text = element
 
 			if i == 0:
-				assistant.texture =\
-						load(_assistant_path + "_assets/poses/idle.png")
+				assistant.texture = load(
+						_assistant_path.path_join("_assets/poses/idle.png"))
 		else:
 			text = element["text"]
 
-			assistant.texture = load(_assistant_path + "_assets/poses/" +
-					element["sprite"] + ".png")
+			assistant.texture =\
+					load(_assistant_path.path_join("_assets/poses/").path_join(
+							element["sprite"] + ".png"))
 
 		if i < dialog_size - 1:
 			skip.show()
 			skip.grab_focus()
-			yield(_speak_dialog_text(text), "completed")
+
+			await _speak_dialog_text(text)
+			if not _is_dialog_happening:
+				return
 
 			next.show()
 			if skip.has_focus():
 				next.grab_focus()
 			skip.hide()
-			yield(next, "pressed")
-		elif is_forcing_yield:
+
+			await next.pressed
+			if not _is_dialog_happening:
+				return
+		elif is_leaving:
 			set_process_input(true)
 
-			yield(_speak_dialog_text(text), "completed")
-
+			await _speak_dialog_text(text)
 			set_process_input(false)
+
+			if not _is_dialog_happening:
+				return
 		else:
-			_speak_dialog_text(text, false)
+			_speak_dialog_text(text)
 
 		skip.hide()
 		next.hide()
@@ -252,58 +253,45 @@ func _start_dialog(topic: String, is_forcing_yield:=false) -> void:
 	_is_dialog_happening = false
 
 
-func _speak_dialog_text(text: String, is_yielding:=true) -> void:
+func _speak_dialog_text(text: String) -> void:
+	if _yielder.is_active():
+		_yielder.resume()
+
 	_dialog_text_current = text
 
-	var text_node := $Speech/Bubble/Text as RichTextLabel
-	text_node.bbcode_text = tr(text)
+	var text_node := %Text as RichTextLabel
+	text_node.text = tr(text)
 
-	var tween := $Tween as Tween
-	# warning-ignore:return_value_discarded
-	tween.remove_all()
-	# warning-ignore:return_value_discarded
-	tween.interpolate_property(text_node, "percent_visible", 0, 1,
-			text.length() *  SPEAK_LETTER_TIME_VALUE)
-	# warning-ignore:return_value_discarded
-	tween.start()
+	var tween: Tween = create_tween()
+	tween.tween_property(text_node, "visible_ratio", 1,
+			text.length() *  SPEAK_LETTER_TIME_VALUE).from(0.0)
 
 	($AssistantNoise as AudioStreamPlayer).play()
 
-	if not is_yielding:
-		return
+	tween.finished.connect(_yielder.resume, CONNECT_ONE_SHOT)
+	_yielder.resumed.connect(tween.kill, CONNECT_ONE_SHOT)
 
-	# warning-ignore:function_may_yield
-	_yield = _yield_state()
+	_yielder.activate()
 	# Wait for assistant to finish speaking, or for the player to skip it.
 	# Either will resume the yield.
-	yield(_yield, "completed")
+	await _yielder.resumed
 
-	# warning-ignore:return_value_discarded
-	tween.remove_all()
-
-	text_node.percent_visible = 1
-
-
-# Returns a `GDScriptFunctionState`, necessary to control the yield's state.
-func _yield_state() -> void:
-	yield()
-
-
-func _resume_yield() -> void:
-	if _yield != null and _yield.is_valid():
-		_yield.resume()
+	text_node.visible_ratio = 1
 
 
 func _update_volume_music(volume: float) -> void:
-	_music.volume_db = linear2db(volume)
+	_music.volume_db = linear_to_db(volume)
 
 
-func _on_Text_meta_clicked(meta: String) -> void:
-	# warning-ignore:return_value_discarded
+func _on_text_meta_clicked(meta: String) -> void:
 	OS.shell_open(meta)
 
 
-func _on_Buy_pressed() -> void:
+func _on_skip_pressed():
+	_yielder.resume()
+
+
+func _on_buy_pressed() -> void:
 	($Speech as VBoxContainer).hide()
 	($Menu as HBoxContainer).hide()
 
@@ -312,111 +300,111 @@ func _on_Buy_pressed() -> void:
 	($MenuNoise as AudioStreamPlayer).play()
 
 
-func _on_Talk_pressed() -> void:
+func _on_talk_pressed() -> void:
 	_can_talk = false
 
-	# warning-ignore:function_may_yield
-	var yield_result: GDScriptFunctionState = _start_dialog("talkGeneric")
-	if yield_result != null:
-		yield(yield_result, "completed")
+	await _start_dialog("talkGeneric")
 
-	($Speech/Buy as Button).show()
-	($Speech/Buy as Button).grab_focus()
+	(%Buy as Button).show()
+	(%Buy as Button).grab_focus()
 
 
-func _on_Arcade_pressed() -> void:
+func _on_arcade_pressed() -> void:
 	($Menu as HBoxContainer).hide()
 
-	yield(_start_dialog("cutoffMidSpeech" if _is_dialog_happening
-			else "goingToPlay", true), "completed")
+	await _start_dialog("cutoffMidSpeech" if _is_dialog_happening
+			else "goingToPlay", true)
 
 	GameManager.switch_main_scene(
 			"res://places/arcade_machine/arcade_machine.tscn")
 
 
-func _on_Backpack_pressed() -> void:
+func _on_backpack_pressed() -> void:
 	pass
 	# TODO: Uncomment when the backpack is implemented.
 #	($Menu as HBoxContainer).hide()
 #
-#	yield(_start_dialog("cutoffMidSpeech" if _is_dialog_happening
-#			else "goingToPlay", true), "completed")
+#	await _start_dialog("cutoffMidSpeech" if _is_dialog_happening
+#			else "goingToPlay", true)
 #
 #	GameManager.switch_main_scene("res://places/backpack/backpack.tscn")
 
 
-func _on_Quit_pressed() -> void:
+func _on_quit_pressed() -> void:
 	($Menu as HBoxContainer).hide()
 	($Door as AudioStreamPlayer).play()
 
-	yield(_start_dialog("cutoffMidSpeech" if _is_dialog_happening
-			else "goodbye", true), "completed")
+	await _start_dialog(
+			"cutoffMidSpeech" if _is_dialog_happening else "goodbye", true)
 
 	GameManager.fade_in()
 
-	yield(GameManager, "faded_in")
+	await GameManager.faded_in
 	get_tree().quit()
 
 
-func _on_BuyMenu_hide() -> void:
+func _on_buy_menu_hidden() -> void:
 	if _was_purchase_made:
 		_was_purchase_made = false
 
 		_start_dialog("purchaseMade")
 
-		($Menu/Play/Arcade as Button).theme_type_variation = "ButtonHighlight"\
+		(%Arcade as Button).theme_type_variation = "ButtonHighlight"\
 				if ArcadeManager.has_highlighted_owned_nanogames() or\
 				ArcadeManager.is_statistics_highlighted() else "ButtonPositive"
 
-		($Speech/Buy as Button).show()
+		(%Buy as Button).show()
 		if _can_talk:
-			($Speech/Talk as Button).show()
+			(%Talk as Button).show()
 
 	($Speech as VBoxContainer).show()
 	($Menu as HBoxContainer).show()
 
 	($MenuNoise as AudioStreamPlayer).play()
 
-	yield(get_tree(), "idle_frame")
-	($Speech/Buy as Button).grab_focus()
+	await get_tree().process_frame
+	(%Buy as Button).grab_focus()
 
 
-func _on_AssistantNoise_finished() -> void:
+func _on_assistant_noise_finished() -> void:
 	# Keep playing the sound if the assistant hasn't finshed speaking.
-	if ($Speech/Bubble/Text as RichTextLabel).percent_visible < 1:
+	if (%Text as RichTextLabel).visible_ratio < 1:
 		($AssistantNoise as AudioStreamPlayer).play()
 
 
-func _on_GameManager_faded_out() -> void:
+func _on_game_manager_faded_out() -> void:
 	($Speech as VBoxContainer).show()
 
-	if GameManager.get_previous_scene_name() == "Intro":
-		# Start the introductory stuff if no nanogames are owned, as it's the very
-		# first play. Otherwise, business as usual.
-		if ArcadeManager.get_owned_official_nanogames().empty():
-			yield(_start_dialog("firstTimePlaying"), "completed")
+	var arcade = %Arcade as Button
 
-			($Menu/Play/Arcade as Button).text = "Arcade"
-			($Menu/Play/Arcade as Button).disabled = false
-			($Menu/Play/Arcade as Button).grab_focus()
+	if GameManager.get_previous_scene_name() == "Intro":
+		# Start the introductory stuff if no nanogames are owned, as it's the
+		# very first play. Otherwise, business as usual.
+		if ArcadeManager.get_owned_official_nanogames().is_empty():
+			await _start_dialog("firstTimePlaying")
+
+			arcade.text = "Arcade"
+			arcade.disabled = false
+			arcade.grab_focus()
 
 			return
-		else:
-			# Don't let the welcome dialog get in the player's way every time, so
-			# no yielding.
-			_start_dialog("welcomeGeneric")
+
+		# Don't let the welcome dialog get in the player's way every time,
+		# so no awaiting.
+		_start_dialog("welcomeGeneric")
 	else:
 		_start_dialog("cameBack")
 
 	($Speech/Buy as Button).show()
-	($Speech/Talk as Button).show()
+	(%Talk as Button).show()
 
-	($Menu/Play/Arcade as Button).grab_focus()
+	arcade.grab_focus()
 
 
-func _on_GameManager_control_type_changed() -> void:
+func _on_game_manager_control_type_changed() -> void:
 	if GameManager.is_using_joypad():
-		var focus_joypad: StyleBox = theme.get_stylebox("focus_joypad", "Misc")
+		var focus_joypad: StyleBox =\
+				theme.get_stylebox("focus_joypad", "Focus")
 		theme.set_stylebox("focus", "Button", focus_joypad)
 		theme.set_stylebox("focus", "LineEdit", focus_joypad)
 		theme.set_stylebox("focus", "RichTextLabel", focus_joypad)
@@ -425,7 +413,7 @@ func _on_GameManager_control_type_changed() -> void:
 
 		if not OS.has_feature("mobile"):
 			theme.set_stylebox(
-					"focus", "Button", theme.get_stylebox("focus", "Misc"))
+					"focus", "Button", theme.get_stylebox("focus", "Focus"))
 		else:
 			theme.set_stylebox("focus", "Button", style_empty)
 

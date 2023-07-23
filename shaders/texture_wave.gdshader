@@ -21,13 +21,18 @@
 shader_type canvas_item;
 
 const float MODULUS = 1000.0;
-const float PI = 3.141592;
+
+varying float modulate;
 
 uniform vec2 speed;
 uniform vec2 waves;
 uniform vec2 strength;
 
 uniform float interval;
+
+void vertex() {
+	modulate = COLOR.a;
+}
 
 void fragment() {
 	float time = TIME;
@@ -42,5 +47,7 @@ void fragment() {
 	distortion.x = sin(time * speed.y + UV.y * waves.y * PI) * strength.y;
 	distortion.y = sin(time * speed.x + UV.x * waves.x * PI) * strength.x;
 
-	COLOR *= texture(TEXTURE, UV + distortion * TEXTURE_PIXEL_SIZE);
+	vec4 result = texture(TEXTURE, UV + distortion * TEXTURE_PIXEL_SIZE);
+	COLOR = result;
+	COLOR.a *= modulate;
 }

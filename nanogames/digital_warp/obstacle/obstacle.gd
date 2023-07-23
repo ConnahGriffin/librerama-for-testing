@@ -26,27 +26,24 @@ signal traveled
 const TRAVEL_DISTANCE = 340
 
 
-func travel(rotation: float) -> void:
-	var tween := $Tween as Tween
-	# warning-ignore:return_value_discarded
-	tween.interpolate_property(self, "position", position,
-			position + Vector2.DOWN.rotated(rotation) * TRAVEL_DISTANCE,
-			($AnimationPlayer as AnimationPlayer).get_animation(
-					"travel").length)
-	# warning-ignore:return_value_discarded
-	tween.start()
+func travel(travel_rotation: float) -> void:
+	var tween: Tween = create_tween()
+	tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	tween.tween_property(self, "position", position + Vector2.DOWN.rotated(
+			travel_rotation) * TRAVEL_DISTANCE, ($AnimationPlayer as
+					AnimationPlayer).get_animation("travel").length)
 
-	($Sprite as Sprite).rotation = rotation
+	($Sprite2D as Sprite2D).rotation = travel_rotation
 
 	# Randomly flip the sprite and particles to add variation.
 	if randi() % 2 == 0:
-		($Sprite as Sprite).flip_h = true
-		($Sprite/Trail as Particles2D).scale.x = -1
+		($Sprite2D as Sprite2D).flip_h = true
+		($Sprite2D/Trail as GPUParticles2D).scale.x = -1
 
 	($AnimationPlayer as AnimationPlayer).play("travel")
 
 
-func _on_AnimationPlayer_animation_finished(_anim_name: String) -> void:
-	emit_signal("traveled")
+func _on_animation_player_animation_finished() -> void:
+	traveled.emit()
 
 	queue_free()

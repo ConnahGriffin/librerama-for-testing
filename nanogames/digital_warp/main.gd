@@ -21,7 +21,7 @@
 extends Node2D
 
 
-signal ended(has_won)
+signal ended(has_won: bool)
 
 const OBSTACLE_DISTANCE = 0.5
 const Obstacle = preload("res://nanogames/digital_warp/obstacle/obstacle.tscn")
@@ -49,7 +49,7 @@ func _spawn_obstacle() -> void:
 	var camera_position: Vector2 = ($Camera2D as Camera2D).position
 	var past_rotations := []
 	for i in _difficulty:
-		var obstacle := Obstacle.instance() as Area2D
+		var obstacle := Obstacle.instantiate() as Area2D
 		add_child(obstacle)
 		obstacle.position = camera_position
 
@@ -57,10 +57,9 @@ func _spawn_obstacle() -> void:
 		# Make the first one always focus around the player.
 		if i == 0:
 			travel_rotation = wrapf(($Spaceship as Area2D).rotation +\
-					rand_range(-OBSTACLE_DISTANCE, OBSTACLE_DISTANCE), 0, TAU)
+					randf_range(-OBSTACLE_DISTANCE, OBSTACLE_DISTANCE), 0, TAU)
 
-			# warning-ignore:return_value_discarded
-			obstacle.connect("traveled", self, "_spawn_obstacle")
+			obstacle.traveled.connect(_spawn_obstacle)
 		else:
 			while true:
 				travel_rotation = TAU * randf()
@@ -90,7 +89,7 @@ func _spawn_obstacle() -> void:
 		past_rotations.append(travel_rotation)
 
 
-func _on_Spaceship_hit() -> void:
+func _on_spaceship_hit() -> void:
 	_has_ended = true
 
-	emit_signal("ended", false)
+	ended.emit(false)

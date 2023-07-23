@@ -32,8 +32,7 @@ var _movement_area := Rect2()
 func _ready() -> void:
 	set_physics_process(false)
 
-	# warning-ignore:return_value_discarded
-	connect("area_entered", self, "_on_area_entered")
+	area_entered.connect(_on_area_entered)
 
 
 func _physics_process(delta: float) -> void:
@@ -58,17 +57,17 @@ func _physics_process(delta: float) -> void:
 
 
 func _show_growl_frame() -> void:
-	($Sprite as Sprite).frame = 2 if randi() % EASTER_EGG_CHANCE > 0 else 3
+	($Sprite2D as Sprite2D).frame = 2 if randi() % EASTER_EGG_CHANCE > 0 else 3
 
 
 func enable_walk(movement_area: Rect2) -> void:
-	($Sprite as Sprite).frame = 1
+	($Sprite2D as Sprite2D).frame = 1
 
-	($Sleep as Particles2D).restart()
-	($Sleep as Particles2D).emitting = false
+	($Sleep as GPUParticles2D).restart()
+	($Sleep as GPUParticles2D).emitting = false
 
-	var hitbox_extents: Vector2 =\
-			($CollisionShape2D as CollisionShape2D).shape.extents
+	var hitbox_extents: Vector2 = (($CollisionShape2D as CollisionShape2D).
+			shape as RectangleShape2D).size
 	movement_area.position.x += hitbox_extents.x
 	movement_area.position.y += hitbox_extents.y
 	movement_area.size.x -= hitbox_extents.x * 2
@@ -79,7 +78,7 @@ func enable_walk(movement_area: Rect2) -> void:
 	set_physics_process(true)
 
 	($ChangeDirection as Timer).start()
-	_on_ChangeDirection_timeout()
+	_on_change_direction_timeout()
 
 	($AnimationPlayer as AnimationPlayer).play("walk")
 
@@ -89,13 +88,14 @@ func disable_hitbox() -> void:
 
 
 func get_hitbox_extents() -> Vector2:
-	return ($CollisionShape2D as CollisionShape2D).shape.extents
+	return (($CollisionShape2D as CollisionShape2D).
+			shape as RectangleShape2D).size
 
 
 func _on_area_entered(_area: Area2D):
 	set_physics_process(false)
 
-	($Sprite as Sprite).flip_h = _direction_speed.x < 0\
+	($Sprite2D as Sprite2D).flip_h = _direction_speed.x < 0\
 			if _direction_speed.x != 0 else randi() % 2 == 0
 
 	# Defer it, to avoid error about flushing queries in physical objects.
@@ -104,5 +104,5 @@ func _on_area_entered(_area: Area2D):
 	($AnimationPlayer as AnimationPlayer).play("growl")
 
 
-func _on_ChangeDirection_timeout() -> void:
+func _on_change_direction_timeout() -> void:
 	_direction_speed = Vector2.UP.rotated(TAU * randf()) * SPEED

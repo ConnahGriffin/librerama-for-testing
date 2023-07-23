@@ -22,13 +22,13 @@ extends Control
 
 
 var _purchase_cost := 0
-var _purchase_requester: Control
+var _purchase_callback: Callable
 
 
 func _ready() -> void:
 	set_process_input(false)
 
-	($VBoxContainer/TopBar/Space as Control).rect_min_size.x =\
+	($VBoxContainer/TopBar/Space as Control).custom_minimum_size.x =\
 			($VBoxContainer/TopBar/Back as Button).get_minimum_size().x
 
 	($VBoxContainer/TopBar/Space/Tickets/Quantity as Label).text =\
@@ -40,18 +40,18 @@ func _ready() -> void:
 	# TODO: Uncomment once the feature is implemented.
 #	if nanogames_owned < ArcadeManager.PRIZES_UNLOCK_NANOGAME_QUANTITY:
 	if true:
-		($VBoxContainer/TabContainer as TabContainer).set_tab_disabled(1, true)
-		# translation-extract:"Coming Soon"
-		($VBoxContainer/TabContainer as TabContainer).set_tab_title(
-				1, "Coming Soon")
+		($VBoxContainer/Shadow/TabContainer as TabContainer).set_tab_disabled(
+				1, true)
+		($VBoxContainer/Shadow/TabContainer as TabContainer).set_tab_title(
+				1, tr("Coming Soon"))
 
 	# Same as above.
 #	if nanogames_owned < ArcadeManager.THEMES_UNLOCK_NANOGAME_QUANTITY:
 	if true:
-		($VBoxContainer/TabContainer as TabContainer).set_tab_disabled(2, true)
-		# translation-extract:"Coming Soon"
-		($VBoxContainer/TabContainer as TabContainer).set_tab_title(
-				2, "Coming Soon")
+		($VBoxContainer/Shadow/TabContainer as TabContainer).set_tab_disabled(
+				2, true)
+		($VBoxContainer/Shadow/TabContainer as TabContainer).set_tab_title(
+				2, tr("Coming Soon"))
 
 
 func _notification(what: int) -> void:
@@ -60,19 +60,15 @@ func _notification(what: int) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("menu_back") and\
-			not get_viewport().gui_has_modal_stack():
+	if event.is_action_pressed("menu_back"):
 		hide()
 
 
-func _on_purchase_requested(item_name: String, cost: int,
-		requester: Control) -> void:
+func _on_purchase_requested(
+		item_name: String, cost: int, callback: Callable) -> void:
 	_purchase_cost = cost
-	_purchase_requester = requester
+	_purchase_callback = callback
 
-	# translation-extract:'[center][b]Confirm Purchase[/b][/center]\n\nDo you
-	# want to buy [b]"%s"[/b] for the price of [b]%d[/b] tickets? This will
-	# leave you with [b]%s[/b] tickets to spare.'
 	($ConfirmPurchase as TextDialog).text = tr(
 			"[center][b]Confirm Purchase[/b][/center]\n\nDo you want to buy " +
 			'[b]"%s"[/b] for the price of [b]%d[/b] tickets? This will ' +
@@ -82,12 +78,12 @@ func _on_purchase_requested(item_name: String, cost: int,
 	($ConfirmPurchase as TextDialog).popup_centered()
 
 
-func _on_ConfirmPurchase_ok_pressed() -> void:
+func _on_confirm_purchase_ok_pressed() -> void:
 	ArcadeManager.tickets -= _purchase_cost
 	($VBoxContainer/TopBar/Space/Tickets/Quantity as Label).text =\
 			str(ArcadeManager.tickets)
 
-	_purchase_requester.confirm_purchase()
+	_purchase_callback.call()
 
 	ArcadeManager.save_data()
 

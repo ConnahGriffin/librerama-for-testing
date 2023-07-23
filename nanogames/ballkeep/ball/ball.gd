@@ -18,7 +18,7 @@
 # along with Librerama.  If not, see <http://www.gnu.org/licenses/>.          #
 ###############################################################################
 
-extends KinematicBody2D
+extends CharacterBody2D
 
 
 const SPEED_MAX = 345
@@ -38,15 +38,16 @@ func _physics_process(delta: float) -> void:
 
 		_speed /= SPEED_START_BASE
 
-	_speed = _speed.bounce(collision.normal)
+	_speed = _speed.bounce(collision.get_normal())
 
-	($Spark as Particles2D).global_position = collision.position
-	($Spark as Particles2D).emitting = true
+	($Spark as GPUParticles2D).global_position = collision.get_position()
+	($Spark as GPUParticles2D).emitting = true
 
 	($Bounce as AudioStreamPlayer2D).play()
 
 
-func direct_to(rotation: float) -> void:
+func direct_to(rotation_direction: float) -> void:
 	_has_bounced_once = false
 
-	_speed = Vector2(0, SPEED_MAX * SPEED_START_BASE).rotated(rotation)
+	_speed = Vector2(0, SPEED_MAX * SPEED_START_BASE).rotated(
+			rotation_direction)

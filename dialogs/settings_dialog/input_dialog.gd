@@ -21,6 +21,8 @@
 extends TextDialog
 
 
+var _is_waiting_input := false
+
 var _has_joypad := false
 
 var _input_name := ""
@@ -28,9 +30,12 @@ var _event: InputEvent
 
 
 func _ready() -> void:
+	super._ready()
+
 	update_on_translation_change = false
 
-	rect_size = Vector2(700, 300)
+	min_size = Vector2(700, 300)
+	reset_size()
 
 	set_confirmation_mode(true)
 
@@ -39,24 +44,30 @@ func _ready() -> void:
 
 func _notification(what: int) -> void:
 	match what:
-		NOTIFICATION_POST_POPUP:
-			_has_joypad = GameManager.is_using_joypad()
+		NOTIFICATION_VISIBILITY_CHANGED:
+			if visible:
+				_is_waiting_input = true
 
-			_input_name = ""
-			_event = null
+				_has_joypad = GameManager.is_using_joypad()
 
-			_update_text()
+				_input_name = ""
+				_event = null
 
-			set_ok_enabled(false)
+				_update_text()
 
-			set_process_input(true)
-		NOTIFICATION_POPUP_HIDE:
-			set_process_input(false)
+				set_ok_enabled(false)
+			else:
+				_is_waiting_input = false
 		NOTIFICATION_TRANSLATION_CHANGED:
 			_update_text()
 
 
 func _input(event: InputEvent) -> void:
+	super._input(event)
+
+	if not _is_waiting_input or not visible:
+		return
+
 	if _has_joypad:
 		if not event is InputEventJoypadButton and\
 				not event is InputEventJoypadMotion:
@@ -64,10 +75,12 @@ func _input(event: InputEvent) -> void:
 	elif not event is InputEventKey:
 		return
 
-	if event.is_action("pause") or event.is_action("ui_cancel"):
+	if event.is_action("pause"):
 		_update_text(true)
 
 		return
+
+	gui_release_focus()
 
 	if event is InputEventJoypadMotion:
 		if abs(event.axis_value) < NanogamePlayer.JOYSTICK_DEADZONE:
@@ -77,59 +90,62 @@ func _input(event: InputEvent) -> void:
 	else:
 		event.pressed = true
 
+	_is_waiting_input = false
+
 	_event = event
-	accept_event()
 
 	_update_text()
 
 	set_ok_enabled(true)
-
-	set_process_input(false)
+	give_close_focus.call_deferred()
 
 
 func _update_text(is_invalid:=false) -> void:
 	var instructions := ""
 	if is_invalid:
-		# translation-extract:"Invalid input, try another."
-		instructions = "Invalid input, try another."
+		instructions = tr("Invalid input, try another.")
 	elif _event == null:
-		# translation-extract:"Press the desired new input in your joypad."
-		# translation-extract:"Press the desired new input in your keyboard."
-		instructions = "Press the desired new input in your joypad."\
+		instructions = tr("Press the desired new input in your joypad.")\
 				if _has_joypad else\
-				"Press the desired new input in your keyboard."
+				tr("Press the desired new input in your keyboard.")
 	else:
-		instructions = "Is this the new desired input?"
+		instructions = tr("Is this the new desired input?")
 
 	var input_status := ""
 	if is_invalid:
-		# translation-extract:"[Invalid Input]"
-		input_status = "[color=#" + ColorN("tomato").to_html() + "]" +\
+		input_status = "[color=#" + Color.TOMATO.to_html() + "]" +\
 				tr("[Invalid Input]") + "[/color]"
 	elif _event == null:
-		# translation-extract:"[None Selected]"
 		input_status = "[color=silver]" + tr("[None Selected]") + "[/color]"
 	else:
-		if _event is InputEventJoypadButton:
-			input_status = Input.get_joy_button_string(_event.button_index)
-		elif _event is InputEventJoypadMotion:
-			input_status = GameManager.get_joystick_name(_event)
-		else:
-			# translation-extract:"Up"
-			# translation-extract:"Down"
-			# translation-extract:"Left"
-			# translation-extract:"Right"
-			input_status = OS.get_scancode_string(_event.scancode)
+		if GameManager.is_using_joypad():
+			input_status = format_joypad_input_text(_event)
+		elif _event is InputEventKey:
+			input_status = _event.as_text_keycode()
 
-			# TODO: Remove this on Godot 4 and use translation context instead.
-			# translation-extract:"Spacebar"
 			if input_status == "Space":
-				input_status += "bar"
+				input_status = tr("Space", "Keyboard")
 
 		_input_name = input_status
 
 	set_text("[center]" + tr(instructions) + "\n\n[b]" + tr(input_status) +
 			"[/b][/center]")
+
+
+func format_joypad_input_text(event: InputEvent) -> String:
+	if not event is InputEventJoypadButton and\
+			not event is InputEventJoypadMotion:
+		return ""
+
+	var input_text: String = event.as_text()
+	input_text = input_text.substr(input_text.find("(") + 1)
+
+	var end: int = input_text.find(",")
+	if end == -1:
+		end = input_text.find(")")
+	input_text = input_text.split(input_text[end])[0]
+
+	return input_text
 
 
 func get_input() -> InputEvent:

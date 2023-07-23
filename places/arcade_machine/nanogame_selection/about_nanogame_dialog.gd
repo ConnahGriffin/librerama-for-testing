@@ -21,14 +21,13 @@
 extends TabDialog
 
 
-signal practice_mode_started(nanogame, difficulty)
-
-var _nanogame: Nanogame
+signal practice_mode_started(nanogame: Nanogame, difficulty: int)
 
 var _about := RichTextLabel.new()
 var _thirdparty := RichTextLabel.new()
+var _practice_button := MenuButton.new()
 
-var _practice_button: MenuButton
+var _nanogame: Nanogame
 
 
 func _ready() -> void:
@@ -37,11 +36,9 @@ func _ready() -> void:
 	_about.bbcode_enabled = true
 	_about.focus_mode = Control.FOCUS_ALL
 
-	# translation-extract:"About"
-	add_tab("About", _about)
+	add_tab(tr("About"), _about)
 
-	# warning-ignore:return_value_discarded
-	_about.connect("meta_clicked", self, "_on_rich_text_label_meta_clicked")
+	_about.meta_clicked.connect(OS.shell_open)
 
 
 	### Practice Mode ###
@@ -49,40 +46,31 @@ func _ready() -> void:
 	var practice_container := VBoxContainer.new()
 
 	var practice_label := Label.new()
-	# translation-extract:"The practice mode lets your sharpen your skills
-	# on a particular nanogame, without needing to worry about
-	# energy points.\n\nBe aware that tickets will not be given,
-	# and statistics will not be updated."
-	practice_label.text = "The practice mode lets your sharpen your skills " +\
-			"on a particular nanogame, without needing to worry about " +\
-			"energy points.\n\nBe aware that tickets will not be given, " +\
-			"and statistics will not be updated."
-	practice_label.autowrap = true
+	practice_label.text = tr("The practice mode lets your sharpen your " +
+			"skills on a particular nanogame, without needing to worry " +
+			"about energy points.\n\nBe aware that tickets will not be " +
+			"given, and statistics will not be updated.")
+	practice_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	practice_container.add_child(practice_label)
-	practice_label.size_flags_vertical = SIZE_EXPAND_FILL
+	practice_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
 
-	_practice_button = MenuButton.new()
 	_practice_button.flat = false
-	# translation-extract:"Choose Start Difficulty"
-	_practice_button.text = "Choose Start Difficulty"
+	_practice_button.text = tr("Choose Start Difficulty")
 	_practice_button.focus_mode = Control.FOCUS_ALL
-	_practice_button.rect_min_size.x = 250
-	_practice_button.size_flags_horizontal = SIZE_SHRINK_CENTER
+	_practice_button.custom_minimum_size.x = 250
+	_practice_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_practice_button.theme_type_variation = "ButtonPositive"
 	_practice_button.get_popup().theme_type_variation = "PopupMenuPositive"
 	practice_container.add_child(_practice_button)
 
 	_update_practice_menu()
 
-	# translation-extract:"Practice Mode"
-	add_tab("Practice Mode", practice_container)
+	add_tab(tr("Practice Mode"), practice_container)
 
-	# warning-ignore:return_value_discarded
-	_practice_button.get_popup().connect(
-			"visibility_changed", self, "_on_practice_menu_visibility_changed")
-	# warning-ignore:return_value_discarded
-	_practice_button.get_popup().connect(
-			"id_pressed", self, "_on_practice_menu_id_pressed")
+	_practice_button.get_popup().visibility_changed.connect(
+			_on_practice_menu_visibility_changed)
+	_practice_button.get_popup().id_pressed.connect(
+			_on_practice_menu_id_pressed)
 
 
 	### Third-party ###
@@ -90,24 +78,21 @@ func _ready() -> void:
 	_thirdparty.bbcode_enabled = true
 	_thirdparty.focus_mode = Control.FOCUS_ALL
 
-	# translation-extract:"Third-party"
-	add_tab("Third-party", _thirdparty)
+	add_tab(tr("Third-party"), _thirdparty)
 
-	# warning-ignore:return_value_discarded
-	_thirdparty.connect(
-			"meta_clicked", self, "_on_rich_text_label_meta_clicked")
+	_thirdparty.meta_clicked.connect(OS.shell_open)
 
 
-	# warning-ignore:return_value_discarded
-	connect("tab_changed", self, "_on_tab_changed")
+	tab_changed.connect(_on_tab_changed)
 
 
 func _notification(what: int) -> void:
 	match what:
-		NOTIFICATION_POPUP_HIDE:
-			_nanogame = null
+		NOTIFICATION_VISIBILITY_CHANGED:
+			if not visible:
+				_nanogame = null
 
-			reset()
+				reset()
 		NOTIFICATION_TRANSLATION_CHANGED:
 			_update_practice_menu()
 
@@ -128,46 +113,39 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 	_about.scroll_to_line(0)
 	_about.clear()
 
-	_about.push_align(RichTextLabel.ALIGN_CENTER)
+	_about.push_paragraph(HORIZONTAL_ALIGNMENT_CENTER)
 
-	_about.push_color(
-			ColorN("white" if not nanogame.get_name().empty() else "silver"))
+	_about.push_color(Color.WHITE
+			if not nanogame.get_nanogame_name().is_empty() else Color.SILVER)
 	_about.push_bold()
-	# translation-extract:"[No Name]"
-	_about.add_text(nanogame.get_name(true) if not nanogame.get_name().empty()
-			else tr("[No Name]"))
+	_about.add_text(nanogame.get_nanogame_name(true) if not nanogame.\
+			get_nanogame_name().is_empty() else tr("[No Name]"))
 	_about.pop()
 	_about.pop()
 	_about.newline()
 
-	_about.push_color(ColorN(
-			"white" if not nanogame.get_kickoff().empty() else "silver"))
+	_about.push_color(Color.WHITE if not nanogame.get_kickoff().is_empty()
+			else Color.SILVER)
 	_about.push_italics()
-	# translation-extract:'"%s"'
-	# translation-extract:"[No Kickoff]"
 	_about.add_text(tr('"%s"') % nanogame.get_kickoff(true)
-			if not nanogame.get_kickoff().empty() else tr("[No Kickoff]"))
+			if not nanogame.get_kickoff().is_empty() else tr("[No Kickoff]"))
 	_about.pop()
 	_about.pop()
 	_about.newline()
 
-	_about.push_color(
-			ColorN("white" if not nanogame.get_author().empty() else "silver"))
-	# translation-extract:"By %s"
-	# translation-extract:"[No Author]"
+	_about.push_color(Color.WHITE if not nanogame.get_author().is_empty()
+			else Color.SILVER)
 	_about.add_text(tr("By %s") % nanogame.get_author()
-			if not nanogame.get_author().empty() else tr("[No Author]"))
+			if not nanogame.get_author().is_empty() else tr("[No Author]"))
 	_about.pop()
 	_about.newline()
 
-	if not nanogame.get_source().empty():
+	if not nanogame.get_source().is_empty():
 		_about.push_meta(nanogame.get_source())
-		# translation-extract:"Source"
 		_about.add_text(tr("Source"))
 		_about.pop()
 	else:
-		_about.push_color(ColorN("silver"))
-		# translation-extract:"[No Source]"
+		_about.push_color(Color.SILVER)
 		_about.add_text(tr("[No Source]"))
 		_about.pop()
 
@@ -176,57 +154,43 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 
 	_about.newline()
 
-	_about.push_color(ColorN("white"
-			if not nanogame.get_description().empty() else "silver"))
-	# translation-extract:"[No Description]"
-	_about.add_text(nanogame.get_description(true)
-			if not nanogame.get_description().empty()
-			else tr("[No Description]"))
+	_about.push_color(Color.WHITE if not nanogame.get_description().is_empty()
+			else Color.SILVER)
+	_about.add_text(nanogame.get_description(true) if not nanogame.\
+			get_description().is_empty() else tr("[No Description]"))
 	_about.pop()
 	_about.newline()
 
 	_about.newline()
 
-	# translation-extract:"[b]Input:[/b] %s"
-	# warning-ignore:return_value_discarded
-	_about.append_bbcode(tr("[b]Input:[/b] %s") %
+	_about.append_text(tr("[b]Input:[/b] %s") %
 			tr(Nanogame.get_input_name(nanogame.get_input())))
 	_about.newline()
 
-	# translation-extract:"[b]Timer:[/b] %s"
-	# warning-ignore:return_value_discarded
-	_about.append_bbcode(tr("[b]Timer:[/b] %s") %
+	_about.append_text(tr("[b]Timer:[/b] %s") %
 			tr(Nanogame.get_timer_name(nanogame.get_timer())))
 	_about.newline()
 
-	# translation-extract:"[b]Tags:[/b] %s"
-	# translation-extract:"[None]"
-	# warning-ignore:return_value_discarded
-	_about.append_bbcode(tr("[b]Tags:[/b] %s") %
+	_about.append_text(tr("[b]Tags:[/b] %s") %
 			(nanogame.get_tags(ArcadeManager.community_mode or
 							TranslationServer.get_locale() != "en")
-					if not nanogame.get_tags().empty() else
+					if not nanogame.get_tags().is_empty() else
 					("[color=silver]" + tr("[None]") + "[/color]")))
 	_about.newline()
 
-	# translation-extract:"[b]Code License:[/b] %s"
-	# warning-ignore:return_value_discarded
-	_about.append_bbcode(tr("[b]Code License:[/b] %s") % ("[url=%s]%s[/url]" %
+	_about.append_text(tr("[b]Code License:[/b] %s") % ("[url=%s]%s[/url]" %
 			[Nanogame.get_license_link(nanogame.get_license_code()),
 					Nanogame.get_license_name(nanogame.get_license_code())]
 			if not Nanogame.get_license_link(
-					nanogame.get_license_code()).empty() else
+					nanogame.get_license_code()).is_empty() else
 			Nanogame.get_license_name(nanogame.get_license_code())))
 	_about.newline()
 
-	# translation-extract:"[b]Assets License:[/b] %s"
-	# warning-ignore:return_value_discarded
-	_about.append_bbcode(
-			tr("[b]Assets License:[/b] %s") % ("[url=%s]%s[/url]" %
+	_about.append_text(tr("[b]Assets License:[/b] %s") % ("[url=%s]%s[/url]" %
 			[Nanogame.get_license_link(nanogame.get_license_assets()),
 					Nanogame.get_license_name(nanogame.get_license_assets())]
 			if not Nanogame.get_license_link(
-					nanogame.get_license_assets()).empty() else
+					nanogame.get_license_assets()).is_empty() else
 			Nanogame.get_license_name(nanogame.get_license_assets())))
 
 
@@ -237,7 +201,7 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 
 	var index_max: int
 	var index_current: = 0
-	if not nanogame.get_thirdparty().empty():
+	if not nanogame.get_thirdparty().is_empty():
 		# TODO: Implement checking of right-to-left languages.
 		# Use a non-breaking space, so long names are still kept besides the
 		# bullet point.
@@ -245,21 +209,18 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 		index_max = nanogame.get_thirdparty().size() - 1
 		for i in nanogame.get_thirdparty():
 			_thirdparty.push_bold()
-			# translation-extract:"[No Name]"
 			_thirdparty.add_text(bullet_point %
-					i["name"] if not i["name"].empty() else tr("[No Name]"))
+					i["name"] if not i["name"].is_empty() else tr("[No Name]"))
 			_thirdparty.pop()
 			_thirdparty.newline()
 
 			_thirdparty.push_indent(2)
 
-			# translation-extract:"By %s"
-			# translation-extract:"[No Author]"
 			_thirdparty.add_text(tr("By %s") % i["author"]
-					if not i["author"].empty() else tr("[No Author]"))
+					if not i["author"].is_empty() else tr("[No Author]"))
 			_thirdparty.newline()
 
-			if not Nanogame.get_license_link(i["license"]).empty():
+			if not Nanogame.get_license_link(i["license"]).is_empty():
 				_thirdparty.push_meta(Nanogame.get_license_link(i["license"]))
 				_thirdparty.add_text(Nanogame.get_license_name(i["license"]))
 				_thirdparty.pop()
@@ -267,13 +228,11 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 				_thirdparty.add_text(Nanogame.get_license_name(i["license"]))
 			_thirdparty.newline()
 
-			if not i["source"].empty():
+			if not i["source"].is_empty():
 				_thirdparty.push_meta(i["source"])
-				# translation-extract:"Source"
 				_thirdparty.add_text(tr("Source"))
 				_thirdparty.pop()
 			else:
-				# translation-extract:"[No Source]"
 				_thirdparty.add_text(tr("[No Source]"))
 
 			_thirdparty.pop()
@@ -284,8 +243,7 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 
 				index_current += 1
 	else:
-		_thirdparty.push_align(RichTextLabel.ALIGN_CENTER)
-		# translation-extract:"No third-party resources used."
+		_thirdparty.push_paragraph(HORIZONTAL_ALIGNMENT_CENTER)
 		_thirdparty.add_text(tr("No third-party resources used."))
 		_thirdparty.pop()
 
@@ -295,13 +253,12 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 func _update_practice_menu() -> void:
 	# Wait for the button to be ready if called right at the start.
 	if _practice_button == null:
-		yield(get_tree(), "idle_frame")
+		await get_tree().idle_frame
 
 	var practice_menu: PopupMenu = _practice_button.get_popup()
 	practice_menu.clear()
 
 	for i in NanogamePlayer.DIFFICULTY_MAX:
-		# translation-extract:"Difficulty %d"
 		practice_menu.add_item(
 				tr("Difficulty %d") % (i + NanogamePlayer.DIFFICULTY_MIN))
 		practice_menu.set_item_id(i, i + NanogamePlayer.DIFFICULTY_MIN)
@@ -317,22 +274,16 @@ func _on_tab_changed(tab: int) -> void:
 			_thirdparty.grab_focus()
 
 
-func _on_rich_text_label_meta_clicked(meta: String) -> void:
-	# warning-ignore:return_value_discarded
-	OS.shell_open(meta)
-
-
 func _on_practice_menu_visibility_changed() -> void:
 	var practice_menu: PopupMenu = _practice_button.get_popup()
 	if practice_menu.visible:
 		# Adjust the position so it's spawn above the button, to avoid it
 		# hugging the bottom of the screen.
-		practice_menu.rect_position.y -=\
-				_practice_button.rect_size.y + practice_menu.rect_size.y
+		practice_menu.position.y -=\
+				int(_practice_button.size.y + practice_menu.size.y)
 
 
 func _on_practice_menu_id_pressed(id: int) -> void:
-	emit_signal("practice_mode_started", _nanogame, id)
+	practice_mode_started.emit(_nanogame, id)
 
-	# Hide later, to avoid nulling the last reference of the nanogame.
-	hide()
+	hide() # Hide later, to avoid nulling the last reference of the nanogame.

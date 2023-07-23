@@ -21,7 +21,7 @@
 extends Node2D
 
 
-signal ended(has_won)
+signal ended(has_won: bool)
 
 const HOUR_CONVERSION = TAU / 12
 const MINUTE_LOOSE_CONVERSION = TAU / 6
@@ -38,7 +38,7 @@ var _difficulty := 0
 var _debug_code := 0
 
 var _minute: Area2D
-onready var _hour := $Hour as Area2D
+@onready var _hour := $Hour as Area2D
 
 
 func nanogame_prepare(difficulty: int, debug_code: int) -> void:
@@ -56,9 +56,9 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 			break
 
 	if hour_time_goal == 0 or hour_time_goal > 9:
-		($Goal/Hour as Sprite).frame = 1
+		($Goal/Hour as Sprite2D).frame = 1
 
-	($Goal/Hour2 as Sprite).frame =\
+	($Goal/Hour2 as Sprite2D).frame =\
 			hour_time_goal % 10 if hour_time_goal > 0 else 2
 
 	# Give the player a minute of margin of error.
@@ -67,18 +67,14 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 	_hour_angle_goal.y = (hour_time_goal + 1) * HOUR_CONVERSION
 
 	if difficulty > 1:
-		($Minute as InstancePlaceholder).replace_by_instance()
-
-		_minute = ($Minute as Area2D)
+		_minute = (($Minute as InstancePlaceholder).\
+				create_instance(true) as Area2D)
 
 		# Connect signals in-script, as `InstancePlaceholder`s don't store
 		# connections for later.
-		# warning-ignore:return_value_discarded
-		_minute.connect("released", self, "_on_hand_released")
-		# warning-ignore:return_value_discarded
-		_minute.connect("grabbed", _hour, "set_pickable", [false])
-		# warning-ignore:return_value_discarded
-		_hour.connect("grabbed", _minute, "set_pickable", [false])
+		_minute.released.connect(_on_hand_released)
+		_minute.grabbed.connect(_hour.set_pickable.bind(false))
+		_hour.grabbed.connect(_minute.set_pickable.bind(false))
 
 		var minute_time_max: int =  6 if difficulty == 2 else 60
 		var minute_time_goal: int = randi() % minute_time_max
@@ -100,22 +96,22 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 
 			break
 
-		($Goal/Minute as Sprite).show()
+		($Goal/Minute as Sprite2D).show()
 
 		match difficulty:
 			2:
-				($Goal/Minute as Sprite).frame = minute_time_goal % 10
+				($Goal/Minute as Sprite2D).frame = minute_time_goal % 10
 
 				_minute_angle_goal.x = minute_time_goal *\
 						MINUTE_LOOSE_CONVERSION - MINUTE_PRECISE_CONVERSION
 				_minute_angle_goal.y =\
 						(minute_time_goal + 1) * MINUTE_LOOSE_CONVERSION
 			3:
-				($Goal/Minute as Sprite).frame =\
+				($Goal/Minute as Sprite2D).frame =\
 						int(floor(minute_time_goal / 10.0))
 
-				($Goal/Minute2 as Sprite).frame = minute_time_goal % 10
-				($Goal/Minute2 as Sprite).show()
+				($Goal/Minute2 as Sprite2D).frame = minute_time_goal % 10
+				($Goal/Minute2 as Sprite2D).show()
 
 				_minute_angle_goal.x = minute_time_goal *\
 						MINUTE_PRECISE_CONVERSION - MINUTE_PRECISE_CONVERSION
@@ -124,49 +120,47 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 
 	_debug_code = debug_code
 	if debug_code == 1:
-		# warning-ignore:return_value_discarded
-		($Clock as Sprite).connect(
-				"draw", self, "_on_clock_draw", [], CONNECT_ONESHOT)
-		($Clock as Sprite).update()
+		($Clock as Sprite2D).draw.connect(_on_clock_draw, CONNECT_ONE_SHOT)
 
 
 func _on_hand_released() -> void:
-	if _debug_code == 1:
-		($Clock as Sprite).update()
-
 	var hour_rotation: float = wrapf(_hour.global_rotation, 0, TAU)
-	var is_hour_correct := false
-
-	# Adjust the logic if the start margin of error is a negative value.
-	if hour_rotation >= wrapf(_hour_angle_goal.x, 0, TAU):
-		if _hour_angle_goal.x < 0:
-			hour_rotation -= TAU
-		if hour_rotation <= _hour_angle_goal.y:
-			is_hour_correct = true
+	var is_hour_correct: bool = hour_rotation > _hour_angle_goal.x and\
+			hour_rotation < _hour_angle_goal.y
 
 	if not is_hour_correct:
-		_hour.input_pickable = true
-		if _difficulty > 1:
-			_minute.input_pickable = true
+		# Adjust the logic if the start margin of error is a negative value.
+		if hour_rotation >= wrapf(_hour_angle_goal.x, 0, TAU):
+			if _hour_angle_goal.x < 0:
+				hour_rotation -= TAU
+			if hour_rotation <= _hour_angle_goal.y:
+				is_hour_correct = true
 
-		return
+		if not is_hour_correct:
+			_hour.input_pickable = true
+			if _difficulty > 1:
+				_minute.input_pickable = true
+
+			return
 
 	if _difficulty > 1:
 		var minute_rotation := wrapf(_minute.global_rotation, 0, TAU)
-		var is_minute_correct := false
-
-		# Same as above.
-		if minute_rotation >= wrapf(_minute_angle_goal.x, 0, TAU):
-			if _minute_angle_goal.x < 0:
-				minute_rotation -= TAU
-			if minute_rotation <= _minute_angle_goal.y:
-				is_minute_correct = true
+		var is_minute_correct: bool = minute_rotation >\
+				_minute_angle_goal.x and minute_rotation < _minute_angle_goal.y
 
 		if not is_minute_correct:
-			_hour.input_pickable = true
-			_minute.input_pickable = true
+			# Same as above.
+			if minute_rotation >= wrapf(_minute_angle_goal.x, 0, TAU):
+				if _minute_angle_goal.x < 0:
+					minute_rotation -= TAU
+				if minute_rotation <= _minute_angle_goal.y:
+					is_minute_correct = true
 
-			return
+			if not is_minute_correct:
+				_hour.input_pickable = true
+				_minute.input_pickable = true
+
+				return
 
 		_minute.input_pickable = false
 		_minute.energize()
@@ -176,19 +170,19 @@ func _on_hand_released() -> void:
 	_hour.input_pickable = false
 	_hour.energize()
 
-	emit_signal("ended", true)
+	ended.emit(true)
 
 
 func _on_clock_draw() -> void:
 	if _debug_code != 1:
 		return
 
-	var clock := $Clock as Sprite
+	var clock := $Clock as Sprite2D
 	clock.draw_arc(Vector2(), 326, _hour_angle_goal.x - PI / 2,
 			_hour_angle_goal.y - PI / 2, DEBUG_POLYGON_COUNT,
-			ColorN("chartreuse", 0.5), DEBUG_LINE_WIDTH)
+			Color(Color.CHARTREUSE, 0.5), DEBUG_LINE_WIDTH)
 
 	if _difficulty > 1:
 		clock.draw_arc(Vector2(), 350, _minute_angle_goal.x - PI / 2,
 				_minute_angle_goal.y - PI / 2, DEBUG_POLYGON_COUNT,
-				ColorN("green", 0.5), DEBUG_LINE_WIDTH)
+				Color(Color.GREEN, 0.5), DEBUG_LINE_WIDTH)

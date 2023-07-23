@@ -23,13 +23,13 @@ extends Area2D
 
 func _ready() -> void:
 	# Randomly flip the sprite to add variation.
-	($Sprite as Sprite).flip_h = bool(randi() % 2)
-	($Sprite as Sprite).flip_v = bool(randi() % 2)
+	($Sprite2D as Sprite2D).flip_h = bool(randi() % 2)
+	($Sprite2D as Sprite2D).flip_v = bool(randi() % 2)
 
 
 func burst() -> void:
-	($Hint as Particles2D).emitting = false
-	($Burst as Particles2D).emitting = true
+	($Hint as GPUParticles2D).emitting = false
+	($Burst as GPUParticles2D).emitting = true
 
 	($CollisionShape2D as CollisionShape2D).disabled = false
 
@@ -45,4 +45,5 @@ func eat() -> void:
 
 
 func get_hitbox_radius() -> float:
-	return ($CollisionShape2D as CollisionShape2D).shape.radius
+	return (($CollisionShape2D as CollisionShape2D).shape as CircleShape2D).\
+			radius

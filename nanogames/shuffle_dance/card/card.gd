@@ -21,18 +21,18 @@
 extends Area2D
 
 
-signal selected(index)
+signal selected(index: int)
 signal animation_flip_ended
 
 var _face := -1
 
 
 func _input_event(
-		_viewport: Object, event: InputEvent, _shape_idx: int) -> void:
+		_viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.is_pressed():
 		flip_card()
 
-		emit_signal("selected", get_index())
+		selected.emit(get_index())
 
 
 func make_correct() -> void:
@@ -54,7 +54,7 @@ func set_selection(is_enabled: bool) -> void:
 	if is_enabled:
 		($AnimationPlayer as AnimationPlayer).play("highlight_blink")
 	else:
-		($Highlight as Sprite).self_modulate.a = 0
+		($Highlight as Sprite2D).self_modulate.a = 0
 
 		if ($AnimationPlayer as AnimationPlayer).current_animation ==\
 				"highlight_blink":
@@ -62,7 +62,7 @@ func set_selection(is_enabled: bool) -> void:
 
 
 func _switch_face() -> void:
-	var card = $Card as Sprite
+	var card := $Card as Sprite2D
 	if card.frame > 0:
 		card.frame = 0 # Set to the backwards frame, as it was facing fowards.
 	else:
@@ -74,6 +74,6 @@ func _switch_face() -> void:
 			card.frame = card.hframes + randi() % 2
 
 
-func _on_AnimationPlayer_animation_finished(anim_name: String) -> void:
+func _on_animation_player_animation_finished(anim_name: String) -> void:
 	if anim_name == "card_flip":
-		emit_signal("animation_flip_ended")
+		animation_flip_ended.emit()

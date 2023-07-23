@@ -21,13 +21,15 @@
 extends SimpleDialog
 
 
-var _nanogame_types := []
+var _nanogame_types: Array[Array] = []
 
 var _input_button := OptionButton.new()
 var _timer_button := OptionButton.new()
 
 
 func _ready() -> void:
+	super._ready()
+
 	for i in Nanogame.Inputs.size():
 		_nanogame_types.append([])
 		for j in Nanogame.Timers.size():
@@ -37,27 +39,23 @@ func _ready() -> void:
 	### Dialog Creation ###
 
 	var options := VBoxContainer.new()
-	options.alignment = BoxContainer.ALIGN_CENTER
-	options.rect_min_size.x = 500
-	options.size_flags_horizontal = SIZE_SHRINK_CENTER
-	options.size_flags_vertical = SIZE_EXPAND_FILL
-
-	var font_bold: DynamicFont = preload("res://fonts/font_bold.tres")
+	options.alignment = BoxContainer.ALIGNMENT_CENTER
+	options.custom_minimum_size.x = 500
+	options.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	options.size_flags_vertical = Control.SIZE_EXPAND_FILL
 
 	var input_label := Label.new()
-	# translation-extract:"Input:"
-	input_label.text = "Input:"
-	input_label.align = Label.ALIGN_CENTER
-	input_label.add_font_override("font", font_bold)
+	input_label.text = tr("Input:")
+	input_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	input_label.theme_type_variation = "LabelBold"
 	options.add_child(input_label)
 
 	for i in Nanogame.Inputs.size():
-		var icon: Texture
+		var icon: Texture2D
 		match i:
 			Nanogame.Inputs.NAVIGATION:
-				icon = preload(
-						"res://places/_assets/input_types_small/" +
-								"navigation.svg")
+				icon = preload("res://places/_assets/input_types_small/" +
+						"navigation.svg")
 			Nanogame.Inputs.ACTION:
 				icon = preload(
 						"res://places/_assets/input_types_small/action.svg")
@@ -70,19 +68,16 @@ func _ready() -> void:
 
 		_input_button.add_icon_item(icon, Nanogame.get_input_name(i))
 	options.add_child(_input_button)
-	# warning-ignore:return_value_discarded
-	_input_button.connect(
-			"item_selected", self, "_on_input_button_item_selected")
+	_input_button.item_selected.connect(_update_timer_items.unbind(1))
 
 	var timer_label := Label.new()
-	# translation-extract:"Timer:"
-	timer_label.text = "Timer:"
-	timer_label.align = Label.ALIGN_CENTER
-	timer_label.add_font_override("font", font_bold)
+	timer_label.text = tr("Timer:")
+	timer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	timer_label.theme_type_variation = "LabelBold"
 	options.add_child(timer_label)
 
 	for i in Nanogame.Timers.size():
-		var icon: Texture
+		var icon: Texture2D
 		match i:
 			Nanogame.Timers.OBJECTIVE:
 				icon = preload("res://places/_assets/timer_objective.svg")
@@ -172,7 +167,3 @@ func _update_timer_items() -> void:
 
 		if should_change_selected and not is_empty:
 			_timer_button.select(i)
-
-
-func _on_input_button_item_selected(_index: int) -> void:
-	_update_timer_items()

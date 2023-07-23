@@ -25,30 +25,35 @@ var _os := ""
 var _path := ""
 
 
-func _export_begin(features: PoolStringArray, _is_debug: bool, path: String,
+func _get_name() -> String:
+	return "page.codeberg.yeldham.ExportHelper"
+
+
+func _export_begin(features: PackedStringArray, _is_debug: bool, path: String,
 		_flags: int) -> void:
 	if features.has("web"):
 		_os = "web"
 
 	_path = path.get_base_dir()
 
-	var directory := Directory.new()
-	if not directory.dir_exists(_path):
-		directory.make_dir_recursive(_path)
+	var dir: DirAccess = DirAccess.open("res://")
+	if not dir.dir_exists_absolute(_path):
+		dir.make_dir_recursive_absolute(_path)
 
 
 func _export_end() -> void:
 	if _os != "web":
 		return
 
-	Directory.new().rename(
-			_path.plus_file("librerama.html"), _path.plus_file("index.html"))
+	var dir: DirAccess = DirAccess.open("res://")
+	dir.rename(
+			_path.path_join("librerama.html"), _path.path_join("index.html"))
 
-	var file := File.new()
-	file.open("res://addons/export_helper/js_license_template", File.READ)
+	var file: FileAccess = FileAccess.open(
+			"res://addons/export_helper/js_license_template", FileAccess.READ)
 	var license = file.get_as_text()
 	file.close()
 
-	file.open(_path.plus_file("librerama.js"), File.READ_WRITE)
+	file.open(_path.path_join("librerama.js"), FileAccess.READ_WRITE)
 	file.store_string(license + file.get_as_text())
 	file.close()
