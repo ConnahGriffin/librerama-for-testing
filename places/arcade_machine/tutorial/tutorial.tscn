@@ -37,7 +37,7 @@ visible = false
 layout_mode = 2
 focus_mode = 2
 bbcode_enabled = true
-text = "When you press the [b]\"Play\"[/b] button, this screen will appear. Here you will [/b]pick the nanogames you want to play[/b] (all boxes on the right need to be filled), then press the top-right button to begin.
+text = "When you press the [b]\"Play\"[/b] button, this screen will appear. Here you will [b]pick the nanogames you want to play[/b] (all boxes on the right need to be filled), then press the top-right button to begin.
 
 [center][img]res://places/arcade_machine/tutorial/_assets/selecting_nanogames.png[/img][/center]"
 
