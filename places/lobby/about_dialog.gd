@@ -77,21 +77,25 @@ func _ready() -> void:
 
 	_about.bbcode_enabled = true
 	_about.focus_mode = Control.FOCUS_ALL
+	_about.auto_translate = false
 	add_tab(tr("About"), _about)
 	_about.meta_clicked.connect(_on_rich_text_label_meta_clicked)
 
 	_donate.bbcode_enabled = true
 	_donate.focus_mode = Control.FOCUS_ALL
+	_donate.auto_translate = false
 	add_tab(tr("Donate"), _donate)
 	_donate.meta_clicked.connect(_on_rich_text_label_meta_clicked)
 
 	_contributors.bbcode_enabled = true
 	_contributors.focus_mode = Control.FOCUS_ALL
+	_contributors.auto_translate = false
 	add_tab(tr("Contributors"), _contributors)
 	_contributors.meta_clicked.connect(_on_rich_text_label_meta_clicked)
 
 	_thirdparty.bbcode_enabled = true
 	_thirdparty.focus_mode = Control.FOCUS_ALL
+	_thirdparty.auto_translate = false
 	add_tab(tr("Third-party"), _thirdparty)
 	_thirdparty.meta_clicked.connect(_on_rich_text_label_meta_clicked)
 
@@ -104,7 +108,8 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	# Check if an tab is ready first, as this can trigger before it.
 	if what == NOTIFICATION_TRANSLATION_CHANGED and _about != null:
-		_update_texts()
+		# Defer it, so the result doesn't get wiped out.
+		_update_texts.call_deferred()
 
 
 func _update_texts() -> void:

@@ -80,7 +80,8 @@ func _notification(what: int) -> void:
 			if visible and is_node_ready():
 				(%BuyRandom as Button).grab_focus()
 		NOTIFICATION_TRANSLATION_CHANGED:
-			_update_text()
+			# Defer it, so the result doesn't get wiped out.
+			_update_text.call_deferred()
 
 
 func confirm_purchase() -> void:
