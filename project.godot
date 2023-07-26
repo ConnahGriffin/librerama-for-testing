@@ -148,14 +148,9 @@ menu_search={
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://translations/de.po", "res://translations/nl.po", "res://translations/pt_BR.po")
+locale/translations=PackedStringArray("res://translations/de.po", "res://translations/nl.po", "res://translations/pt_BR.po", "res://translations/es.po", "res://translations/eo.po")
 pseudolocalization/double_vowels=true
 pseudolocalization/fake_bidi=true
-
-[locale]
-
-locale_filter=[0, ["de", "en", "nl", "pt_BR"]]
-translations=PackedStringArray("res://translations/pt_BR.po", "res://translations/de.po", "res://translations/nl.po")
 
 [logging]
 

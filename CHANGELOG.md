@@ -8,6 +8,10 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Added
+
+- Add Esperanto and Spanish translations (thanks to jorgesumle).
+
 ### Fixed
 
 - Nanogames:

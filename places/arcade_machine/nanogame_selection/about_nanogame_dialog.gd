@@ -173,7 +173,7 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 
 	_about.append_text(tr("[b]Tags:[/b] %s") %
 			(nanogame.get_tags(ArcadeManager.community_mode or
-							TranslationServer.get_locale() != "en")
+							TranslationServer.get_locale() != "en_US")
 					if not nanogame.get_tags().is_empty() else
 					("[color=silver]" + tr("[None]") + "[/color]")))
 	_about.newline()

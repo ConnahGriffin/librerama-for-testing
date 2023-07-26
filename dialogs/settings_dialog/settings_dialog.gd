@@ -61,27 +61,22 @@ func _ready() -> void:
 	_language_button.add_item(tr("System Default"))
 	_language_button.add_separator()
 
-	var translations := []
-	for i in ProjectSettings.get_setting("locale/translations"):
-		translations.append(load(i))
-
+	var locales: PackedStringArray = GameManager.get_locales()
 	var is_locale_system_default := GameManager.is_locale_system_default()
 	var selected_id := 2 # Skip the "System Default" and the separator IDs.
-	for i in ProjectSettings.get_setting("locale/locale_filter")[1]:
+	for i in locales:
 		var item_name: String = TranslationServer.get_locale_name(i)
 
-		if i != "en":
-			for j in translations:
-				if j.locale == i:
-					var locale_name: String = j.get_message(item_name)
-					if not locale_name.is_empty():
-						item_name = locale_name
-
-					break
+		if i != "en_US":
+			var locale_name: String = TranslationServer.\
+					get_translation_object(i).get_message(item_name)
+			if not locale_name.is_empty():
+				item_name = locale_name
 
 		_language_button.add_item(item_name)
+		_language_button.set_item_metadata(-1, i)
 
-		if is_locale_system_default:
+		if is_locale_system_default or _language_button.selected != 0:
 			continue
 
 		if i == TranslationServer.get_locale():
@@ -326,13 +321,12 @@ func _on_tab_changed(tab: int) -> void:
 			_volume_buttons.front().grab_focus()
 
 
-func _on_language_button_item_selected(id: int) -> void:
-	if id == 0:
+func _on_language_button_item_selected(index: int) -> void:
+	if index == 0:
 		GameManager.set_locale_system_default()
 	else:
 		# Change ID to ignore the "System Default" and separator items.
-		TranslationServer.set_locale(ProjectSettings.get_setting(
-				"locale/locale_filter")[1][id - 2])
+		TranslationServer.set_locale(_language_button.get_item_metadata(index))
 
 	GameManager.save_settings()
 

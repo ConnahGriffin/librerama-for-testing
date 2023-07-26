@@ -97,8 +97,7 @@ func _ready() -> void:
 	if config.has_section_key("general", "language"):
 		var value = config.get_value("general", "language")
 		if value is String and not value.is_empty() and\
-				ProjectSettings.get_setting(
-						"locale/locale_filter")[1].has(value):
+				get_locales().has(value):
 			TranslationServer.set_locale(value)
 		else:
 			set_locale_system_default()
@@ -343,16 +342,11 @@ func set_locale_system_default() -> void:
 	_is_turning_locale_system_default = true
 
 	_system_locale = OS.get_locale()
-	var languages: Array =\
-			ProjectSettings.get_setting("locale/locale_filter")[1]
-	if languages.has(_system_locale):
+	var locales: PackedStringArray = get_locales()
+	if locales.has(_system_locale):
 		TranslationServer.set_locale(_system_locale)
 	else:
-		var locale_bits: PackedStringArray = _system_locale.split("_")
-		if not locale_bits.is_empty() and languages.has(locale_bits[0]):
-			TranslationServer.set_locale(locale_bits[0])
-		else:
-			TranslationServer.set_locale("en")
+		TranslationServer.set_locale("en_US")
 
 	# Wait for the translation change notification to blow off first.
 	await get_tree().process_frame
@@ -391,6 +385,14 @@ func get_control_type() -> int:
 
 func get_previous_scene_name() -> String:
 	return _previous_scene_name
+
+
+func get_locales() -> PackedStringArray:
+	var locales: PackedStringArray = TranslationServer.get_loaded_locales()
+	locales.append("en_US")
+	locales.sort()
+
+	return locales
 
 
 func _load_scene(path: String) -> PackedScene:
