@@ -57,12 +57,12 @@ free/libre gaming.
 
 ## Screenshots
 
-<img src="export/screenshots/punchbag_wallop.png" alt="The nanogame &quot;Punchbag Wallop&quot;." width="512" height="300">
-<img src="export/screenshots/carnival_shootout.png" alt="The nanogame &quot;Carnival Shootout&quot;." width="512" height="300">
-<img src="export/screenshots/rope_hop.png" alt="The nanogame &quot;Rope Hop&quot;." width="512" height="300">
-<img src="export/screenshots/neo_highway.png" alt="The nanogame &quot;Neo Highway&quot;." width="512" height="300">
-<img src="export/screenshots/anagogic_clock.png" alt="The nanogame &quot;Anagogic Clock&quot;." width="512" height="300">
-<img src="export/screenshots/void_avoider.png" alt="The nanogame &quot;Void Avoider&quot;." width="512" height="300">
+<img src="distribution/screenshots/punchbag_wallop.png" alt="The nanogame &quot;Punchbag Wallop&quot;." width="512" height="300">
+<img src="distribution/screenshots/carnival_shootout.png" alt="The nanogame &quot;Carnival Shootout&quot;." width="512" height="300">
+<img src="distribution/screenshots/rope_hop.png" alt="The nanogame &quot;Rope Hop&quot;." width="512" height="300">
+<img src="distribution/screenshots/neo_highway.png" alt="The nanogame &quot;Neo Highway&quot;." width="512" height="300">
+<img src="distribution/screenshots/anagogic_clock.png" alt="The nanogame &quot;Anagogic Clock&quot;." width="512" height="300">
+<img src="distribution/screenshots/void_avoider.png" alt="The nanogame &quot;Void Avoider&quot;." width="512" height="300">
 
 ## Licenses
 
