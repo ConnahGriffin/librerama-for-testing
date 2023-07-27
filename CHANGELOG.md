@@ -14,6 +14,8 @@ and this project adheres to
 
 ### Fixed
 
+- Fix incorrect score being shown in the pause screen before the end of the
+first nanogame.
 - Nanogames:
   - Anagogic Clock: Fix incorrect area of validation for the hour hand when the
   answer was 12'o clock.

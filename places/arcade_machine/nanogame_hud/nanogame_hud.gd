@@ -151,6 +151,7 @@ func animate_player_start(starting_nanogame: Nanogame) -> void:
 	set_speed(NanogamePlayer.SPEED_MIN)
 	set_difficulty(NanogamePlayer.DIFFICULTY_MIN)
 	set_energy(NanogamePlayer.ENERGY_MAX)
+	set_score(0)
 
 	_set_speed_label(_speed)
 	_set_difficulty_label(_difficulty)
