@@ -13,6 +13,10 @@
         <category>Game</category>
         <category>ArcadeGame</category>
     </categories>
+    <keywords>
+        <keyword>game</keyword>
+        <keyword>godot</keyword>
+    </keywords>
     <url type="homepage">https://librerama.codeberg.page/</url>
     <url type="bugtracker">https://codeberg.org/Librerama/librerama/issues</url>
     <url type="help">https://codeberg.org/Librerama/librerama/wiki</url>
