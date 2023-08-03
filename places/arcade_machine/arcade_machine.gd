@@ -113,11 +113,11 @@ func _ready() -> void:
 			statistics_button.set_theme_type_variation.bind(""),
 			CONNECT_ONE_SHOT)
 
-	GameManager.faded_out.connect(_on_GameManager_faded_out)
+	GameManager.faded_out.connect(_on_game_manager_faded_out)
 
 	GameManager.control_type_changed.connect(
-			_on_GameManager_control_type_changed)
-	_on_GameManager_control_type_changed()
+			_on_game_manager_control_type_changed)
+	_on_game_manager_control_type_changed()
 
 	GameManager.dim_changed.connect(($MenuNoise as AudioStreamPlayer).play)
 
@@ -321,7 +321,7 @@ func _set_tickets_label(quantity: int) -> void:
 	($Tickets/Quantity as Label).text = str(quantity)
 
 
-func _on_NanogamePlayer_stopped() -> void:
+func _on_nanogame_player_stopped() -> void:
 	_nanogame_player.clear_nanogames()
 
 	if not _was_player_error:
@@ -408,7 +408,7 @@ func _on_NanogamePlayer_stopped() -> void:
 	tween.tween_property(gain, "self_modulate:a", 0, TWEEN_SPEED_TRANSITION)
 
 
-func _on_NanogamePlayer_nanogame_won() -> void:
+func _on_nanogame_player_nanogame_won() -> void:
 	if not _nanogame_hud.practice_mode:
 		_score += SCORE_BASE * _nanogame_player.difficulty *\
 				_nanogame_player.speed
@@ -420,7 +420,7 @@ func _on_NanogamePlayer_nanogame_won() -> void:
 			_nanogame_player.difficulty != NanogamePlayer.DIFFICULTY_MAX)
 
 
-func _on_NanogamePlayer_nanogame_lost() -> void:
+func _on_nanogame_player_nanogame_lost() -> void:
 	if not _nanogame_hud.practice_mode:
 		ArcadeManager.add_nanogame_loss()
 
@@ -429,7 +429,7 @@ func _on_NanogamePlayer_nanogame_lost() -> void:
 			null)
 
 
-func _on_NanogamePlayer_nanogame_freed() -> void:
+func _on_nanogame_player_nanogame_freed() -> void:
 	_nanogame_hud.set_difficulty(_nanogame_player.difficulty)
 	_nanogame_hud.set_speed(_nanogame_player.speed)
 
@@ -438,7 +438,7 @@ func _on_NanogamePlayer_nanogame_freed() -> void:
 		_nanogame_hud.set_score(_score)
 
 
-func _on_NanogamePlayer_next_nanogame_yielded() -> void:
+func _on_nanogame_player_next_nanogame_yielded() -> void:
 	_joycursor_position_old = _nanogame_player.get_joycursor_position()
 	_nanogame_hud.set_joycursor_position(_joycursor_position_old)
 
@@ -455,7 +455,7 @@ func _on_NanogamePlayer_next_nanogame_yielded() -> void:
 		_nanogame_player.resume_yield()
 
 
-func _on_NanogamePlayer_free_nanogame_yielded() -> void:
+func _on_nanogame_player_free_nanogame_yielded() -> void:
 	await _nanogame_hud.gates_changed
 	# Check if still playing, in case the player is stopped before the gates
 	# actually change.
@@ -463,7 +463,7 @@ func _on_NanogamePlayer_free_nanogame_yielded() -> void:
 		_nanogame_player.resume_yield()
 
 
-func _on_NanogamePlayer_error_occured(nanogame: Nanogame) -> void:
+func _on_nanogame_player_error_occured(nanogame: Nanogame) -> void:
 	_was_player_error = true
 
 	var _nanogame_error := $NanogameError as TextDialog
@@ -481,18 +481,18 @@ func _on_NanogamePlayer_error_occured(nanogame: Nanogame) -> void:
 				'Check the nanogame\'s "About" information.')
 
 	# Delay popup to ensure the close button grabs the focus.
-	await get_tree().idle_frame
+	await get_tree().process_frame
 	_nanogame_error.popup_centered()
 
 
-func _on_Exit_pressed() -> void:
+func _on_exit_pressed() -> void:
 	if _is_user_new:
 		return # Let the tutorial dialog appear first.
 
 	GameManager.switch_main_scene("res://places/lobby/lobby.tscn")
 
 
-func _on_Start_pressed() -> void:
+func _on_start_pressed() -> void:
 	_is_player_starting = true
 
 	_nanogame_player.add_nanogames(($SubmenuContext/Submenus as TabContainer).\
@@ -524,7 +524,7 @@ func _on_nanogame_selection_practice_mode_started(
 	_finish_player_start()
 
 
-func _on_CommunityMode_toggled(is_enabled: bool) -> void:
+func _on_community_mode_toggled(is_enabled: bool) -> void:
 	if is_enabled and ProjectSettings.get_setting(
 			"game_settings/show_community_warning"):
 		($CommunityWarning as TextDialog).popup_centered()
@@ -546,18 +546,18 @@ func _on_CommunityMode_toggled(is_enabled: bool) -> void:
 			($IconParticles as Control).set_modulate.bind(Color.WHITE))
 
 
-func _on_NanogameError_meta_clicked(meta: String) -> void:
+func _on_nanogame_error_meta_clicked(meta: String) -> void:
 	OS.shell_open(meta)
 
 
-func _on_GameManager_faded_out() -> void:
+func _on_game_manager_faded_out() -> void:
 	if _is_user_new:
 		_is_user_new = false
 
 		($TutorialOffer as TextDialog).popup_centered()
 
 
-func _on_GameManager_control_type_changed() -> void:
+func _on_game_manager_control_type_changed() -> void:
 	_has_joypad = GameManager.is_using_joypad()
 
 	if _has_joypad:
