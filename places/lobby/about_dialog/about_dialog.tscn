@@ -1,0 +1,59 @@
+[gd_scene load_steps=3 format=3 uid="uid://bhtj7ynfm8h4r"]
+
+[ext_resource type="PackedScene" uid="uid://buutl05rvbhox" path="res://dialogs/tab_dialog/tab_dialog.tscn" id="1_gmuv2"]
+[ext_resource type="Script" path="res://places/lobby/about_dialog/about_dialog.gd" id="2_dorbn"]
+
+[node name="AboutDialog" instance=ExtResource("1_gmuv2")]
+script = ExtResource("2_dorbn")
+
+[node name="TabBar" parent="." index="0"]
+offset_bottom = 31.0
+tab_count = 4
+tab_0/title = "About"
+tab_1/title = "Donate"
+tab_2/title = "Contributors"
+tab_3/title = "Thirdparty"
+
+[node name="About" type="RichTextLabel" parent="." index="1"]
+offset_left = 10.0
+offset_top = 31.0
+offset_right = 830.0
+offset_bottom = 561.0
+auto_translate = false
+focus_mode = 2
+bbcode_enabled = true
+
+[node name="Donate" type="RichTextLabel" parent="." index="2"]
+visible = false
+offset_left = 10.0
+offset_top = 31.0
+offset_right = 830.0
+offset_bottom = 561.0
+auto_translate = false
+focus_mode = 2
+bbcode_enabled = true
+
+[node name="Contributors" type="RichTextLabel" parent="." index="3"]
+visible = false
+offset_left = 10.0
+offset_top = 31.0
+offset_right = 830.0
+offset_bottom = 561.0
+auto_translate = false
+focus_mode = 2
+bbcode_enabled = true
+
+[node name="Thirdparty" type="RichTextLabel" parent="." index="4"]
+visible = false
+offset_left = 10.0
+offset_top = 31.0
+offset_right = 830.0
+offset_bottom = 561.0
+auto_translate = false
+focus_mode = 2
+bbcode_enabled = true
+
+[connection signal="meta_clicked" from="About" to="." method="_on_rich_text_label_meta_clicked"]
+[connection signal="meta_clicked" from="Donate" to="." method="_on_rich_text_label_meta_clicked"]
+[connection signal="meta_clicked" from="Contributors" to="." method="_on_rich_text_label_meta_clicked"]
+[connection signal="meta_clicked" from="Thirdparty" to="." method="_on_rich_text_label_meta_clicked"]

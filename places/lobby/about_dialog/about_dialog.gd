@@ -18,17 +18,13 @@
 # along with Librerama.  If not, see <http://www.gnu.org/licenses/>.          #
 ###############################################################################
 
+@tool
 extends TabDialog
 
 
 const LIBRERAMA_LINK = "https://librerama.codeberg.page/"
 const PERSONAL_WEBSITE_LINK = "https://yeldham.codeberg.page/"
 const DONATE_LINK = "https://liberapay.com/Yeldham/donate"
-
-var _about := RichTextLabel.new()
-var _donate := RichTextLabel.new()
-var _contributors := RichTextLabel.new()
-var _thirdparty := RichTextLabel.new()
 
 var _thirdparty_elements: Array[Array] = [
 	[
@@ -69,45 +65,25 @@ var _thirdparty_elements: Array[Array] = [
 	],
 ]
 
+@onready var _about := $About as RichTextLabel
+@onready var _donate := $Donate as RichTextLabel
+@onready var _contributors := $Contributors as RichTextLabel
+@onready var _thirdparty := $Thirdparty as RichTextLabel
+
 
 func _ready() -> void:
 	super._ready()
 
-	### Tab Creation ###
+	if not Engine.is_editor_hint():
+		_update_texts()
 
-	_about.bbcode_enabled = true
-	_about.focus_mode = Control.FOCUS_ALL
-	_about.auto_translate = false
-	add_tab(tr("About"), _about)
-	_about.meta_clicked.connect(_on_rich_text_label_meta_clicked)
-
-	_donate.bbcode_enabled = true
-	_donate.focus_mode = Control.FOCUS_ALL
-	_donate.auto_translate = false
-	add_tab(tr("Donate"), _donate)
-	_donate.meta_clicked.connect(_on_rich_text_label_meta_clicked)
-
-	_contributors.bbcode_enabled = true
-	_contributors.focus_mode = Control.FOCUS_ALL
-	_contributors.auto_translate = false
-	add_tab(tr("Contributors"), _contributors)
-	_contributors.meta_clicked.connect(_on_rich_text_label_meta_clicked)
-
-	_thirdparty.bbcode_enabled = true
-	_thirdparty.focus_mode = Control.FOCUS_ALL
-	_thirdparty.auto_translate = false
-	add_tab(tr("Third-party"), _thirdparty)
-	_thirdparty.meta_clicked.connect(_on_rich_text_label_meta_clicked)
-
-
-	_update_texts()
-
-	tab_changed.connect(_on_tab_changed)
+		tab_changed.connect(_on_tab_changed)
 
 
 func _notification(what: int) -> void:
 	# Check if an tab is ready first, as this can trigger before it.
-	if what == NOTIFICATION_TRANSLATION_CHANGED and _about != null:
+	if not Engine.is_editor_hint() and\
+			what == NOTIFICATION_TRANSLATION_CHANGED and _about != null:
 		# Defer it, so the result doesn't get wiped out.
 		_update_texts.call_deferred()
 

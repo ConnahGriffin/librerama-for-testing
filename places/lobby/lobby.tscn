@@ -1,13 +1,12 @@
-[gd_scene load_steps=18 format=3 uid="uid://cxr5icpsn7k6w"]
+[gd_scene load_steps=17 format=3 uid="uid://cxr5icpsn7k6w"]
 
 [ext_resource type="Script" path="res://places/lobby/lobby.gd" id="1"]
-[ext_resource type="Script" path="res://dialogs/settings_dialog/settings_dialog.gd" id="2"]
-[ext_resource type="PackedScene" uid="uid://buwh0dnx4q3n7" path="res://dialogs/tab_dialog/tab_dialog.tscn" id="3"]
-[ext_resource type="Script" path="res://places/lobby/about_dialog.gd" id="5"]
 [ext_resource type="Theme" uid="uid://bhgiqje5djp63" path="res://themes/theme_lobby.tres" id="6"]
 [ext_resource type="Texture2D" uid="uid://cqte5obyei3ha" path="res://places/lobby/_assets/next.svg" id="7"]
 [ext_resource type="PackedScene" uid="uid://qexohkl4bnhi" path="res://places/lobby/buy_menu/buy_menu.tscn" id="8"]
+[ext_resource type="PackedScene" uid="uid://b00ndcy4og3ig" path="res://dialogs/settings_dialog/settings_dialog.tscn" id="8_b8rf0"]
 [ext_resource type="Texture2D" uid="uid://c1yvo6nfksbbp" path="res://places/lobby/_assets/balcony.png" id="9"]
+[ext_resource type="PackedScene" uid="uid://bhtj7ynfm8h4r" path="res://places/lobby/about_dialog/about_dialog.tscn" id="9_5wryb"]
 [ext_resource type="Texture2D" uid="uid://ddt3p34088dey" path="res://places/lobby/_assets/skip.svg" id="10"]
 [ext_resource type="Texture2D" uid="uid://c4ckxokf51ufa" path="res://places/lobby/_assets/speech_bubble.png" id="11"]
 [ext_resource type="AudioStream" uid="uid://bhxcmk8hwb8xe" path="res://places/lobby/_assets/menu_noise.wav" id="12"]
@@ -216,13 +215,11 @@ text = "About"
 visible = false
 layout_mode = 1
 
-[node name="SettingsDialog" parent="." instance=ExtResource("3")]
+[node name="SettingsDialog" parent="." instance=ExtResource("8_b8rf0")]
 visible = false
-script = ExtResource("2")
 
-[node name="AboutDialog" parent="." instance=ExtResource("3")]
+[node name="AboutDialog" parent="." instance=ExtResource("9_5wryb")]
 visible = false
-script = ExtResource("5")
 
 [node name="Music" type="AudioStreamPlayer" parent="."]
 bus = &"Music"

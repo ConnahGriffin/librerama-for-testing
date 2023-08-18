@@ -18,17 +18,18 @@
 # along with Librerama.  If not, see <http://www.gnu.org/licenses/>.          #
 ###############################################################################
 
-extends SimpleDialog
+@tool
+extends Dialog
 
 
 var _nanogame_types: Array[Array] = []
 
-var _input_button := OptionButton.new()
-var _timer_button := OptionButton.new()
-
 
 func _ready() -> void:
 	super._ready()
+
+	if Engine.is_editor_hint():
+		return
 
 	for i in Nanogame.Inputs.size():
 		_nanogame_types.append([])
@@ -36,61 +37,8 @@ func _ready() -> void:
 			_nanogame_types[i].append(0)
 
 
-	### Dialog Creation ###
-
-	var options := VBoxContainer.new()
-	options.alignment = BoxContainer.ALIGNMENT_CENTER
-	options.custom_minimum_size.x = 500
-	options.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	options.size_flags_vertical = Control.SIZE_EXPAND_FILL
-
-	var input_label := Label.new()
-	input_label.text = tr("Input:")
-	input_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	input_label.theme_type_variation = "LabelBold"
-	options.add_child(input_label)
-
-	for i in Nanogame.Inputs.size():
-		var icon: Texture2D
-		match i:
-			Nanogame.Inputs.NAVIGATION:
-				icon = preload("res://places/_assets/input_types_small/" +
-						"navigation.svg")
-			Nanogame.Inputs.ACTION:
-				icon = preload(
-						"res://places/_assets/input_types_small/action.svg")
-			Nanogame.Inputs.NAVIGATION_ACTION:
-				icon = preload("res://places/_assets/input_types_small/" +
-						"navigation_action.svg")
-			Nanogame.Inputs.DRAG_DROP:
-				icon = preload(
-						"res://places/_assets/input_types_small/drag_drop.svg")
-
-		_input_button.add_icon_item(icon, Nanogame.get_input_name(i))
-	options.add_child(_input_button)
-	_input_button.item_selected.connect(_update_timer_items.unbind(1))
-
-	var timer_label := Label.new()
-	timer_label.text = tr("Timer:")
-	timer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	timer_label.theme_type_variation = "LabelBold"
-	options.add_child(timer_label)
-
-	for i in Nanogame.Timers.size():
-		var icon: Texture2D
-		match i:
-			Nanogame.Timers.OBJECTIVE:
-				icon = preload("res://places/_assets/timer_objective.svg")
-			Nanogame.Timers.SURVIVAL:
-				icon = preload("res://places/_assets/timer_survival.svg")
-
-		_timer_button.add_icon_item(icon, Nanogame.get_timer_name(i))
-	options.add_child(_timer_button)
-
-	add_control(options)
-
-
-func set_type_quantity(input: int, timer: int, quantity: int) -> void:
+func set_type_quantity(
+		input: Nanogame.Inputs, timer: Nanogame.Timers, quantity: int) -> void:
 	if input < 0 or input >= Nanogame.Inputs.size():
 		push_error('Invalid input type of value "' + str(input) +
 				'". Value must be between "0" and "' +
@@ -113,7 +61,8 @@ func set_type_quantity(input: int, timer: int, quantity: int) -> void:
 	_update_all_items()
 
 
-func decrease_from_type(input: int, timer: int) -> void:
+func decrease_from_type(
+		input: Nanogame.Inputs, timer: Nanogame.Timers) -> void:
 	if input < 0 or input >= Nanogame.Inputs.size():
 		push_error('Invalid input type of value "' + str(input) +
 				'". Value must be between "0" and "' +
@@ -137,14 +86,15 @@ func decrease_from_type(input: int, timer: int) -> void:
 
 
 func get_input() -> int:
-	return _input_button.selected
+	return (%Inputs as OptionButton).selected
 
 
 func get_timer() -> int:
-	return _timer_button.selected
+	return ($VBoxContainer/Timers as OptionButton).selected
 
 
 func _update_all_items() -> void:
+	var inputs := %Inputs as OptionButton
 	for i in _nanogame_types.size():
 		var is_empty := true
 		for j in _nanogame_types[i]:
@@ -153,17 +103,19 @@ func _update_all_items() -> void:
 
 				break
 
-		_input_button.set_item_disabled(i, is_empty)
+		inputs.set_item_disabled(i, is_empty)
 
 	_update_timer_items()
 
 
 func _update_timer_items() -> void:
-	var should_change_selected: bool = _nanogame_types[_input_button.selected]\
-			[_timer_button.selected] == 0
-	for i in _nanogame_types[_input_button.selected].size():
-		var is_empty: bool = _nanogame_types[_input_button.selected][i] == 0
-		_timer_button.set_item_disabled(i, is_empty)
+	var nanogame_type: Array =\
+			_nanogame_types[(%Inputs as OptionButton).selected]
+	var timers := $VBoxContainer/Timers as OptionButton
+	var should_change_selected: bool = nanogame_type[timers.selected] == 0
+	for i in nanogame_type.size():
+		var is_empty: bool = nanogame_type[i] == 0
+		timers.set_item_disabled(i, is_empty)
 
 		if should_change_selected and not is_empty:
-			_timer_button.select(i)
+			timers.select(i)

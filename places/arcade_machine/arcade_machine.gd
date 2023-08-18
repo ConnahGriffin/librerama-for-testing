@@ -122,7 +122,7 @@ func _ready() -> void:
 	GameManager.dim_changed.connect(($MenuNoise as AudioStreamPlayer).play)
 
 	if _is_user_new:
-		($TutorialOffer as TextDialog).closed.connect(
+		($TutorialOffer as Dialog).closed.connect(
 				(%Play as Button).grab_focus, CONNECT_ONE_SHOT)
 	else:
 		GameManager.faded_out.connect((%Play as Button).grab_focus)
@@ -466,7 +466,7 @@ func _on_nanogame_player_free_nanogame_yielded() -> void:
 func _on_nanogame_player_error_occured(nanogame: Nanogame) -> void:
 	_was_player_error = true
 
-	var _nanogame_error := $NanogameError as TextDialog
+	var _nanogame_error := $NanogameError/RichTextLabel as RichTextLabel
 	_nanogame_error.text = tr("An error occured while attempting to load " +
 			'the nanogame "%s", likely caused by it not being properly ' +
 			"configured.") % nanogame.get_nanogame_name(true)
@@ -527,7 +527,7 @@ func _on_nanogame_selection_practice_mode_started(
 func _on_community_mode_toggled(is_enabled: bool) -> void:
 	if is_enabled and ProjectSettings.get_setting(
 			"game_settings/show_community_warning"):
-		($CommunityWarning as TextDialog).popup_centered()
+		($CommunityWarning as Dialog).popup_centered()
 
 	ArcadeManager.community_mode = is_enabled
 	ArcadeManager.save_data()
@@ -554,7 +554,7 @@ func _on_game_manager_faded_out() -> void:
 	if _is_user_new:
 		_is_user_new = false
 
-		($TutorialOffer as TextDialog).popup_centered()
+		($TutorialOffer as Dialog).popup_centered()
 
 
 func _on_game_manager_control_type_changed() -> void:

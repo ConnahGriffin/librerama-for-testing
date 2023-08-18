@@ -62,16 +62,16 @@ func _ready() -> void:
 		if index == _nanogames_available.size():
 			break
 
-	var type_dialog := $TypeDialog as SimpleDialog
+	var type_dialog := $TypeDialog as Dialog
 	for i in nanogame_types.size():
 		for j in nanogame_types[i].size():
 			type_dialog.set_type_quantity(i, j, nanogame_types[i][j])
 
-	($SpecificDialog as SimpleDialog).set_nanogames(
+	($SpecificDialog as Dialog).set_nanogames(
 			_nanogames_available.duplicate())
 
-	ArcadeManager.tickets_removed.connect(_on_ArcadeManager_tickets_removed)
-	_on_ArcadeManager_tickets_removed()
+	ArcadeManager.tickets_removed.connect(_on_arcade_manager_tickets_removed)
+	_on_arcade_manager_tickets_removed()
 
 
 func _notification(what: int) -> void:
@@ -87,11 +87,11 @@ func _notification(what: int) -> void:
 func confirm_purchase() -> void:
 	_nanogames_available.erase(_nanogame_in_purchase)
 
-	($TypeDialog as SimpleDialog).decrease_from_type(
+	($TypeDialog as Dialog).decrease_from_type(
 			_nanogame_in_purchase.get_input(),
 			_nanogame_in_purchase.get_timer())
 
-	($SpecificDialog as SimpleDialog).remove_nanogame(_nanogame_in_purchase)
+	($SpecificDialog as Dialog).remove_nanogame(_nanogame_in_purchase)
 
 	ArcadeManager.own_official_nanogame(_nanogame_in_purchase)
 
@@ -109,8 +109,8 @@ func _update_buttons() -> void:
 
 	($Buttons/AllNanogamesBought as Label).show()
 
-	($TypeDialog as SimpleDialog).hide()
-	($SpecificDialog as SimpleDialog).hide()
+	($TypeDialog as Dialog).hide()
+	($SpecificDialog as Dialog).hide()
 
 
 func _update_text() -> void:
@@ -152,16 +152,16 @@ func _update_text() -> void:
 	specific_info.append_text(tr("Cost: [b]%d[/b]") % COST_SPECIFIC)
 
 
-func _on_BuyRandom_pressed() -> void:
+func _on_buy_random_pressed() -> void:
 	_nanogame_in_purchase = _nanogames_available.front()
 
 	purchase_requested.emit(
 			tr("A Random Nanogame"), COST_RANDOM, confirm_purchase)
 
 
-func _on_TypeDialog_ok_pressed() -> void:
-	var input: int = ($TypeDialog as SimpleDialog).get_input()
-	var timer: int = ($TypeDialog as SimpleDialog).get_timer()
+func _on_type_dialog_ok_pressed() -> void:
+	var input: int = ($TypeDialog as Dialog).get_input()
+	var timer: int = ($TypeDialog as Dialog).get_timer()
 	for i in _nanogames_available:
 		if i.get_input() == input and i.get_timer() == timer:
 			_nanogame_in_purchase = i
@@ -172,14 +172,14 @@ func _on_TypeDialog_ok_pressed() -> void:
 			tr("A Type of Nanogame"), COST_TYPE, confirm_purchase)
 
 
-func _on_SpecificDialog_nanogame_selected(nanogame: Nanogame) -> void:
+func _on_specific_dialog_nanogame_selected(nanogame: Nanogame) -> void:
 	_nanogame_in_purchase = nanogame
 
 	purchase_requested.emit(_nanogame_in_purchase.get_nanogame_name(true),
 			COST_SPECIFIC, confirm_purchase)
 
 
-func _on_ArcadeManager_tickets_removed() -> void:
+func _on_arcade_manager_tickets_removed() -> void:
 	if ArcadeManager.tickets < COST_SPECIFIC:
 		($Buttons/BuySpecific as Button).disabled = true
 

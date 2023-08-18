@@ -1,11 +1,10 @@
-[gd_scene load_steps=8 format=3 uid="uid://c1p06mkdldnyj"]
+[gd_scene load_steps=7 format=3 uid="uid://c1p06mkdldnyj"]
 
 [ext_resource type="Texture2D" uid="uid://bme5pp1fy6bay" path="res://places/_assets/unknown.svg" id="1"]
 [ext_resource type="Script" path="res://places/lobby/buy_menu/submenus/nanogames/nanogames.gd" id="2"]
-[ext_resource type="PackedScene" uid="uid://b5frslx0xhpxc" path="res://dialogs/simple_dialog/simple_dialog.tscn" id="3"]
-[ext_resource type="Script" path="res://places/lobby/buy_menu/submenus/nanogames/type_dialog.gd" id="4"]
-[ext_resource type="Script" path="res://places/lobby/buy_menu/submenus/nanogames/specific_dialog.gd" id="5"]
+[ext_resource type="PackedScene" uid="uid://bjhsg04wig6lm" path="res://places/lobby/buy_menu/submenus/nanogames/type_dialog/type_dialog.tscn" id="5_7ys08"]
 [ext_resource type="Texture2D" uid="uid://ci8ifpdhhiolv" path="res://places/lobby/buy_menu/submenus/nanogames/_assets/specific_nanogame.svg" id="6"]
+[ext_resource type="PackedScene" uid="uid://dcemrtgwt5l3i" path="res://places/lobby/buy_menu/submenus/nanogames/specific_dialog/specific_dialog.tscn" id="6_e3i70"]
 [ext_resource type="Texture2D" uid="uid://bgufbkuya4424" path="res://places/lobby/buy_menu/submenus/nanogames/_assets/type_nanogame.svg" id="7"]
 
 [node name="Nanogames" type="Control"]
@@ -119,18 +118,14 @@ text = "Congratulations! You have all nanogames (currently) available! If you wa
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="TypeDialog" parent="." instance=ExtResource("3")]
+[node name="TypeDialog" parent="." instance=ExtResource("5_7ys08")]
 visible = false
-script = ExtResource("4")
-confirmation_mode = true
-hide_on_ok_pressed = false
 
-[node name="SpecificDialog" parent="." instance=ExtResource("3")]
+[node name="SpecificDialog" parent="." instance=ExtResource("6_e3i70")]
 visible = false
-script = ExtResource("5")
 
-[connection signal="pressed" from="Buttons/BuyRandom" to="." method="_on_BuyRandom_pressed"]
+[connection signal="pressed" from="Buttons/BuyRandom" to="." method="_on_buy_random_pressed"]
 [connection signal="pressed" from="Buttons/BuyType" to="TypeDialog" method="popup_centered"]
 [connection signal="pressed" from="Buttons/BuySpecific" to="SpecificDialog" method="popup_centered"]
-[connection signal="ok_pressed" from="TypeDialog" to="." method="_on_TypeDialog_ok_pressed"]
-[connection signal="nanogame_selected" from="SpecificDialog" to="." method="_on_SpecificDialog_nanogame_selected"]
+[connection signal="ok_pressed" from="TypeDialog" to="." method="_on_type_dialog_ok_pressed"]
+[connection signal="nanogame_selected" from="SpecificDialog" to="." method="_on_specific_dialog_nanogame_selected"]

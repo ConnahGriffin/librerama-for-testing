@@ -18,84 +18,44 @@
 # along with Librerama.  If not, see <http://www.gnu.org/licenses/>.          #
 ###############################################################################
 
+@tool
 extends TabDialog
 
 
 signal practice_mode_started(nanogame: Nanogame, difficulty: int)
 
-var _about := RichTextLabel.new()
-var _thirdparty := RichTextLabel.new()
-var _practice_button := MenuButton.new()
-
 var _nanogame: Nanogame
 
 
 func _ready() -> void:
-	### About ###
+	super._ready()
 
-	_about.bbcode_enabled = true
-	_about.focus_mode = Control.FOCUS_ALL
+	set_tab_title(1, tr("Practice Mode"))
 
-	add_tab(tr("About"), _about)
+	if Engine.is_editor_hint():
+		return
 
-	_about.meta_clicked.connect(OS.shell_open)
-
-
-	### Practice Mode ###
-
-	var practice_container := VBoxContainer.new()
-
-	var practice_label := Label.new()
-	practice_label.text = tr("The practice mode lets your sharpen your " +
-			"skills on a particular nanogame, without needing to worry " +
-			"about energy points.\n\nBe aware that tickets will not be " +
-			"given, and statistics will not be updated.")
-	practice_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	practice_container.add_child(practice_label)
-	practice_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
-
-	_practice_button.flat = false
-	_practice_button.text = tr("Choose Start Difficulty")
-	_practice_button.focus_mode = Control.FOCUS_ALL
-	_practice_button.custom_minimum_size.x = 250
-	_practice_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	_practice_button.theme_type_variation = "ButtonPositive"
-	_practice_button.get_popup().theme_type_variation = "PopupMenuPositive"
-	practice_container.add_child(_practice_button)
-
-	_update_practice_menu()
-
-	add_tab(tr("Practice Mode"), practice_container)
-
-	_practice_button.get_popup().visibility_changed.connect(
+	var practice_popup :=\
+			($PracticeMode/Practice as MenuButton).get_popup() as PopupMenu
+	practice_popup.theme_type_variation = "PopupMenuPositive"
+	practice_popup.visibility_changed.connect(
 			_on_practice_menu_visibility_changed)
-	_practice_button.get_popup().id_pressed.connect(
-			_on_practice_menu_id_pressed)
-
-
-	### Third-party ###
-
-	_thirdparty.bbcode_enabled = true
-	_thirdparty.focus_mode = Control.FOCUS_ALL
-
-	add_tab(tr("Third-party"), _thirdparty)
-
-	_thirdparty.meta_clicked.connect(OS.shell_open)
-
+	practice_popup.id_pressed.connect(_on_practice_menu_id_pressed)
 
 	tab_changed.connect(_on_tab_changed)
 
 
 func _notification(what: int) -> void:
+	if Engine.is_editor_hint():
+		return
+
 	match what:
 		NOTIFICATION_VISIBILITY_CHANGED:
 			if not visible:
 				_nanogame = null
 
-				reset()
+				current_tab = 0
 		NOTIFICATION_TRANSLATION_CHANGED:
-			_update_practice_menu()
-
 			if _nanogame != null:
 				popup_nanogame(_nanogame)
 
@@ -110,83 +70,84 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 
 	### About ##
 
-	_about.scroll_to_line(0)
-	_about.clear()
+	var about := $About as RichTextLabel
+	about.scroll_to_line(0)
+	about.clear()
 
-	_about.push_paragraph(HORIZONTAL_ALIGNMENT_CENTER)
+	about.push_paragraph(HORIZONTAL_ALIGNMENT_CENTER)
 
-	_about.push_color(Color.WHITE
+	about.push_color(Color.WHITE
 			if not nanogame.get_nanogame_name().is_empty() else Color.SILVER)
-	_about.push_bold()
-	_about.add_text(nanogame.get_nanogame_name(true) if not nanogame.\
+	about.push_bold()
+	about.add_text(nanogame.get_nanogame_name(true) if not nanogame.\
 			get_nanogame_name().is_empty() else tr("[No Name]"))
-	_about.pop()
-	_about.pop()
-	_about.newline()
+	about.pop()
+	about.pop()
+	about.newline()
 
-	_about.push_color(Color.WHITE if not nanogame.get_kickoff().is_empty()
+	about.push_color(Color.WHITE if not nanogame.get_kickoff().is_empty()
 			else Color.SILVER)
-	_about.push_italics()
-	_about.add_text(tr('"%s"') % nanogame.get_kickoff(true)
+	about.push_italics()
+	about.add_text(tr('"%s"') % nanogame.get_kickoff(true)
 			if not nanogame.get_kickoff().is_empty() else tr("[No Kickoff]"))
-	_about.pop()
-	_about.pop()
-	_about.newline()
+	about.pop()
+	about.pop()
+	about.newline()
 
-	_about.push_color(Color.WHITE if not nanogame.get_author().is_empty()
+	about.push_color(Color.WHITE if not nanogame.get_author().is_empty()
 			else Color.SILVER)
-	_about.add_text(tr("By %s") % nanogame.get_author()
+	about.add_text(tr("By %s") % nanogame.get_author()
 			if not nanogame.get_author().is_empty() else tr("[No Author]"))
-	_about.pop()
-	_about.newline()
+	about.pop()
+	about.newline()
 
 	if not nanogame.get_source().is_empty():
-		_about.push_meta(nanogame.get_source())
-		_about.add_text(tr("Source"))
-		_about.pop()
+		about.push_meta(nanogame.get_source())
+		about.add_text(tr("Source"))
+		about.pop()
 	else:
-		_about.push_color(Color.SILVER)
-		_about.add_text(tr("[No Source]"))
-		_about.pop()
+		about.push_color(Color.SILVER)
+		about.add_text(tr("[No Source]"))
+		about.pop()
 
-	_about.pop()
-	_about.newline()
+	about.pop()
+	about.newline()
 
-	_about.newline()
+	about.newline()
 
-	_about.push_color(Color.WHITE if not nanogame.get_description().is_empty()
+	about.push_color(Color.WHITE if not nanogame.get_description().is_empty()
 			else Color.SILVER)
-	_about.add_text(nanogame.get_description(true) if not nanogame.\
+	about.add_text(nanogame.get_description(true) if not nanogame.\
 			get_description().is_empty() else tr("[No Description]"))
-	_about.pop()
-	_about.newline()
+	about.pop()
+	about.newline()
 
-	_about.newline()
+	about.newline()
 
-	_about.append_text(tr("[b]Input:[/b] %s") %
+	about.append_text(tr("[b]Input:[/b] %s") %
 			tr(Nanogame.get_input_name(nanogame.get_input())))
-	_about.newline()
+	about.newline()
 
-	_about.append_text(tr("[b]Timer:[/b] %s") %
+	about.append_text(tr("[b]Timer:[/b] %s") %
 			tr(Nanogame.get_timer_name(nanogame.get_timer())))
-	_about.newline()
+	about.newline()
 
-	_about.append_text(tr("[b]Tags:[/b] %s") %
+	about.append_text(tr("[b]Tags:[/b] %s") %
 			(nanogame.get_tags(ArcadeManager.community_mode or
 							TranslationServer.get_locale() != "en_US")
 					if not nanogame.get_tags().is_empty() else
 					("[color=silver]" + tr("[None]") + "[/color]")))
-	_about.newline()
+	about.newline()
 
-	_about.append_text(tr("[b]Code License:[/b] %s") % ("[url=%s]%s[/url]" %
+	about.append_text(tr("[b]Code License:[/b] %s") % ("[url=%s]%s[/url]" %
 			[Nanogame.get_license_link(nanogame.get_license_code()),
 					Nanogame.get_license_name(nanogame.get_license_code())]
 			if not Nanogame.get_license_link(
 					nanogame.get_license_code()).is_empty() else
 			Nanogame.get_license_name(nanogame.get_license_code())))
-	_about.newline()
+	about.newline()
 
-	_about.append_text(tr("[b]Assets License:[/b] %s") % ("[url=%s]%s[/url]" %
+	about.append_text(tr("[b]Assets License:[/b] %s") % ("[url=%s]%s[/url]" %
 			[Nanogame.get_license_link(nanogame.get_license_assets()),
 					Nanogame.get_license_name(nanogame.get_license_assets())]
 			if not Nanogame.get_license_link(
@@ -196,8 +157,9 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 
 	### Third-party ###
 
-	_thirdparty.scroll_to_line(0)
-	_thirdparty.clear()
+	var thirdparty := $Thirdparty as RichTextLabel
+	thirdparty.scroll_to_line(0)
+	thirdparty.clear()
 
 	var index_max: int
 	var index_current: = 0
@@ -208,82 +170,72 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 		var bullet_point := "•" + char(0032) + "%s"
 		index_max = nanogame.get_thirdparty().size() - 1
 		for i in nanogame.get_thirdparty():
-			_thirdparty.push_bold()
-			_thirdparty.add_text(bullet_point %
+			thirdparty.push_bold()
+			thirdparty.add_text(bullet_point %
 					i["name"] if not i["name"].is_empty() else tr("[No Name]"))
-			_thirdparty.pop()
-			_thirdparty.newline()
+			thirdparty.pop()
+			thirdparty.newline()
 
-			_thirdparty.push_indent(2)
+			thirdparty.push_indent(2)
 
-			_thirdparty.add_text(tr("By %s") % i["author"]
+			thirdparty.add_text(tr("By %s") % i["author"]
 					if not i["author"].is_empty() else tr("[No Author]"))
-			_thirdparty.newline()
+			thirdparty.newline()
 
 			if not Nanogame.get_license_link(i["license"]).is_empty():
-				_thirdparty.push_meta(Nanogame.get_license_link(i["license"]))
-				_thirdparty.add_text(Nanogame.get_license_name(i["license"]))
-				_thirdparty.pop()
+				thirdparty.push_meta(Nanogame.get_license_link(i["license"]))
+				thirdparty.add_text(Nanogame.get_license_name(i["license"]))
+				thirdparty.pop()
 			else:
-				_thirdparty.add_text(Nanogame.get_license_name(i["license"]))
-			_thirdparty.newline()
+				thirdparty.add_text(Nanogame.get_license_name(i["license"]))
+			thirdparty.newline()
 
 			if not i["source"].is_empty():
-				_thirdparty.push_meta(i["source"])
-				_thirdparty.add_text(tr("Source"))
-				_thirdparty.pop()
+				thirdparty.push_meta(i["source"])
+				thirdparty.add_text(tr("Source"))
+				thirdparty.pop()
 			else:
-				_thirdparty.add_text(tr("[No Source]"))
+				thirdparty.add_text(tr("[No Source]"))
 
-			_thirdparty.pop()
+			thirdparty.pop()
 
 			if index_current < index_max:
-				_thirdparty.newline()
-				_thirdparty.newline()
+				thirdparty.newline()
+				thirdparty.newline()
 
 				index_current += 1
 	else:
-		_thirdparty.push_paragraph(HORIZONTAL_ALIGNMENT_CENTER)
-		_thirdparty.add_text(tr("No third-party resources used."))
-		_thirdparty.pop()
+		thirdparty.push_paragraph(HORIZONTAL_ALIGNMENT_CENTER)
+		thirdparty.add_text(tr("No third-party resources used."))
+		thirdparty.pop()
 
 	popup_centered()
-
-
-func _update_practice_menu() -> void:
-	# Wait for the button to be ready if called right at the start.
-	if _practice_button == null:
-		await get_tree().idle_frame
-
-	var practice_menu: PopupMenu = _practice_button.get_popup()
-	practice_menu.clear()
-
-	for i in NanogamePlayer.DIFFICULTY_MAX:
-		practice_menu.add_item(
-				tr("Difficulty %d") % (i + NanogamePlayer.DIFFICULTY_MIN))
-		practice_menu.set_item_id(i, i + NanogamePlayer.DIFFICULTY_MIN)
 
 
 func _on_tab_changed(tab: int) -> void:
 	match tab:
 		0:
-			_about.grab_focus()
+			($About as RichTextLabel).grab_focus()
 		1: # "Practice Mode".
-			_practice_button.grab_focus()
+			(%Practice as MenuButton).grab_focus()
 		2:
-			_thirdparty.grab_focus()
+			($Thirdparty as RichTextLabel).grab_focus()
 
 
 func _on_practice_menu_visibility_changed() -> void:
-	var practice_menu: PopupMenu = _practice_button.get_popup()
+	var practice_menu := (%Practice as MenuButton).get_popup() as PopupMenu
 	if practice_menu.visible:
 		# Adjust the position so it's spawn above the button, to avoid it
 		# hugging the bottom of the screen.
 		practice_menu.position.y -=\
-				int(_practice_button.size.y + practice_menu.size.y)
+				int((%Practice as MenuButton).size.y + practice_menu.size.y)
 
 
 func _on_practice_menu_id_pressed(id: int) -> void:
 	practice_mode_started.emit(_nanogame, id)
 
 	hide() # Hide later, to avoid nulling the last reference of the nanogame.
+
+
+func _on_rich_text_labe_metal_clicked(meta: String) -> void:
+	OS.shell_open(meta)

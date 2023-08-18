@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=67 format=3 uid="uid://bo8hqd7sq8q2o"]
+[gd_resource type="Theme" load_steps=66 format=3 uid="uid://bo8hqd7sq8q2o"]
 
 [ext_resource type="Texture2D" uid="uid://dv8sampi4u6uh" path="res://themes/_assets/switch_off.svg" id="1"]
 [ext_resource type="FontFile" uid="uid://kimyjbsdhjdf" path="res://fonts/noto_sans_bold.ttf" id="1_rw73u"]
@@ -203,6 +203,16 @@ content_margin_top = 4.0
 content_margin_right = 4.0
 content_margin_bottom = 4.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h85mb"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 18.0
+bg_color = Color(0.278431, 0.678431, 0.839216, 1)
+border_width_bottom = 2
+border_color = Color(0.160784, 0.470588, 0.596078, 1)
+shadow_size = 2
+
 [sub_resource type="ImageTexture" id="19"]
 
 [sub_resource type="StyleBoxFlat" id="23"]
@@ -278,6 +288,36 @@ content_margin_top = 2.0
 content_margin_right = 2.0
 content_margin_bottom = 2.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_26l1x"]
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
+bg_color = Color(0.447059, 0.741176, 0.858824, 1)
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.160784, 0.470588, 0.596078, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_04b6k"]
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
+bg_color = Color(0.278431, 0.678431, 0.839216, 1)
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.160784, 0.470588, 0.596078, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5gkgp"]
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
+bg_color = Color(0.231373, 0.529412, 0.647059, 1)
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.160784, 0.470588, 0.596078, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r483g"]
 content_margin_left = 16.0
 content_margin_top = 16.0
@@ -317,23 +357,6 @@ border_color = Color(0.160784, 0.470588, 0.596078, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n3tec"]
 bg_color = Color(0.160784, 0.470588, 0.596078, 1)
-
-[sub_resource type="StyleBoxFlat" id="37"]
-content_margin_left = 8.0
-content_margin_top = 8.0
-content_margin_right = 8.0
-content_margin_bottom = 10.0
-bg_color = Color(0.278431, 0.678431, 0.839216, 1)
-border_width_top = 60
-border_width_bottom = 2
-border_color = Color(0.160784, 0.470588, 0.596078, 1)
-shadow_size = 2
-
-[sub_resource type="StyleBoxEmpty" id="34"]
-content_margin_left = 8.0
-content_margin_top = 8.0
-content_margin_right = 8.0
-content_margin_bottom = 8.0
 
 [sub_resource type="StyleBoxFlat" id="38"]
 content_margin_left = 8.0
@@ -390,20 +413,6 @@ content_margin_top = 4.0
 content_margin_right = 16.0
 content_margin_bottom = 4.0
 
-[sub_resource type="ImageTexture" id="ImageTexture_3knvn"]
-
-[sub_resource type="ImageTexture" id="ImageTexture_wawrh"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rfkcv"]
-content_margin_left = 16.0
-content_margin_top = 16.0
-content_margin_right = 16.0
-content_margin_bottom = 18.0
-bg_color = Color(0.278431, 0.678431, 0.839216, 1)
-border_width_bottom = 2
-border_color = Color(0.160784, 0.470588, 0.596078, 1)
-shadow_size = 2
-
 [resource]
 default_font = ExtResource("22_sojgt")
 default_font_size = 32
@@ -446,6 +455,9 @@ CheckButton/styles/hover = SubResource("18")
 CheckButton/styles/hover_pressed = SubResource("StyleBoxEmpty_hxo62")
 CheckButton/styles/normal = SubResource("18")
 CheckButton/styles/pressed = SubResource("18")
+Dialog/base_type = &"Window"
+Dialog/constants/buttons_separation = 16
+Dialog/styles/embedded_border = SubResource("StyleBoxFlat_h85mb")
 Focus/styles/focus = ExtResource("18")
 Focus/styles/focus_joypad = ExtResource("19")
 GridContainer/constants/h_separation = 8
@@ -492,6 +504,16 @@ RichTextLabel/constants/outline_size = 4
 RichTextLabel/fonts/bold_font = ExtResource("1_rw73u")
 RichTextLabel/fonts/italics_font = ExtResource("18_hbm1c")
 ScrollContainer/styles/bg = SubResource("33")
+TabBar/colors/font_outline_color = Color(0.0588235, 0.0588235, 0.0588235, 0.490196)
+TabBar/constants/outline_size = 4
+TabBar/fonts/font = ExtResource("1_rw73u")
+TabBar/icons/decrement = ExtResource("5")
+TabBar/icons/decrement_highlight = ExtResource("5")
+TabBar/icons/increment = ExtResource("6")
+TabBar/icons/increment_highlight = ExtResource("6")
+TabBar/styles/tab_hovered = SubResource("StyleBoxFlat_26l1x")
+TabBar/styles/tab_selected = SubResource("StyleBoxFlat_04b6k")
+TabBar/styles/tab_unselected = SubResource("StyleBoxFlat_5gkgp")
 TabContainer/colors/font_outline_color = Color(0.0588235, 0.0588235, 0.0588235, 0.490196)
 TabContainer/constants/outline_size = 4
 TabContainer/fonts/font = ExtResource("1_rw73u")
@@ -504,8 +526,8 @@ TabContainer/styles/tab_hovered = SubResource("StyleBoxFlat_0301v")
 TabContainer/styles/tab_selected = SubResource("StyleBoxFlat_31o3f")
 TabContainer/styles/tab_unselected = SubResource("StyleBoxFlat_ybxfi")
 TabContainer/styles/tabbar_background = SubResource("StyleBoxFlat_n3tec")
-TabDialog/styles/panel = SubResource("37")
-TabDialog/styles/tab_panel = SubResource("34")
+TabDialog/base_type = &"Dialog"
+TabDialog/constants/tabbar_separation = 8
 TooltipLabel/colors/font_color = Color(0.196078, 0.196078, 0.196078, 1)
 TooltipLabel/constants/outline_size = 0
 TooltipPanel/styles/panel = SubResource("38")
@@ -515,7 +537,3 @@ VScrollBar/styles/grabber_highlight = SubResource("40")
 VScrollBar/styles/grabber_pressed = SubResource("41")
 VScrollBar/styles/scroll = SubResource("42")
 VSeparator/styles/separator = ExtResource("10")
-Window/constants/title_height = 0
-Window/icons/close = SubResource("ImageTexture_3knvn")
-Window/icons/close_pressed = SubResource("ImageTexture_wawrh")
-Window/styles/embedded_border = SubResource("StyleBoxFlat_rfkcv")

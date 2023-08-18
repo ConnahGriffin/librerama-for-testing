@@ -1,17 +1,15 @@
-[gd_scene load_steps=14 format=3 uid="uid://dhw0p5o4kjvfm"]
+[gd_scene load_steps=12 format=3 uid="uid://dhw0p5o4kjvfm"]
 
-[ext_resource type="PackedScene" uid="uid://buwh0dnx4q3n7" path="res://dialogs/tab_dialog/tab_dialog.tscn" id="1"]
 [ext_resource type="Texture2D" uid="uid://bvbpoo82ptuei" path="res://places/_assets/pagination/last_page.svg" id="2"]
 [ext_resource type="Texture2D" uid="uid://bu7lp4s66p63a" path="res://places/_assets/pagination/previous_page.svg" id="3"]
 [ext_resource type="Texture2D" uid="uid://caheu8b8drqvb" path="res://places/arcade_machine/_assets/spot.svg" id="4"]
 [ext_resource type="Script" path="res://places/arcade_machine/nanogame_selection/nanogame_selection.gd" id="5"]
-[ext_resource type="Script" path="res://places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd" id="6"]
 [ext_resource type="Texture2D" uid="uid://cm7bkf4nyxfyf" path="res://places/_assets/pagination/first_page.svg" id="7"]
 [ext_resource type="Texture2D" uid="uid://d4csqaw6ukmfi" path="res://places/_assets/pagination/next_page.svg" id="8"]
 [ext_resource type="Texture2D" uid="uid://dgy53vkkxmily" path="res://places/arcade_machine/nanogame_selection/_assets/randomize.svg" id="9"]
 [ext_resource type="Texture2D" uid="uid://dui7ibkvpcq02" path="res://places/arcade_machine/_assets/help.svg" id="10"]
-[ext_resource type="PackedScene" uid="uid://b5frslx0xhpxc" path="res://dialogs/simple_dialog/simple_dialog.tscn" id="11"]
-[ext_resource type="Script" path="res://dialogs/text_dialog.gd" id="12"]
+[ext_resource type="PackedScene" uid="uid://4y3abds4vyia" path="res://places/arcade_machine/nanogame_selection/about_nanogame_dialog/about_nanogame_dialog.tscn" id="10_4vyvs"]
+[ext_resource type="PackedScene" uid="uid://b5frslx0xhpxc" path="res://dialogs/dialog/dialog.tscn" id="11"]
 
 [sub_resource type="StyleBoxEmpty" id="1"]
 
@@ -171,7 +169,11 @@ stretch_mode = 1
 
 [node name="SearchHelp" parent="." instance=ExtResource("11")]
 visible = false
-script = ExtResource("12")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="SearchHelp"]
+offset_right = 40.0
+offset_bottom = 40.0
+bbcode_enabled = true
 text = "[center][b]Search Help[/b][/center]
 
 [b]•[/b] Nanogames will be filtered from the keywords typed. A result is valid if the name, kickoff, tags, or author matches it.
@@ -181,11 +183,9 @@ text = "[center][b]Search Help[/b][/center]
 [b]•[/b] Putting \"[b]-[/b]\" at the start of a keyword will make results containing it be ignored.
 
 [b]•[/b] Putting \"[b]*[/b]\" at the start of a keyword will make so that all results must contain it to be valid."
-update_on_translation_change = true
 
-[node name="AboutNanogameDialog" parent="." instance=ExtResource("1")]
+[node name="AboutNanogameDialog" parent="." instance=ExtResource("10_4vyvs")]
 visible = false
-script = ExtResource("6")
 
 [connection signal="text_changed" from="HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Search" to="." method="_on_search_text_changed"]
 [connection signal="pressed" from="HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Search/Help" to="SearchHelp" method="popup_centered"]

@@ -18,7 +18,8 @@
 # along with Librerama.  If not, see <http://www.gnu.org/licenses/>.          #
 ###############################################################################
 
-extends TextDialog
+@tool
+extends Dialog
 
 
 var _is_waiting_input := false
@@ -29,20 +30,10 @@ var _input_name := ""
 var _event: InputEvent
 
 
-func _ready() -> void:
-	super._ready()
-
-	update_on_translation_change = false
-
-	min_size = Vector2(700, 300)
-	reset_size()
-
-	set_confirmation_mode(true)
-
-	set_process_input(false)
-
-
 func _notification(what: int) -> void:
+	if Engine.is_editor_hint():
+		return
+
 	match what:
 		NOTIFICATION_VISIBILITY_CHANGED:
 			if visible:
@@ -128,8 +119,8 @@ func _update_text(is_invalid:=false) -> void:
 
 		_input_name = input_status
 
-	set_text("[center]" + tr(instructions) + "\n\n[b]" + tr(input_status) +
-			"[/b][/center]")
+	($InputStatus as RichTextLabel).text = ("[center]" + tr(instructions) +
+			"\n\n[b]" + tr(input_status) + "[/b][/center]")
 
 
 func format_joypad_input_text(event: InputEvent) -> String:

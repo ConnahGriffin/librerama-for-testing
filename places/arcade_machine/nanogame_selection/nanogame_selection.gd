@@ -60,7 +60,7 @@ func _ready() -> void:
 		filter_popup.add_check_item(Nanogame.get_timer_name(i))
 		filter_popup.set_item_checked(i + inputs_size + 2, true)
 
-	filter_popup.index_pressed.connect(_on_Filter_index_pressed)
+	filter_popup.index_pressed.connect(_on_filter_index_pressed)
 
 
 	_nanogames_filtered = ArcadeManager.get_owned_official_nanogames()\
@@ -555,7 +555,7 @@ func _on_search_text_changed(new_text: String) -> void:
 			as Button).visible = new_text.is_empty()
 
 
-func _on_Filter_index_pressed(index: int) -> void:
+func _on_filter_index_pressed(index: int) -> void:
 	(%Filter as MenuButton).get_popup().set_item_checked(index,
 			not (%Filter as MenuButton).get_popup().is_item_checked(index))
 

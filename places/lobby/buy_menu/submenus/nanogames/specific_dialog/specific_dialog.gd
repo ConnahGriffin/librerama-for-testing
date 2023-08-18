@@ -18,7 +18,8 @@
 # along with Librerama.  If not, see <http://www.gnu.org/licenses/>.          #
 ###############################################################################
 
-extends SimpleDialog
+@tool
+extends Dialog
 
 
 signal nanogame_selected(nanogame: Nanogame)
@@ -32,75 +33,11 @@ var _page_current := 0
 
 var _is_updating_nanogame_buttons := false
 
-var _search := LineEdit.new()
-var _nanogame_list := VBoxContainer.new()
-var _empty_message := Label.new()
-
-var _first_button := Button.new()
-var _previous_button := Button.new()
-var _next_button := Button.new()
-var _last_button := Button.new()
-var _pages := Label.new()
-
-
-func _ready() -> void:
-	super._ready()
-
-	set_process_input(false)
-
-	_search.clear_button_enabled = true
-	_search.placeholder_text = tr("Search")
-	_search.caret_blink = true
-	add_control(_search)
-
-	# Defer it, to avoid wrong button handling when typing too fast.
-	_search.text_changed.connect(_on_search_text_changed, CONNECT_DEFERRED)
-
-	var panel := Panel.new()
-	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-
-	_nanogame_list.set_anchors_and_offsets_preset(
-			Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 8)
-	panel.add_child(_nanogame_list)
-
-	_empty_message.text = tr("No nanogames found.")
-	_empty_message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_empty_message.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_empty_message.set_anchors_preset(Control.PRESET_FULL_RECT)
-	panel.add_child(_empty_message)
-
-	add_control(panel)
-
-	var page_buttons := HBoxContainer.new()
-
-	_first_button.icon =\
-			preload("res://places/_assets/pagination/first_page.svg")
-	page_buttons.add_child(_first_button)
-	_first_button.pressed.connect(_on_first_pressed)
-
-	_previous_button.icon =\
-			preload("res://places/_assets/pagination/previous_page.svg")
-	page_buttons.add_child(_previous_button)
-	_previous_button.pressed.connect(_on_previous_pressed)
-
-	_pages.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_pages.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	page_buttons.add_child(_pages)
-
-	_next_button.icon =\
-			preload("res://places/_assets/pagination/next_page.svg")
-	page_buttons.add_child(_next_button)
-	_next_button.pressed.connect(_on_next_pressed)
-
-	_last_button.icon =\
-			preload("res://places/_assets/pagination/last_page.svg")
-	page_buttons.add_child(_last_button)
-	_last_button.pressed.connect(_on_last_pressed)
-
-	add_control(page_buttons)
-
 
 func _notification(what: int) -> void:
+	if Engine.is_editor_hint():
+		return
+
 	match what:
 		NOTIFICATION_VISIBILITY_CHANGED:
 			set_process_input(visible)
@@ -112,13 +49,15 @@ func _notification(what: int) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	super._input(event)
+
 	if event.is_action_pressed("menu_search"):
 		# Delay focus grab to avoid entering the typed key into the search box.
 		await get_tree().process_frame
-		_search.grab_focus()
+		(%Search as LineEdit).grab_focus()
 
 
-func set_nanogames(nanogames: Array) -> void:
+func set_nanogames(nanogames: Array[Nanogame]) -> void:
 	_nanogames = nanogames
 	_sort_nanogames()
 
@@ -137,9 +76,9 @@ func remove_nanogame(nanogame: Nanogame) -> void:
 
 func _focus_correct_ui_element() -> void:
 	if GameManager.get_control_type() == GameManager.ControlTypes.KEYBOARD:
-		_search.grab_focus()
-	elif _nanogame_list.get_child_count() > 0:
-		_nanogame_list.get_child(0).grab_focus()
+		(%Search as LineEdit).grab_focus()
+	elif (%NanogameList as VBoxContainer).get_child_count() > 0:
+		((%NanogameList as VBoxContainer).get_child(0) as Button).grab_focus()
 
 
 func _sort_nanogames() -> void:
@@ -171,7 +110,7 @@ func _update_filtered_nanogames() -> void:
 
 	var has_nanogames := not _nanogames_filtered.is_empty()
 	if has_nanogames:
-		var search_text: String = _search.text.to_lower()
+		var search_text: String = (%Search as LineEdit).text.to_lower()
 		if not search_text.is_empty():
 			var nanogame_index := 0
 			while true:
@@ -193,9 +132,10 @@ func _update_nanogame_list() -> void:
 	if _is_updating_nanogame_buttons:
 		return
 
+	var nanogame_list := %NanogameList as VBoxContainer
 	var had_focus := false
 
-	for i in _nanogame_list.get_children():
+	for i in nanogame_list.get_children():
 		if i.has_focus():
 			had_focus = true
 
@@ -215,22 +155,24 @@ func _update_nanogame_list() -> void:
 		if page_max > 0:
 			_page_current -= 1
 
-	_first_button.disabled = _page_current == 0
-	_previous_button.disabled = _page_current == 0
-	_next_button.disabled = _page_current >= page_max - 1
-	_last_button.disabled = _page_current >= page_max - 1
-	_pages.text = str(_page_current + 1 if page_max > 0
-			else _page_current) + " / " + str(page_max)
+	($Contents/PageButtons/First as Button).disabled = _page_current == 0
+	($Contents/PageButtons/Previous as Button).disabled = _page_current == 0
+	($Contents/PageButtons/Next as Button).disabled =\
+			_page_current >= page_max - 1
+	($Contents/PageButtons/Last as Button).disabled =\
+			_page_current >= page_max - 1
+	($Contents/PageButtons/Pages as Label).text = str(_page_current + 1
+			if page_max > 0 else _page_current) + " / " + str(page_max)
 
 	if _nanogames_filtered.is_empty():
-		_empty_message.show()
+		($Contents/Panel/EmptyMessage as Label).show()
 
 		if had_focus:
 			_focus_correct_ui_element()
 
 		return
 
-	_empty_message.hide()
+	($Contents/Panel/EmptyMessage as Label).hide()
 
 	var nanogame_index: int = _page_current * LIST_QUANTITY
 	var nanogame_index_max := int(min(_nanogames_filtered.size(),
@@ -242,7 +184,7 @@ func _update_nanogame_list() -> void:
 		new_button.icon = nanogame.get_icon()
 		new_button.expand_icon = true
 		new_button.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		_nanogame_list.add_child(new_button)
+		nanogame_list.add_child(new_button)
 
 		# Use a `Label` node instead of the button's own text so the name is
 		# fully centered.
@@ -262,17 +204,13 @@ func _update_nanogame_list() -> void:
 		nanogame_index += 1
 
 	# Add spacers to keep the buttons at the same size in the list.
-	while _nanogame_list.get_child_count() < LIST_QUANTITY:
+	while nanogame_list.get_child_count() < LIST_QUANTITY:
 		var space := Control.new()
 		space.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		_nanogame_list.add_child(space)
+		nanogame_list.add_child(space)
 
 	if had_focus:
 		_focus_correct_ui_element()
-
-
-func _on_search_text_changed(_new_text: String) -> void:
-	_update_filtered_nanogames()
 
 
 func _on_first_pressed() -> void:

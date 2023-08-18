@@ -34,10 +34,10 @@ func _ready() -> void:
 	($VBoxContainer/TopBar/Space/Tickets/Quantity as Label).text =\
 			str(ArcadeManager.tickets)
 
+	# TODO: Uncomment once the feature is implemented.
 #	var nanogames_owned: int =\
 #			ArcadeManager.get_owned_official_nanogames().size()
 
-	# TODO: Uncomment once the feature is implemented.
 #	if nanogames_owned < ArcadeManager.PRIZES_UNLOCK_NANOGAME_QUANTITY:
 	if true:
 		($VBoxContainer/Shadow/TabContainer as TabContainer).set_tab_disabled(
@@ -69,13 +69,13 @@ func _on_purchase_requested(
 	_purchase_cost = cost
 	_purchase_callback = callback
 
-	($ConfirmPurchase as TextDialog).text = tr(
+	($ConfirmPurchase/RichTextLabel as RichTextLabel).text = tr(
 			"[center][b]Confirm Purchase[/b][/center]\n\nDo you want to buy " +
 			'[b]"%s"[/b] for the price of [b]%d[/b] tickets? This will ' +
 			"leave you with [b]%s[/b] tickets to spare.") % [item_name,
 					_purchase_cost, ArcadeManager.tickets - _purchase_cost]
 
-	($ConfirmPurchase as TextDialog).popup_centered()
+	($ConfirmPurchase as Dialog).popup_centered()
 
 
 func _on_confirm_purchase_ok_pressed() -> void:
