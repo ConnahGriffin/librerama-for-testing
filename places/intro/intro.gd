@@ -45,10 +45,10 @@ func _notification(what: int) -> void:
 func _update_warnings() -> void:
 	_warnings.clear()
 
-	var text := tr("[center][b]THIS IS A WORK IN PROGRESS![/b][/center]\n\n" +
-			"It's unfinished, has a very small catalog of nanogames, and " +
-			"it's rough around the edges. Please take this into " +
-			"consideration before judging it.\n\n...\nYou are going to " +
+	var text: String = tr("[center][b]THIS IS A WORK IN PROGRESS![/b]" +
+			"[/center]\n\nIt's unfinished, has a very small catalog of " +
+			"nanogames, and it's rough around the edges. Please take this " +
+			"into consideration before judging it.\n\n...\nYou are going to " +
 			"ignore everything I just wrote, aren’t you?")
 	_warnings.append(text)
 
