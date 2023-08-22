@@ -86,6 +86,9 @@ func _notification(what: int) -> void:
 				_dialog_stack.back().unfocusable = false
 				_dialog_stack.back().grab_focus()
 		NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+			if Engine.is_editor_hint():
+				return
+
 			if _dialog_stack.back() == self:
 				# Grab the focus back if this `Dialog` is the last one in the
 				# stack, unless it's just a `PopupMenu`.
