@@ -29,3 +29,10 @@ var _export_handler: EditorExportPlugin
 func _enter_tree() -> void:
 	_export_handler = ExportHandler.new()
 	add_export_plugin(_export_handler)
+
+	DirAccess.make_dir_recursive_absolute(ExportHandler.ARTIFACTS_PATH)
+
+
+func _exit_tree() -> void:
+	remove_export_plugin(_export_handler)
+	_export_handler.free()

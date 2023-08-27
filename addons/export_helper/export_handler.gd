@@ -21,7 +21,12 @@
 extends EditorExportPlugin
 
 
+const EXPORT_PATH = "res://_export/"
+const ARTIFACTS_PATH = EXPORT_PATH + "_artifacts/"
+const FILES_PATH = "res://addons/export_helper/files/"
+
 var _os := ""
+var _arch := ""
 var _path := ""
 
 
@@ -31,29 +36,99 @@ func _get_name() -> String:
 
 func _export_begin(features: PackedStringArray, _is_debug: bool, path: String,
 		_flags: int) -> void:
-	if features.has("web"):
+	if features.has("android"):
+		_os = "android"
+	elif features.has("linux"):
+		_os = "linux"
+	elif features.has("macos"):
+		_os = "macos"
+	elif features.has("web"):
 		_os = "web"
+	elif features.has("windows"):
+		_os = "windows"
 
-	_path = path.get_base_dir()
+	if _os == "linux" or _os == "windows":
+		_arch = "64" if features.has("x86_64") else "32"
+	else:
+		_arch = ""
 
-	var dir: DirAccess = DirAccess.open("res://")
-	if not dir.dir_exists_absolute(_path):
-		dir.make_dir_recursive_absolute(_path)
+	# Workaround Godot giving different formats of the path depending if all or
+	# just one preset is being exported.
+	_path = ProjectSettings.localize_path(path)
+
+	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
 
 
 func _export_end() -> void:
-	if _os != "web":
+	var directory_path: String = _path.get_base_dir() + "/"
+	match _os:
+		"android":
+			if directory_path == EXPORT_PATH:
+				DirAccess.remove_absolute(_path + ".idsig")
+		"linux", "windows":
+			if directory_path == ARTIFACTS_PATH:
+				_archive_and_clean()
+		"macos":
+			if directory_path != EXPORT_PATH:
+				return
+
+			var zip := ZIPPacker.new()
+			zip.open(_path, ZIPPacker.APPEND_ADDINZIP)
+
+			zip.start_file("README")
+			zip.write_file(FileAccess.get_file_as_bytes(
+					FILES_PATH.path_join("macos_readme")))
+			zip.close_file()
+
+			zip.close()
+		"web":
+			if directory_path != ARTIFACTS_PATH:
+				return
+
+			var dir: DirAccess = DirAccess.open(directory_path)
+			dir.rename("librerama.html", "index.html")
+
+			var file: FileAccess = FileAccess.open(FILES_PATH.path_join(
+					"js_license_template"), FileAccess.READ)
+			var license: String = file.get_as_text()
+			file.close()
+
+			file = FileAccess.open(directory_path.path_join("librerama.js"),
+					FileAccess.READ_WRITE)
+			file.store_string(license + file.get_as_text())
+			file.close()
+
+			_archive_and_clean()
+
+
+func _archive_and_clean() -> void:
+	var dir: DirAccess = DirAccess.open(ARTIFACTS_PATH)
+	if DirAccess.get_open_error() != OK:
+		push_error("Unable to access files inside the artifacts directory.")
+
 		return
 
-	var dir: DirAccess = DirAccess.open("res://")
-	dir.rename(
-			_path.path_join("librerama.html"), _path.path_join("index.html"))
+	var zip := ZIPPacker.new()
+	zip.open(EXPORT_PATH.path_join("librerama_" + _os + "_x" + _arch + ".zip"),
+			ZIPPacker.APPEND_CREATE)
 
-	var file: FileAccess = FileAccess.open(
-			"res://addons/export_helper/js_license_template", FileAccess.READ)
-	var license = file.get_as_text()
-	file.close()
+	dir.list_dir_begin()
+	var file_name: String = dir.get_next()
+	while not file_name.is_empty():
+		if dir.current_is_dir():
+			push_error('Unexpect directory "' + file_name +
+					'" found while exporting. Archiving canceled.')
 
-	file.open(_path.path_join("librerama.js"), FileAccess.READ_WRITE)
-	file.store_string(license + file.get_as_text())
-	file.close()
+			break
+
+		zip.start_file(file_name)
+		zip.write_file(FileAccess.get_file_as_bytes(
+				ARTIFACTS_PATH.path_join(file_name)))
+		zip.close_file()
+
+		dir.remove(file_name)
+
+		file_name = dir.get_next()
+
+	dir.list_dir_end()
+	zip.close()
