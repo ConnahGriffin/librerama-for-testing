@@ -86,6 +86,8 @@ func _ready() -> void:
 	var config := ConfigFile.new()
 	var error_code: int = config.load(SETTINGS_PATH)
 	if error_code != OK:
+		set_locale_system_default()
+
 		if error_code != ERR_FILE_NOT_FOUND:
 			push_error("Unable to load settings data. Error code: " +
 					str(error_code))
