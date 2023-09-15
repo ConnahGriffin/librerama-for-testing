@@ -28,7 +28,7 @@ var _nanogame: Nanogame
 
 
 func _ready() -> void:
-	super._ready()
+	super()
 
 	set_tab_title(1, tr("Practice Mode"))
 

@@ -26,7 +26,7 @@ var _nanogame_types: Array[Array] = []
 
 
 func _ready() -> void:
-	super._ready()
+	super()
 
 	if Engine.is_editor_hint():
 		return

@@ -54,7 +54,7 @@ func _notification(what: int) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	super._input(event)
+	super(event)
 
 	if not _is_waiting_input or not visible:
 		return

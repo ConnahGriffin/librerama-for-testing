@@ -49,7 +49,7 @@ func _notification(what: int) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	super._input(event)
+	super(event)
 
 	if event.is_action_pressed("menu_search"):
 		# Delay focus grab to avoid entering the typed key into the search box.

@@ -31,13 +31,13 @@ var current_tab := 0: set = set_current_tab
 
 
 func _ready() -> void:
-	super._ready()
+	super()
 
 	child_exiting_tree.connect(_on_child_exiting_tree)
 
 
 func _input(event: InputEvent) -> void:
-	super._input(event)
+	super(event)
 
 	var tab_direction := 0
 	if event.is_action_pressed("menu_tab_left"):

@@ -72,7 +72,7 @@ var _thirdparty_elements: Array[Array] = [
 
 
 func _ready() -> void:
-	super._ready()
+	super()
 
 	if not Engine.is_editor_hint():
 		_update_texts()
