@@ -46,6 +46,8 @@ func _physics_process(delta: float) -> void:
 func jump(direction: int) -> void:
 	_direction_speed = int(clamp(direction, -1, 1)) * SPEED
 
+	set_physics_process(true)
+
 	($AnimationPlayer as AnimationPlayer).play("jump")
 	($AnimationPlayer as AnimationPlayer).queue("idle")
 

@@ -12,6 +12,11 @@ and this project adheres to
 
 - Add Esperanto and Spanish translations (thanks to jorgesumle).
 
+### Changed
+
+- Nanogames:
+  - Rope Hop: Add arrows to hint that the player can move while jumping.
+
 ### Fixed
 
 - Fix incorrect score being shown in the pause screen before the end of the

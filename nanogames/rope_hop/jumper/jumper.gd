@@ -21,14 +21,19 @@
 extends Area2D
 
 
+signal jumped
+signal first_movement_occurred
+
 signal hit
 
 const SPEED = 600
 
 var _direction_speed := 0
 
-@onready var _collision_width_half: int = (($CollisionShape2D
-		as CollisionShape2D).shape as RectangleShape2D).size.x
+var _has_moved := false
+
+@onready var _collision_width_half := int((($CollisionShape2D
+		as CollisionShape2D).shape as RectangleShape2D).size.x)
 
 @onready var _sprite_offset_x :=\
 		int(($CollisionShape2D/Sprite2D as Sprite2D).offset.x)
@@ -46,15 +51,24 @@ func _unhandled_input(_event: InputEvent) -> void:
 	# capture inputs when it shouldn't.
 	_direction_speed = int(Input.get_axis("nanogame_left", "nanogame_right"))
 
-	if not is_processing() and Input.is_action_just_pressed("nanogame_action"):
+	if not is_physics_processing() and\
+			Input.is_action_just_pressed("nanogame_action"):
+		set_physics_process(true)
+
 		($AnimationPlayer as AnimationPlayer).play("jump")
 		($AnimationPlayer as AnimationPlayer).queue("idle")
+
+		jumped.emit()
 
 	if _direction_speed != 0:
 		($CollisionShape2D/Sprite2D as Sprite2D).offset.x =\
 				abs(_sprite_offset_x) * _direction_speed
 		($CollisionShape2D/Sprite2D as Sprite2D).flip_h =\
 				_direction_speed == -1
+
+		if not _has_moved and is_physics_processing():
+			_has_moved = true
+			first_movement_occurred.emit()
 
 	_direction_speed *= SPEED
 

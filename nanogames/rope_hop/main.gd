@@ -23,9 +23,11 @@ extends Node2D
 
 signal ended(has_won: bool)
 
-var _jumps := 0
+var _enemy_jumps := 0
 
 var _direction_previous := 0
+
+var _is_showing_arrows := false
 
 var _difficulty: int
 
@@ -36,6 +38,10 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 	if difficulty > 1:
 		($Enemy as InstancePlaceholder).create_instance(true)
 		($Enemy2 as InstancePlaceholder).create_instance(true)
+
+		_is_showing_arrows = true
+		($ArrowLeft as Sprite2D).show()
+		($ArrowRight as Sprite2D).show()
 
 	if debug_code == 1:
 		($Jumper as Area2D).disable_hitbox()
@@ -55,10 +61,10 @@ func _make_enemies_jump() -> void:
 			# Jump four times towards a random direction (which even number
 			# jumps standing still), jump four times back to the center (same
 			# rules), repeat.
-			if _jumps % 2 == 0:
-				if _jumps % 8 == 0:
+			if _enemy_jumps % 2 == 0:
+				if _enemy_jumps % 8 == 0:
 					_direction_previous = 1 if randi() % 2 == 0 else -1
-				elif _jumps % 4 == 0:
+				elif _enemy_jumps % 4 == 0:
 					_direction_previous = _direction_previous * -1
 
 				direction = 0
@@ -67,8 +73,8 @@ func _make_enemies_jump() -> void:
 		3:
 			# Jump two times towards a random direction, jump two times back to
 			# the center, repeat.
-			if _jumps % 2 == 0:
-				if _jumps % 4 == 0:
+			if _enemy_jumps % 2 == 0:
+				if _enemy_jumps % 4 == 0:
 					direction = 1 if randi() % 2 == 0 else -1
 				else:
 					direction = _direction_previous * -1
@@ -77,13 +83,19 @@ func _make_enemies_jump() -> void:
 			else:
 				direction = _direction_previous
 
-	_jumps += 1
+	_enemy_jumps += 1
 
 	($Enemy as Area2D).jump(direction)
 	($Enemy2 as Area2D).jump(direction)
 
 
-func _on_Jumper_hit() -> void:
+func _hide_arrows() -> void:
+	if _is_showing_arrows:
+		_is_showing_arrows = false
+		($ArrowsAnimation as AnimationPlayer).play("hide")
+
+
+func _on_jumper_hit() -> void:
 	# Defer it, to avoid error about flushing queries in physical objects.
 	($RopeCollision/CollisionShape2D).set_deferred("disabled", true)
 
@@ -92,4 +104,12 @@ func _on_Jumper_hit() -> void:
 
 	($BoomBoxAnimation as AnimationPlayer).play("stop")
 
+	_hide_arrows()
+
 	ended.emit(false)
+
+
+func _on_jumper_jumped() -> void:
+	if _is_showing_arrows:
+		($ArrowsAnimation as AnimationPlayer).stop()
+		($ArrowsAnimation as AnimationPlayer).play("animate")

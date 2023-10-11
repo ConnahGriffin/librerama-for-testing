@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://bvogg2rg12fh6"]
+[gd_scene load_steps=23 format=3 uid="uid://bvogg2rg12fh6"]
 
 [ext_resource type="Script" path="res://nanogames/rope_hop/main.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://bbtwlmrga56xs" path="res://nanogames/rope_hop/jumper/jumper.tscn" id="2"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://b72ek3cwudk7s" path="res://nanogames/rope_hop/_assets/ropeman.png" id="5"]
 [ext_resource type="Texture2D" uid="uid://b3rvgk85sd4sf" path="res://nanogames/rope_hop/_assets/boombox.png" id="6"]
 [ext_resource type="Texture2D" uid="uid://coppq1otaj6xs" path="res://nanogames/rope_hop/_assets/decoration.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://demrkuxyy1i3o" path="res://nanogames/rope_hop/_assets/arrow.png" id="8_777y1"]
 
 [sub_resource type="RectangleShape2D" id="1"]
 size = Vector2(960, 16)
@@ -356,9 +357,174 @@ _data = {
 "stop": SubResource("6")
 }
 
+[sub_resource type="Animation" id="Animation_0ouyy"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ArrowLeft:offset:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ArrowLeft:self_modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ArrowRight:offset:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ArrowRight:self_modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.4]
+}
+
+[sub_resource type="Animation" id="Animation_oiyxp"]
+resource_name = "animate"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ArrowLeft:offset:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1, 0.25, 0.35, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 2,
+"values": [-40.0, 0.0, -40.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ArrowLeft:self_modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 2,
+"values": [1.0, 1.0, 0.4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ArrowRight:offset:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.1, 0.25, 0.35, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 2,
+"values": [40.0, 0.0, 40.0, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ArrowRight:self_modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.1, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 2,
+"values": [1.0, 1.0, 0.4]
+}
+
+[sub_resource type="Animation" id="Animation_5n5hn"]
+resource_name = "hide"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ArrowLeft:offset:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"update": 2,
+"values": [-60.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ArrowLeft:self_modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"update": 2,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ArrowRight:offset:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"update": 2,
+"values": [60.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ArrowRight:self_modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"update": 2,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tv382"]
+_data = {
+"RESET": SubResource("Animation_0ouyy"),
+"animate": SubResource("Animation_oiyxp"),
+"hide": SubResource("Animation_5n5hn")
+}
+
 [node name="Main" type="Node2D"]
 script = ExtResource("1")
 metadata/_edit_lock_ = true
+metadata/_edit_vertical_guides_ = [480.0]
+metadata/_edit_horizontal_guides_ = [160.0]
 
 [node name="ScenaryLine" type="Line2D" parent="."]
 z_index = -1
@@ -409,6 +575,19 @@ texture = ExtResource("7")
 position = Vector2(1155, 478)
 texture = ExtResource("5")
 
+[node name="ArrowLeft" type="Sprite2D" parent="."]
+visible = false
+self_modulate = Color(1, 1, 1, 0.4)
+position = Vector2(380, 160)
+texture = ExtResource("8_777y1")
+
+[node name="ArrowRight" type="Sprite2D" parent="."]
+visible = false
+self_modulate = Color(1, 1, 1, 0.4)
+position = Vector2(580, 160)
+texture = ExtResource("8_777y1")
+flip_h = true
+
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(480, 360)
 
@@ -440,4 +619,11 @@ libraries = {
 "": SubResource("AnimationLibrary_p2ys4")
 }
 
-[connection signal="hit" from="Jumper" to="." method="_on_Jumper_hit"]
+[node name="ArrowsAnimation" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_tv382")
+}
+
+[connection signal="first_movement_occurred" from="Jumper" to="." method="_hide_arrows"]
+[connection signal="hit" from="Jumper" to="." method="_on_jumper_hit"]
+[connection signal="jumped" from="Jumper" to="." method="_on_jumper_jumped"]
