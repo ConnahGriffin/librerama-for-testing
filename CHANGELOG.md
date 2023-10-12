@@ -15,7 +15,8 @@ and this project adheres to
 ### Changed
 
 - Nanogames:
-  - Rope Hop: Add arrows to hint that the player can move while jumping.
+  - Rope Hop: Add arrows to hint that the player can move while jumping. Also
+  lower the volume of enemy jumps.
 
 ### Fixed
 
