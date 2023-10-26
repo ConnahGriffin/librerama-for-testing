@@ -4,9 +4,9 @@
 [ext_resource type="Theme" uid="uid://bhgiqje5djp63" path="res://themes/theme_lobby.tres" id="6"]
 [ext_resource type="Texture2D" uid="uid://cqte5obyei3ha" path="res://places/lobby/_assets/next.svg" id="7"]
 [ext_resource type="PackedScene" uid="uid://qexohkl4bnhi" path="res://places/lobby/buy_menu/buy_menu.tscn" id="8"]
-[ext_resource type="PackedScene" uid="uid://b00ndcy4og3ig" path="res://dialogs/settings_dialog/settings_dialog.tscn" id="8_b8rf0"]
+[ext_resource type="PackedScene" uid="uid://b00ndcy4og3ig" path="res://modals/settings_modal/settings_modal.tscn" id="8_b8rf0"]
 [ext_resource type="Texture2D" uid="uid://c1yvo6nfksbbp" path="res://places/lobby/_assets/balcony.png" id="9"]
-[ext_resource type="PackedScene" uid="uid://bhtj7ynfm8h4r" path="res://places/lobby/about_dialog/about_dialog.tscn" id="9_5wryb"]
+[ext_resource type="PackedScene" uid="uid://bhtj7ynfm8h4r" path="res://places/lobby/about_modal/about_modal.tscn" id="9_5wryb"]
 [ext_resource type="Texture2D" uid="uid://ddt3p34088dey" path="res://places/lobby/_assets/skip.svg" id="10"]
 [ext_resource type="Texture2D" uid="uid://c4ckxokf51ufa" path="res://places/lobby/_assets/speech_bubble.png" id="11"]
 [ext_resource type="AudioStream" uid="uid://bhxcmk8hwb8xe" path="res://places/lobby/_assets/menu_noise.wav" id="12"]
@@ -215,10 +215,10 @@ text = "About"
 visible = false
 layout_mode = 1
 
-[node name="SettingsDialog" parent="." instance=ExtResource("8_b8rf0")]
+[node name="SettingsModal" parent="." instance=ExtResource("8_b8rf0")]
 visible = false
 
-[node name="AboutDialog" parent="." instance=ExtResource("9_5wryb")]
+[node name="AboutModal" parent="." instance=ExtResource("9_5wryb")]
 visible = false
 
 [node name="Music" type="AudioStreamPlayer" parent="."]
@@ -247,8 +247,8 @@ autostart = true
 [connection signal="pressed" from="Menu/Play/Arcade" to="." method="_on_arcade_pressed"]
 [connection signal="pressed" from="Menu/Play/Backpack" to="." method="_on_backpack_pressed"]
 [connection signal="pressed" from="Menu/Quit" to="." method="_on_quit_pressed"]
-[connection signal="pressed" from="Menu/Misc/Settings" to="SettingsDialog" method="popup_centered"]
-[connection signal="pressed" from="Menu/Misc/About" to="AboutDialog" method="popup_centered"]
+[connection signal="pressed" from="Menu/Misc/Settings" to="SettingsModal" method="popup_centered"]
+[connection signal="pressed" from="Menu/Misc/About" to="AboutModal" method="popup_centered"]
 [connection signal="hidden" from="BuyMenu" to="." method="_on_buy_menu_hidden"]
 [connection signal="finished" from="AssistantNoise" to="." method="_on_assistant_noise_finished"]
 [connection signal="timeout" from="DayStateUpdate" to="." method="_update_day_state"]

@@ -8,8 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://d4csqaw6ukmfi" path="res://places/_assets/pagination/next_page.svg" id="8"]
 [ext_resource type="Texture2D" uid="uid://dgy53vkkxmily" path="res://places/arcade_machine/nanogame_selection/_assets/randomize.svg" id="9"]
 [ext_resource type="Texture2D" uid="uid://dui7ibkvpcq02" path="res://places/arcade_machine/_assets/help.svg" id="10"]
-[ext_resource type="PackedScene" uid="uid://4y3abds4vyia" path="res://places/arcade_machine/nanogame_selection/about_nanogame_dialog/about_nanogame_dialog.tscn" id="10_4vyvs"]
-[ext_resource type="PackedScene" uid="uid://b5frslx0xhpxc" path="res://dialogs/dialog/dialog.tscn" id="11"]
+[ext_resource type="PackedScene" uid="uid://4y3abds4vyia" path="res://places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.tscn" id="10_4vyvs"]
+[ext_resource type="PackedScene" uid="uid://b5frslx0xhpxc" path="res://modals/modal/modal.tscn" id="11"]
 
 [sub_resource type="StyleBoxEmpty" id="1"]
 
@@ -171,8 +171,10 @@ stretch_mode = 1
 visible = false
 
 [node name="RichTextLabel" type="RichTextLabel" parent="SearchHelp"]
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 844.0
+offset_bottom = 569.0
 bbcode_enabled = true
 text = "[center][b]Search Help[/b][/center]
 
@@ -184,7 +186,7 @@ text = "[center][b]Search Help[/b][/center]
 
 [b]•[/b] Putting \"[b]*[/b]\" at the start of a keyword will make so that all results must contain it to be valid."
 
-[node name="AboutNanogameDialog" parent="." instance=ExtResource("10_4vyvs")]
+[node name="AboutNanogameModal" parent="." instance=ExtResource("10_4vyvs")]
 visible = false
 
 [connection signal="text_changed" from="HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Search" to="." method="_on_search_text_changed"]
@@ -196,4 +198,4 @@ visible = false
 [connection signal="pressed" from="HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/Previous" to="." method="_on_previous_pressed"]
 [connection signal="pressed" from="HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/Next" to="." method="_on_next_pressed"]
 [connection signal="pressed" from="HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/Last" to="." method="_on_last_pressed"]
-[connection signal="practice_mode_started" from="AboutNanogameDialog" to="." method="_on_about_nanogame_dialog_practice_mode_started"]
+[connection signal="practice_mode_started" from="AboutNanogameModal" to="." method="_on_about_nanogame_modal_practice_mode_started"]

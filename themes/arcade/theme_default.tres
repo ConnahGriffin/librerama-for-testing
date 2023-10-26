@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=66 format=3 uid="uid://bo8hqd7sq8q2o"]
+[gd_resource type="Theme" load_steps=62 format=3 uid="uid://bo8hqd7sq8q2o"]
 
 [ext_resource type="Texture2D" uid="uid://dv8sampi4u6uh" path="res://themes/_assets/switch_off.svg" id="1"]
 [ext_resource type="FontFile" uid="uid://kimyjbsdhjdf" path="res://fonts/noto_sans_bold.ttf" id="1_rw73u"]
@@ -203,16 +203,6 @@ content_margin_top = 4.0
 content_margin_right = 4.0
 content_margin_bottom = 4.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h85mb"]
-content_margin_left = 16.0
-content_margin_top = 16.0
-content_margin_right = 16.0
-content_margin_bottom = 18.0
-bg_color = Color(0.278431, 0.678431, 0.839216, 1)
-border_width_bottom = 2
-border_color = Color(0.160784, 0.470588, 0.596078, 1)
-shadow_size = 2
-
 [sub_resource type="ImageTexture" id="19"]
 
 [sub_resource type="StyleBoxFlat" id="23"]
@@ -232,6 +222,16 @@ content_margin_bottom = 4.0
 bg_color = Color(0.207843, 0.396078, 0.431373, 1)
 border_width_top = 2
 border_color = Color(0.215686, 0.305882, 0.313726, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_luc5o"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 18.0
+bg_color = Color(0.278431, 0.678431, 0.839216, 1)
+border_width_bottom = 2
+border_color = Color(0.160784, 0.470588, 0.596078, 1)
+shadow_size = 2
 
 [sub_resource type="StyleBoxFlat" id="25"]
 content_margin_left = 8.0
@@ -309,43 +309,6 @@ border_width_right = 2
 border_color = Color(0.160784, 0.470588, 0.596078, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5gkgp"]
-content_margin_left = 20.0
-content_margin_top = 8.0
-content_margin_right = 20.0
-content_margin_bottom = 8.0
-bg_color = Color(0.231373, 0.529412, 0.647059, 1)
-border_width_left = 2
-border_width_right = 2
-border_color = Color(0.160784, 0.470588, 0.596078, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r483g"]
-content_margin_left = 16.0
-content_margin_top = 16.0
-content_margin_right = 16.0
-content_margin_bottom = 16.0
-bg_color = Color(0.278431, 0.678431, 0.839216, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0301v"]
-content_margin_left = 20.0
-content_margin_top = 8.0
-content_margin_right = 20.0
-content_margin_bottom = 8.0
-bg_color = Color(0.447059, 0.741176, 0.858824, 1)
-border_width_left = 2
-border_width_right = 2
-border_color = Color(0.160784, 0.470588, 0.596078, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_31o3f"]
-content_margin_left = 20.0
-content_margin_top = 8.0
-content_margin_right = 20.0
-content_margin_bottom = 8.0
-bg_color = Color(0.278431, 0.678431, 0.839216, 1)
-border_width_left = 2
-border_width_right = 2
-border_color = Color(0.160784, 0.470588, 0.596078, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ybxfi"]
 content_margin_left = 20.0
 content_margin_top = 8.0
 content_margin_right = 20.0
@@ -455,9 +418,6 @@ CheckButton/styles/hover = SubResource("18")
 CheckButton/styles/hover_pressed = SubResource("StyleBoxEmpty_hxo62")
 CheckButton/styles/normal = SubResource("18")
 CheckButton/styles/pressed = SubResource("18")
-Dialog/base_type = &"Window"
-Dialog/constants/buttons_separation = 16
-Dialog/styles/embedded_border = SubResource("StyleBoxFlat_h85mb")
 Focus/styles/focus = ExtResource("18")
 Focus/styles/focus_joypad = ExtResource("19")
 GridContainer/constants/h_separation = 8
@@ -481,6 +441,7 @@ LabelTitle/fonts/font = ExtResource("1_rw73u")
 LineEdit/icons/clear = ExtResource("11")
 LineEdit/styles/normal = SubResource("23")
 LineEdit/styles/read_only = SubResource("24")
+Modal/styles/panel = SubResource("StyleBoxFlat_luc5o")
 OptionButton/icons/arrow = ExtResource("3")
 Panel/styles/panel = SubResource("25")
 PanelContainer/styles/panel = SubResource("26")
@@ -521,13 +482,7 @@ TabContainer/icons/decrement = ExtResource("5")
 TabContainer/icons/decrement_highlight = ExtResource("5")
 TabContainer/icons/increment = ExtResource("6")
 TabContainer/icons/increment_highlight = ExtResource("6")
-TabContainer/styles/panel = SubResource("StyleBoxFlat_r483g")
-TabContainer/styles/tab_hovered = SubResource("StyleBoxFlat_0301v")
-TabContainer/styles/tab_selected = SubResource("StyleBoxFlat_31o3f")
-TabContainer/styles/tab_unselected = SubResource("StyleBoxFlat_ybxfi")
 TabContainer/styles/tabbar_background = SubResource("StyleBoxFlat_n3tec")
-TabDialog/base_type = &"Dialog"
-TabDialog/constants/tabbar_separation = 8
 TooltipLabel/colors/font_color = Color(0.196078, 0.196078, 0.196078, 1)
 TooltipLabel/constants/outline_size = 0
 TooltipPanel/styles/panel = SubResource("38")

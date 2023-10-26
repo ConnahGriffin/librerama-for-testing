@@ -19,7 +19,7 @@
 ###############################################################################
 
 @tool
-extends TabDialog
+extends TabModal
 
 
 const LIBRERAMA_LINK = "https://librerama.codeberg.page/"

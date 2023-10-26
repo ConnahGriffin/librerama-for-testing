@@ -1,14 +1,15 @@
 [gd_scene load_steps=3 format=3 uid="uid://buutl05rvbhox"]
 
-[ext_resource type="Script" path="res://dialogs/tab_dialog/tab_dialog.gd" id="1"]
-[ext_resource type="PackedScene" uid="uid://b5frslx0xhpxc" path="res://dialogs/dialog/dialog.tscn" id="1_mfp75"]
+[ext_resource type="Script" path="res://modals/tab_modal/tab_modal.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://b5frslx0xhpxc" path="res://modals/modal/modal.tscn" id="1_mfp75"]
 
-[node name="TabDialog" instance=ExtResource("1_mfp75")]
+[node name="TabModal" instance=ExtResource("1_mfp75")]
 script = ExtResource("1")
 current_tab = 0
 
-[node name="TabBar" type="TabBar" parent="." index="0"]
-offset_right = 840.0
+[node name="TabBar" type="TabBar" parent="." index="2"]
+offset_right = 848.0
+offset_bottom = 31.0
 tab_alignment = 1
 
 [node name="TabBarBackground" type="Control" parent="TabBar" index="0"]

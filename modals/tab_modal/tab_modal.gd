@@ -19,8 +19,8 @@
 ###############################################################################
 
 @tool
-class_name TabDialog
-extends Dialog
+class_name TabModal
+extends Modal
 
 
 signal tab_changed(tab: int)
@@ -71,9 +71,6 @@ func set_current_tab(index: int) -> void:
 
 	current_tab = index
 
-	if _is_sorting_children:
-		return
-
 	sort_children()
 
 	if not Engine.is_editor_hint():
@@ -85,14 +82,14 @@ func set_current_tab(index: int) -> void:
 func set_tab_title(index: int, tab_title: String) -> void:
 	if _tab_bar.tab_count == 0 or index < 0 or index >= _tab_bar.tab_count:
 		push_error('Invalid tab index "' + str(index) +
-				'" to be renamed in `TabDialog`.')
+				'" to be renamed in `TabModal`.')
 
 		return
 
 	_tab_bar.set_tab_title(index, tab_title)
 
 	# Wait for the children to be settled first, as this method will be called
-	# mostly when the dialog just finshed being ready.
+	# mostly when the modal just finished being ready.
 	await get_tree().process_frame
 	var child := _tab_bar.get_tab_metadata(index) as Control
 
@@ -103,19 +100,24 @@ func set_tab_title(index: int, tab_title: String) -> void:
 		child.set_meta("_tab_title", tab_title)
 
 
-func _sort_children(children: Array[Node], vertical_area: int) -> void:
+func _sort_children_custom(children: Array[Node], control_rect: Rect2) -> void:
 	if _tab_bar == null:
 		return
 
-	_tab_bar.size.x = size.x
+	var stylebox: StyleBox = get_theme_stylebox("panel", "Modal")
+	_tab_bar.position = control_rect.position - Vector2(
+			stylebox.get_margin(SIDE_TOP), stylebox.get_margin(SIDE_LEFT))
+	_tab_bar.size.x = control_rect.size.x + stylebox.get_margin(SIDE_LEFT) +\
+			stylebox.get_margin(SIDE_RIGHT)
+
 	_tab_bar.set_block_signals(true)
 	_tab_bar.clear_tabs()
 
 	children.erase(_tab_bar)
 	# Add tabs first, so the height of the `TabBar` can be calculated.
 	for i in children:
-		if i is Control and not i.top_level:
-			i.hide()
+		if i is Control and not (i as Control).top_level:
+			(i as Control).hide()
 
 			_tab_bar.add_tab(i.name if not i.has_meta("_tab_title")
 					else i.get_meta("_tab_title"))
@@ -126,27 +128,22 @@ func _sort_children(children: Array[Node], vertical_area: int) -> void:
 	elif _tab_bar.tab_count > 0:
 		_tab_bar.current_tab = current_tab
 
+	_tab_bar.set_block_signals(false)
+
 	if not children.is_empty():
-		var stylebox: StyleBox = get_theme_stylebox("embedded_border")
-		var control_position := Vector2(stylebox.get_margin(SIDE_LEFT), 0)
-		control_position.y += _tab_bar.get_minimum_size().y +\
-				get_theme_constant("tabbar_separation", "TabDialog")
+		control_rect.position.y += _tab_bar.size.y
+		control_rect.size.y -= _tab_bar.size.y
 
-		var control_size := Vector2(size.x, vertical_area - control_position.y)
-		control_size.x -= stylebox.get_margin(SIDE_LEFT) +\
-				stylebox.get_margin(SIDE_RIGHT)
-
+		var tab_index: int = _tab_bar.get_index() + current_tab + 1
 		for i in children:
-			if not i is Control or i.top_level:
+			if not i is Control or (i as Control).top_level:
 				continue
 
-			i.position = control_position
-			i.size = control_size
+			(i as Control).position = control_rect.position
+			(i as Control).size = control_rect.size
 
-			if i.get_index() == current_tab + 1:
-				i.show()
-
-	_tab_bar.set_block_signals(false)
+			if (i as Control).get_index() == tab_index:
+				(i as Control).show()
 
 
 func _on_child_exiting_tree(node: Node) -> void:
@@ -156,4 +153,5 @@ func _on_child_exiting_tree(node: Node) -> void:
 
 func _on_tab_bar_background_draw() -> void:
 	($TabBar/TabBarBackground as Control).draw_style_box(get_theme_stylebox(
-			"tabbar_background", "TabContainer"), _tab_bar.get_rect())
+			"tabbar_background", "TabContainer"),
+			Rect2(Vector2.ZERO, _tab_bar.size))

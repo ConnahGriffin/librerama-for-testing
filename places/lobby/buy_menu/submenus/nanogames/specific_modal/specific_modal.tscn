@@ -1,25 +1,26 @@
 [gd_scene load_steps=7 format=3 uid="uid://dcemrtgwt5l3i"]
 
-[ext_resource type="PackedScene" uid="uid://b5frslx0xhpxc" path="res://dialogs/dialog/dialog.tscn" id="1_hdklq"]
-[ext_resource type="Script" path="res://places/lobby/buy_menu/submenus/nanogames/specific_dialog/specific_dialog.gd" id="2_fratf"]
+[ext_resource type="PackedScene" uid="uid://b5frslx0xhpxc" path="res://modals/modal/modal.tscn" id="1_hdklq"]
+[ext_resource type="Script" path="res://places/lobby/buy_menu/submenus/nanogames/specific_modal/specific_modal.gd" id="2_fratf"]
 [ext_resource type="Texture2D" uid="uid://cm7bkf4nyxfyf" path="res://places/_assets/pagination/first_page.svg" id="3_a163h"]
 [ext_resource type="Texture2D" uid="uid://bu7lp4s66p63a" path="res://places/_assets/pagination/previous_page.svg" id="4_v3bwy"]
 [ext_resource type="Texture2D" uid="uid://d4csqaw6ukmfi" path="res://places/_assets/pagination/next_page.svg" id="5_3e5hn"]
 [ext_resource type="Texture2D" uid="uid://bvbpoo82ptuei" path="res://places/_assets/pagination/last_page.svg" id="6_50t4j"]
 
-[node name="SpecificDialog" instance=ExtResource("1_hdklq")]
+[node name="SpecificModal" instance=ExtResource("1_hdklq")]
 script = ExtResource("2_fratf")
 
-[node name="Contents" type="VBoxContainer" parent="." index="0"]
-offset_left = 10.0
-offset_top = 28.0
-offset_right = 830.0
-offset_bottom = 561.0
+[node name="Contents" type="VBoxContainer" parent="." index="2"]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 844.0
+offset_bottom = 569.0
 
 [node name="Search" type="LineEdit" parent="Contents" index="0"]
 unique_name_in_owner = true
 layout_mode = 2
 placeholder_text = "Search"
+clear_button_enabled = true
 caret_blink = true
 
 [node name="Panel" type="Panel" parent="Contents" index="1"]

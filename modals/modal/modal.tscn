@@ -1,27 +1,28 @@
-[gd_scene load_steps=4 format=3 uid="uid://b5frslx0xhpxc"]
+[gd_scene load_steps=2 format=3 uid="uid://b5frslx0xhpxc"]
 
-[ext_resource type="Script" path="res://dialogs/dialog/dialog.gd" id="1_dtcqs"]
+[ext_resource type="Script" path="res://modals/modal/modal.gd" id="1_dtcqs"]
 
-[sub_resource type="ImageTexture" id="ImageTexture_wc7gl"]
-
-[sub_resource type="ImageTexture" id="ImageTexture_lasqf"]
-
-[node name="Dialog" type="Window"]
+[node name="Modal" type="Window"]
 transparent_bg = true
-size = Vector2i(840, 600)
+size = Vector2i(848, 608)
 unresizable = true
+borderless = true
+transparent = true
 unfocusable = true
-theme_type_variation = &"Dialog"
-theme_override_constants/title_height = 0
-theme_override_icons/close = SubResource("ImageTexture_wc7gl")
-theme_override_icons/close_pressed = SubResource("ImageTexture_lasqf")
 script = ExtResource("1_dtcqs")
 
+[node name="Panel" type="Panel" parent="."]
+offset_right = 848.0
+offset_bottom = 608.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_type_variation = &"Modal"
+
 [node name="Buttons" type="HBoxContainer" parent="."]
-offset_left = 10.0
-offset_top = 561.0
-offset_right = 830.0
-offset_bottom = 592.0
+offset_left = 4.0
+offset_top = 573.0
+offset_right = 844.0
+offset_bottom = 604.0
 alignment = 1
 
 [node name="Cancel" type="Button" parent="Buttons"]

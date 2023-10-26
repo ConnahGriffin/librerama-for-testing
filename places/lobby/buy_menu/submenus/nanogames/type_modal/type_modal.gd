@@ -19,7 +19,7 @@
 ###############################################################################
 
 @tool
-extends Dialog
+extends Modal
 
 
 var _nanogame_types: Array[Array] = []

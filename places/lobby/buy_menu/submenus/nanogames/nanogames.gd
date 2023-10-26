@@ -62,13 +62,12 @@ func _ready() -> void:
 		if index == _nanogames_available.size():
 			break
 
-	var type_dialog := $TypeDialog as Dialog
+	var type_modal := $TypeModal as Modal
 	for i in nanogame_types.size():
 		for j in nanogame_types[i].size():
-			type_dialog.set_type_quantity(i, j, nanogame_types[i][j])
+			type_modal.set_type_quantity(i, j, nanogame_types[i][j])
 
-	($SpecificDialog as Dialog).set_nanogames(
-			_nanogames_available.duplicate())
+	($SpecificModal as Modal).set_nanogames(_nanogames_available.duplicate())
 
 	ArcadeManager.tickets_removed.connect(_on_arcade_manager_tickets_removed)
 	_on_arcade_manager_tickets_removed()
@@ -87,11 +86,11 @@ func _notification(what: int) -> void:
 func confirm_purchase() -> void:
 	_nanogames_available.erase(_nanogame_in_purchase)
 
-	($TypeDialog as Dialog).decrease_from_type(
+	($TypeModal as Modal).decrease_from_type(
 			_nanogame_in_purchase.get_input(),
 			_nanogame_in_purchase.get_timer())
 
-	($SpecificDialog as Dialog).remove_nanogame(_nanogame_in_purchase)
+	($SpecificModal as Modal).remove_nanogame(_nanogame_in_purchase)
 
 	ArcadeManager.own_official_nanogame(_nanogame_in_purchase)
 
@@ -109,8 +108,8 @@ func _update_buttons() -> void:
 
 	($Buttons/AllNanogamesBought as Label).show()
 
-	($TypeDialog as Dialog).hide()
-	($SpecificDialog as Dialog).hide()
+	($TypeModal as Modal).hide()
+	($SpecificModal as Modal).hide()
 
 
 func _update_text() -> void:
@@ -159,9 +158,9 @@ func _on_buy_random_pressed() -> void:
 			tr("A Random Nanogame"), COST_RANDOM, confirm_purchase)
 
 
-func _on_type_dialog_ok_pressed() -> void:
-	var input: int = ($TypeDialog as Dialog).get_input()
-	var timer: int = ($TypeDialog as Dialog).get_timer()
+func _on_type_modal_ok_pressed() -> void:
+	var input: int = ($TypeModal as Modal).get_input()
+	var timer: int = ($TypeModal as Modal).get_timer()
 	for i in _nanogames_available:
 		if i.get_input() == input and i.get_timer() == timer:
 			_nanogame_in_purchase = i
@@ -172,7 +171,7 @@ func _on_type_dialog_ok_pressed() -> void:
 			tr("A Type of Nanogame"), COST_TYPE, confirm_purchase)
 
 
-func _on_specific_dialog_nanogame_selected(nanogame: Nanogame) -> void:
+func _on_specific_modal_nanogame_selected(nanogame: Nanogame) -> void:
 	_nanogame_in_purchase = nanogame
 
 	purchase_requested.emit(_nanogame_in_purchase.get_nanogame_name(true),

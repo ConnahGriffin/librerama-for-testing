@@ -1,19 +1,18 @@
 [gd_scene load_steps=3 format=3 uid="uid://4y3abds4vyia"]
 
-[ext_resource type="PackedScene" uid="uid://buutl05rvbhox" path="res://dialogs/tab_dialog/tab_dialog.tscn" id="1_nkd3q"]
-[ext_resource type="Script" path="res://places/arcade_machine/nanogame_selection/about_nanogame_dialog/about_nanogame_dialog.gd" id="2_7btm8"]
+[ext_resource type="PackedScene" uid="uid://buutl05rvbhox" path="res://modals/tab_modal/tab_modal.tscn" id="1_nkd3q"]
+[ext_resource type="Script" path="res://places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.gd" id="2_7btm8"]
 
-[node name="AboutNanogameDialog" instance=ExtResource("1_nkd3q")]
+[node name="AboutNanogameModal" instance=ExtResource("1_nkd3q")]
 script = ExtResource("2_7btm8")
 
-[node name="TabBar" parent="." index="0"]
-offset_bottom = 31.0
+[node name="TabBar" parent="." index="2"]
 tab_count = 3
 tab_0/title = "About"
 tab_1/title = "PracticeMode"
 tab_2/title = "Thirdparty"
 
-[node name="About" type="RichTextLabel" parent="." index="1"]
+[node name="About" type="RichTextLabel" parent="." index="3"]
 offset_left = 10.0
 offset_top = 31.0
 offset_right = 830.0
@@ -21,7 +20,7 @@ offset_bottom = 561.0
 focus_mode = 2
 bbcode_enabled = true
 
-[node name="PracticeMode" type="VBoxContainer" parent="." index="2"]
+[node name="PracticeMode" type="VBoxContainer" parent="." index="4"]
 visible = false
 offset_left = 10.0
 offset_top = 31.0
@@ -53,7 +52,7 @@ popup/item_1/id = 2
 popup/item_2/text = "Difficulty 3"
 popup/item_2/id = 3
 
-[node name="Thirdparty" type="RichTextLabel" parent="." index="3"]
+[node name="Thirdparty" type="RichTextLabel" parent="." index="5"]
 visible = false
 offset_left = 10.0
 offset_top = 31.0

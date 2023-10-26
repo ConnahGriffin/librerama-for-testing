@@ -396,8 +396,8 @@ func _update_nanogame_available_buttons() -> void:
 
 		new_button.toggled.connect(
 				_on_nanogame_available_button_toggled.bind(nanogame))
-		new_button.about_nanogame_pressed.connect(($AboutNanogameDialog
-				as TabDialog).popup_nanogame.bind(nanogame))
+		new_button.about_nanogame_pressed.connect(($AboutNanogameModal
+				as TabModal).popup_nanogame.bind(nanogame))
 
 		if nanogame_index == nanogame_index_max:
 			break
@@ -654,7 +654,7 @@ func _on_last_pressed() -> void:
 	_update_nanogame_available_buttons()
 
 
-func _on_about_nanogame_dialog_practice_mode_started(
+func _on_about_nanogame_modal_practice_mode_started(
 		nanogame: Nanogame, difficulty: int) -> void:
 	practice_mode_started.emit(nanogame, difficulty)
 

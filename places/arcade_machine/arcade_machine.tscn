@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://places/arcade_machine/arcade_machine.gd" id="2"]
 [ext_resource type="PackedScene" uid="uid://bsk3gcmo2ybty" path="res://places/arcade_machine/statistics/statistics.tscn" id="4"]
-[ext_resource type="PackedScene" uid="uid://b5frslx0xhpxc" path="res://dialogs/dialog/dialog.tscn" id="5"]
+[ext_resource type="PackedScene" uid="uid://b5frslx0xhpxc" path="res://modals/modal/modal.tscn" id="5"]
 [ext_resource type="Theme" uid="uid://bo8hqd7sq8q2o" path="res://themes/arcade/theme_default.tres" id="6"]
 [ext_resource type="Shader" path="res://shaders/texture_scroll.gdshader" id="8"]
 [ext_resource type="Texture2D" uid="uid://dqp4cehf3qpca" path="res://places/arcade_machine/_assets/logo.svg" id="10"]
@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://dhw0p5o4kjvfm" path="res://places/arcade_machine/nanogame_selection/nanogame_selection.tscn" id="13"]
 [ext_resource type="PackedScene" uid="uid://cdefamk8oiv45" path="res://nanogame_player/nanogame_player.tscn" id="14"]
 [ext_resource type="Texture2D" uid="uid://log4u1l5ccxu" path="res://places/_assets/ticket.svg" id="15"]
-[ext_resource type="PackedScene" uid="uid://b00ndcy4og3ig" path="res://dialogs/settings_dialog/settings_dialog.tscn" id="15_iwtik"]
+[ext_resource type="PackedScene" uid="uid://b00ndcy4og3ig" path="res://modals/settings_modal/settings_modal.tscn" id="15_iwtik"]
 [ext_resource type="Texture2D" uid="uid://5et01c4w7eab" path="res://themes/_assets/back.svg" id="16"]
 [ext_resource type="Texture2D" uid="uid://dui7ibkvpcq02" path="res://places/arcade_machine/_assets/help.svg" id="17"]
 [ext_resource type="AudioStream" uid="uid://d0kcrcoq67tme" path="res://places/arcade_machine/_assets/music.ogg" id="18"]
@@ -278,17 +278,17 @@ text = "Community Mode"
 [node name="NanogameHUD" parent="." instance=ExtResource("12")]
 layout_mode = 1
 
-[node name="SettingsDialog" parent="." instance=ExtResource("15_iwtik")]
+[node name="SettingsModal" parent="." instance=ExtResource("15_iwtik")]
 visible = false
 
 [node name="CommunityWarning" parent="." instance=ExtResource("5")]
 visible = false
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CommunityWarning"]
-offset_left = 16.0
-offset_top = 16.0
-offset_right = 824.0
-offset_bottom = 511.0
+offset_left = 18.0
+offset_top = 18.0
+offset_right = 830.0
+offset_bottom = 507.0
 bbcode_enabled = true
 text = "[center][b]ATTENTION![/b][/center]
 
@@ -302,10 +302,10 @@ Tickets will also not be awarded when playing them."
 visible = false
 
 [node name="RichTextLabel" type="RichTextLabel" parent="TutorialOffer"]
-offset_left = 16.0
-offset_top = 16.0
-offset_right = 824.0
-offset_bottom = 511.0
+offset_left = 18.0
+offset_top = 18.0
+offset_right = 830.0
+offset_bottom = 507.0
 bbcode_enabled = true
 text = "[center][b]Need Some Help?[/b][/center]
 
@@ -315,10 +315,10 @@ Looks like it's your first time playing, you should probably [b]take a look at t
 visible = false
 
 [node name="RichTextLabel" type="RichTextLabel" parent="NanogameError"]
-offset_left = 16.0
-offset_top = 16.0
-offset_right = 824.0
-offset_bottom = 511.0
+offset_left = 18.0
+offset_top = 18.0
+offset_right = 830.0
+offset_bottom = 507.0
 bbcode_enabled = true
 
 [node name="Music" type="AudioStreamPlayer" parent="."]
@@ -342,7 +342,7 @@ bus = &"Effects"
 [connection signal="timer_stopped" from="NanogamePlayer" to="." method="set_process" binds= [false]]
 [connection signal="pressed" from="MainMenu/Main/Play" to="." method="_show_submenu" binds= [0, "Play", true]]
 [connection signal="pressed" from="MainMenu/Main/Statistics" to="." method="_show_submenu" binds= [1, "Statistics"]]
-[connection signal="pressed" from="MainMenu/Main/Settings" to="SettingsDialog" method="popup_centered"]
+[connection signal="pressed" from="MainMenu/Main/Settings" to="SettingsModal" method="popup_centered"]
 [connection signal="pressed" from="MainMenu/Exit" to="." method="_on_exit_pressed"]
 [connection signal="pressed" from="SubmenuContext/TopBar/Back" to="." method="_hide_submenu"]
 [connection signal="pressed" from="SubmenuContext/TopBar/Start" to="." method="_on_start_pressed"]
@@ -350,6 +350,6 @@ bus = &"Effects"
 [connection signal="start_status_changed" from="SubmenuContext/Submenus/NanogameSelection" to="SubmenuContext/TopBar/Start" method="set_disabled"]
 [connection signal="pressed" from="Tutorial" to="." method="_show_submenu" binds= [2, "Tutorial"]]
 [connection signal="toggled" from="CommunityMode" to="." method="_on_community_mode_toggled"]
-[connection signal="settings_requested" from="NanogameHUD" to="SettingsDialog" method="popup_centered"]
+[connection signal="settings_requested" from="NanogameHUD" to="SettingsModal" method="popup_centered"]
 [connection signal="stop_requested" from="NanogameHUD" to="NanogamePlayer" method="stop"]
 [connection signal="meta_clicked" from="NanogameError/RichTextLabel" to="." method="_on_nanogame_error_meta_clicked"]

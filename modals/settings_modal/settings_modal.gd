@@ -19,10 +19,10 @@
 ###############################################################################
 
 @tool
-extends TabDialog
+extends TabModal
 
 
-@onready var _input_dialog := $InputDialog as Dialog
+@onready var _input_modal := $InputModal as Modal
 
 @onready var _inputs_group: ButtonGroup =\
 		($Controls/InputsSection/Up as Button).button_group
@@ -166,7 +166,7 @@ func _update_inputs_section() -> void:
 				# translation-extract:"Bottom Action"
 				# translation-extract:"Left Action"
 				# translation-extract:"Right Action"
-				i.text = _input_dialog.format_joypad_input_text(j)
+				i.text = _input_modal.format_joypad_input_text(j)
 
 				break
 			elif j is InputEventKey:
@@ -272,7 +272,7 @@ func _on_volume_slider_value_changed(
 	GameManager.save_settings()
 
 
-func _on_input_dialog_ok_pressed() -> void:
+func _on_input_modal_ok_pressed() -> void:
 	var input_button: Button = _inputs_group.get_pressed_button()
 
 	var action_name: String = input_button.get_meta("action")
@@ -280,18 +280,18 @@ func _on_input_dialog_ok_pressed() -> void:
 		var events: Array[InputEvent] = InputMap.action_get_events(action_name)
 		InputMap.action_erase_events(action_name)
 
-		events[0].keycode = _input_dialog.get_input().keycode
+		events[0].keycode = _input_modal.get_input().keycode
 		for i in events:
 			InputMap.action_add_event(action_name, i)
 	else:
 		InputMap.action_erase_event(
 				action_name, InputMap.action_get_events(action_name)[1])
-		InputMap.action_add_event(action_name, _input_dialog.get_input())
+		InputMap.action_add_event(action_name, _input_modal.get_input())
 
-	input_button.text = _input_dialog.get_input_name()
+	input_button.text = _input_modal.get_input_name()
 
 	GameManager.save_settings()
 
 
-func _on_input_dialog_closed() -> void:
+func _on_input_modal_closed() -> void:
 	_inputs_group.get_pressed_button().button_pressed = false

@@ -19,7 +19,7 @@
 ###############################################################################
 
 @tool
-extends TabDialog
+extends TabModal
 
 
 signal practice_mode_started(nanogame: Nanogame, difficulty: int)

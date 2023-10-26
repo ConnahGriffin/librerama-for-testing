@@ -1,26 +1,25 @@
 [gd_scene load_steps=5 format=3 uid="uid://b00ndcy4og3ig"]
 
-[ext_resource type="PackedScene" uid="uid://buutl05rvbhox" path="res://dialogs/tab_dialog/tab_dialog.tscn" id="1_vlps4"]
-[ext_resource type="Script" path="res://dialogs/settings_dialog/settings_dialog.gd" id="2_0wwwk"]
-[ext_resource type="PackedScene" uid="uid://b0uxsqjutbdky" path="res://dialogs/settings_dialog/input_dialog/input_dialog.tscn" id="3_snmab"]
+[ext_resource type="PackedScene" uid="uid://buutl05rvbhox" path="res://modals/tab_modal/tab_modal.tscn" id="1_vlps4"]
+[ext_resource type="Script" path="res://modals/settings_modal/settings_modal.gd" id="2_0wwwk"]
+[ext_resource type="PackedScene" uid="uid://b0uxsqjutbdky" path="res://modals/settings_modal/input_modal/input_modal.tscn" id="3_snmab"]
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_vrodu"]
 
-[node name="SettingsDialog" instance=ExtResource("1_vlps4")]
+[node name="SettingsModal" instance=ExtResource("1_vlps4")]
 script = ExtResource("2_0wwwk")
 
-[node name="TabBar" parent="." index="0"]
-offset_bottom = 31.0
+[node name="TabBar" parent="." index="2"]
 tab_count = 3
 tab_0/title = "General"
 tab_1/title = "Controls"
 tab_2/title = "Volume"
 
-[node name="General" type="VBoxContainer" parent="." index="1"]
-offset_left = 10.0
-offset_top = 31.0
-offset_right = 830.0
-offset_bottom = 561.0
+[node name="General" type="VBoxContainer" parent="." index="3"]
+offset_left = 4.0
+offset_top = 35.0
+offset_right = 844.0
+offset_bottom = 569.0
 
 [node name="Language" type="HBoxContainer" parent="General" index="0"]
 layout_mode = 2
@@ -60,12 +59,12 @@ text = "Mute When the Game Loses Focus"
 layout_mode = 2
 text = "Show Warning About Community Nanogames"
 
-[node name="Controls" type="VBoxContainer" parent="." index="2"]
+[node name="Controls" type="VBoxContainer" parent="." index="4"]
 visible = false
-offset_left = 10.0
-offset_top = 31.0
-offset_right = 830.0
-offset_bottom = 561.0
+offset_left = 4.0
+offset_top = 35.0
+offset_right = 844.0
+offset_bottom = 569.0
 
 [node name="MainControl" type="HBoxContainer" parent="Controls" index="0"]
 layout_mode = 2
@@ -176,12 +175,12 @@ button_group = SubResource("ButtonGroup_vrodu")
 text_overrun_behavior = 1
 metadata/action = "nanogame_action"
 
-[node name="Volume" type="VBoxContainer" parent="." index="3"]
+[node name="Volume" type="VBoxContainer" parent="." index="5"]
 visible = false
-offset_left = 10.0
-offset_top = 31.0
-offset_right = 830.0
-offset_bottom = 561.0
+offset_left = 4.0
+offset_top = 35.0
+offset_right = 844.0
+offset_bottom = 569.0
 
 [node name="Everything" type="HBoxContainer" parent="Volume" index="0"]
 layout_mode = 2
@@ -237,7 +236,7 @@ layout_mode = 2
 max_value = 1.0
 step = 0.01
 
-[node name="InputDialog" parent="." index="4" instance=ExtResource("3_snmab")]
+[node name="InputModal" parent="." index="6" instance=ExtResource("3_snmab")]
 visible = false
 
 [connection signal="item_selected" from="General/Language/Locales" to="." method="_on_languages_item_selected"]
@@ -247,8 +246,8 @@ visible = false
 [connection signal="toggled" from="General/CommunityWarning" to="." method="_on_community_warning_toggled"]
 [connection signal="item_selected" from="Controls/MainControl/ControlTypes" to="." method="_on_control_types_item_selected"]
 [connection signal="toggled" from="Controls/SwitchTouchControls" to="." method="_on_switch_touch_controls_toggled"]
-[connection signal="pressed" from="Controls/InputsSection/Up" to="InputDialog" method="popup_centered"]
-[connection signal="pressed" from="Controls/InputsSection/Down" to="InputDialog" method="popup_centered"]
-[connection signal="pressed" from="Controls/InputsSection/Left" to="InputDialog" method="popup_centered"]
-[connection signal="pressed" from="Controls/InputsSection/Right" to="InputDialog" method="popup_centered"]
-[connection signal="pressed" from="Controls/InputsSection/Action" to="InputDialog" method="popup_centered"]
+[connection signal="pressed" from="Controls/InputsSection/Up" to="InputModal" method="popup_centered"]
+[connection signal="pressed" from="Controls/InputsSection/Down" to="InputModal" method="popup_centered"]
+[connection signal="pressed" from="Controls/InputsSection/Left" to="InputModal" method="popup_centered"]
+[connection signal="pressed" from="Controls/InputsSection/Right" to="InputModal" method="popup_centered"]
+[connection signal="pressed" from="Controls/InputsSection/Action" to="InputModal" method="popup_centered"]

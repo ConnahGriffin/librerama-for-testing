@@ -19,7 +19,7 @@
 ###############################################################################
 
 @tool
-extends Dialog
+extends Modal
 
 
 signal nanogame_selected(nanogame: Nanogame)

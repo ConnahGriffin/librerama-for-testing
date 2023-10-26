@@ -19,7 +19,7 @@
 ###############################################################################
 
 @tool
-class_name Dialog
+class_name Modal
 extends Window
 
 
@@ -30,12 +30,16 @@ signal ok_pressed
 @export var ok_enabled := true: set = set_ok_enabled
 @export var hide_on_ok_pressed := true
 
-static var _dialog_stack: Array[Dialog] = []
+static var _modal_stack: Array[Modal] = []
 
-var _is_sorting_children := false
+var _control_rect := Rect2()
+
+var _is_sort_queued := false
 
 
 func _ready() -> void:
+	_update_panel()
+
 	if Engine.is_editor_hint():
 		set_process_input(false)
 	else:
@@ -47,24 +51,18 @@ func _notification(what: int) -> void:
 		return
 
 	match what:
-		NOTIFICATION_READY, NOTIFICATION_CHILD_ORDER_CHANGED:
+		NOTIFICATION_CHILD_ORDER_CHANGED:
 			sort_children()
-		NOTIFICATION_THEME_CHANGED, NOTIFICATION_WM_SIZE_CHANGED:
-			if visible:
-				sort_children()
+		NOTIFICATION_THEME_CHANGED:
+			_update_panel()
 		NOTIFICATION_VISIBILITY_CHANGED:
 			if Engine.is_editor_hint():
-				if visible:
-					sort_children()
-
 				return
 
 			if visible:
 				set_process_input(true)
 
-				_dialog_stack.append(self)
-
-				sort_children()
+				_modal_stack.append(self)
 
 				unfocusable = false
 				grab_focus()
@@ -76,26 +74,27 @@ func _notification(what: int) -> void:
 
 			set_process_input(false)
 
-			_dialog_stack.erase(self)
+			_modal_stack.erase(self)
 
 			closed.emit()
 
-			if _dialog_stack.is_empty():
+			if _modal_stack.is_empty():
 				GameManager.dim = false
 			else:
-				_dialog_stack.back().unfocusable = false
-				_dialog_stack.back().grab_focus()
+				_modal_stack.back().unfocusable = false
+				(_modal_stack.back() as Modal).grab_focus()
 		NOTIFICATION_WM_WINDOW_FOCUS_OUT:
 			if Engine.is_editor_hint():
 				return
 
-			if _dialog_stack.back() == self:
-				# Grab the focus back if this `Dialog` is the last one in the
+			if _modal_stack.back() == self:
+				# Grab the focus back if this `Modal` is the last one in the
 				# stack, unless it's just a `PopupMenu`.
+				# TODO: Use `get_embedded_subwindows()` in Godot 4.2.
 				var control := gui_get_focus_owner() as Control
 				if (not control is MenuButton and
 						not control is OptionButton) or\
-						not control.button_pressed:
+						not (control as Button).button_pressed:
 					grab_focus.call_deferred()
 			else:
 				unfocusable = true
@@ -107,43 +106,10 @@ func _input(event: InputEvent) -> void:
 
 
 func sort_children() -> void:
-	if _is_sorting_children:
-		return
+	if not _is_sort_queued:
+		_is_sort_queued = true
 
-	_is_sorting_children = true
-
-	var children: Array[Node] = get_children()
-	var buttons := $Buttons as HBoxContainer
-	children.erase(buttons)
-
-	var stylebox: StyleBox = get_theme_stylebox("embedded_border")
-	var control_position := Vector2(
-			stylebox.get_margin(SIDE_LEFT), stylebox.get_margin(SIDE_TOP))
-
-	var control_size: Vector2 = size
-	var buttons_separation: int =\
-			get_theme_constant("buttons_separation", "Dialog")
-	control_size.x -=\
-			stylebox.get_margin(SIDE_LEFT) + stylebox.get_margin(SIDE_RIGHT)
-	control_size.y -= stylebox.get_margin(SIDE_TOP) + stylebox.get_margin(
-			SIDE_BOTTOM) + buttons_separation +\
-			buttons.get_combined_minimum_size().y
-
-	buttons.move_to_front()
-	buttons.position = control_position
-	buttons.position.y += control_size.y + buttons_separation
-	buttons.size.x = control_size.x
-
-	if has_method("_sort_children"):
-		call("_sort_children",
-				children, buttons.position.y - buttons_separation)
-	else:
-		for i in children:
-			if i is Control and not i.top_level:
-				i.position = control_position
-				i.size = control_size
-
-	_is_sorting_children = false
+		_sort_children.call_deferred()
 
 
 func give_close_focus() -> void:
@@ -176,6 +142,64 @@ func set_ok_enabled(is_enabled: bool) -> void:
 		(%CloseOK as Button).disabled = not is_enabled
 
 
+func _update_panel() -> void:
+	var stylebox: StyleBox = get_theme_stylebox("panel", "Modal")
+	var buttons := $Buttons as HBoxContainer
+
+	var control_position := Vector2(
+			stylebox.get_margin(SIDE_LEFT), stylebox.get_margin(SIDE_TOP))
+	var control_size: Vector2 = size
+	control_size.x -=\
+			stylebox.get_margin(SIDE_LEFT) + stylebox.get_margin(SIDE_RIGHT)
+	control_size.y -= stylebox.get_margin(SIDE_TOP) + stylebox.get_margin(
+			SIDE_BOTTOM) * 2 + buttons.get_combined_minimum_size().y
+
+	var panel := $Panel as Panel
+	panel.position = Vector2.ZERO
+	panel.size = size
+
+	if stylebox is StyleBoxFlat:
+		var shadow_size: int = (stylebox as StyleBoxFlat).shadow_size
+		# Shrink the panel and contents to accomodade the panel's shadow.
+		if shadow_size != 0:
+			var shadow_rect := Rect2(Vector2(shadow_size, shadow_size),
+					Vector2(shadow_size, shadow_size))
+			var shadow_offset: Vector2 =\
+					(stylebox as StyleBoxFlat).shadow_offset
+			shadow_rect.position.x -= max(0, shadow_offset.x)
+			shadow_rect.position.y -= max(0, shadow_offset.y)
+			shadow_rect.size.x += max(0, shadow_offset.x)
+			shadow_rect.size.y += max(0, shadow_offset.y)
+
+			panel.position += shadow_rect.position
+			panel.size -= shadow_rect.position + shadow_rect.size
+			control_position += shadow_rect.position
+			control_size -= shadow_rect.position + shadow_rect.size
+
+	buttons.position = control_position
+	buttons.position.y += control_size.y + stylebox.get_margin(SIDE_BOTTOM)
+	buttons.size.x = control_size.x
+
+	_control_rect = Rect2(control_position, control_size)
+	sort_children()
+
+
+func _sort_children() -> void:
+	var children: Array[Node] = get_children()
+	children.erase($Panel as Panel)
+	children.erase($Buttons as HBoxContainer)
+
+	if has_method("_sort_children_custom"):
+		call("_sort_children_custom", children, _control_rect)
+	else:
+		for i in children:
+			if i is Control and not (i as Control).top_level:
+				(i as Control).position = _control_rect.position
+				(i as Control).size = _control_rect.size
+
+	_is_sort_queued = false
+
+
 func _on_close_ok_pressed() -> void:
 	if confirmation_mode:
 		ok_pressed.emit()
@@ -188,7 +212,6 @@ func _on_close_ok_pressed() -> void:
 
 func _on_root_size_changed() -> void:
 	if visible:
-		# Keep the dialog centered on the screen.
+		# Keep the modal centered on the screen.
 		position =\
 				(get_tree().root.get_visible_rect().size - Vector2(size)) / 2
-

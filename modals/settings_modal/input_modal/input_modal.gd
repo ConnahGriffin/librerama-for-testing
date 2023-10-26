@@ -19,7 +19,7 @@
 ###############################################################################
 
 @tool
-extends Dialog
+extends Modal
 
 
 var _is_waiting_input := false

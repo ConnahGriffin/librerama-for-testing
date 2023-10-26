@@ -75,7 +75,7 @@ func _on_purchase_requested(
 			"leave you with [b]%s[/b] tickets to spare.") % [item_name,
 					_purchase_cost, ArcadeManager.tickets - _purchase_cost]
 
-	($ConfirmPurchase as Dialog).popup_centered()
+	($ConfirmPurchase as Modal).popup_centered()
 
 
 func _on_confirm_purchase_ok_pressed() -> void:

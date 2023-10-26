@@ -122,7 +122,7 @@ func _ready() -> void:
 	GameManager.dim_changed.connect(($MenuNoise as AudioStreamPlayer).play)
 
 	if _is_user_new:
-		($TutorialOffer as Dialog).closed.connect(
+		($TutorialOffer as Modal).closed.connect(
 				(%Play as Button).grab_focus, CONNECT_ONE_SHOT)
 	else:
 		GameManager.faded_out.connect((%Play as Button).grab_focus)
@@ -169,7 +169,7 @@ func _process(_delta: float) -> void:
 
 func _show_submenu(index: int, title: String, is_showing_start:=false) -> void:
 	if _is_user_new:
-		return # Let the tutorial dialog appear first.
+		return # Let the tutorial modal appear first.
 
 	_button_focus_last = get_viewport().gui_get_focus_owner()
 
@@ -487,7 +487,7 @@ func _on_nanogame_player_error_occured(nanogame: Nanogame) -> void:
 
 func _on_exit_pressed() -> void:
 	if _is_user_new:
-		return # Let the tutorial dialog appear first.
+		return # Let the tutorial modal appear first.
 
 	GameManager.switch_main_scene("res://places/lobby/lobby.tscn")
 
@@ -527,7 +527,7 @@ func _on_nanogame_selection_practice_mode_started(
 func _on_community_mode_toggled(is_enabled: bool) -> void:
 	if is_enabled and ProjectSettings.get_setting(
 			"game_settings/show_community_warning"):
-		($CommunityWarning as Dialog).popup_centered()
+		($CommunityWarning as Modal).popup_centered()
 
 	ArcadeManager.community_mode = is_enabled
 	ArcadeManager.save_data()
@@ -554,7 +554,7 @@ func _on_game_manager_faded_out() -> void:
 	if _is_user_new:
 		_is_user_new = false
 
-		($TutorialOffer as Dialog).popup_centered()
+		($TutorialOffer as Modal).popup_centered()
 
 
 func _on_game_manager_control_type_changed() -> void:

@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=64 format=3 uid="uid://bhgiqje5djp63"]
+[gd_resource type="Theme" load_steps=62 format=3 uid="uid://bhgiqje5djp63"]
 
 [ext_resource type="StyleBox" path="res://themes/_resources/focus/style_focus_round.tres" id="3"]
 [ext_resource type="StyleBox" path="res://themes/_resources/focus/style_focus_round_joypad.tres" id="4"]
@@ -222,19 +222,6 @@ content_margin_top = 4.0
 content_margin_right = 4.0
 content_margin_bottom = 4.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5qdgp"]
-content_margin_left = 16.0
-content_margin_top = 16.0
-content_margin_right = 16.0
-content_margin_bottom = 16.0
-bg_color = Color(0.419608, 0.686275, 0.713726, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-shadow_size = 4
-shadow_offset = Vector2(0, 2)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e5r1p"]
 bg_color = Color(0, 0, 0, 0.6)
 corner_radius_top_left = 12
@@ -258,6 +245,19 @@ corner_radius_top_left = 12
 corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5qdgp"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+bg_color = Color(0.419608, 0.686275, 0.713726, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_size = 4
+shadow_offset = Vector2(0, 2)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_goh5m"]
 content_margin_left = 8.0
@@ -394,7 +394,7 @@ bg_color = Color(0.419608, 0.686275, 0.713726, 1)
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
-[sub_resource type="StyleBoxFlat" id="35"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xv624"]
 content_margin_left = 20.0
 content_margin_top = 8.0
 content_margin_right = 20.0
@@ -510,10 +510,6 @@ content_margin_top = 4.0
 content_margin_right = 16.0
 content_margin_bottom = 4.0
 
-[sub_resource type="ImageTexture" id="ImageTexture_124xu"]
-
-[sub_resource type="ImageTexture" id="ImageTexture_udjrv"]
-
 [resource]
 default_font = ExtResource("17_iqsu6")
 default_font_size = 32
@@ -551,9 +547,6 @@ CheckButton/styles/hover = SubResource("StyleBoxEmpty_yjbq2")
 CheckButton/styles/hover_pressed = SubResource("StyleBoxEmpty_v8axs")
 CheckButton/styles/normal = SubResource("16")
 CheckButton/styles/pressed = SubResource("16")
-Dialog/base_type = &"Window"
-Dialog/constants/buttons_separation = 16
-Dialog/styles/embedded_border = SubResource("StyleBoxFlat_5qdgp")
 DropShadow/styles/panel = SubResource("StyleBoxFlat_e5r1p")
 Focus/styles/focus = ExtResource("3")
 Focus/styles/focus_joypad = ExtResource("4")
@@ -575,6 +568,7 @@ LabelTitle/font_sizes/font_size = 42
 LabelTitle/fonts/font = ExtResource("16_iuy0a")
 LineEdit/icons/clear = ExtResource("17")
 LineEdit/styles/normal = SubResource("40")
+Modal/styles/panel = SubResource("StyleBoxFlat_5qdgp")
 OptionButton/icons/arrow = ExtResource("9")
 OptionButton/styles/disabled_mirrored = SubResource("StyleBoxFlat_goh5m")
 OptionButton/styles/hover_mirrored = SubResource("StyleBoxFlat_tjucb")
@@ -603,12 +597,11 @@ TabContainer/colors/font_outline_color = Color(0.0588235, 0.0588235, 0.0588235, 
 TabContainer/constants/outline_size = 4
 TabContainer/fonts/font = ExtResource("16_iuy0a")
 TabContainer/styles/panel = SubResource("StyleBoxFlat_aqtwd")
-TabContainer/styles/tab_disabled = SubResource("35")
+TabContainer/styles/tab_disabled = SubResource("StyleBoxFlat_xv624")
 TabContainer/styles/tab_hovered = SubResource("StyleBoxFlat_yk0og")
 TabContainer/styles/tab_selected = SubResource("StyleBoxFlat_xnx5w")
 TabContainer/styles/tab_unselected = SubResource("StyleBoxFlat_8ok2p")
 TabContainer/styles/tabbar_background = SubResource("StyleBoxFlat_u2imq")
-TabDialog/constants/tabbar_separation = 8
 TooltipLabel/colors/font_color = Color(0.196078, 0.196078, 0.196078, 1)
 TooltipLabel/constants/outline_size = 0
 TooltipPanel/styles/panel = SubResource("StyleBoxFlat_e1u0t")
@@ -618,5 +611,3 @@ VScrollBar/styles/grabber_highlight = SubResource("24")
 VScrollBar/styles/grabber_pressed = SubResource("25")
 VScrollBar/styles/scroll = SubResource("23")
 VSeparator/styles/separator = ExtResource("13")
-Window/icons/close = SubResource("ImageTexture_124xu")
-Window/icons/close_pressed = SubResource("ImageTexture_udjrv")
