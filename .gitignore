@@ -7,9 +7,3 @@ addons/*
 tools/nanogame_debugger/debug_session.ini
 _export/*
 !_export/.gdignore
-
-# Mono
-.mono/
-
-# IDEs
-.vscode/
