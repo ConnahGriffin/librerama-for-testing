@@ -97,8 +97,8 @@ func _ready() -> void:
 		return
 
 	if config.has_section_key("general", "language"):
-		var value = config.get_value("general", "language")
-		if value is String and not value.is_empty() and\
+		var value: Variant = config.get_value("general", "language")
+		if value is String and not (value as String).is_empty() and\
 				get_locales().has(value):
 			TranslationServer.set_locale(value)
 		else:
@@ -107,20 +107,20 @@ func _ready() -> void:
 		set_locale_system_default()
 
 	if config.has_section_key("general", "fullscreen_window"):
-		var value = config.get_value("general", "fullscreen_window")
+		var value: Variant = config.get_value("general", "fullscreen_window")
 		if value is bool:
-			get_window().mode = Window.MODE_EXCLUSIVE_FULLSCREEN if value\
-					else Window.MODE_WINDOWED
+			get_window().mode = Window.MODE_EXCLUSIVE_FULLSCREEN\
+					if value else Window.MODE_WINDOWED
 
 	for i in ["pause_focus_lost", "mute_focus_lost", "show_community_warning"]:
 		if config.has_section_key("general", i):
-			var value = config.get_value("general", i)
+			var value: Variant = config.get_value("general", i)
 			if value is bool:
 				ProjectSettings.set_setting(
 						"game_settings".path_join(i), value)
 
 	if config.has_section_key("controls", "main_control"):
-		var value = config.get_value("controls", "main_control")
+		var value: Variant = config.get_value("controls", "main_control")
 		if value is int and value >= 0 and value < ControlTypes.size():
 			set_main_control(value)
 
@@ -129,27 +129,29 @@ func _ready() -> void:
 		InputMap.action_erase_events(i)
 
 		if config.has_section_key("controls", i + "_keyboard"):
-			var value = config.get_value("controls", i + "_keyboard")
+			var value: Variant = config.get_value("controls", i + "_keyboard")
 			if value is int and not OS.get_keycode_string(value).is_empty():
-				input_events[0].keycode = value
+				(input_events[0] as InputEventKey).keycode = value
 
 		if config.has_section_key("controls", i + "_joypad"):
-			var value = config.get_value("controls", i + "_joypad")
-			if value != null:
-				if value is Vector2:
-					if value.x >= 0 and value.x < JOY_AXIS_MAX and\
-							(value.y == -1 or value.y == 1):
-						input_events[1].axis = value.x
-						input_events[1].axis_value = value.y
-				elif value is int and value >= 0 and value <= JOY_BUTTON_MAX:
-					input_events[1] = InputEventJoypadButton.new()
-					input_events[1].button_index = value
+			var value: Variant = config.get_value("controls", i + "_joypad")
+			if value is Vector2:
+				if value.x >= 0 and value.x < JOY_AXIS_MAX and\
+						(value.y == -1 or value.y == 1):
+					(input_events[1] as InputEventJoypadMotion).axis = value.x
+					(input_events[1] as InputEventJoypadMotion).axis_value =\
+							value.y
+			elif value is int and value >= 0 and value <= JOY_BUTTON_MAX:
+				input_events[1] = InputEventJoypadButton.new()
+				(input_events[1] as InputEventJoypadButton).button_index =\
+						value
 
 		for j in input_events:
 			InputMap.action_add_event(i, j)
 
 	if config.has_section_key("controls", "switch_touch_controls"):
-		var value = config.get_value("controls", "switch_touch_controls")
+		var value: Variant =\
+				config.get_value("controls", "switch_touch_controls")
 		if value is bool:
 			ProjectSettings.set_setting(
 					"game_settings/switch_touch_controls", value)
@@ -161,12 +163,13 @@ func _ready() -> void:
 		var bus_name: String = AudioServer.get_bus_name(i).to_lower()
 
 		if config.has_section_key("audio", bus_name + "_mute"):
-			var value = config.get_value("audio", bus_name + "_mute")
+			var value: Variant = config.get_value("audio", bus_name + "_mute")
 			if value is bool:
 				AudioServer.set_bus_mute(i, value)
 
 		if config.has_section_key("audio", bus_name + "_volume"):
-			var value = config.get_value("audio", bus_name + "_volume")
+			var value: Variant =\
+					config.get_value("audio", bus_name + "_volume")
 			if value is float and value >= 0 and value <= 1:
 				AudioServer.set_bus_volume_db(i, linear_to_db(value))
 
@@ -205,10 +208,10 @@ func _process(delta: float) -> void:
 		return
 
 	if Input.is_action_pressed("menu_scroll_up"):
-		_rtl_focused.get_v_scroll().value -= JOYSTICK_SCROLL_SPEED *\
+		_rtl_focused.get_v_scroll_bar().value -= JOYSTICK_SCROLL_SPEED *\
 				Input.get_action_strength("menu_scroll_up") * delta
 	elif Input.is_action_pressed("menu_scroll_down"):
-		_rtl_focused.get_v_scroll().value += JOYSTICK_SCROLL_SPEED *\
+		_rtl_focused.get_v_scroll_bar().value += JOYSTICK_SCROLL_SPEED *\
 				Input.get_action_strength("menu_scroll_down") * delta
 
 
@@ -321,7 +324,7 @@ func set_main_control(control: int) -> void:
 	if control == main_control:
 		return
 
-	var control_type = get_control_type()
+	var control_type: int = get_control_type()
 
 	main_control = control
 
@@ -334,7 +337,7 @@ func set_dim(is_dimmed: bool) -> void:
 		return
 
 	dim = is_dimmed
-	$Dim.visible = is_dimmed
+	($Dim as ColorRect).visible = is_dimmed
 
 	dim_changed.emit()
 
@@ -398,7 +401,7 @@ func get_locales() -> PackedStringArray:
 
 
 func _load_scene(path: String) -> PackedScene:
-	var scene = load(path)
+	var scene: Variant = load(path)
 	if not scene is PackedScene:
 		push_error('Path3D "' + path + '" is not a scene to be switched to.')
 
@@ -412,7 +415,7 @@ func _update_volume_fade(volume: float) -> void:
 
 
 func _on_viewport_gui_focus_changed(node: Control) -> void:
-	_rtl_focused = node if node is RichTextLabel else null
+	_rtl_focused = node as RichTextLabel if node is RichTextLabel else null
 
 
 func _on_input_joy_connection_changed() -> void:

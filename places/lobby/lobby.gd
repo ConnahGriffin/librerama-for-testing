@@ -140,7 +140,8 @@ func _update_day_state() -> void:
 		_music.stream = load(_assistant_path.path_join("_assets/music.ogg"))
 		_music.play()
 
-		($AssistantNoise as AudioStreamPlayer).stream.set_stream(
+		(($AssistantNoise as AudioStreamPlayer).
+				stream as AudioStreamRandomizer).set_stream(
 				0, load(_assistant_path.path_join("_assets/noise.wav")))
 
 		return

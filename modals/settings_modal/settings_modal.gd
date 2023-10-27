@@ -166,7 +166,7 @@ func _update_inputs_section() -> void:
 				# translation-extract:"Bottom Action"
 				# translation-extract:"Left Action"
 				# translation-extract:"Right Action"
-				i.text = _input_modal.format_joypad_input_text(j)
+				(i as Button).text = _input_modal.format_joypad_input_text(j)
 
 				break
 			elif j is InputEventKey:
@@ -174,10 +174,10 @@ func _update_inputs_section() -> void:
 				# translation-extract:"Down"
 				# translation-extract:"Left"
 				# translation-extract:"Right"
-				i.text = j.as_text_keycode()
+				(i as Button).text = (j as InputEventKey).as_text_keycode()
 
-				if i.text == "Space":
-					i.text = tr("Space", "Keyboard")
+				if (i as Button).text == "Space":
+					(i as Button).text = tr("Space", "Keyboard")
 
 				break
 
@@ -280,7 +280,7 @@ func _on_input_modal_ok_pressed() -> void:
 		var events: Array[InputEvent] = InputMap.action_get_events(action_name)
 		InputMap.action_erase_events(action_name)
 
-		events[0].keycode = _input_modal.get_input().keycode
+		(events[0] as InputEventKey).keycode = _input_modal.get_input().keycode
 		for i in events:
 			InputMap.action_add_event(action_name, i)
 	else:

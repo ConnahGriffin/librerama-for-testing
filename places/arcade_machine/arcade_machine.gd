@@ -140,7 +140,7 @@ func _notification(what: int) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if _is_player_starting or not get_viewport().has_focus():
+	if _is_player_starting or not (get_viewport() as Window).has_focus():
 		return
 
 	if event.is_action_pressed("menu_back") and\
@@ -183,8 +183,8 @@ func _show_submenu(index: int, title: String, is_showing_start:=false) -> void:
 	($SubmenuContext/TopBar/Title as Label).text = title
 	(%Start as Button).self_modulate.a = float(is_showing_start)
 	# Make it ignore the mouse so the tooltip doesn't appear on hover.
-	(%Start).mouse_filter = MOUSE_FILTER_STOP if is_showing_start\
-			else MOUSE_FILTER_IGNORE
+	(%Start as Button).mouse_filter =\
+			MOUSE_FILTER_STOP if is_showing_start else MOUSE_FILTER_IGNORE
 
 	($SubmenuContext/Submenus as TabContainer).current_tab = index
 
@@ -250,9 +250,9 @@ func _update_icon_particles() -> void:
 	particles_right.hide() # Same as above.
 	particles_right.restart()
 
-	var nanogames: Array = ArcadeManager.get_owned_official_nanogames()\
-			if not ArcadeManager.community_mode else\
-			ArcadeManager.get_community_nanogames()
+	var nanogames: Array[Nanogame] = ArcadeManager.\
+			get_owned_official_nanogames() if not ArcadeManager.community_mode\
+			else ArcadeManager.get_community_nanogames()
 
 	if nanogames.is_empty():
 		particles_left.emitting = false
@@ -310,8 +310,10 @@ func _update_icon_particles() -> void:
 	# Workaround a Godot bug that prevent those values from being set. Rarely
 	# happens on PC, but frequently on mobile.
 	await get_tree().process_frame
-	particles_left.material.particles_anim_h_frames = columns
-	particles_left.material.particles_anim_v_frames = rows
+	(particles_left.material as CanvasItemMaterial).particles_anim_h_frames =\
+			columns
+	(particles_left.material as CanvasItemMaterial).particles_anim_v_frames =\
+			rows
 
 	particles_left.show()
 	particles_right.show()

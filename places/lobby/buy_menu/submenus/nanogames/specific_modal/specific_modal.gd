@@ -136,7 +136,7 @@ func _update_nanogame_list() -> void:
 	var had_focus := false
 
 	for i in nanogame_list.get_children():
-		if i.has_focus():
+		if (i as Button).has_focus():
 			had_focus = true
 
 		i.queue_free()

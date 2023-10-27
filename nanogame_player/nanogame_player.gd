@@ -124,12 +124,11 @@ func _notification(what: int) -> void:
 			if _nanogame_translation != null:
 				TranslationServer.add_translation(_nanogame_translation)
 		NOTIFICATION_WM_CLOSE_REQUEST:
-			if  _nanogame_scene_instantiator.is_started():
+			if _nanogame_scene_instantiator.is_started():
 				_nanogame_scene_instantiator.wait_to_finish()
 
-			# Avoid getting an error in case the nanogame has something that
-			# triggers the signal when offscreen (e.g.
-			# `VisibilityNotifier2D/3D`).
+			# Avoid crashing in case the nanogame has something that triggers
+			# the signal when offscreen (e.g. `VisibilityNotifier2D/3D`).
 			if is_instance_valid(_nanogame_scene) and\
 					_nanogame_scene.ended.is_connected(_end_nanogame):
 				_nanogame_scene.ended.disconnect(_end_nanogame)
@@ -199,25 +198,33 @@ func _unhandled_input(event: InputEvent) -> void:
 
 				# Transform the joypad event into a mouse event.
 				if event is InputEventJoypadButton:
-					var is_pressed = event.pressed
-					event = InputEventMouseButton.new()
+					var is_pressed: bool =\
+							(event as InputEventJoypadButton).pressed
+
+					var event_mouse := InputEventMouseButton.new()
 					if is_pressed:
-						event.button_mask = MOUSE_BUTTON_LEFT
-					event.button_pressed = is_pressed
-					event.position = _joycursor_position
-					event.global_position = _joycursor_position
+						event_mouse.button_mask = MOUSE_BUTTON_LEFT
+					event_mouse.pressed = is_pressed
+					event_mouse.position = _joycursor_position
+					event_mouse.global_position = _joycursor_position
+
+					event = event_mouse
 				elif event is InputEventJoypadMotion:
-					match event.axis:
+					match (event as InputEventJoypadMotion).axis:
 						JOY_AXIS_LEFT_X:
 							_joystick_direction.x =\
-									event.axis_value * JOYCURSOR_SPEED\
-									if abs(event.axis_value) >=\
-									JOYSTICK_DEADZONE else 0
+									(event as InputEventJoypadMotion).\
+									axis_value * JOYCURSOR_SPEED\
+									if abs((event as InputEventJoypadMotion).
+											axis_value) >= JOYSTICK_DEADZONE\
+									else 0.0
 						JOY_AXIS_LEFT_Y:
 							_joystick_direction.y =\
-									event.axis_value * JOYCURSOR_SPEED\
-									if abs(event.axis_value) >=\
-									JOYSTICK_DEADZONE else 0
+									(event as InputEventJoypadMotion).\
+									axis_value * JOYCURSOR_SPEED\
+									if abs((event as InputEventJoypadMotion).\
+											axis_value) >= JOYSTICK_DEADZONE\
+									else 0.0
 
 					if _joystick_direction != Vector2.ZERO:
 						set_physics_process(true)
@@ -687,10 +694,12 @@ func _on_kickoff_timeout() -> void:
 		for j in GameManager.get_nanogame_input_actions():
 			for k in InputMap.action_get_events(j):
 				var is_input_valid: bool = k is InputEventJoypadButton and\
-						Input.is_joy_button_pressed(i, k.button_index)
+						Input.is_joy_button_pressed(
+								i, (k as InputEventJoypadButton).button_index)
 
 				if not is_input_valid and k is InputEventJoypadMotion:
-					var axis_value: float = Input.get_joy_axis(i, k.axis)
+					var axis_value: float = Input.get_joy_axis(
+							i, (k as InputEventJoypadMotion).axis)
 					if abs(axis_value) > JOYSTICK_DEADZONE:
 						is_input_valid = ((j == "nanogame_left" or
 								j == "nanogame_up") and axis_value < 0) or\
@@ -701,7 +710,7 @@ func _on_kickoff_timeout() -> void:
 				if is_input_valid:
 					var input := InputEventAction.new()
 					input.action = j
-					input.button_pressed = true
+					input.pressed = true
 					Input.parse_input_event(input)
 
 

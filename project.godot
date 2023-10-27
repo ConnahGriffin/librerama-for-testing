@@ -24,6 +24,11 @@ config/windows_native_icon="res://export/icons/icon.ico"
 GameManager="*res://managers/game_manager/game_manager.tscn"
 ArcadeManager="*res://managers/arcade_manager.gd"
 
+[debug]
+
+gdscript/warnings/unsafe_cast=1
+gdscript/warnings/unsafe_call_argument=1
+
 [display]
 
 window/size/viewport_width=960

@@ -124,7 +124,7 @@ func load_data(path: String, is_nanogame_official:=false) -> int:
 
 	### File Validation ###
 
-	var json = JSON.new()
+	var json := JSON.new()
 	error_code = json.parse(info_text)
 	if error_code != OK:
 		push_error('Unable to load nanogame data at path "' + path +
@@ -205,7 +205,8 @@ func load_data(path: String, is_nanogame_official:=false) -> int:
 
 	### Thirdparty Assets ###
 
-	if json.data.has("thirdParty") and json.data["thirdParty"] is Array:
+	if (json.data as Dictionary).has("thirdParty") and\
+			json.data["thirdParty"] is Array:
 		for i in json.data["thirdParty"]:
 			if not i is Dictionary:
 				continue
@@ -239,7 +240,8 @@ func load_data(path: String, is_nanogame_official:=false) -> int:
 				var translation =\
 						load(path.path_join("translations".path_join(i)))
 				if translation is Translation and not TranslationServer.\
-						get_locale_name(translation.get_locale()).is_empty():
+						get_locale_name((translation as Translation).
+								get_locale()).is_empty():
 					_translations[translation.locale] = translation
 				else:
 					push_error('Unable to load translation file "' + i +
@@ -279,7 +281,7 @@ func instantiate_scene() -> Node:
 
 		return null
 
-	var scene: Node = nanogame_scene.instantiate()
+	var scene: Node = (nanogame_scene as PackedScene).instantiate()
 
 	_is_instantiating_scene = false
 
