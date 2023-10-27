@@ -380,7 +380,7 @@ func update_status_labels() -> void:
 			tween.tween_method(_set_score_label, score_old, _score,
 					STATUS_TWEEN_SPEED_MAX)
 
-			tween.interpolate_property(score_gain_node, "self_modulate:a", 0,
+			tween.tween_property(score_gain_node, "self_modulate:a", 0,
 					STATUS_TWEEN_SPEED_BASE)
 
 
