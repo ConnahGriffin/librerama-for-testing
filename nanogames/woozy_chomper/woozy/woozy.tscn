@@ -17,13 +17,11 @@ width = 32
 
 [sub_resource type="ParticleProcessMaterial" id="3"]
 particle_flag_disable_z = true
+angle_max = 360.0
 direction = Vector3(0, 1, 0)
-gravity = Vector3(0, 0, 0)
 initial_velocity_min = 100.0
 initial_velocity_max = 100.0
-orbit_velocity_min = 0.0
-orbit_velocity_max = 0.0
-angle_max = 360.0
+gravity = Vector3(0, 0, 0)
 color_ramp = SubResource("GradientTexture1D_mbc8a")
 
 [sub_resource type="RectangleShape2D" id="4"]
@@ -427,10 +425,10 @@ autostart = true
 autostart = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-autoplay = "idle"
 libraries = {
 "": SubResource("AnimationLibrary_yftfc")
 }
+autoplay = "idle"
 
 [connection signal="timeout" from="SegmentsUpdate" to="." method="_on_segments_update_timeout"]
 [connection signal="timeout" from="EyesAnimate" to="." method="_on_eyes_animate_timeout"]

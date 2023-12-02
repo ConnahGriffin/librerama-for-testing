@@ -155,6 +155,9 @@ func _on_area_entered(area: Area2D) -> void:
 
 	area.eat()
 
+	# Make sure that the emission happens from the beginning in case it's about
+	# to finish.
+	($Saliva as GPUParticles2D).emitting = false
 	($Saliva as GPUParticles2D).emitting = true
 
 	if last_fruit:
