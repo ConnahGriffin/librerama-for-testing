@@ -141,6 +141,23 @@ _data = {
 script = ExtResource("1")
 metadata/_edit_lock_ = true
 
+[node name="DecorationLeft" type="TextureRect" parent="."]
+offset_left = -104.0
+offset_top = 124.0
+offset_right = -20.0
+offset_bottom = 720.0
+texture = ExtResource("6")
+stretch_mode = 1
+
+[node name="DecorationRight" type="TextureRect" parent="."]
+offset_left = 980.0
+offset_top = 124.0
+offset_right = 1064.0
+offset_bottom = 720.0
+texture = ExtResource("6")
+stretch_mode = 1
+flip_h = true
+
 [node name="Flowers" type="Node2D" parent="."]
 
 [node name="Flower" parent="Flowers" instance=ExtResource("3")]
@@ -192,30 +209,6 @@ offset_top = -8.0
 offset_bottom = 136.0
 texture = ExtResource("5")
 stretch_mode = 1
-
-[node name="DecorationLeft" type="TextureRect" parent="Background"]
-anchors_preset = 13
-anchor_left = 0.5
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -584.0
-offset_top = 124.0
-offset_right = -500.0
-offset_bottom = -1.0
-texture = ExtResource("6")
-stretch_mode = 1
-
-[node name="DecorationRight" type="TextureRect" parent="Background"]
-anchors_preset = 13
-anchor_left = 0.5
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = 500.0
-offset_top = 124.0
-offset_right = 584.0
-texture = ExtResource("6")
-stretch_mode = 1
-flip_h = true
 
 [node name="Foreground" type="CanvasLayer" parent="."]
 

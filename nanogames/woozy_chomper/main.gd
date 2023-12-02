@@ -40,10 +40,10 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 			($ArrowLeft as Sprite2D).hide()
 			($ArrowRight as Sprite2D).hide()
 
-			($Edges/WallUp as TextureRect).show()
-			($Edges/WallDown as TextureRect).show()
-			($Edges/WallLeft as TextureRect).show()
-			($Edges/WallRight as TextureRect).show()
+			($WallUp as TextureRect).show()
+			($WallDown as TextureRect).show()
+			($WallLeft as TextureRect).show()
+			($WallRight as TextureRect).show()
 
 			($Woozy as Area2D).restrict_outside()
 
@@ -65,8 +65,6 @@ func _queue_fruit() -> void:
 	await get_tree().process_frame
 
 	var fruit := Fruit.instantiate() as Area2D
-	# Make the fruit appear above the creature's segments for visibility.
-	fruit.z_index = 1
 	add_child(fruit)
 
 	var fruit_radius: float = fruit.get_hitbox_radius()
