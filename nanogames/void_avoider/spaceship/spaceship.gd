@@ -30,7 +30,11 @@ var _movement_area := Rect2()
 
 
 func _ready() -> void:
-	area_entered.connect(_on_area_entered.unbind(1))
+	_movement_area.position.y = get_hitbox_radius()
+	_movement_area.size = NanogamePlayer.VIEW_SIZE
+	_movement_area.size.y -= get_hitbox_radius() * 2
+
+	area_entered.connect(_die.unbind(1))
 
 
 func _unhandled_input(_event: InputEvent) -> void:
@@ -62,32 +66,16 @@ func _physics_process(delta: float) -> void:
 		return
 
 	position += _direction_speed * delta
-	position.x = clamp(
-			position.x, _movement_area.position.x, _movement_area.end.x)
 	position.y = clamp(
 			position.y, _movement_area.position.y, _movement_area.end.y)
 
-
-func disable_hitbox() -> void:
-	($CollisionShape2D as CollisionShape2D).disabled = true
-
-
-func set_movement_area(area: Rect2) -> void:
-	var hitbox_radius: float = get_hitbox_radius()
-	area.position.x += hitbox_radius
-	area.position.y += hitbox_radius
-	area.size.x -= hitbox_radius * 2
-	area.size.y -= hitbox_radius * 2
-
-	_movement_area = area
+	if (position.x < _movement_area.position.x or
+			position.x > _movement_area.end.x) and\
+			not ($CollisionShape2D as CollisionShape2D).disabled:
+		_die()
 
 
-func get_hitbox_radius() -> float:
-	return (($CollisionShape2D as CollisionShape2D).shape as CircleShape2D).\
-			radius
-
-
-func _on_area_entered() -> void:
+func _die() -> void:
 	set_physics_process(false)
 
 	# Defer it, to avoid error about flushing queries in physical objects.
@@ -97,3 +85,12 @@ func _on_area_entered() -> void:
 	($AnimationPlayer as AnimationPlayer).play("die")
 
 	hit.emit()
+
+
+func disable_hitbox() -> void:
+	($CollisionShape2D as CollisionShape2D).disabled = true
+
+
+func get_hitbox_radius() -> float:
+	return (($CollisionShape2D as CollisionShape2D).shape as CircleShape2D).\
+			radius

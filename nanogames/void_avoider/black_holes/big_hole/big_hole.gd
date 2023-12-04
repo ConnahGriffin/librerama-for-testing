@@ -21,9 +21,13 @@
 extends Area2D
 
 
-const SPEED = 75
+const SPEED_MAX = 75
+var _speed_current := 0.0
 
 var _direction_speed := Vector2()
+
+@onready var visibility_rect: Rect2 =\
+		($VisibleOnScreenNotifier2D as VisibleOnScreenNotifier2D).rect
 
 
 func _ready() -> void:
@@ -31,15 +35,26 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	position += _direction_speed * delta
+	if _speed_current < SPEED_MAX:
+		# Accelerate gradually, to give more time for the player to react.
+		_speed_current += clamp(SPEED_MAX * delta, 0, SPEED_MAX)
+		position += _direction_speed *\
+				smoothstep(0, SPEED_MAX, _speed_current) * delta
+	else:
+		position += _direction_speed * delta
+
+	if visibility_rect.position.x + visibility_rect.size.x + position.x < 0 or\
+			visibility_rect.position.x + position.x >\
+			NanogamePlayer.VIEW_SIZE.x:
+		queue_free()
 
 
 func set_target_position(target_position: Vector2) -> void:
-	_direction_speed = (target_position - position).normalized() * SPEED
+	_direction_speed = position.direction_to(target_position) * SPEED_MAX
 
 
 func get_hitbox_radius() -> float:
-	return (($CollisionShape2D as CollisionShape2D).\
+	return (($CollisionShape2D as CollisionShape2D).
 			shape as CircleShape2D).radius
 
 

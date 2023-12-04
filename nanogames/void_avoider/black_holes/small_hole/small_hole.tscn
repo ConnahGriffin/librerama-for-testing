@@ -6,10 +6,10 @@
 [ext_resource type="Texture2D" uid="uid://uas0gdgw44lb" path="res://nanogames/void_avoider/black_holes/_resources/shrink_curve.tres" id="5"]
 [ext_resource type="Texture2D" uid="uid://cseeiyr6tev7x" path="res://nanogames/void_avoider/black_holes/_resources/expand_curve.tres" id="6"]
 [ext_resource type="AudioStream" uid="uid://drll51po2o0j" path="res://nanogames/void_avoider/black_holes/small_hole/_assets/spawn.wav" id="7"]
-[ext_resource type="Animation" path="res://nanogames/void_avoider/black_holes/_resources/reset.tres" id="8"]
+[ext_resource type="Animation" uid="uid://dqbtlm83hv0nl" path="res://nanogames/void_avoider/black_holes/_resources/reset.tres" id="8"]
 
 [sub_resource type="Gradient" id="Gradient_4w55s"]
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+colors = PackedColorArray(1, 0.164706, 0.164706, 1, 1, 0.164706, 0.164706, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_iqeef"]
 gradient = SubResource("Gradient_4w55s")
@@ -31,8 +31,6 @@ width = 32
 [sub_resource type="ParticleProcessMaterial" id="3"]
 particle_flag_disable_z = true
 gravity = Vector3(0, 0, 0)
-orbit_velocity_min = 0.0
-orbit_velocity_max = 0.0
 scale_curve = ExtResource("5")
 color_ramp = SubResource("GradientTexture1D_l4icu")
 
@@ -47,11 +45,11 @@ width = 32
 [sub_resource type="ParticleProcessMaterial" id="6"]
 particle_flag_disable_z = true
 spread = 180.0
-gravity = Vector3(0, 0, 0)
 initial_velocity_min = 60.0
 initial_velocity_max = 60.0
 orbit_velocity_min = 0.5
 orbit_velocity_max = 0.5
+gravity = Vector3(0, 0, 0)
 scale_min = 0.25
 scale_max = 0.25
 scale_curve = ExtResource("6")
@@ -123,16 +121,17 @@ _data = {
 }
 
 [node name="SmallHole" type="Area2D"]
-z_index = -5
+z_index = 1
 script = ExtResource("3")
 metadata/_edit_group_ = true
 
 [node name="Aura" type="Sprite2D" parent="."]
-self_modulate = Color(1, 0.164706, 0.164706, 0)
+self_modulate = Color(1, 1, 1, 0)
 texture = SubResource("GradientTexture2D_iqeef")
 
 [node name="Center" type="Sprite2D" parent="."]
 self_modulate = Color(0.341176, 0.0784314, 0.0784314, 1)
+scale = Vector2(1e-05, 1e-05)
 texture = ExtResource("2")
 
 [node name="Waves" type="GPUParticles2D" parent="."]
@@ -162,10 +161,10 @@ autoplay = true
 bus = &"Effects"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-autoplay = "start"
 libraries = {
 "": SubResource("AnimationLibrary_x22bu")
 }
+autoplay = "start"
 
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="queue_free"]
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished" flags=6 unbinds=1]

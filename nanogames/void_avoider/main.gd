@@ -29,22 +29,19 @@ const BigHole = preload("black_holes/big_hole/big_hole.tscn")
 const SPAWN_RADIUS_DISTANCE = 5
 const SPAWN_BIG_HOLE_INTERVAL = 2
 
-const STAR_QUANTITY_DIVISOR = 100
-
 var _interval_current := 0
 
 var _difficulty := 0
 
 
-func _ready() -> void:
-	# Delay the play area update, otherwise the values will be incorrect.
-	get_viewport().size_changed.connect(($ResizeDelay as Timer).start)
-
-
 func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 	_difficulty = difficulty
 
-	_update_play_area()
+	match difficulty:
+		2:
+			($BlackHoleSpawn as Timer).wait_time /= 1.5
+		3:
+			($BlackHoleSpawn as Timer).wait_time /= 2
 
 	if debug_code == 1:
 		($Spaceship as Area2D).disable_hitbox()
@@ -60,8 +57,6 @@ func _spawn_black_hole() -> void:
 	var black_hole: Area2D
 	if _interval_current < SPAWN_BIG_HOLE_INTERVAL:
 		black_hole = SmallHole.instantiate() as Area2D
-		# Make the "SmallHole"'s always be above "BigHole"'s for visibility.
-		black_hole.z_index = 1
 
 		if _difficulty == 3:
 			_interval_current += 1
@@ -73,16 +68,13 @@ func _spawn_black_hole() -> void:
 	add_child(black_hole)
 
 	var spawn_position := Vector2()
-	var viewport_size: Vector2 = get_viewport_rect().size
-	var canvas_origin: Vector2 = get_canvas_transform().origin
 	var spaceship := $Spaceship as Area2D
 	var no_spawn_radius: float = spaceship.get_hitbox_radius() *\
 			SPAWN_RADIUS_DISTANCE + black_hole.get_hitbox_radius()
 	while true:
 		# Choose a random location for it to spawn.
-		spawn_position.x = randi() % int(viewport_size.x)
-		spawn_position.y = randi() % int(viewport_size.y)
-		spawn_position -= canvas_origin
+		spawn_position.x = randi() % int(NanogamePlayer.VIEW_SIZE.x)
+		spawn_position.y = randi() % int(NanogamePlayer.VIEW_SIZE.y)
 
 		# Avoid spawning it right where the player is.
 		if not Geometry2D.is_point_in_circle(
@@ -91,27 +83,6 @@ func _spawn_black_hole() -> void:
 	black_hole.position = spawn_position
 
 	black_hole.set_target_position(spaceship.position)
-
-
-func _update_play_area() -> void:
-	var display_area := Rect2()
-	display_area.position -= get_canvas_transform().origin
-	display_area.size = get_viewport_rect().size
-
-	var stars := $Stars as GPUParticles2D
-	stars.amount = int(ceil(display_area.size.x / STAR_QUANTITY_DIVISOR))
-	stars.process_material.emission_box_extents.x = display_area.size.x / 2
-	stars.process_material.emission_box_extents.y = display_area.size.y / 2
-
-	($Spaceship as Area2D).set_movement_area(display_area)
-
-	($BlackHoleSpawn as Timer).wait_time =\
-			NanogamePlayer.VIEW_SIZE.y / display_area.size.x
-	match _difficulty:
-		1:
-			($BlackHoleSpawn as Timer).wait_time *= 2
-		2:
-			($BlackHoleSpawn as Timer).wait_time *= 1.25
 
 
 func _on_spaceship_hit() -> void:

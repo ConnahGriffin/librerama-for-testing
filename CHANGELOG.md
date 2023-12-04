@@ -17,6 +17,8 @@ and this project adheres to
 - Nanogames:
   - Rope Hop: Add arrows to hint that the player can move while jumping. Also
   lower the volume of enemy jumps.
+  - Void Avoider: Limit width of playable area to a fixed size, and make black
+  holes reach top speed gradually instead of immediately.
 
 ### Fixed
 
