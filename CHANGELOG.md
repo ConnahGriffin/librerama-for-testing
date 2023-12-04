@@ -26,7 +26,7 @@ and this project adheres to
 first nanogame.
 - Nanogames:
   - Anagogic Clock: Fix incorrect area of validation for the hour hand when the
-  answer was 12'o clock.
+  answer was 12 o'clock.
 
 ## [0.6.1] - 2023-05-06
 
