@@ -54,10 +54,7 @@ func _physics_process(delta: float) -> void:
 		return
 
 	position += _direction_speed * delta
-	position.x =\
-			clamp(position.x, _movement_area.position.x, _movement_area.end.x)
-	position.y =\
-			clamp(position.y, _movement_area.position.y, _movement_area.end.y)
+	position = position.clamp(_movement_area.position, _movement_area.end)
 
 
 func disappear() -> void:
