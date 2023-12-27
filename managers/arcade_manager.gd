@@ -79,8 +79,8 @@ func _ready() -> void:
 		var error_code: int =\
 				DirAccess.make_dir_absolute(COMMUNITY_NANOGAMES_PATH_USER)
 		if error_code != OK:
-			push_error("Unable to create directory for community " +\
-					"nanogames. Error code: " + str(error_code))
+			push_error("Unable to create directory for community nanogames. " +
+					"Error code: " + str(error_code))
 
 			return
 
@@ -89,7 +89,7 @@ func _ready() -> void:
 		for i in dir.get_files():
 			if not ProjectSettings.load_resource_pack(
 					COMMUNITY_NANOGAMES_PATH_USER.path_join(i), false):
-				push_error('Unable to load resource package "' + i + '".')
+				push_error('Unable to load resource package "%s".' % i)
 			else:
 				print("Resource pack (nanogame) loaded: " + i)
 
