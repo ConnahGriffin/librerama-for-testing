@@ -63,6 +63,13 @@ var _thirdparty_elements: Array[Array] = [
 		Nanogame.get_license_name(Nanogame.Licenses.CC0),
 		"https://freesound.org/people/pagancow/sounds/15419/",
 	],
+	[
+		"scratch01",
+		"LMMS Team",
+		Nanogame.get_license_link(Nanogame.Licenses.GPL_2_LATER),
+		Nanogame.get_license_name(Nanogame.Licenses.GPL_2_LATER),
+		"https://github.com/LMMS/lmms/tree/v1.2.2/data/samples/effects/scratch01.ogg",
+	],
 ]
 
 @onready var _about := $About as RichTextLabel
