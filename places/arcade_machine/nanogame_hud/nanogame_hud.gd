@@ -60,9 +60,9 @@ func _ready() -> void:
 	var file := FileAccess.open(
 			"res://places/arcade_machine/nanogame_hud/messages.json",
 			FileAccess.READ)
-	var test_json_conv = JSON.new()
-	test_json_conv.parse(file.get_as_text())
-	_messages = test_json_conv.get_data()
+	var json := JSON.new()
+	json.parse(file.get_as_text())
+	_messages = json.data
 	file.close()
 
 	GameManager.control_type_changed.connect(_update_input_elements)
