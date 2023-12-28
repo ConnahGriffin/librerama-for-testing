@@ -568,6 +568,7 @@ LabelTitle/font_sizes/font_size = 42
 LabelTitle/fonts/font = ExtResource("16_iuy0a")
 LineEdit/icons/clear = ExtResource("17")
 LineEdit/styles/normal = SubResource("40")
+Modal/base_type = &"Panel"
 Modal/styles/panel = SubResource("StyleBoxFlat_5qdgp")
 OptionButton/icons/arrow = ExtResource("9")
 OptionButton/styles/disabled_mirrored = SubResource("StyleBoxFlat_goh5m")

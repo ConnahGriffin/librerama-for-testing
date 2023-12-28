@@ -441,6 +441,7 @@ LabelTitle/fonts/font = ExtResource("1_rw73u")
 LineEdit/icons/clear = ExtResource("11")
 LineEdit/styles/normal = SubResource("23")
 LineEdit/styles/read_only = SubResource("24")
+Modal/base_type = &"Panel"
 Modal/styles/panel = SubResource("StyleBoxFlat_luc5o")
 OptionButton/icons/arrow = ExtResource("3")
 Panel/styles/panel = SubResource("25")
