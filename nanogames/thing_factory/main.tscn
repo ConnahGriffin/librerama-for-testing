@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://bukv0knepqgn6"]
+[gd_scene load_steps=14 format=3 uid="uid://bukv0knepqgn6"]
 
 [ext_resource type="Script" path="res://nanogames/thing_factory/main.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://d00nnirqm3xhw" path="res://nanogames/thing_factory/conveyor/conveyor.tscn" id="2"]
@@ -14,6 +14,22 @@ shader = ExtResource("7")
 shader_parameter/direction_speed = Vector2(0, 0.5)
 shader_parameter/offset_x = 0.0
 shader_parameter/offset_y = 0.0
+
+[sub_resource type="Animation" id="Animation_g2new"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ThingSign/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.568627, 0.784314, 0.729412, 1)]
+}
 
 [sub_resource type="Animation" id="2"]
 length = 0.6
@@ -31,6 +47,7 @@ tracks/0/keys = {
 }
 
 [sub_resource type="Animation" id="3"]
+loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -46,6 +63,7 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_fsfu2"]
 _data = {
+"RESET": SubResource("Animation_g2new"),
 "fail": SubResource("2"),
 "idle": SubResource("3")
 }
@@ -121,10 +139,10 @@ stream = ExtResource("6")
 bus = &"Effects"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-autoplay = "idle"
 libraries = {
 "": SubResource("AnimationLibrary_fsfu2")
 }
+autoplay = "idle"
 
 [connection signal="end_reached" from="CanvasLayer/Conveyors/Conveyor" to="." method="_on_conveyor_end_reached"]
 [connection signal="timeout" from="ThingSpawn" to="." method="_spawn_things"]

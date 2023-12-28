@@ -192,10 +192,10 @@ tracks/0/path = NodePath("GateTop:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.2),
-"transitions": PackedFloat32Array(1),
-"update": 2,
-"values": [Vector2(0, 0)]
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -360), Vector2(0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -204,10 +204,10 @@ tracks/1/path = NodePath("GateBottom:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.2),
-"transitions": PackedFloat32Array(1),
-"update": 2,
-"values": [Vector2(0, 360)]
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 720), Vector2(0, 360)]
 }
 tracks/2/type = "method"
 tracks/2/imported = false
@@ -247,10 +247,10 @@ tracks/0/path = NodePath("KickoffScreen:modulate:a")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.1),
-"transitions": PackedFloat32Array(1),
-"update": 2,
-"values": [0.0]
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
 }
 
 [sub_resource type="Animation" id="6"]
@@ -262,10 +262,10 @@ tracks/0/path = NodePath("GateTop/Icon:modulate:a")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.1, 1.9, 2),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 2,
-"values": [1.0, 1.0, 0.0]
+"times": PackedFloat32Array(0, 0.1, 1.9, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -274,10 +274,10 @@ tracks/1/path = NodePath("GateBottom/VBoxContainer/State:modulate:a")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.1, 1.9, 2),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 2,
-"values": [1.0, 1.0, 0.0]
+"times": PackedFloat32Array(0, 0.1, 1.9, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -286,10 +286,10 @@ tracks/2/path = NodePath("GateBottom/VBoxContainer/Message:modulate:a")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0.1, 1.9, 2),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 2,
-"values": [1.0, 1.0, 0.0]
+"times": PackedFloat32Array(0, 0.1, 1.9, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0]
 }
 tracks/3/type = "method"
 tracks/3/imported = false
@@ -331,7 +331,7 @@ tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
+"update": 0,
 "values": [1.0]
 }
 tracks/1/type = "value"
@@ -341,10 +341,10 @@ tracks/1/path = NodePath("GateTop/Icon:modulate:a")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.1, 1.9, 2),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 2,
-"values": [1.0, 1.0, 0.0]
+"times": PackedFloat32Array(0, 0.1, 1.9, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -353,10 +353,10 @@ tracks/2/path = NodePath("GateBottom/VBoxContainer/State:modulate:a")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0.1, 1.9, 2),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 2,
-"values": [1.0, 1.0, 0.0]
+"times": PackedFloat32Array(0, 0.1, 1.9, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -365,10 +365,10 @@ tracks/3/path = NodePath("GateBottom/VBoxContainer/Message:modulate:a")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.1, 1.9, 2),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 2,
-"values": [1.0, 1.0, 0.0]
+"times": PackedFloat32Array(0, 0.1, 1.9, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0]
 }
 tracks/4/type = "method"
 tracks/4/imported = false
@@ -394,10 +394,10 @@ tracks/0/path = NodePath("GateTop:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.2),
-"transitions": PackedFloat32Array(1),
-"update": 2,
-"values": [Vector2(0, -360)]
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -360)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -406,10 +406,10 @@ tracks/1/path = NodePath("GateBottom:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.2),
-"transitions": PackedFloat32Array(1),
-"update": 2,
-"values": [Vector2(0, 720)]
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 360), Vector2(0, 720)]
 }
 tracks/2/type = "method"
 tracks/2/imported = false
@@ -473,10 +473,10 @@ tracks/2/path = NodePath("GateTop/Icon:modulate:a")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0.1, 1.9, 2),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 2,
-"values": [1.0, 1.0, 0.0]
+"times": PackedFloat32Array(0, 0.1, 1.9, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [1.0, 1.0, 1.0, 0.0]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -485,10 +485,10 @@ tracks/3/path = NodePath("GateBottom/VBoxContainer/State:modulate:a")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.1, 1.9, 2),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 2,
-"values": [1.0, 1.0, 0.0]
+"times": PackedFloat32Array(0, 0.1, 1.9, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [1.0, 1.0, 1.0, 0.0]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -497,10 +497,10 @@ tracks/4/path = NodePath("GateBottom/VBoxContainer/Message:modulate:a")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0.1, 1.9, 2),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 2,
-"values": [1.0, 1.0, 0.0]
+"times": PackedFloat32Array(0, 0.1, 1.9, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [1.0, 1.0, 1.0, 0.0]
 }
 tracks/5/type = "audio"
 tracks/5/imported = false
@@ -611,10 +611,10 @@ tracks/7/path = NodePath("GateTop/Icon:modulate:a")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(0.1, 1.9, 2),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 2,
-"values": [1.0, 1.0, 0.0]
+"times": PackedFloat32Array(0, 0.1, 1.9, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0]
 }
 tracks/8/type = "value"
 tracks/8/imported = false
@@ -635,10 +635,10 @@ tracks/9/path = NodePath("GateBottom/VBoxContainer/State:modulate:a")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
-"times": PackedFloat32Array(0.1, 1.9, 2),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 2,
-"values": [1.0, 1.0, 0.0]
+"times": PackedFloat32Array(0, 0.1, 1.9, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0]
 }
 tracks/10/type = "value"
 tracks/10/imported = false
@@ -647,10 +647,10 @@ tracks/10/path = NodePath("GateBottom/VBoxContainer/Message:modulate:a")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
-"times": PackedFloat32Array(0.1, 1.9, 2),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 2,
-"values": [1.0, 1.0, 0.0]
+"times": PackedFloat32Array(0, 0.1, 1.9, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0]
 }
 tracks/11/type = "method"
 tracks/11/imported = false
