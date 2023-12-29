@@ -89,12 +89,11 @@ func _notification(what: int) -> void:
 
 			if _modal_stack.back() == self:
 				# Grab the focus back if this `Modal` is the last one in the
-				# stack, unless it's just a `PopupMenu`.
-				# TODO: Use `get_embedded_subwindows()` in Godot 4.2.
-				var control := gui_get_focus_owner() as Control
-				if (not control is MenuButton and
-						not control is OptionButton) or\
-						not (control as Button).button_pressed:
+				# stack, unless it's just a `Popup`.
+				var subwindows: Array[Window] =\
+						get_tree().root.get_embedded_subwindows()
+				if not subwindows.is_empty() and\
+						not subwindows.back() is Popup:
 					grab_focus.call_deferred()
 			else:
 				unfocusable = true

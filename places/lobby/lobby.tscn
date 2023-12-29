@@ -40,9 +40,8 @@ expand_margin_bottom = 40.0
 region_rect = Rect2(0, 0, 192, 168)
 
 [sub_resource type="AudioStreamRandomizer" id="6"]
-streams_count = 1
 random_pitch = 1.5
-random_volume_offset_db = 0.0
+streams_count = 1
 stream_0/weight = 1.0
 
 [node name="Lobby" type="Control"]

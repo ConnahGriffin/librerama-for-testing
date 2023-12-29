@@ -52,9 +52,7 @@ func _export_begin(features: PackedStringArray, _is_debug: bool, path: String,
 	else:
 		_arch = ""
 
-	# Workaround Godot giving different formats of the path depending if all or
-	# just one preset is being exported.
-	_path = ProjectSettings.localize_path(path)
+	_path = path
 
 	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
 

@@ -13,19 +13,19 @@ tab_1/title = "PracticeMode"
 tab_2/title = "Thirdparty"
 
 [node name="About" type="RichTextLabel" parent="." index="3"]
-offset_left = 10.0
-offset_top = 31.0
-offset_right = 830.0
-offset_bottom = 561.0
+offset_left = 4.0
+offset_top = 35.0
+offset_right = 844.0
+offset_bottom = 569.0
 focus_mode = 2
 bbcode_enabled = true
 
 [node name="PracticeMode" type="VBoxContainer" parent="." index="4"]
 visible = false
-offset_left = 10.0
-offset_top = 31.0
-offset_right = 830.0
-offset_bottom = 561.0
+offset_left = 4.0
+offset_top = 35.0
+offset_right = 844.0
+offset_bottom = 569.0
 
 [node name="Label" type="Label" parent="PracticeMode" index="0"]
 layout_mode = 2
@@ -34,6 +34,7 @@ text = "The practice mode lets your sharpen your skills on a particular nanogame
 
 Be aware that tickets will not be given, and statistics will not be updated."
 autowrap_mode = 3
+clip_text = true
 
 [node name="Practice" type="MenuButton" parent="PracticeMode" index="1"]
 unique_name_in_owner = true
@@ -54,10 +55,10 @@ popup/item_2/id = 3
 
 [node name="Thirdparty" type="RichTextLabel" parent="." index="5"]
 visible = false
-offset_left = 10.0
-offset_top = 31.0
-offset_right = 830.0
-offset_bottom = 561.0
+offset_left = 4.0
+offset_top = 35.0
+offset_right = 844.0
+offset_bottom = 569.0
 focus_mode = 2
 bbcode_enabled = true
 

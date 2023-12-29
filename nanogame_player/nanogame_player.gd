@@ -140,52 +140,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		Nanogame.Inputs.NAVIGATION, Nanogame.Inputs.ACTION,\
 				Nanogame.Inputs.NAVIGATION_ACTION:
 			return
-#		Nanogame.Inputs.NAVIGATION:
-#			match _nanogame_current.get_input_modifier():
-#				Nanogame.InputModifiers.NONE:
-#					if not event.is_action("nanogame_left") and\
-#							not event.is_action("nanogame_right") and\
-#							not event.is_action("nanogame_up") and\
-#							not event.is_action("nanogame_down"):
-#						return
-#				Nanogame.InputModifiers.HORIZONTAL:
-#					if not event.is_action("nanogame_left") and\
-#							not event.is_action("nanogame_right"):
-#						return
-#				Nanogame.InputModifiers.VERTICAL:
-#					if not event.is_action("nanogame_up") and\
-#							not event.is_action("nanogame_down"):
-#						return
-#
-#			if event is InputEventJoypadMotion and\
-#					abs(event.axis_value) < JOYSTICK_DEADZONE:
-#				event.axis_value = 0
-#		Nanogame.Inputs.ACTION:
-#			if not event.is_action("nanogame_action"):
-#				return
-#		Nanogame.Inputs.NAVIGATION_ACTION:
-#			match _nanogame_current.get_input_modifier():
-#				Nanogame.InputModifiers.NONE:
-#					if not event.is_action("nanogame_left") and\
-#							not event.is_action("nanogame_right") and\
-#							not event.is_action("nanogame_up") and\
-#							not event.is_action("nanogame_down") and\
-#							not event.is_action("nanogame_action"):
-#						return
-#				Nanogame.InputModifiers.HORIZONTAL:
-#					if not event.is_action("nanogame_left") and\
-#							not event.is_action("nanogame_right") and\
-#							not event.is_action("nanogame_action"):
-#						return
-#				Nanogame.InputModifiers.VERTICAL:
-#					if not event.is_action("nanogame_up") and\
-#							not event.is_action("nanogame_down") and\
-#							not event.is_action("nanogame_action"):
-#						return
-#
-#			if event is InputEventJoypadMotion and\
-#					abs(event.axis_value) < JOYSTICK_DEADZONE:
-#				event.axis_value = 0
 		Nanogame.Inputs.DRAG_DROP:
 			if not joycursor_enabled:
 				if not event is InputEventMouse:
@@ -242,8 +196,8 @@ func _physics_process(delta: float) -> void:
 	_joycursor_position += _joystick_direction * delta
 
 	# Keep the joycursor inside the screen.
-	_joycursor_position.x = clamp(_joycursor_position.x, 0, size.x)
-	_joycursor_position.y = clamp(_joycursor_position.y, 0, VIEW_SIZE.y)
+	_joycursor_position = _joycursor_position.clamp(
+			Vector2.ZERO, Vector2(size.x, VIEW_SIZE.y))
 
 	var event := InputEventMouseMotion.new()
 	if Input.is_action_pressed("nanogame_action"):
@@ -252,6 +206,104 @@ func _physics_process(delta: float) -> void:
 	event.position = _joycursor_position
 	event.global_position = _joycursor_position
 	_nanogame_viewport.push_input(event)
+
+
+func _propagate_input_event(event: InputEvent) -> bool:
+	match _nanogame_current.get_input():
+		Nanogame.Inputs.NAVIGATION:
+			match _nanogame_current.get_input_modifier():
+				Nanogame.InputModifiers.NONE:
+					if not event.is_action("nanogame_left") and\
+							not event.is_action("nanogame_right") and\
+							not event.is_action("nanogame_up") and\
+							not event.is_action("nanogame_down"):
+						return false
+				Nanogame.InputModifiers.HORIZONTAL:
+					if not event.is_action("nanogame_left") and\
+							not event.is_action("nanogame_right"):
+						return false
+				Nanogame.InputModifiers.VERTICAL:
+					if not event.is_action("nanogame_up") and\
+							not event.is_action("nanogame_down"):
+						return false
+
+			if event is InputEventJoypadMotion and abs((event
+					as InputEventJoypadMotion).axis_value) < JOYSTICK_DEADZONE:
+				(event as InputEventJoypadMotion).axis_value = 0
+		Nanogame.Inputs.ACTION:
+			if not event.is_action("nanogame_action"):
+				return false
+		Nanogame.Inputs.NAVIGATION_ACTION:
+			match _nanogame_current.get_input_modifier():
+				Nanogame.InputModifiers.NONE:
+					if not event.is_action("nanogame_left") and\
+							not event.is_action("nanogame_right") and\
+							not event.is_action("nanogame_up") and\
+							not event.is_action("nanogame_down") and\
+							not event.is_action("nanogame_action"):
+						return false
+				Nanogame.InputModifiers.HORIZONTAL:
+					if not event.is_action("nanogame_left") and\
+							not event.is_action("nanogame_right") and\
+							not event.is_action("nanogame_action"):
+						return false
+				Nanogame.InputModifiers.VERTICAL:
+					if not event.is_action("nanogame_up") and\
+							not event.is_action("nanogame_down") and\
+							not event.is_action("nanogame_action"):
+						return false
+
+			if event is InputEventJoypadMotion and abs((event
+					as InputEventJoypadMotion).axis_value) < JOYSTICK_DEADZONE:
+				(event as InputEventJoypadMotion).axis_value = 0
+		Nanogame.Inputs.DRAG_DROP:
+			if not joycursor_enabled:
+				if not event is InputEventMouse:
+					return false
+			else:
+				if not event is InputEventJoypadMotion and\
+						not (event is InputEventJoypadButton and
+								event.is_action("nanogame_action")):
+					return false
+
+				# Transform the joypad event into a mouse event.
+				if event is InputEventJoypadButton:
+					var is_pressed: bool =\
+							(event as InputEventJoypadButton).pressed
+
+					var event_mouse := InputEventMouseButton.new()
+					if is_pressed:
+						event_mouse.button_mask = MOUSE_BUTTON_LEFT
+					event_mouse.pressed = is_pressed
+					event_mouse.position = _joycursor_position
+					event_mouse.global_position = _joycursor_position
+
+					event = event_mouse
+				elif event is InputEventJoypadMotion:
+					match (event as InputEventJoypadMotion).axis:
+						JOY_AXIS_LEFT_X:
+							_joystick_direction.x =\
+									(event as InputEventJoypadMotion).\
+									axis_value * JOYCURSOR_SPEED\
+									if abs((event as InputEventJoypadMotion).\
+											axis_value) >= JOYSTICK_DEADZONE\
+									else 0.0
+						JOY_AXIS_LEFT_Y:
+							_joystick_direction.y =\
+									(event as InputEventJoypadMotion).\
+									axis_value * JOYCURSOR_SPEED\
+									if abs((event as InputEventJoypadMotion).\
+											axis_value) >= JOYSTICK_DEADZONE\
+									else 0.0
+
+					if _joystick_direction != Vector2.ZERO:
+						set_physics_process(true)
+					else:
+						# Turn the processing off deferred, so it can process
+						# the last "(0, 0)" value.
+						set_physics_process.call_deferred(false)
+
+	return true
 
 
 func start() -> void:
