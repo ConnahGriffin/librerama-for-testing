@@ -22,7 +22,6 @@
 # res://nanogames/rope_hop/nanogame.json
 # res://nanogames/shuffle_dance/nanogame.json
 # res://nanogames/suitcase_by_case/nanogame.json
-# res://nanogames/swatter_swindler/nanogame.json
 # res://nanogames/thing_factory/nanogame.json
 # res://nanogames/void_avoider/nanogame.json
 # res://nanogames/woozy_chomper/nanogame.json
@@ -99,7 +98,7 @@ msgid "Main Control:"
 msgstr ""
 
 #: modals/settings_modal/settings_modal.tscn
-msgid "Switch Touch Controls\' Positions"
+msgid "Switch Touch Controls' Positions"
 msgstr ""
 
 #: modals/settings_modal/settings_modal.tscn
@@ -245,7 +244,7 @@ msgid "Target"
 msgstr ""
 
 #: nanogames/countin_candy/nanogame.json
-msgid "Countin\' Candy"
+msgid "Countin' Candy"
 msgstr ""
 
 #: nanogames/countin_candy/nanogame.json
@@ -253,7 +252,7 @@ msgid "COUNT!"
 msgstr ""
 
 #: nanogames/countin_candy/nanogame.json
-msgid "Oh, the horror! Look at all those sweets being dumped right into the floor! HOW MANY DELICIOUS TREATS WERE MERCILESSLY WASTED?! Well, that\'s up to you to answer."
+msgid "Oh, the horror! Look at all those sweets being dumped right into the floor! HOW MANY DELICIOUS TREATS WERE MERCILESSLY WASTED?! Well, that's up to you to answer."
 msgstr ""
 
 #: nanogames/countin_candy/nanogame.json
@@ -297,7 +296,7 @@ msgid "CALIBRATE!"
 msgstr ""
 
 #: nanogames/gadget_inspection/nanogame.json
-msgid "Machinery needs calibration from time to time, and this one is no different. Stop the pointer on the mark enough times, so this hunk of metal can go back to do... Whatever it\'s supposed to be doing."
+msgid "Machinery needs calibration from time to time, and this one is no different. Stop the pointer on the mark enough times, so this hunk of metal can go back to do... Whatever it's supposed to be doing."
 msgstr ""
 
 #: nanogames/gadget_inspection/nanogame.json
@@ -412,7 +411,6 @@ msgid "Neo Highway"
 msgstr ""
 
 #: nanogames/neo_highway/nanogame.json
-#: nanogames/swatter_swindler/nanogame.json
 msgid "DODGE!"
 msgstr ""
 
@@ -461,7 +459,7 @@ msgid "PUNCH!"
 msgstr ""
 
 #: nanogames/punchbag_wallop/nanogame.json
-msgid "Give those punching bags a good ol\' pummeling by mashing the action button till they\'re torn apart! Careful though, some of them can swing in unexpected ways."
+msgid "Give those punching bags a good ol' pummeling by mashing the action button till they're torn apart! Careful though, some of them can swing in unexpected ways."
 msgstr ""
 
 #: nanogames/punchbag_wallop/nanogame.json
@@ -533,18 +531,6 @@ msgstr ""
 msgid "Baggage"
 msgstr ""
 
-#: nanogames/swatter_swindler/nanogame.json
-msgid "Swatter Swindler"
-msgstr ""
-
-#: nanogames/swatter_swindler/nanogame.json
-msgid ""
-msgstr ""
-
-#: nanogames/swatter_swindler/nanogame.json
-msgid "Fly"
-msgstr ""
-
 #: nanogames/thing_factory/nanogame.json
 msgid "Thing Factory"
 msgstr ""
@@ -554,7 +540,7 @@ msgid "VALIDATE!"
 msgstr ""
 
 #: nanogames/thing_factory/nanogame.json
-msgid "The thing is, things let\'s us do all sort of things. Our thing is to make things, so help eliminate the wrong things, because correctness is our kind of thing."
+msgid "The thing is, things let's us do all sort of things. Our thing is to make things, so help eliminate the wrong things, because correctness is our kind of thing."
 msgstr ""
 
 #: nanogames/thing_factory/nanogame.json
@@ -632,7 +618,7 @@ msgstr ""
 msgid ""
 "\n"
 "\n"
-"[b]Do not open a bug report in the issue tracker[/b], this is a community nanogame, so the bug should be reported to its creator(s). Check the nanogame\'s \"About\" information."
+"[b]Do not open a bug report in the issue tracker[/b], this is a community nanogame, so the bug should be reported to its creator(s). Check the nanogame's \"About\" information."
 msgstr ""
 
 #: places/arcade_machine/arcade_machine.tscn
@@ -698,7 +684,7 @@ msgstr ""
 msgid ""
 "[center][b]Need Some Help?[/b][/center]\n"
 "\n"
-"Looks like it\'s your first time playing, you should probably [b]take a look at the tutorial[/b] first. You can access it anytime by clicking the [b]\"?\"[/b] button on the bottom-left."
+"Looks like it's your first time playing, you should probably [b]take a look at the tutorial[/b] first. You can access it anytime by clicking the [b]\"?\"[/b] button on the bottom-left."
 msgstr ""
 
 #: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
@@ -832,7 +818,7 @@ msgstr ""
 #: places/arcade_machine/nanogame_selection/nanogame_selection.tscn
 msgid ""
 "Select random nanogames based on filtered results.\n"
-"Available spots will be taken, but if it\'s full, everything\n"
+"Available spots will be taken, but if it's full, everything\n"
 "is randomized."
 msgstr ""
 
@@ -989,7 +975,7 @@ msgstr ""
 msgid ""
 "[b]Welcome to Librerama![/b] This tutorial will show you the basics on how play your nanogames (our special nickname for \"mini-games\").\n"
 "\n"
-"[b]Use the buttons below to navigate between pages[/b], and let\'s get started!"
+"[b]Use the buttons below to navigate between pages[/b], and let's get started!"
 msgstr ""
 
 #: places/arcade_machine/tutorial/tutorial.tscn
@@ -1029,7 +1015,7 @@ msgstr ""
 msgid ""
 "[center][b]THIS IS A WORK IN PROGRESS![/b][/center]\n"
 "\n"
-"It\'s unfinished, has a very small catalog of nanogames, and it\'s rough around the edges. Please take this into consideration before judging it.\n"
+"It's unfinished, has a very small catalog of nanogames, and it's rough around the edges. Please take this into consideration before judging it.\n"
 "\n"
 "...\n"
 "You are going to ignore everything I just wrote, aren’t you?"
@@ -1038,14 +1024,14 @@ msgstr ""
 #: places/intro/intro.tscn
 #: places/intro/intro.gd
 msgid ""
-"[center][b]Can\'t Access User Data DirAccess![/b][/center]\n"
+"[center][b]Can't Access User Data DirAccess![/b][/center]\n"
 "\n"
 "The user data directory is non-persistent, this means that [b]saving data will not be possible[/b]."
 msgstr ""
 
 #: places/intro/intro.tscn
 #: places/intro/intro.gd
-msgid "Make sure that you have third-party cookies enabled and that you\'re not in privacy mode."
+msgid "Make sure that you have third-party cookies enabled and that you're not in privacy mode."
 msgstr ""
 
 #: places/lobby/lobby.tscn
@@ -1148,7 +1134,7 @@ msgid "For the licenses of the third-party components used by the nanogames them
 msgstr ""
 
 #: places/lobby/assistants/placeholder/dialog.json
-msgid "This hopes that the time you\'ve currently spent was enjoyable!"
+msgid "This hopes that the time you've currently spent was enjoyable!"
 msgstr ""
 
 #: places/lobby/assistants/placeholder/dialog.json
@@ -1179,7 +1165,7 @@ msgid "We have a selection of multiple nanogames (mini-games) for you to enjoy, 
 msgstr ""
 
 #: places/lobby/assistants/placeholder/dialog.json
-msgid "You\'ll be given completely free of charge [color=#46323232][i]print(nanogame_count)[/i][/color] [b]6[/b] nanogames to start with."
+msgid "You'll be given completely free of charge [color=#46323232][i]print(nanogame_count)[/i][/color] [b]6[/b] nanogames to start with."
 msgstr ""
 
 #: places/lobby/assistants/placeholder/dialog.json
@@ -1250,7 +1236,7 @@ msgid "Buy a Random Nanogame"
 msgstr ""
 
 #: places/lobby/buy_menu/submenus/nanogames/nanogames.gd
-msgid "For those who aren\'t picky."
+msgid "For those who aren't picky."
 msgstr ""
 
 #: places/lobby/buy_menu/submenus/nanogames/nanogames.gd
