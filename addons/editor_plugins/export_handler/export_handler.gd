@@ -23,7 +23,7 @@ extends EditorExportPlugin
 
 const EXPORT_PATH = "res://_export/"
 const ARTIFACTS_PATH = EXPORT_PATH + "_artifacts/"
-const FILES_PATH = "res://addons/export_helper/files/"
+const FILES_PATH = "res://addons/editor_plugins/export_handler/files/"
 
 var _os := ""
 var _arch := ""

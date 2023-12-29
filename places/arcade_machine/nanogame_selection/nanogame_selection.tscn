@@ -119,6 +119,7 @@ icon = ExtResource("3")
 [node name="Pages" type="Label" parent="HBoxContainer/NanogameSelector/VBoxContainer/PageButtons"]
 layout_mode = 2
 size_flags_horizontal = 3
+auto_translate = false
 text = "0 / 0"
 horizontal_alignment = 1
 vertical_alignment = 1

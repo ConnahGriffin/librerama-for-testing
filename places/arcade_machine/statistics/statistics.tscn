@@ -48,6 +48,7 @@ size_flags_horizontal = 3
 
 [node name="First" type="Label" parent="Contents/Scores/Values"]
 layout_mode = 2
+auto_translate = false
 text = "-"
 horizontal_alignment = 2
 clip_text = true
@@ -55,6 +56,7 @@ text_overrun_behavior = 1
 
 [node name="Second" type="Label" parent="Contents/Scores/Values"]
 layout_mode = 2
+auto_translate = false
 text = "-"
 horizontal_alignment = 2
 clip_text = true
@@ -62,6 +64,7 @@ text_overrun_behavior = 1
 
 [node name="Third" type="Label" parent="Contents/Scores/Values"]
 layout_mode = 2
+auto_translate = false
 text = "-"
 horizontal_alignment = 2
 clip_text = true
@@ -96,6 +99,7 @@ size_flags_horizontal = 3
 
 [node name="Fourth" type="Label" parent="Contents/Scores/Values2"]
 layout_mode = 2
+auto_translate = false
 text = "-"
 horizontal_alignment = 2
 clip_text = true
@@ -103,6 +107,7 @@ text_overrun_behavior = 1
 
 [node name="Fifth" type="Label" parent="Contents/Scores/Values2"]
 layout_mode = 2
+auto_translate = false
 text = "-"
 horizontal_alignment = 2
 clip_text = true
@@ -110,6 +115,7 @@ text_overrun_behavior = 1
 
 [node name="Sixth" type="Label" parent="Contents/Scores/Values2"]
 layout_mode = 2
+auto_translate = false
 text = "-"
 horizontal_alignment = 2
 clip_text = true

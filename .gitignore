@@ -3,7 +3,7 @@
 addons/*
 
 # Librerama
-!addons/export_helper/
+!addons/editor_plugins/
 tools/nanogame_debugger/debug_session.ini
 _export/*
 !_export/.gdignore

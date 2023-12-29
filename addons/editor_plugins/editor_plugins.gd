@@ -22,8 +22,13 @@
 extends EditorPlugin
 
 
-const ExportHandler = preload("res://addons/export_helper/export_handler.gd")
+const ExportHandler =\
+		preload("res://addons/editor_plugins/export_handler/export_handler.gd")
+const TranslationParser =\
+		preload("res://addons/editor_plugins/translation_parser.gd")
+
 var _export_handler: EditorExportPlugin
+var _translation_parser: EditorTranslationParserPlugin
 
 
 func _enter_tree() -> void:
@@ -32,7 +37,13 @@ func _enter_tree() -> void:
 
 	DirAccess.make_dir_recursive_absolute(ExportHandler.ARTIFACTS_PATH)
 
+	_translation_parser = TranslationParser.new()
+	add_translation_parser_plugin(_translation_parser)
+
 
 func _exit_tree() -> void:
 	remove_export_plugin(_export_handler)
 	_export_handler.free()
+
+	remove_translation_parser_plugin(_translation_parser)
+	_translation_parser.free()

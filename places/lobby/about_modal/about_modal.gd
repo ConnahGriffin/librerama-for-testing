@@ -200,36 +200,31 @@ func _update_texts() -> void:
 	_contributors.newline()
 
 	_contributors.push_bold()
-	_contributors.add_text(
-			bullet_point_colon % TranslationServer.get_locale_name("de"))
+	_contributors.add_text(bullet_point_colon % tr("German"))
 	_contributors.pop()
 	_contributors.add_text("fnetX, HaSa, Wuzzy")
 	_contributors.newline()
 
 	_contributors.push_bold()
-	_contributors.add_text(
-			bullet_point_colon % TranslationServer.get_locale_name("es"))
+	_contributors.add_text(bullet_point_colon % tr("Espanish"))
 	_contributors.pop()
 	_contributors.add_text("jorgesumle")
 	_contributors.newline()
 
 	_contributors.push_bold()
-	_contributors.add_text(
-			bullet_point_colon % TranslationServer.get_locale_name("eo"))
+	_contributors.add_text(bullet_point_colon % tr("Esperanto"))
 	_contributors.pop()
 	_contributors.add_text("jorgesumle")
 	_contributors.newline()
 
 	_contributors.push_bold()
-	_contributors.add_text(
-			bullet_point_colon % TranslationServer.get_locale_name("nl"))
+	_contributors.add_text(bullet_point_colon % tr("Dutch"))
 	_contributors.pop()
 	_contributors.add_text("Vistaus")
 	_contributors.newline()
 
 	_contributors.push_bold()
-	_contributors.add_text(
-			bullet_point_colon % TranslationServer.get_locale_name("pt_BR"))
+	_contributors.add_text(bullet_point_colon % tr("Portuguese (Brazil)"))
 	_contributors.pop()
 	_contributors.add_text("Cavernosa")
 
