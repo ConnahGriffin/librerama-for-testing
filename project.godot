@@ -46,6 +46,12 @@ search_in_file_extensions=PackedStringArray("gd", "gdshader", "json")
 
 enabled=PackedStringArray("res://addons/editor_plugins/plugin.cfg")
 
+[file_customization]
+
+folder_colors={
+"res://nanogames/": "teal"
+}
+
 [filesystem]
 
 import/blender/enabled=false
