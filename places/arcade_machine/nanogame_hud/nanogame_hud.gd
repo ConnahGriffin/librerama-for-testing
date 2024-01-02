@@ -264,7 +264,7 @@ func hide_kickoff() -> void:
 			if i.is_pressed():
 				var input := InputEventAction.new()
 				input.action = i.action
-				input.button_pressed = true
+				input.pressed = true
 				Input.parse_input_event(input)
 
 	($HUDAnimations as AnimationPlayer).play("hide_kickoff")
