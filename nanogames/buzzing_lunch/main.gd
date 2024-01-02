@@ -35,15 +35,15 @@ var _flies_eaten := 0
 
 func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 	var flies: Array[CharacterBody2D] = []
-	for i in FLY_GOAL:
+	for i: int in FLY_GOAL:
 		flies.append(Fly.instantiate())
 
 	match difficulty:
 		2:
-			for i in FLY_POISON_QUANTITY:
+			for i: int in FLY_POISON_QUANTITY:
 				flies.append(FlyPoison.instantiate())
 		3:
-			for i in FLY_POISON_QUANTITY * 2:
+			for i: int in FLY_POISON_QUANTITY * 2:
 				flies.append(FlyPoison.instantiate())
 
 	var spawn_area :=\
@@ -52,7 +52,7 @@ func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 	# Use a single radius value, as both fly types have it at the same size.
 	var fly_radius: float = flies[0].get_hitbox_radius()
 	var spawn_area_adjusted := spawn_area - Vector2(fly_radius, fly_radius) * 2
-	for i in flies:
+	for i: CharacterBody2D in flies:
 		var spawn_position := Vector2()
 		while true:
 			# Choose a random location for it to spawn.
@@ -63,7 +63,7 @@ func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 
 			var is_valid := true
 			# Avoid spawning it inside other flies.
-			for j in flies:
+			for j: CharacterBody2D in flies:
 				if j == i:
 					break
 

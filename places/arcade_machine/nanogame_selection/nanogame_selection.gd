@@ -51,12 +51,12 @@ func _ready() -> void:
 	var inputs_size: int = Nanogame.Inputs.size()
 
 	filter_popup.add_separator(tr("Inputs"))
-	for i in inputs_size:
+	for i: int in inputs_size:
 		filter_popup.add_check_item(Nanogame.get_input_name(i))
 		filter_popup.set_item_checked(i + 1, true)
 
 	filter_popup.add_separator(tr("Timers"))
-	for i in Nanogame.Timers.size():
+	for i: int in Nanogame.Timers.size():
 		filter_popup.add_check_item(Nanogame.get_timer_name(i))
 		filter_popup.set_item_checked(i + inputs_size + 2, true)
 
@@ -103,7 +103,7 @@ func _input(event: InputEvent) -> void:
 
 func clear_selected_highlight() -> void:
 	var has_highlight := false
-	for i in _nanogames_selected:
+	for i: Nanogame in _nanogames_selected:
 		if i.has_meta("highlight"):
 			i.remove_meta("highlight")
 
@@ -133,7 +133,7 @@ func set_start_quantity(value: int) -> void:
 	_update_start_ready_status()
 
 	var nanogames_available := %NanogamesAvailable as GridContainer
-	for i in nanogames_available.get_child_count():
+	for i: int in nanogames_available.get_child_count():
 		if nanogames_available.get_child(i).pressed:
 			nanogames_available.get_child(i).button_pressed = false
 
@@ -141,8 +141,7 @@ func set_start_quantity(value: int) -> void:
 			if nanogames_selected_size == 0:
 				break
 
-	for i in (%NanogamesActive as VBoxContainer).get_children()\
-			as Array[TextureButton]:
+	for i: Node in (%NanogamesActive as VBoxContainer).get_children():
 		i.queue_free()
 
 
@@ -201,12 +200,12 @@ func _update_filtered_nanogames() -> void:
 	var has_nanogames := not _nanogames_filtered.is_empty()
 	if has_nanogames:
 		var are_inputs_all_checked := true
-		for i in Nanogame.Inputs.size():
+		for i: int in Nanogame.Inputs.size():
 			if not _is_filter_checked(Nanogame.Inputs, i):
 				are_inputs_all_checked = false
 
 		var are_timers_all_checked := true
-		for i in Nanogame.Timers.size():
+		for i: int in Nanogame.Timers.size():
 			if not _is_filter_checked(Nanogame.Timers, i):
 				are_timers_all_checked = false
 
@@ -233,7 +232,7 @@ func _update_filtered_nanogames() -> void:
 							get_locale() != "en_US").to_lower()
 					var author_lower: String = nanogame.get_author().to_lower()
 
-					for i in search_list:
+					for i: String in search_list:
 						var is_filter_negative: bool = i.begins_with("-")
 						var is_filter_obligatory: bool = i.begins_with("*")
 						if is_filter_negative or is_filter_obligatory:
@@ -334,7 +333,7 @@ func _update_nanogame_available_buttons() -> void:
 	var had_focus := false
 
 	var nanogames_available := %NanogamesAvailable as GridContainer
-	for i in nanogames_available.get_children():
+	for i: Node in nanogames_available.get_children():
 		if i.has_focus():
 			had_focus = true
 
@@ -460,7 +459,8 @@ func _update_start_ready_status() -> void:
 			ArcadeManager.get_community_nanogames().size(), _start_quantity):
 		if _is_start_ready:
 			# Re-enable the nanogame buttons if they were disabled.
-			for i in (%NanogamesAvailable as GridContainer).get_children():
+			for i: Node in (%NanogamesAvailable as GridContainer).\
+					get_children():
 				if not i is Button:
 					break
 
@@ -468,7 +468,7 @@ func _update_start_ready_status() -> void:
 
 			_is_start_ready = false
 	else:
-		for i in (%NanogamesAvailable as GridContainer).get_children():
+		for i: Node in (%NanogamesAvailable as GridContainer).get_children():
 			if not i is Button:
 				break
 
@@ -515,7 +515,7 @@ func _on_nanogame_available_button_toggled(
 func _on_nanogame_selected_button_pressed(button: TextureButton) -> void:
 	var nanogame_index: int = button.get_index()
 	var button_found := false
-	for i in (%NanogamesAvailable as GridContainer).get_children():
+	for i: Node in (%NanogamesAvailable as GridContainer).get_children():
 		if not i is Button:
 			break
 
@@ -565,7 +565,7 @@ func _on_randomize_pressed() -> void:
 
 	# Ramdomize all nanogames if all spots are taken.
 	if _nanogames_selected.size() == _start_quantity:
-		for i in nanogames_available_buttons:
+		for i: Node in nanogames_available_buttons:
 			if not i is Button:
 				break
 
@@ -574,19 +574,19 @@ func _on_randomize_pressed() -> void:
 
 		_nanogames_selected.clear()
 
-		for i in (%NanogamesActive as VBoxContainer).get_children():
+		for i: Node in (%NanogamesActive as VBoxContainer).get_children():
 			i.queue_free()
 
 	var nanogames_present: Array[Nanogame] = _nanogames_filtered.duplicate()
 	nanogames_present.shuffle()
 
 	var spots_remaining: int = _start_quantity - _nanogames_selected.size()
-	for i in nanogames_present:
+	for i: Nanogame in nanogames_present:
 		if _nanogames_selected.has(i):
 			continue
 
 		var button_found := false
-		for j in nanogames_available_buttons:
+		for j: Node in nanogames_available_buttons:
 			if not j is Button:
 				break
 
@@ -611,7 +611,7 @@ func _on_randomize_pressed() -> void:
 			ArcadeManager.get_community_nanogames()
 	nanogames_present.shuffle()
 
-	for i in nanogames_present:
+	for i: Nanogame in nanogames_present:
 		if _nanogames_selected.has(i) or _nanogames_filtered.has(i):
 			continue
 
@@ -660,7 +660,7 @@ func _on_arcade_manager_community_mode_changed() -> void:
 
 	_page_current = 0
 
-	for i in (%NanogamesActive as VBoxContainer).get_children():
+	for i: Node in (%NanogamesActive as VBoxContainer).get_children():
 		i.queue_free()
 
 	_update_filtered_nanogames()

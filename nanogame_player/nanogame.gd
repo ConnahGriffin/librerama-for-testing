@@ -207,7 +207,7 @@ func load_data(path: String, is_nanogame_official:=false) -> int:
 
 	if (json.data as Dictionary).has("thirdParty") and\
 			json.data["thirdParty"] is Array:
-		for i in json.data["thirdParty"]:
+		for i: Variant in json.data["thirdParty"]:
 			if not i is Dictionary:
 				continue
 
@@ -235,7 +235,7 @@ func load_data(path: String, is_nanogame_official:=false) -> int:
 	if not is_nanogame_official and\
 			DirAccess.dir_exists_absolute(path.path_join("translations")):
 		var dir := DirAccess.open(path.path_join("translations"))
-		for i in dir.get_files():
+		for i: String in dir.get_files():
 			if i.get_extension() == "po" or i.get_extension() == "csv":
 				var translation: Variant =\
 						load(path.path_join("translations".path_join(i)))
@@ -383,7 +383,7 @@ func get_tags(is_translated:=false) -> String:
 	if not is_translation_internal:
 		current_translation = get_current_translation()
 
-	for i in tags:
+	for i: String in tags:
 		var tag: String = tr(i) if is_translation_internal\
 				else str(current_translation.get_message(i))
 		# Check for repeats, as different tags can have the same translation

@@ -41,8 +41,9 @@ func _notification(what: int) -> void:
 	if _was_highlight_shown:
 		_was_highlight_shown = false
 
-		for i in ($Contents/Scores/Values as VBoxContainer).get_children() +\
-				($Contents/Scores/Values2 as VBoxContainer).get_children():
+		for i: Node in ($Contents/Scores/Values as VBoxContainer).\
+				get_children() + ($Contents/Scores/Values2 as VBoxContainer).\
+				get_children():
 			i.self_modulate = Color.WHITE
 
 		($Contents/Nanogames/Values/BestWinStreak as Label).self_modulate =\
@@ -82,11 +83,11 @@ func _update_best_scores() -> void:
 	var score_value_nodes: Array[Node] =\
 			($Contents/Scores/Values as VBoxContainer).get_children() +\
 			($Contents/Scores/Values2 as VBoxContainer).get_children()
-	for i in best_scores_size:
+	for i: int in best_scores_size:
 		score_value_nodes[i].text = str(best_scores[i])
 
 		if i <= best_scores_highlighted_size and best_scores_highlighted[i]:
 			score_value_nodes[i].self_modulate = Color.YELLOW
 
-	for i in ArcadeManager.BEST_SCORES_SIZE_MAX - best_scores_size:
+	for i: int in ArcadeManager.BEST_SCORES_SIZE_MAX - best_scores_size:
 		score_value_nodes[i + best_scores_size].text = "-"

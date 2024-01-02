@@ -84,12 +84,12 @@ func _focus_correct_ui_element() -> void:
 func _sort_nanogames() -> void:
 	var nanogames_sorted: Array[Nanogame] = []
 
-	for i in _nanogames:
+	for i: Nanogame in _nanogames:
 		var nanogame: Nanogame = i
 		var nanogame_name: String = tr(nanogame.get_nanogame_name()).to_lower()
 		var is_inserted := false
 
-		for j in nanogames_sorted.size():
+		for j: int in nanogames_sorted.size():
 			if nanogame_name <\
 					tr(nanogames_sorted[j].get_nanogame_name()).to_lower():
 				nanogames_sorted.insert(j, nanogame)
@@ -135,8 +135,8 @@ func _update_nanogame_list() -> void:
 	var nanogame_list := %NanogameList as VBoxContainer
 	var had_focus := false
 
-	for i in nanogame_list.get_children():
-		if (i as Button).has_focus():
+	for i: Node in nanogame_list.get_children():
+		if i.has_focus():
 			had_focus = true
 
 		i.queue_free()

@@ -93,7 +93,7 @@ func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 	_area_inner_points.reverse()
 	# Workaround a Godot bug that makes the `array_1 += array_2` operation be
 	# ignored in this instance.
-	for i in _area_inner_points:
+	for i: Vector2 in _area_inner_points:
 		area_outer_points.append(i)
 
 	($AreaValidVisual as Polygon2D).polygon = area_outer_points
@@ -127,7 +127,7 @@ func _miscut() -> void:
 func _get_polygon_size(polygon: Array) -> float:
 	var count = polygon.size() - 1
 	var size := 0.0
-	for i in count:
+	for i: int in count:
 		size += (polygon[count].x + polygon[i].x) *\
 				(polygon[count].y - polygon[i].y)
 		count = i
@@ -183,11 +183,11 @@ func _on_area_valid_input_event(
 		var polygon_biggest := PackedVector2Array()
 		var area_biggest := 0.0
 		while polygon_index < polygon_main.size() - 1:
-			for j in range(polygon_index + 2, polygon_main.size() - 1):
-				var intersection = Geometry2D.segment_intersects_segment(
-						polygon_main[polygon_index],
-						polygon_main[polygon_index + 1], polygon_main[j],
-						polygon_main[j + 1])
+			for j: int in range(polygon_index + 2, polygon_main.size() - 1):
+				var intersection: Variant = Geometry2D.\
+						segment_intersects_segment(polygon_main[polygon_index],
+								polygon_main[polygon_index + 1],
+								polygon_main[j], polygon_main[j + 1])
 				if intersection != null:
 					var polygon: Array = polygon_main.slice(polygon_index, j)
 					polygon[0] = intersection
@@ -241,7 +241,7 @@ func _on_area_valid_input_event(
 		# `mouse_exit` signal of the area if done fast.
 		var points: Array = _area_inner_points
 		points.append(_area_inner_points[0])
-		for i in points.size() - 1:
+		for i: int in points.size() - 1:
 			if Geometry2D.segment_intersects_segment(_cut_position_current,
 					event.position, points[i], points[i + 1]) != null:
 				_miscut()

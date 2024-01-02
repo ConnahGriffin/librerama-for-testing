@@ -202,7 +202,7 @@ func _start_dialog(topic: String, is_leaving:=false) -> void:
 	skip.hide()
 	next.hide()
 
-	for i in dialog_size:
+	for i: int in dialog_size:
 		var element: Variant = dialog[i]
 		var text := ""
 

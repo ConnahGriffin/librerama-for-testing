@@ -89,7 +89,7 @@ func _queue_fruit() -> void:
 			continue
 
 		var _is_position_valid := true
-		for i in segments:
+		for i: Node in segments:
 			if spawn_position.distance_to(i.position) <\
 					segment_radius + fruit_radius:
 				_is_position_valid = false

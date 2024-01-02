@@ -115,7 +115,7 @@ func _sort_children_custom(children: Array[Node], control_rect: Rect2) -> void:
 
 	children.erase(_tab_bar)
 	# Add tabs first, so the height of the `TabBar` can be calculated.
-	for i in children:
+	for i: Node in children:
 		if i is Control and not i.top_level:
 			i.hide()
 
@@ -135,8 +135,8 @@ func _sort_children_custom(children: Array[Node], control_rect: Rect2) -> void:
 		control_rect.size.y -= _tab_bar.size.y
 
 		var tab_index: int = _tab_bar.get_index() + current_tab + 1
-		for i in children:
-			if not i is Control or (i as Control).top_level:
+		for i: Node in children:
+			if not i is Control or i.top_level:
 				continue
 
 			i.position = control_rect.position

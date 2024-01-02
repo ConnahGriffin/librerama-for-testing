@@ -384,7 +384,7 @@ func add_nanogames(nanogames: Array[Nanogame]) -> void:
 		return
 
 	var nanogames_valid: Array[Nanogame] = []
-	for i in nanogames:
+	for i: Nanogame in nanogames:
 		if not i.has_data():
 			push_error('Unable to add nanogame "' + i.get_nanogame_name() +
 					"\" to nanogame player. It doesn't contain valid data.")
@@ -742,9 +742,9 @@ func _on_kickoff_timeout() -> void:
 
 	# Check if any bound joypad inputs were being held before the kickoff
 	# finished and parse them manually, so their actions can be triggered.
-	for i in Input.get_connected_joypads():
-		for j in GameManager.get_nanogame_input_actions():
-			for k in InputMap.action_get_events(j):
+	for i: int in Input.get_connected_joypads():
+		for j: String in GameManager.get_nanogame_input_actions():
+			for k: InputEvent in InputMap.action_get_events(j):
 				var is_input_valid: bool = k is InputEventJoypadButton and\
 						Input.is_joy_button_pressed(
 								i, (k as InputEventJoypadButton).button_index)

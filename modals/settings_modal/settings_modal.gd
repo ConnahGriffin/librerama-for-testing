@@ -41,7 +41,7 @@ func _ready() -> void:
 	var locales := %Locales as OptionButton
 	var is_locale_system_default := GameManager.is_locale_system_default()
 	var selected_id := 2 # Skip the "System Default" and the separator IDs.
-	for i in GameManager.get_locales():
+	for i: String in GameManager.get_locales():
 		var item_name: String = TranslationServer.get_locale_name(i)
 
 		if i != "en_US":
@@ -151,8 +151,8 @@ func _update_inputs_section() -> void:
 		return
 
 	var has_joypad: bool = GameManager.is_using_joypad()
-	for i in _inputs_group.get_buttons():
-		for j in InputMap.action_get_events(i.get_meta("action")):
+	for i: Button in _inputs_group.get_buttons():
+		for j: InputEvent in InputMap.action_get_events(i.get_meta("action")):
 			if has_joypad:
 				if not j is InputEventJoypadButton and\
 						not j is InputEventJoypadMotion:
@@ -281,7 +281,7 @@ func _on_input_modal_ok_pressed() -> void:
 		InputMap.action_erase_events(action_name)
 
 		events[0].keycode = _input_modal.get_input().keycode
-		for i in events:
+		for i: InputEvent in events:
 			InputMap.action_add_event(action_name, i)
 	else:
 		InputMap.action_erase_event(

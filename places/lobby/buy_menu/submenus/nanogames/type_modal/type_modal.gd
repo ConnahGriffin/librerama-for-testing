@@ -31,9 +31,9 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 
-	for i in Nanogame.Inputs.size():
+	for i: int in Nanogame.Inputs.size():
 		_nanogame_types.append([])
-		for j in Nanogame.Timers.size():
+		for j: int in Nanogame.Timers.size():
 			_nanogame_types[i].append(0)
 
 
@@ -95,9 +95,9 @@ func get_timer() -> int:
 
 func _update_all_items() -> void:
 	var inputs := %Inputs as OptionButton
-	for i in _nanogame_types.size():
+	for i: int in _nanogame_types.size():
 		var is_empty := true
-		for j in _nanogame_types[i]:
+		for j: int in _nanogame_types[i]:
 			if j > 0:
 				is_empty = false
 
@@ -113,7 +113,7 @@ func _update_timer_items() -> void:
 			_nanogame_types[(%Inputs as OptionButton).selected]
 	var timers := $VBoxContainer/Timers as OptionButton
 	var should_change_selected: bool = nanogame_type[timers.selected] == 0
-	for i in nanogame_type.size():
+	for i: int in nanogame_type.size():
 		var is_empty: bool = nanogame_type[i] == 0
 		timers.set_item_disabled(i, is_empty)
 

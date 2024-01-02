@@ -110,7 +110,8 @@ func _ready() -> void:
 			get_window().mode = Window.MODE_EXCLUSIVE_FULLSCREEN\
 					if value else Window.MODE_WINDOWED
 
-	for i in ["pause_focus_lost", "mute_focus_lost", "show_community_warning"]:
+	for i: String in ["pause_focus_lost",
+			"mute_focus_lost", "show_community_warning"] as Array[String]:
 		if config.has_section_key("general", i):
 			var value: Variant = config.get_value("general", i)
 			if value is bool:
@@ -122,7 +123,7 @@ func _ready() -> void:
 		if value is int and value >= 0 and value < ControlTypes.size():
 			set_main_control(value)
 
-	for i in _NANOGAME_INPUT_ACTIONS:
+	for i: String in _NANOGAME_INPUT_ACTIONS:
 		var input_events: Array[InputEvent] = InputMap.action_get_events(i)
 		InputMap.action_erase_events(i)
 
@@ -142,7 +143,7 @@ func _ready() -> void:
 				input_events[1] = InputEventJoypadButton.new()
 				input_events[1].button_index = value
 
-		for j in input_events:
+		for j: InputEvent in input_events:
 			InputMap.action_add_event(i, j)
 
 	if config.has_section_key("controls", "switch_touch_controls"):
@@ -152,7 +153,7 @@ func _ready() -> void:
 			ProjectSettings.set_setting(
 					"game_settings/switch_touch_controls", value)
 
-	for i in AudioServer.bus_count:
+	for i: int in AudioServer.bus_count:
 		if i == 0:
 			continue # Skip "Master" bus.
 
@@ -240,25 +241,25 @@ func save_settings() -> void:
 	config.set_value("general", "fullscreen_window",
 			get_window().mode == Window.MODE_EXCLUSIVE_FULLSCREEN)
 
-	for i in ["pause_focus_lost", "mute_focus_lost", "show_community_warning"]:
+	for i: String in ["pause_focus_lost",
+			"mute_focus_lost", "show_community_warning"] as Array[String]:
 		config.set_value("general", i,
 				ProjectSettings.get_setting("game_settings".path_join(i)))
 
 	config.set_value("controls", "main_control", main_control)
 
-	for i in _NANOGAME_INPUT_ACTIONS:
-		var input_events: Array = InputMap.action_get_events(i)
+	for i: String in _NANOGAME_INPUT_ACTIONS:
+		var input_events: Array[InputEvent] = InputMap.action_get_events(i)
 		config.set_value(
 				"controls", i + "_keyboard", input_events[0].keycode)
-		config.set_value(
-				"controls", i + "_joypad", input_events[1].button_index
+		config.set_value("controls", i + "_joypad", input_events[1].button_index
 				if input_events[1] is InputEventJoypadButton else
 				Vector2(input_events[1].axis, input_events[1].axis_value))
 
 	config.set_value("controls", "switch_touch_controls",
 			ProjectSettings.get_setting("game_settings/switch_touch_controls"))
 
-	for i in AudioServer.bus_count:
+	for i: int in AudioServer.bus_count:
 		if i == 0:
 			continue # Skip "Master" bus.
 

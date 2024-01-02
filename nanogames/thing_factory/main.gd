@@ -73,14 +73,14 @@ func _spawn_things() -> void:
 			($CanvasLayer/Conveyors as VBoxContainer).get_children()
 	if _difficulty < 3:
 		# Remove placeholders.
-		for i in conveyors.size():
+		for i: int in conveyors.size():
 			if conveyors[i] is InstancePlaceholder:
 				conveyors.resize(i)
 
 				break
 
 	var conveyor_wrong: int = randi() % conveyors.size()
-	for i in conveyors:
+	for i: Node in conveyors:
 		var thing := Thing.instantiate() as Area2D
 
 		var thing_index = randi() % thing.get_thing_index_size()
@@ -101,7 +101,7 @@ func _spawn_things() -> void:
 
 
 func _fail() -> void:
-	for i in ($CanvasLayer/Conveyors as VBoxContainer).get_children():
+	for i: Node in ($CanvasLayer/Conveyors as VBoxContainer).get_children():
 		if i is InstancePlaceholder:
 			break
 

@@ -48,7 +48,7 @@ func _spawn_obstacle() -> void:
 
 	var camera_position: Vector2 = ($Camera2D as Camera2D).position
 	var past_rotations: Array[float] = []
-	for i in _difficulty:
+	for i: int in _difficulty:
 		var obstacle := Obstacle.instantiate() as Area2D
 		add_child(obstacle)
 		obstacle.position = camera_position
@@ -65,7 +65,7 @@ func _spawn_obstacle() -> void:
 				travel_rotation = TAU * randf()
 
 				var is_colliding := false
-				for j in past_rotations:
+				for j: float in past_rotations:
 					if abs(travel_rotation - j) < OBSTACLE_DISTANCE:
 						is_colliding = true
 

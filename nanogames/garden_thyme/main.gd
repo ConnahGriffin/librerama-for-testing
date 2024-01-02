@@ -69,7 +69,7 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 	var flower_extents: Vector2 = flowers[0].get_hitbox_extents()
 	var flower_spawn_area: Vector2 = playable_area.size - flower_extents
 	var avoidable_distance: Vector2 = flower_extents * 1.5
-	for i in flowers:
+	for i: Node in flowers:
 		var spawn_position := Vector2()
 		while true:
 			# Choose a random location for it to spawn.
@@ -80,7 +80,7 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 
 			var is_valid := true
 			# Avoid spawning it inside other stuff.
-			for j in avoidables:
+			for j: Node in avoidables:
 				if j == i:
 					break
 

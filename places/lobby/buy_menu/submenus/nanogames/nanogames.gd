@@ -40,9 +40,9 @@ func _ready() -> void:
 	_nanogames_available.shuffle()
 
 	var nanogame_types: Array[Array] = []
-	for i in Nanogame.Inputs.size():
+	for i: int in Nanogame.Inputs.size():
 		nanogame_types.append([])
-		for j in Nanogame.Timers.size():
+		for j: int in Nanogame.Timers.size():
 			nanogame_types[i].append(0)
 
 	# Cache the nanogames available for purchase and set the input/timer count
@@ -63,8 +63,8 @@ func _ready() -> void:
 			break
 
 	var type_modal := $TypeModal as Modal
-	for i in nanogame_types.size():
-		for j in nanogame_types[i].size():
+	for i: int in nanogame_types.size():
+		for j: int in nanogame_types[i].size():
 			type_modal.set_type_quantity(i, j, nanogame_types[i][j])
 
 	($SpecificModal as Modal).set_nanogames(_nanogames_available.duplicate())
@@ -161,7 +161,7 @@ func _on_buy_random_pressed() -> void:
 func _on_type_modal_ok_pressed() -> void:
 	var input: int = ($TypeModal as Modal).get_input()
 	var timer: int = ($TypeModal as Modal).get_timer()
-	for i in _nanogames_available:
+	for i: Nanogame in _nanogames_available:
 		if i.get_input() == input and i.get_timer() == timer:
 			_nanogame_in_purchase = i
 

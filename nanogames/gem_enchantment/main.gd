@@ -99,7 +99,7 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 				_gems_untouched.resize(5)
 
 	var rotation_slice: float = TAU / _gems_untouched.size()
-	for i in _gems_untouched.size():
+	for i: int in _gems_untouched.size():
 		_gems_untouched[i].position =\
 				Vector2.UP.rotated(rotation_slice * i) * RUNE_DISTANCE
 		_gems_untouched[i].rotation = randf_range(0, TAU)
@@ -109,7 +109,7 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 
 func nanogame_start() -> void:
 	var trajectory_noise := $TrajectoryNoise as AudioStreamPlayer2D
-	for i in _gems_untouched:
+	for i: Node in _gems_untouched:
 		_trajectory.add_point(
 				_trajectory.points[_trajectory.get_point_count() - 1]
 				if not _trajectory.points.is_empty() else i.global_position)
@@ -126,7 +126,7 @@ func nanogame_start() -> void:
 
 			await tween.finished
 
-	for i in _gems_untouched:
+	for i: Node in _gems_untouched:
 		i.input_pickable = true
 
 	trajectory_noise.stop()
@@ -148,7 +148,7 @@ func _light_gems(index: int, color: Color) -> void:
 		tween.tween_property(
 				_trail_end, "self_modulate", color, ANIMATION_LENGTH)
 
-		for i in ($Gems as Node2D).get_children():
+		for i: Node in ($Gems as Node2D).get_children():
 			if i is InstancePlaceholder:
 				break
 

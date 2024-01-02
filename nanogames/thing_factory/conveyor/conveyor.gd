@@ -48,7 +48,7 @@ func place_thing(thing: Area2D) -> void:
 
 
 func stop_things() -> void:
-	for i in _tweens:
+	for i: Tween in _tweens:
 		i.kill()
 
 

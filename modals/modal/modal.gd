@@ -191,7 +191,7 @@ func _sort_children() -> void:
 	if has_method("_sort_children_custom"):
 		call("_sort_children_custom", children, _control_rect)
 	else:
-		for i in children:
+		for i: Node in children:
 			if i is Control and not i.top_level:
 				i.position = _control_rect.position
 				i.size = _control_rect.size

@@ -64,8 +64,8 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 
 	answers.shuffle()
 
-	for i in ($GUI/Fade/CandyCounter/Answers as HBoxContainer).get_children()\
-			as Array[Label]:
+	for i: Label in ($GUI/Fade/CandyCounter/Answers as HBoxContainer).\
+			get_children() as Array[Label]:
 		i.text = str(answers.pop_front())
 
 		if debug_code == 1 and int(i.text) == _candy_quantity_answer:
@@ -77,18 +77,18 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 func nanogame_start() -> void:
 	var candies: Array[int] = []
 	if _difficulty < 3:
-		for i in _candy_quantity_answer:
+		for i: int in _candy_quantity_answer:
 			candies.append(0)
 
 		(%Type as TextureRect).texture = preload("_assets/peppermint.png")
 	else:
 		var candy_other_quantity := int(max(
 				CANDY_OTHER_QUANTITY_MIN, randi() % _candy_quantity_answer))
-		for i in candy_other_quantity:
+		for i: int in candy_other_quantity:
 			candies.append(1)
 
 		_candy_quantity_answer -= candy_other_quantity
-		for i in _candy_quantity_answer:
+		for i: int in _candy_quantity_answer:
 			candies.append(0)
 
 		candies.shuffle()
@@ -113,7 +113,7 @@ func nanogame_start() -> void:
 	var spawn_end :=\
 			int(NanogamePlayer.VIEW_SIZE.y + CANDIES_TEXTURE.get_height() / 2)
 	var spawn_interval: float = CANDY_COUNTING_TIME / candy_quantity
-	for i in candy_quantity:
+	for i: int in candy_quantity:
 		var candy := Sprite2D.new()
 		candy.texture = CANDIES_TEXTURE
 		candy.hframes = 2

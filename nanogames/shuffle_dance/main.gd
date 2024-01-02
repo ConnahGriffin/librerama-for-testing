@@ -58,12 +58,12 @@ func shuffle_cards() -> void:
 
 	# Reset all z indexes, as a higher value is set for those that are
 	# shuffling to be above others.
-	for i in cards:
+	for i: Node in cards:
 		i.z_index = 0
 
 	var card_index := 0
 	var tween: Tween = create_tween().set_parallel()
-	for j in _difficulty:
+	for j: int in _difficulty:
 		var card_1 := cards[card_index] as Area2D
 		card_1.z_index = 1
 
@@ -84,7 +84,7 @@ func shuffle_cards() -> void:
 
 func _on_tween_finished() -> void:
 	if _shuffle_current == SHUFFLE_MAX:
-		for i in ($Cards as Node2D).get_children():
+		for i: Node in ($Cards as Node2D).get_children():
 			i.set_selection(true)
 
 		return
@@ -95,7 +95,7 @@ func _on_tween_finished() -> void:
 
 
 func _on_card_selected(index: int) -> void:
-	for i in ($Cards as Node2D).get_children():
+	for i: Node in ($Cards as Node2D).get_children():
 		i.set_selection(false)
 
 	if index == _card_correct.get_index():

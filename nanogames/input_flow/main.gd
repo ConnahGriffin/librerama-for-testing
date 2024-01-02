@@ -102,7 +102,7 @@ func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 
 func nanogame_start() -> void:
 	var animation_player := $AnimationPlayer as AnimationPlayer
-	for i in _inputs:
+	for i: Node in _inputs:
 		i.show_input()
 
 		# Make sure that the animation is stopped, as there could still be some

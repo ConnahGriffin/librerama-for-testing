@@ -68,8 +68,8 @@ func _ready() -> void:
 
 	# Make the `SpinBox`es lose focus when the mouse exits then, so they don't
 	# interrupt input while playing.
-	for i in [difficulty, speed, $BottomBar/HBoxContainer/Code as SpinBox]\
-			as Array[Control]:
+	for i: SpinBox in [difficulty, speed,
+			$BottomBar/HBoxContainer/Code as SpinBox] as Array[SpinBox]:
 		i.mouse_exited.connect(i.get_line_edit().release_focus)
 		i.get_line_edit().mouse_exited.connect(i.get_line_edit().release_focus)
 

@@ -67,14 +67,14 @@ func generate(looks_correct:Array[int]=[], imitate:=0) -> void:
 
 			return
 
-		for i in looks_correct:
+		for i: int in looks_correct:
 			if i < 0 or i >= LOOKS_INDEX_MAX:
 				push_error("Invalid indexes inside the `looks_correct` array.")
 
 				return
 
 		if imitate > 0:
-			for i in imitate:
+			for i: int in imitate:
 				imitate_order[i] = true
 
 			imitate_order.shuffle()

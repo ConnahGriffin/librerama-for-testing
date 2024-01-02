@@ -66,7 +66,7 @@ func _init() -> void:
 	var nanogames: Array[Nanogame] = ArcadeManager.get_official_nanogames()
 	nanogames.shuffle()
 
-	for i in START_QUANTITY:
+	for i: int in START_QUANTITY:
 		ArcadeManager.own_official_nanogame(nanogames[i], false)
 	ArcadeManager.sort_owned_official_nanogames()
 
@@ -282,7 +282,7 @@ func _update_icon_particles() -> void:
 	var offset := Vector2()
 	var sheet_width_limit :=\
 			int(Nanogame.ICON_SIZE.x * columns - Nanogame.ICON_SIZE.x)
-	for i in nanogames_size_max:
+	for i: int in nanogames_size_max:
 		var icon: Image = (nanogames[i].get_icon()
 				if nanogames[i].get_icon() != null else
 				preload("res://places/_assets/unknown.svg")).get_image()

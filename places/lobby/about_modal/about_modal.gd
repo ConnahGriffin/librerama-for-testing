@@ -236,7 +236,7 @@ func _update_texts() -> void:
 
 	var bullet_point := tr("• %s")
 
-	for i in _thirdparty_elements:
+	for i: Array[String] in _thirdparty_elements:
 		_thirdparty.push_bold()
 		_thirdparty.add_text(bullet_point % i[0])
 		_thirdparty.pop()

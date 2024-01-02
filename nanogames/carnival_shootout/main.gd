@@ -78,10 +78,10 @@ func _renew_targets() -> void:
 		index += 1
 
 	if _difficulty < 3:
-		for i in targets_top + targets_bottom:
+		for i: Node in targets_top + targets_bottom:
 			i.renew_target(target_sample.Types.NONE)
 	else:
-		for i in targets_top + targets_bottom:
+		for i: Node in targets_top + targets_bottom:
 			i.renew_target(target_sample.Types.UGLY)
 
 	($Effects as AudioStreamPlayer).play()

@@ -169,7 +169,7 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 		# bullet point.
 		var bullet_point := "•" + char(0032) + "%s"
 		index_max = nanogame.get_thirdparty().size() - 1
-		for i in nanogame.get_thirdparty():
+		for i: Dictionary in nanogame.get_thirdparty():
 			thirdparty.push_bold()
 			thirdparty.add_text(bullet_point %
 					i["name"] if not i["name"].is_empty() else tr("[No Name]"))

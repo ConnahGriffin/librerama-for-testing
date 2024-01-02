@@ -259,8 +259,8 @@ func hide_kickoff() -> void:
 	if OS.has_feature("mobile"):
 		# Check if any `TouchScreenButton`s were being held before the kickoff
 		# finished and trigger their actions manually.
-		for i in ($TouchNavigation as TextureRect).get_children() +\
-				[($TouchAction/Action as TouchScreenButton)]:
+		for i: Node in ($TouchNavigation as TextureRect).get_children() +\
+				[$TouchAction/Action as TouchScreenButton]:
 			if i.is_pressed():
 				var input := InputEventAction.new()
 				input.action = i.action
@@ -271,7 +271,7 @@ func hide_kickoff() -> void:
 
 
 func update_status_labels() -> void:
-	for i in _tweens:
+	for i: Tween in _tweens:
 		i.kill()
 	_tweens.clear()
 

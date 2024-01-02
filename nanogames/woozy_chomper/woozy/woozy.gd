@@ -54,7 +54,7 @@ func _ready() -> void:
 	_movement_area.position -= head_size
 	_movement_area.size = NanogamePlayer.VIEW_SIZE + head_size * 2
 
-	for i in get_segments():
+	for i: Node in get_segments():
 		i.position = position
 		i.show_segment(true)
 
@@ -130,7 +130,7 @@ func get_segments() -> Array[Node]:
 func _die() -> void:
 	set_physics_process(false)
 
-	for i in get_segments():
+	for i: Node in get_segments():
 		if i.has_meta("tween"):
 			i.get_meta("tween").kill()
 
@@ -163,7 +163,7 @@ func _on_area_entered(area: Area2D) -> void:
 	if last_fruit:
 		set_physics_process(false)
 
-		for i in get_segments():
+		for i: Node in get_segments():
 			if i.has_meta("tween"):
 				i.get_meta("tween").kill()
 
@@ -174,12 +174,12 @@ func _on_area_entered(area: Area2D) -> void:
 		($SegmentsUpdate as Timer).stop()
 		($EyesAnimate as Timer).stop()
 
-		for i in _segments.get_children():
+		for i: Node in _segments.get_children():
 			i.bloat()
 	else:
 		# Wait to avoid errors about flushing queries in physical objects.
 		await get_tree().process_frame
-		for i in SEGMENT_GAIN * (2 if double_segment_gain else 1):
+		for i: int in SEGMENT_GAIN * (2 if double_segment_gain else 1):
 			var segment_new: Area2D = Segment.instantiate()
 			segments.add_child(segment_new)
 
@@ -200,7 +200,7 @@ func _on_segments_update_timeout() -> void:
 	var tween: Tween = create_tween()
 	tween.set_parallel()
 	tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-	for i in _segments.get_children():
+	for i: Node in _segments.get_children():
 		if not segment_previous.has_meta("teleport"):
 			tween.tween_property(i, "position", segment_previous.position,
 					SEGMENT_DELAY_BASE)

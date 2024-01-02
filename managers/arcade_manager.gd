@@ -58,14 +58,14 @@ var _win_streak_best_highlighted := false
 
 
 func _ready() -> void:
-	for i in BEST_SCORES_SIZE_MAX:
+	for i: int in BEST_SCORES_SIZE_MAX:
 		_best_scores_highlighted.append(false)
 
 	### Load Official Nanogames ###
 
 	var dir: DirAccess = DirAccess.open(OFFICIAL_NANOGAMES_PATH)
-	for i in dir.get_directories():
-		var nanogame = Nanogame.new()
+	for i: String in dir.get_directories():
+		var nanogame := Nanogame.new()
 		# Don't check if an official nanogame is valid, as it wastes time, and
 		# if happens to not be, it's better to just crash the game to make
 		# itself obvious.
@@ -87,7 +87,7 @@ func _ready() -> void:
 
 	dir = DirAccess.open(COMMUNITY_NANOGAMES_PATH_USER)
 	if DirAccess.get_open_error() == OK:
-		for i in dir.get_files():
+		for i: String in dir.get_files():
 			if not ProjectSettings.load_resource_pack(
 					COMMUNITY_NANOGAMES_PATH_USER.path_join(i), false):
 				push_error('Unable to load resource package "%s".' % i)
@@ -96,8 +96,8 @@ func _ready() -> void:
 
 		if DirAccess.dir_exists_absolute(COMMUNITY_NANOGAMES_PATH_RES):
 			dir = DirAccess.open(COMMUNITY_NANOGAMES_PATH_RES)
-			for i in dir.get_directories():
-				var nanogame = Nanogame.new()
+			for i: String in dir.get_directories():
+				var nanogame := Nanogame.new()
 				if nanogame.load_data(
 						COMMUNITY_NANOGAMES_PATH_RES.path_join(i)) == OK:
 					_nanogames_community.append(nanogame)
@@ -138,8 +138,8 @@ func _ready() -> void:
 				if value_new is int and value_new > 0:
 					nanogame_new_quantity = value_new
 
-			for i in value:
-				for j in _nanogames_official:
+			for i: String in value:
+				for j: Nanogame in _nanogames_official:
 					if j.get_nanogame_name() == i:
 						if _nanogames_official_owned.has(j):
 							break
@@ -162,7 +162,7 @@ func _ready() -> void:
 			if (value as Array[int]).size() > BEST_SCORES_SIZE_MAX:
 				(value as Array[int]).resize(BEST_SCORES_SIZE_MAX)
 
-			for i in value:
+			for i: int in value:
 				if i < 1:
 					value = null
 
@@ -231,7 +231,7 @@ func own_official_nanogame(nanogame: Nanogame, is_highlighted:=true) -> void:
 
 	# Place it at the start, together with other highlighted nanogames.
 	var nanogame_name: String = tr(nanogame.get_nanogame_name()).to_lower()
-	for i in _nanogames_official_owned.size():
+	for i: int in _nanogames_official_owned.size():
 		if not _nanogames_official_owned[i].has_meta("highlight") or\
 				nanogame_name < tr(_nanogames_official_owned[i].
 						get_nanogame_name()).to_lower():
@@ -248,13 +248,12 @@ func own_official_nanogame(nanogame: Nanogame, is_highlighted:=true) -> void:
 func sort_owned_official_nanogames() -> void:
 	var nanogames_sorted: Array[Nanogame] = []
 
-	for i in _nanogames_official_owned:
-		var nanogame: Nanogame = i
-		var nanogame_name: String = tr(nanogame.get_nanogame_name()).to_lower()
-		var is_highlighted: bool = nanogame.has_meta("highlight")
+	for i: Nanogame in _nanogames_official_owned:
+		var nanogame_name: String = tr(i.get_nanogame_name()).to_lower()
+		var is_highlighted: bool = i.has_meta("highlight")
 		var is_inserted := false
 
-		for j in nanogames_sorted.size():
+		for j: int in nanogames_sorted.size():
 			var is_index_before: bool = nanogame_name <\
 					tr(nanogames_sorted[j].get_nanogame_name()).to_lower()
 			var is_index_highlighted: bool =\
@@ -264,13 +263,13 @@ func sort_owned_official_nanogames() -> void:
 					is_index_before or is_highlighted and\
 					is_index_highlighted and is_index_before or\
 					is_highlighted and not is_index_highlighted:
-				nanogames_sorted.insert(j, nanogame)
+				nanogames_sorted.insert(j, i)
 				is_inserted = true
 
 				break
 
 		if not is_inserted:
-			nanogames_sorted.append(nanogame)
+			nanogames_sorted.append(i)
 
 	_nanogames_official_owned = nanogames_sorted
 
@@ -284,7 +283,7 @@ func claim_best_score(score: int) -> void:
 
 	var best_scores_size: int = _best_scores.size()
 	var is_better_score := false
-	for i in best_scores_size:
+	for i: int in best_scores_size:
 		if score <= _best_scores[i]:
 			continue
 
@@ -332,7 +331,7 @@ func break_win_streak() -> void:
 
 
 func clear_statistics_highlight() -> void:
-	for i in _best_scores_highlighted.size():
+	for i: int in _best_scores_highlighted.size():
 		_best_scores_highlighted[i] = false
 
 	_win_streak_best_highlighted = false
@@ -345,7 +344,7 @@ func save_data() -> void:
 
 	var nanogame_names := PackedStringArray()
 	var nanogame_highlight_quantity := 0
-	for i in _nanogames_official_owned:
+	for i: Nanogame in _nanogames_official_owned:
 		nanogame_names.append(i.get_nanogame_name())
 		if i.has_meta("highlight"):
 			nanogame_highlight_quantity += 1
@@ -435,7 +434,7 @@ func is_statistics_highlighted() -> bool:
 	if _win_streak_best_highlighted:
 		return true
 
-	for i in _best_scores_highlighted:
+	for i: bool in _best_scores_highlighted:
 		if i:
 			return true
 
@@ -444,11 +443,11 @@ func is_statistics_highlighted() -> bool:
 
 func _sort_community_nanogames() -> void:
 	var nanogames_sorted: Array[Nanogame] = []
-	for i in _nanogames_community:
+	for i: Nanogame in _nanogames_community:
 		var nanogame: Nanogame = i
 		var nanogame_name: String = tr(nanogame.get_nanogame_name()).to_lower()
 		var is_inserted := false
-		for j in nanogames_sorted.size():
+		for j: int in nanogames_sorted.size():
 			if nanogame_name <\
 					tr(nanogames_sorted[j].get_nanogame_name()).to_lower():
 				nanogames_sorted.insert(j, nanogame)
