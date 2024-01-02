@@ -21,9 +21,9 @@
 extends Control
 
 
-signal start_status_changed(is_disabled)
+signal start_status_changed(is_disabled: bool)
 
-signal practice_mode_started(nanogame, difficulty)
+signal practice_mode_started(nanogame: Nanogame, difficulty: int)
 
 const NANOGAME_BUTTON_WIDTH = 480
 
@@ -210,7 +210,7 @@ func _update_filtered_nanogames() -> void:
 			if not _is_filter_checked(Nanogame.Timers, i):
 				are_timers_all_checked = false
 
-		var search_list: Array =\
+		var search_list: PackedStringArray =\
 				($HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Search\
 						as LineEdit).text.to_lower().split(",", false)
 		if not search_list.is_empty() or not are_inputs_all_checked or\
@@ -563,7 +563,7 @@ func _on_filter_index_pressed(index: int) -> void:
 
 
 func _on_randomize_pressed() -> void:
-	var nanogames_available_buttons: Array =\
+	var nanogames_available_buttons: Array[Node] =\
 			(%NanogamesAvailable as GridContainer).get_children()
 
 	# Ramdomize all nanogames if all spots are taken.
@@ -626,7 +626,7 @@ func _on_randomize_pressed() -> void:
 			return
 
 
-func _on_empty_message_meta_clicked(meta) -> void:
+func _on_empty_message_meta_clicked(meta: Variant) -> void:
 	OS.shell_open(meta)
 
 

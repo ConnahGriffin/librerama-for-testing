@@ -187,7 +187,8 @@ func _load_session() -> void:
 
 	# Nanogame Path.
 	if config.has_section_key("nanogame", "nanogame_path"):
-		var value = config.get_value("nanogame", "nanogame_path", null)
+		var value: Variant =\
+				config.get_value("nanogame", "nanogame_path", null)
 		if value != null and value is String and not value.is_empty() and\
 				_load_nanogame(value.path_join("nanogame.json")) == OK:
 			($OpenNanogame as FileDialog).current_path = value

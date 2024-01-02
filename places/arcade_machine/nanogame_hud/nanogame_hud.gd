@@ -52,7 +52,7 @@ var _tweens: Array[Tween] = []
 var _nanogame: Nanogame
 
 # Stored, as the methods that set their values can be called several times.
-@onready var _time = $Timer/HBoxContainer/Time as Label
+@onready var _time := $Timer/HBoxContainer/Time as Label
 @onready var _joycursor := $Joycursor as Sprite2D
 
 

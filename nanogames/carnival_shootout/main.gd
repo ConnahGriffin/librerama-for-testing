@@ -44,7 +44,7 @@ func _renew_targets() -> void:
 	var index := 0
 	var target_sample := $ShelfTop/Target as Node2D
 
-	var targets_top: Array = ($ShelfTop as TextureRect).get_children()
+	var targets_top: Array[Node] = ($ShelfTop as TextureRect).get_children()
 	targets_top.shuffle()
 	while true:
 		if index < 2:
@@ -61,7 +61,8 @@ func _renew_targets() -> void:
 
 	index = 0
 
-	var targets_bottom: Array = ($ShelfBottom as TextureRect).get_children()
+	var targets_bottom: Array[Node] =\
+			($ShelfBottom as TextureRect).get_children()
 	targets_bottom.shuffle()
 	while true:
 		if index < 2:

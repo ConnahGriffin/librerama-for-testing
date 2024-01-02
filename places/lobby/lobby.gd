@@ -141,8 +141,8 @@ func _update_day_state() -> void:
 		_music.play()
 
 		(($AssistantNoise as AudioStreamPlayer).
-				stream as AudioStreamRandomizer).set_stream(
-				0, load(_assistant_path.path_join("_assets/noise.wav")))
+				stream as AudioStreamRandomizer).set_stream(0,
+						load(_assistant_path.path_join("_assets/noise.wav")))
 
 		return
 
@@ -203,7 +203,7 @@ func _start_dialog(topic: String, is_leaving:=false) -> void:
 	next.hide()
 
 	for i in dialog_size:
-		var element = dialog[i]
+		var element: Variant = dialog[i]
 		var text := ""
 
 		# Check if the dialog element is a string, otherwise it has to be a
@@ -217,9 +217,8 @@ func _start_dialog(topic: String, is_leaving:=false) -> void:
 		else:
 			text = element["text"]
 
-			assistant.texture =\
-					load(_assistant_path.path_join("_assets/poses/").path_join(
-							element["sprite"] + ".png"))
+			assistant.texture = load(_assistant_path.path_join(
+					"_assets/poses/").path_join(element["sprite"] + ".png"))
 
 		if i < dialog_size - 1:
 			skip.show()
@@ -288,7 +287,7 @@ func _on_text_meta_clicked(meta: String) -> void:
 	OS.shell_open(meta)
 
 
-func _on_skip_pressed():
+func _on_skip_pressed() -> void:
 	_yielder.resume()
 
 
@@ -376,7 +375,7 @@ func _on_assistant_noise_finished() -> void:
 func _on_game_manager_faded_out() -> void:
 	($Speech as VBoxContainer).show()
 
-	var arcade = %Arcade as Button
+	var arcade := %Arcade as Button
 
 	if GameManager.get_previous_scene_name() == "Intro":
 		# Start the introductory stuff if no nanogames are owned, as it's the

@@ -63,7 +63,7 @@ func _init() -> void:
 
 	_is_user_new = true
 
-	var nanogames = ArcadeManager.get_official_nanogames()
+	var nanogames: Array[Nanogame] = ArcadeManager.get_official_nanogames()
 	nanogames.shuffle()
 
 	for i in START_QUANTITY:
@@ -160,7 +160,7 @@ func _process(_delta: float) -> void:
 	if not _has_joypad:
 		return
 
-	var joycursor_position = _nanogame_player.get_joycursor_position()
+	var joycursor_position: Vector2 = _nanogame_player.get_joycursor_position()
 	if _joycursor_position_old != joycursor_position:
 		_joycursor_position_old = joycursor_position
 

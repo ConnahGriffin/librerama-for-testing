@@ -133,7 +133,7 @@ func _ready() -> void:
 			get_bus_volume_db(everything_toggle.get_meta("bus")))
 
 
-func _notification(what: int):
+func _notification(what: int) -> void:
 	if not Engine.is_editor_hint() and\
 			what == NOTIFICATION_TRANSLATION_CHANGED:
 		_update_inputs_section()

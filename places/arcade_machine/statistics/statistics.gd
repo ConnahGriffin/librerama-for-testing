@@ -79,7 +79,7 @@ func _update_best_scores() -> void:
 	var best_scores_highlighted: Array[bool] =\
 			ArcadeManager.get_highlighted_best_scores()
 	var best_scores_highlighted_size: int = best_scores_highlighted.size()
-	var score_value_nodes: Array =\
+	var score_value_nodes: Array[Node] =\
 			($Contents/Scores/Values as VBoxContainer).get_children() +\
 			($Contents/Scores/Values2 as VBoxContainer).get_children()
 	for i in best_scores_size:

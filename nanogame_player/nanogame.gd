@@ -237,7 +237,7 @@ func load_data(path: String, is_nanogame_official:=false) -> int:
 		var dir := DirAccess.open(path.path_join("translations"))
 		for i in dir.get_files() as PackedStringArray:
 			if i.get_extension() == "po" or i.get_extension() == "csv":
-				var translation =\
+				var translation: Variant =\
 						load(path.path_join("translations".path_join(i)))
 				if translation is Translation and not TranslationServer.\
 						get_locale_name((translation as Translation).
@@ -263,7 +263,7 @@ func instantiate_scene() -> Node:
 
 		return null
 
-	var nanogame_scene = load(_directory_path.path_join("main.tscn"))
+	var nanogame_scene: Variant = load(_directory_path.path_join("main.tscn"))
 	if nanogame_scene == null:
 		push_error('Unable to load nanogame scene at path "' +
 				_directory_path + '". Unable to load main scene file.')
@@ -415,7 +415,7 @@ func get_source() -> String:
 	return _source
 
 
-func get_thirdparty() -> Array:
+func get_thirdparty() -> Array[Dictionary]:
 	return _third_party.duplicate(true)
 
 

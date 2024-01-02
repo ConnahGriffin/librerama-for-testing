@@ -76,6 +76,7 @@ func _ready() -> void:
 	### Load Community Nanogames ###
 
 	if not DirAccess.dir_exists_absolute(COMMUNITY_NANOGAMES_PATH_USER):
+		@warning_ignore("confusable_local_declaration")
 		var error_code: int =\
 				DirAccess.make_dir_absolute(COMMUNITY_NANOGAMES_PATH_USER)
 		if error_code != OK:
@@ -118,21 +119,21 @@ func _ready() -> void:
 		return
 
 	if config.has_section_key("arcade", "tickets"):
-		var value = config.get_value("arcade", "tickets")
+		var value: Variant = config.get_value("arcade", "tickets")
 		if value is int and value >= 0:
 			tickets = value
 
 	if config.has_section_key("arcade", "community_mode"):
-		var value = config.get_value("arcade", "community_mode")
+		var value: Variant = config.get_value("arcade", "community_mode")
 		if value is bool:
 			community_mode = value
 
 	if config.has_section_key("arcade", "nanogames_owned"):
-		var value = config.get_value("arcade", "nanogames_owned")
+		var value: Variant = config.get_value("arcade", "nanogames_owned")
 		if value is PackedStringArray:
 			var nanogame_new_quantity := 0
 			if config.has_section_key("arcade", "nanogames_highlighted"):
-				var value_new =\
+				var value_new: Variant =\
 						config.get_value("arcade", "nanogames_highlighted")
 				if value_new is int and value_new > 0:
 					nanogame_new_quantity = value_new
@@ -182,22 +183,22 @@ func _ready() -> void:
 			_best_scores_highlighted = value
 
 	if config.has_section_key("statistics", "nanogames_won"):
-		var value = config.get_value("statistics", "nanogames_won")
+		var value: Variant = config.get_value("statistics", "nanogames_won")
 		if value is int and value >= 0:
 			_nanogames_won_count = value
 
 	if config.has_section_key("statistics", "nanogames_lost"):
-		var value = config.get_value("statistics", "nanogames_lost")
+		var value: Variant = config.get_value("statistics", "nanogames_lost")
 		if value is int and value >= 0:
 			_nanogames_lost_count = value
 
 	if config.has_section_key("statistics", "win_streak_best"):
-		var value = config.get_value("statistics", "win_streak_best")
+		var value: Variant = config.get_value("statistics", "win_streak_best")
 		if value is int and value >= 0:
 			_win_streak_best = value
 
 	if config.has_section_key("statistics", "win_streak_best_highlighted"):
-		var value =\
+		var value: Variant =\
 				config.get_value("statistics", "win_streak_best_highlighted")
 		if value is bool:
 			_win_streak_best_highlighted = value
