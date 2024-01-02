@@ -235,13 +235,12 @@ func load_data(path: String, is_nanogame_official:=false) -> int:
 	if not is_nanogame_official and\
 			DirAccess.dir_exists_absolute(path.path_join("translations")):
 		var dir := DirAccess.open(path.path_join("translations"))
-		for i in dir.get_files() as PackedStringArray:
+		for i in dir.get_files():
 			if i.get_extension() == "po" or i.get_extension() == "csv":
 				var translation: Variant =\
 						load(path.path_join("translations".path_join(i)))
 				if translation is Translation and not TranslationServer.\
-						get_locale_name((translation as Translation).
-								get_locale()).is_empty():
+						get_locale_name(translation.get_locale()).is_empty():
 					_translations[translation.locale] = translation
 				else:
 					push_error('Unable to load translation file "' + i +
@@ -375,7 +374,7 @@ func get_tags(is_translated:=false) -> String:
 	if not is_translated:
 		return _tags
 
-	var tags := Array(_tags.split(","))
+	var tags: PackedStringArray = _tags.split(",")
 	var tags_translated := []
 
 	var is_translation_internal: bool =\

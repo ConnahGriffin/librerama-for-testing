@@ -96,7 +96,7 @@ func _ready() -> void:
 
 	if config.has_section_key("general", "language"):
 		var value: Variant = config.get_value("general", "language")
-		if value is String and not (value as String).is_empty() and\
+		if value is String and not value.is_empty() and\
 				get_locales().has(value):
 			TranslationServer.set_locale(value)
 		else:
@@ -129,20 +129,18 @@ func _ready() -> void:
 		if config.has_section_key("controls", i + "_keyboard"):
 			var value: Variant = config.get_value("controls", i + "_keyboard")
 			if value is int and not OS.get_keycode_string(value).is_empty():
-				(input_events[0] as InputEventKey).keycode = value
+				input_events[0].keycode = value
 
 		if config.has_section_key("controls", i + "_joypad"):
 			var value: Variant = config.get_value("controls", i + "_joypad")
 			if value is Vector2:
 				if value.x >= 0 and value.x < JOY_AXIS_MAX and\
 						(value.y == -1 or value.y == 1):
-					(input_events[1] as InputEventJoypadMotion).axis = value.x
-					(input_events[1] as InputEventJoypadMotion).axis_value =\
-							value.y
+					input_events[1].axis = value.x
+					input_events[1].axis_value = value.y
 			elif value is int and value >= 0 and value <= JOY_BUTTON_MAX:
 				input_events[1] = InputEventJoypadButton.new()
-				(input_events[1] as InputEventJoypadButton).button_index =\
-						value
+				input_events[1].button_index = value
 
 		for j in input_events:
 			InputMap.action_add_event(i, j)

@@ -192,9 +192,9 @@ func _sort_children() -> void:
 		call("_sort_children_custom", children, _control_rect)
 	else:
 		for i in children:
-			if i is Control and not (i as Control).top_level:
-				(i as Control).position = _control_rect.position
-				(i as Control).size = _control_rect.size
+			if i is Control and not i.top_level:
+				i.position = _control_rect.position
+				i.size = _control_rect.size
 
 	_is_sort_queued = false
 

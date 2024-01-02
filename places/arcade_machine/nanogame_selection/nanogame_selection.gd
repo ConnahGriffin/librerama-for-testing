@@ -460,8 +460,7 @@ func _update_start_ready_status() -> void:
 			ArcadeManager.get_community_nanogames().size(), _start_quantity):
 		if _is_start_ready:
 			# Re-enable the nanogame buttons if they were disabled.
-			for i in (%NanogamesAvailable as GridContainer).get_children()\
-					as Array[Control]:
+			for i in (%NanogamesAvailable as GridContainer).get_children():
 				if not i is Button:
 					break
 
@@ -469,8 +468,7 @@ func _update_start_ready_status() -> void:
 
 			_is_start_ready = false
 	else:
-		for i in (%NanogamesAvailable as GridContainer).get_children()\
-				as Array[Control]:
+		for i in (%NanogamesAvailable as GridContainer).get_children():
 			if not i is Button:
 				break
 
@@ -517,8 +515,7 @@ func _on_nanogame_available_button_toggled(
 func _on_nanogame_selected_button_pressed(button: TextureButton) -> void:
 	var nanogame_index: int = button.get_index()
 	var button_found := false
-	for i in (%NanogamesAvailable as GridContainer).get_children()\
-			as Array[Control]:
+	for i in (%NanogamesAvailable as GridContainer).get_children():
 		if not i is Button:
 			break
 
@@ -577,8 +574,7 @@ func _on_randomize_pressed() -> void:
 
 		_nanogames_selected.clear()
 
-		for i in (%NanogamesActive as VBoxContainer).get_children()\
-				as Array[TextureButton]:
+		for i in (%NanogamesActive as VBoxContainer).get_children():
 			i.queue_free()
 
 	var nanogames_present: Array[Nanogame] = _nanogames_filtered.duplicate()
@@ -664,8 +660,7 @@ func _on_arcade_manager_community_mode_changed() -> void:
 
 	_page_current = 0
 
-	for i in (%NanogamesActive as VBoxContainer).get_children()\
-			as Array[TextureButton]:
+	for i in (%NanogamesActive as VBoxContainer).get_children():
 		i.queue_free()
 
 	_update_filtered_nanogames()

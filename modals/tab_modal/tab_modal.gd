@@ -116,8 +116,8 @@ func _sort_children_custom(children: Array[Node], control_rect: Rect2) -> void:
 	children.erase(_tab_bar)
 	# Add tabs first, so the height of the `TabBar` can be calculated.
 	for i in children:
-		if i is Control and not (i as Control).top_level:
-			(i as Control).hide()
+		if i is Control and not i.top_level:
+			i.hide()
 
 			_tab_bar.add_tab(i.name if not i.has_meta("_tab_title")
 					else i.get_meta("_tab_title"))
@@ -139,11 +139,11 @@ func _sort_children_custom(children: Array[Node], control_rect: Rect2) -> void:
 			if not i is Control or (i as Control).top_level:
 				continue
 
-			(i as Control).position = control_rect.position
-			(i as Control).size = control_rect.size
+			i.position = control_rect.position
+			i.size = control_rect.size
 
-			if (i as Control).get_index() == tab_index:
-				(i as Control).show()
+			if i.get_index() == tab_index:
+				i.show()
 
 
 func _on_child_exiting_tree(node: Node) -> void:
@@ -152,6 +152,6 @@ func _on_child_exiting_tree(node: Node) -> void:
 
 
 func _on_tab_bar_background_draw() -> void:
-	($TabBar/TabBarBackground as Control).draw_style_box(get_theme_stylebox(
-			"tabbar_background", "TabContainer"),
+	($TabBar/TabBarBackground as Control).draw_style_box(
+			get_theme_stylebox("tabbar_background", "TabContainer"),
 			Rect2(Vector2.ZERO, _tab_bar.size))

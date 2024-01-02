@@ -384,7 +384,7 @@ func add_nanogames(nanogames: Array[Nanogame]) -> void:
 		return
 
 	var nanogames_valid: Array[Nanogame] = []
-	for i in nanogames as Array[Nanogame]:
+	for i in nanogames:
 		if not i.has_data():
 			push_error('Unable to add nanogame "' + i.get_nanogame_name() +
 					"\" to nanogame player. It doesn't contain valid data.")
