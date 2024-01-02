@@ -36,8 +36,6 @@ enum ControlTypes {
 	KEYBOARD,
 }
 
-const VERSION = "0.7.0"
-
 const SETTINGS_PATH = "user://settings.ini"
 
 const REPOSITORY_LINK = "https://codeberg.org/Librerama/librerama"

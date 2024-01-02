@@ -107,7 +107,8 @@ func _update_texts() -> void:
 	_about.add_text("Librerama")
 	_about.pop()
 	_about.pop()
-	_about.add_text(" v" + GameManager.VERSION)
+	_about.add_text(
+			" v" + ProjectSettings.get_setting("application/config/version"))
 	_about.newline()
 
 	_about.add_text("Copyright © 2023 ")
