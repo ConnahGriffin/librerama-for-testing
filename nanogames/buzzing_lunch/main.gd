@@ -76,7 +76,7 @@ func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 				break
 
 		add_child(i)
-		i.set_movement_area(Rect2(Vector2(), spawn_area))
+		i.set_movement_area(Rect2(Vector2.ZERO, spawn_area))
 		i.position = spawn_position
 
 

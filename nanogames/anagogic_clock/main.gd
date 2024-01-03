@@ -178,11 +178,11 @@ func _on_clock_draw() -> void:
 		return
 
 	var clock := $Clock as Sprite2D
-	clock.draw_arc(Vector2(), 326, _hour_angle_goal.x - PI / 2,
+	clock.draw_arc(Vector2.ZERO, 326, _hour_angle_goal.x - PI / 2,
 			_hour_angle_goal.y - PI / 2, DEBUG_POLYGON_COUNT,
 			Color(Color.CHARTREUSE, 0.5), DEBUG_LINE_WIDTH)
 
 	if _difficulty > 1:
-		clock.draw_arc(Vector2(), 350, _minute_angle_goal.x - PI / 2,
+		clock.draw_arc(Vector2.ZERO, 350, _minute_angle_goal.x - PI / 2,
 				_minute_angle_goal.y - PI / 2, DEBUG_POLYGON_COUNT,
 				Color(Color.GREEN, 0.5), DEBUG_LINE_WIDTH)

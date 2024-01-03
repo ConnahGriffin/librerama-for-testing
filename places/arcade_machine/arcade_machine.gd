@@ -287,7 +287,7 @@ func _update_icon_particles() -> void:
 				if nanogames[i].get_icon() != null else
 				preload("res://places/_assets/unknown.svg")).get_image()
 		sheet_image.blit_rect(
-				icon, Rect2(Vector2(), Nanogame.ICON_SIZE), offset)
+				icon, Rect2(Vector2.ZERO, Nanogame.ICON_SIZE), offset)
 
 		if offset.x < sheet_width_limit:
 			offset.x += Nanogame.ICON_SIZE.x
