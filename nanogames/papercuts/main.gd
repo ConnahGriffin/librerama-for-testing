@@ -56,7 +56,7 @@ func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 	# Pick one of the shapes in the section according with the difficulty,
 	# either randomly, or with a index matching any debug code above "1".
 	var shape_index: int = randi() % SHAPE_SECTION_SIZE if _debug_code == 0\
-			else int(clamp(_debug_code, 1, SHAPE_SECTION_SIZE)) - 1
+			else clampi(_debug_code, 1, SHAPE_SECTION_SIZE) - 1
 	var shape := ($AreaValid as Area2D).get_child(
 			(difficulty - 1) * SHAPE_SECTION_SIZE + shape_index)\
 			as CollisionPolygon2D

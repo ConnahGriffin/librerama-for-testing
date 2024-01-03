@@ -66,18 +66,18 @@ func _spawn_obstacle() -> void:
 
 				var is_colliding := false
 				for j: float in past_rotations:
-					if abs(travel_rotation - j) < OBSTACLE_DISTANCE:
+					if absf(travel_rotation - j) < OBSTACLE_DISTANCE:
 						is_colliding = true
 
 						break
 
 					var min_rotation_decreased: float =\
-							min(travel_rotation, j) - OBSTACLE_DISTANCE
+							minf(travel_rotation, j) - OBSTACLE_DISTANCE
 					# Check if the distance is still enough if the lowest value
 					# is wrapped around.
 					if min_rotation_decreased < 0 and\
 							wrapf(min_rotation_decreased, 0, TAU) <\
-							max(travel_rotation, j):
+							maxf(travel_rotation, j):
 						is_colliding = true
 
 						break

@@ -38,7 +38,7 @@ func _physics_process(delta: float) -> void:
 	if _speed_current < SPEED_MAX:
 		# Accelerate gradually, to give more time for the player to react.
 		_speed_current =\
-				clamp(_speed_current + SPEED_MAX * delta, 0, SPEED_MAX)
+				clampf(_speed_current + SPEED_MAX * delta, 0, SPEED_MAX)
 		position += _direction_speed *\
 				smoothstep(0, SPEED_MAX, _speed_current) * delta
 	else:

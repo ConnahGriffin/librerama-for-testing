@@ -67,7 +67,7 @@ func _physics_process(delta: float) -> void:
 
 	position += _direction_speed * delta
 	position.y =\
-			clamp(position.y, _movement_area.position.y, _movement_area.end.y)
+			clampf(position.y, _movement_area.position.y, _movement_area.end.y)
 
 	if (position.x < _movement_area.position.x or
 			position.x > _movement_area.end.x) and\

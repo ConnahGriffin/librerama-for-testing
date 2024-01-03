@@ -152,8 +152,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 				# Transform the joypad event into a mouse event.
 				if event is InputEventJoypadButton:
-					var is_pressed: bool =\
-							(event as InputEventJoypadButton).pressed
+					var is_pressed: bool = event.pressed
 
 					var event_mouse := InputEventMouseButton.new()
 					if is_pressed:
@@ -164,21 +163,17 @@ func _unhandled_input(event: InputEvent) -> void:
 
 					event = event_mouse
 				elif event is InputEventJoypadMotion:
-					match (event as InputEventJoypadMotion).axis:
+					match event.axis:
 						JOY_AXIS_LEFT_X:
 							_joystick_direction.x =\
-									(event as InputEventJoypadMotion).\
-									axis_value * JOYCURSOR_SPEED\
-									if abs((event as InputEventJoypadMotion).
-											axis_value) >= JOYSTICK_DEADZONE\
-									else 0.0
+									event.axis_value * JOYCURSOR_SPEED\
+									if absf(event.axis_value) >=\
+									JOYSTICK_DEADZONE else 0.0
 						JOY_AXIS_LEFT_Y:
 							_joystick_direction.y =\
-									(event as InputEventJoypadMotion).\
-									axis_value * JOYCURSOR_SPEED\
-									if abs((event as InputEventJoypadMotion).\
-											axis_value) >= JOYSTICK_DEADZONE\
-									else 0.0
+									event.axis_value * JOYCURSOR_SPEED\
+									if absf(event.axis_value) >=\
+									JOYSTICK_DEADZONE else 0.0
 
 					if _joystick_direction != Vector2.ZERO:
 						set_physics_process(true)
@@ -227,9 +222,9 @@ func _propagate_input_event(event: InputEvent) -> bool:
 							not event.is_action("nanogame_down"):
 						return false
 
-			if event is InputEventJoypadMotion and abs((event
-					as InputEventJoypadMotion).axis_value) < JOYSTICK_DEADZONE:
-				(event as InputEventJoypadMotion).axis_value = 0
+			if event is InputEventJoypadMotion and\
+					absf(event.axis_value) < JOYSTICK_DEADZONE:
+				event.axis_value = 0
 		Nanogame.Inputs.ACTION:
 			if not event.is_action("nanogame_action"):
 				return false
@@ -253,9 +248,9 @@ func _propagate_input_event(event: InputEvent) -> bool:
 							not event.is_action("nanogame_action"):
 						return false
 
-			if event is InputEventJoypadMotion and abs((event
-					as InputEventJoypadMotion).axis_value) < JOYSTICK_DEADZONE:
-				(event as InputEventJoypadMotion).axis_value = 0
+			if event is InputEventJoypadMotion and\
+					absf(event.axis_value) < JOYSTICK_DEADZONE:
+				event.axis_value = 0
 		Nanogame.Inputs.DRAG_DROP:
 			if not joycursor_enabled:
 				if not event is InputEventMouse:
@@ -268,8 +263,7 @@ func _propagate_input_event(event: InputEvent) -> bool:
 
 				# Transform the joypad event into a mouse event.
 				if event is InputEventJoypadButton:
-					var is_pressed: bool =\
-							(event as InputEventJoypadButton).pressed
+					var is_pressed: bool = event.pressed
 
 					var event_mouse := InputEventMouseButton.new()
 					if is_pressed:
@@ -280,21 +274,17 @@ func _propagate_input_event(event: InputEvent) -> bool:
 
 					event = event_mouse
 				elif event is InputEventJoypadMotion:
-					match (event as InputEventJoypadMotion).axis:
+					match event.axis:
 						JOY_AXIS_LEFT_X:
 							_joystick_direction.x =\
-									(event as InputEventJoypadMotion).\
-									axis_value * JOYCURSOR_SPEED\
-									if abs((event as InputEventJoypadMotion).\
-											axis_value) >= JOYSTICK_DEADZONE\
-									else 0.0
+									event.axis_value * JOYCURSOR_SPEED\
+									if absf(event.axis_value) >=\
+									JOYSTICK_DEADZONE else 0.0
 						JOY_AXIS_LEFT_Y:
 							_joystick_direction.y =\
-									(event as InputEventJoypadMotion).\
-									axis_value * JOYCURSOR_SPEED\
-									if abs((event as InputEventJoypadMotion).\
-											axis_value) >= JOYSTICK_DEADZONE\
-									else 0.0
+									event.axis_value * JOYCURSOR_SPEED\
+									if absf(event.axis_value) >=\
+									JOYSTICK_DEADZONE else 0.0
 
 					if _joystick_direction != Vector2.ZERO:
 						set_physics_process(true)
@@ -704,10 +694,10 @@ func _lose_nanogame() -> void:
 		await get_tree().process_frame
 
 	if not energy_lock:
-		energy = max(energy - ENERGY_LOSS, ENERGY_MIN)
+		energy = maxi(energy - ENERGY_LOSS, ENERGY_MIN)
 
 	if not speed_lock:
-		speed = max(speed - SPEED_LOSS, SPEED_MIN)
+		speed = maxi(speed - SPEED_LOSS, SPEED_MIN)
 
 		var speed_adjusted: float = (speed - 1) * SPEED_INCREMENT
 		Engine.time_scale = 1 + speed_adjusted
@@ -752,7 +742,7 @@ func _on_kickoff_timeout() -> void:
 				if not is_input_valid and k is InputEventJoypadMotion:
 					var axis_value: float = Input.get_joy_axis(
 							i, (k as InputEventJoypadMotion).axis)
-					if abs(axis_value) > JOYSTICK_DEADZONE:
+					if absf(axis_value) > JOYSTICK_DEADZONE:
 						is_input_valid = ((j == "nanogame_left" or
 								j == "nanogame_up") and axis_value < 0) or\
 								((j == "nanogame_right" or

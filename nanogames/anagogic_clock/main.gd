@@ -108,7 +108,7 @@ func nanogame_prepare(difficulty: int, debug_code: int) -> void:
 						(minute_time_goal + 1) * MINUTE_LOOSE_CONVERSION
 			3:
 				($Goal/Minute as Sprite2D).frame =\
-						int(floor(minute_time_goal / 10.0))
+						floori(minute_time_goal / 10.0)
 
 				($Goal/Minute2 as Sprite2D).frame = minute_time_goal % 10
 				($Goal/Minute2 as Sprite2D).show()

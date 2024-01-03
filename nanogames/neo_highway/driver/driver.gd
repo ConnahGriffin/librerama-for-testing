@@ -53,7 +53,7 @@ func _physics_process(delta: float) -> void:
 		return
 
 	position.y += _direction_speed * delta
-	position.y = clamp(position.y, _movement_line.x, _movement_line.y)
+	position.y = clampf(position.y, _movement_line.x, _movement_line.y)
 
 
 func disable_hitbox() -> void:
@@ -71,7 +71,7 @@ func set_movement_line(line: Vector2) -> void:
 
 
 func get_height() -> int:
-	return abs(($CollisionShape2D as CollisionShape2D).shape.a.y) +\
+	return absi(($CollisionShape2D as CollisionShape2D).shape.a.y) +\
 			($CollisionShape2D as CollisionShape2D).shape.b.y
 
 

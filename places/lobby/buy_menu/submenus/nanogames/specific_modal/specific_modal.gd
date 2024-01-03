@@ -149,7 +149,7 @@ func _update_nanogame_list() -> void:
 	_is_updating_nanogame_buttons = false
 
 	var page_max :=\
-			int(ceil(_nanogames_filtered.size() / float(LIST_QUANTITY)))
+			int(ceili(_nanogames_filtered.size() / float(LIST_QUANTITY)))
 	if _page_current == -1 or _page_current > page_max - 1:
 		_page_current = page_max
 		if page_max > 0:
@@ -175,7 +175,7 @@ func _update_nanogame_list() -> void:
 	($Contents/Panel/EmptyMessage as Label).hide()
 
 	var nanogame_index: int = _page_current * LIST_QUANTITY
-	var nanogame_index_max := int(min(_nanogames_filtered.size(),
+	var nanogame_index_max := int(mini(_nanogames_filtered.size(),
 			(_page_current + 1) * LIST_QUANTITY)) - 1
 	while true:
 		var new_button := Button.new()

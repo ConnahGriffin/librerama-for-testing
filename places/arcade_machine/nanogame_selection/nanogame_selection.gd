@@ -84,7 +84,7 @@ func _notification(what: int) -> void:
 			_focus_correct_ui_element()
 
 			emit_signal("start_status_changed", _nanogames_selected.is_empty() or\
-					_nanogames_selected.size() < min(
+					_nanogames_selected.size() < mini(
 							ArcadeManager.get_owned_official_nanogames().size()
 							if not ArcadeManager.community_mode else
 							ArcadeManager.get_community_nanogames().size(),
@@ -345,8 +345,7 @@ func _update_nanogame_available_buttons() -> void:
 	_is_updating_nanogame_buttons = false
 
 	var page_quantity: int = nanogames_available.columns * 2
-	var page_max :=\
-			int(ceil(_nanogames_filtered.size() / float(page_quantity)))
+	var page_max := ceili(_nanogames_filtered.size() / float(page_quantity))
 	if _page_current == -1 or _page_current > page_max - 1:
 		_page_current = page_max
 		if page_max > 0:
@@ -372,8 +371,8 @@ func _update_nanogame_available_buttons() -> void:
 		return
 
 	var nanogame_index: int = _page_current * page_quantity
-	var nanogame_index_max := int(min(_nanogames_filtered.size(),
-			(_page_current + 1) * page_quantity)) - 1
+	var nanogame_index_max := mini(_nanogames_filtered.size(),
+			(_page_current + 1) * page_quantity) - 1
 	while true:
 		var new_button := NanogameButton.instantiate() as Button
 		var nanogame: Nanogame = _nanogames_filtered[nanogame_index]
@@ -388,7 +387,7 @@ func _update_nanogame_available_buttons() -> void:
 		if _nanogames_selected.has(nanogame):
 			new_button.button_pressed = true
 		elif _nanogames_selected.size() ==\
-				min(_start_quantity, _nanogames_filtered.size()):
+				mini(_start_quantity, _nanogames_filtered.size()):
 			new_button.disabled = true
 
 		nanogames_available.add_child(new_button)
@@ -422,12 +421,11 @@ func _update_column_quantity() -> void:
 	var columns_old: int = nanogames_available.columns
 
 	nanogames_available.columns =\
-			int(max(1, floor((nanogames_available.size.x -\
-					nanogames_available.get_theme_constant("h_separation") -\
-					get_theme_stylebox("grabber", "VScrollBar").\
-					get_minimum_size().x) / (NANOGAME_BUTTON_WIDTH +\
-							nanogames_available.get_theme_constant(
-									"h_separation")))))
+			maxi(1, floori((nanogames_available.size.x - nanogames_available.
+					get_theme_constant("h_separation") - get_theme_stylebox(
+							"grabber", "VScrollBar").get_minimum_size().x) /
+					(NANOGAME_BUTTON_WIDTH + nanogames_available.
+							get_theme_constant("h_separation"))))
 
 	if nanogames_available.columns != columns_old:
 		_update_nanogame_available_buttons()
@@ -440,7 +438,7 @@ func _update_nanogame_spots() -> void:
 			_nanogames_selected.size() * nanogame_spots.texture.get_height()
 
 	var height: float =\
-			(min(ArcadeManager.get_owned_official_nanogames().size()
+			(mini(ArcadeManager.get_owned_official_nanogames().size()
 					if not ArcadeManager.community_mode else
 					ArcadeManager.get_community_nanogames().size(),
 					_start_quantity) - _nanogames_selected.size()) *\
@@ -453,7 +451,7 @@ func _update_nanogame_spots() -> void:
 
 
 func _update_start_ready_status() -> void:
-	if _nanogames_selected.size() < min(
+	if _nanogames_selected.size() < mini(
 			ArcadeManager.get_owned_official_nanogames().size()
 			if not ArcadeManager.community_mode else
 			ArcadeManager.get_community_nanogames().size(), _start_quantity):

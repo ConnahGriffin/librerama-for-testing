@@ -82,8 +82,8 @@ func nanogame_start() -> void:
 
 		(%Type as TextureRect).texture = preload("_assets/peppermint.png")
 	else:
-		var candy_other_quantity := int(max(
-				CANDY_OTHER_QUANTITY_MIN, randi() % _candy_quantity_answer))
+		var candy_other_quantity: int = maxi(
+				CANDY_OTHER_QUANTITY_MIN, randi() % _candy_quantity_answer)
 		for i: int in candy_other_quantity:
 			candies.append(1)
 

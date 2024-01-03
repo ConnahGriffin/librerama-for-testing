@@ -57,7 +57,7 @@ func _get_property_list() -> Array[Dictionary]:
 			"type": TYPE_INT,
 			"usage": PROPERTY_USAGE_DEFAULT,
 			"hint": PROPERTY_HINT_RANGE,
-			"hint_string": "0," + str(max(_tab_bar.tab_count - 1, 0)
+			"hint_string": "0," + str(maxi(_tab_bar.tab_count - 1, 0)
 					if _tab_bar != null else 0)
 		}
 	]
@@ -124,7 +124,7 @@ func _sort_children_custom(children: Array[Node], control_rect: Rect2) -> void:
 			_tab_bar.set_tab_metadata(_tab_bar.tab_count - 1, i)
 
 	if current_tab > 0 and current_tab >= _tab_bar.tab_count:
-		current_tab = max(_tab_bar.tab_count - 1, 0)
+		current_tab = maxi(_tab_bar.tab_count - 1, 0)
 	elif _tab_bar.tab_count > 0:
 		_tab_bar.current_tab = current_tab
 

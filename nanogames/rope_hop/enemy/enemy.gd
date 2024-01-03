@@ -44,7 +44,7 @@ func _physics_process(delta: float) -> void:
 
 
 func jump(direction: int) -> void:
-	_direction_speed = int(clamp(direction, -1, 1)) * SPEED
+	_direction_speed = clampi(direction, -1, 1) * SPEED
 
 	set_physics_process(true)
 

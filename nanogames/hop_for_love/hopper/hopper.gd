@@ -70,7 +70,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	_target.disabled = true
 	_target.hide()
 
-	var distance: float = min(_target.position.x, position_limit - position.x)
+	var distance: float = minf(_target.position.x, position_limit - position.x)
 	var animation_length: float =\
 			JUMP_ANIMATION_LENGTH / JUMP_DISTANCE_MAX * distance
 
@@ -158,7 +158,7 @@ func _move_target() -> void:
 			TARGET_ARC_END_MIN, TARGET_ANIMATION_LENGTH_HALF)
 
 
-func _land(area:Area2D=null):
+func _land(area:Area2D=null) -> void:
 	($AnimationPlayer as AnimationPlayer).speed_scale = 1
 
 	if area != null or is_never_splashing:

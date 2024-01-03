@@ -61,7 +61,7 @@ func _physics_process(delta: float) -> void:
 
 	_tongue.rotation += _direction_speed * delta
 	_tongue.rotation =\
-			clamp(_tongue.rotation, ROTATION_MIN, ROTATION_MAX)
+			clampf(_tongue.rotation, ROTATION_MIN, ROTATION_MAX)
 
 
 func _launch_tongue() -> void:

@@ -74,12 +74,10 @@ func _input(event: InputEvent) -> void:
 	gui_release_focus()
 
 	if event is InputEventJoypadMotion:
-		if abs((event as InputEventJoypadMotion).axis_value) <\
-				NanogamePlayer.JOYSTICK_DEADZONE:
+		if absf(event.axis_value) < NanogamePlayer.JOYSTICK_DEADZONE:
 			return
 
-		(event as InputEventJoypadMotion).axis_value =\
-				-1 if (event as InputEventJoypadMotion).axis_value < 0 else 1
+		event.axis_value = -1 if event.axis_value < 0 else 1
 	else:
 		event.pressed = true
 
@@ -114,7 +112,7 @@ func _update_text(is_invalid:=false) -> void:
 		if GameManager.is_using_joypad():
 			input_status = format_joypad_input_text(_event)
 		elif _event is InputEventKey:
-			input_status = (_event as InputEventKey).as_text_keycode()
+			input_status = _event.as_text_keycode()
 
 			if input_status == "Space":
 				input_status = tr("Space", "Keyboard")

@@ -165,10 +165,10 @@ func _update_panel() -> void:
 					Vector2(shadow_size, shadow_size))
 			var shadow_offset: Vector2 =\
 					(stylebox as StyleBoxFlat).shadow_offset
-			shadow_rect.position.x -= max(0, shadow_offset.x)
-			shadow_rect.position.y -= max(0, shadow_offset.y)
-			shadow_rect.size.x += max(0, shadow_offset.x)
-			shadow_rect.size.y += max(0, shadow_offset.y)
+			shadow_rect.position.x -= maxf(0, shadow_offset.x)
+			shadow_rect.position.y -= maxf(0, shadow_offset.y)
+			shadow_rect.size.x += maxf(0, shadow_offset.x)
+			shadow_rect.size.y += maxf(0, shadow_offset.y)
 
 			panel.position += shadow_rect.position
 			panel.size -= shadow_rect.position + shadow_rect.size

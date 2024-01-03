@@ -62,9 +62,10 @@ func _spawn_enemy() -> void:
 	var driver_height: int = ($Driver as Area2D).get_height()
 	# Define the enemy position at the "Driver"'s current position randomly
 	# offsetted by the "Driver"'s height, avoiding the top and bottom obstacles.
-	var enemy_position := int(clamp(($Driver as Area2D).position.y +
+	@warning_ignore("narrowing_conversion")
+	var enemy_position: int = clampi(($Driver as Area2D).position.y +
 			randf_range(-driver_height, driver_height),
-			_border_top + driver_height, _border_bottom - driver_height))
+			_border_top + driver_height, _border_bottom - driver_height)
 
 	(%WarningAnchor as Control).position.y = enemy_position
 

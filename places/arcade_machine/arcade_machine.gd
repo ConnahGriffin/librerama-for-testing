@@ -260,8 +260,8 @@ func _update_icon_particles() -> void:
 
 		return
 
-	var nanogames_size_max :=\
-			int(min(nanogames.size(), ICON_PARTICLES_NANOGAME_MAX))
+	var nanogames_size_max: int =\
+			mini(nanogames.size(), ICON_PARTICLES_NANOGAME_MAX)
 	if nanogames_size_max > 1 and\
 			(nanogames_size_max % 2 != 0 or nanogames_size_max % 3 != 0):
 		nanogames_size_max -= 1
@@ -301,7 +301,7 @@ func _update_icon_particles() -> void:
 	particles_left.texture = sheet_texture
 	@warning_ignore("integer_division")
 	particles_left.amount =\
-			max(1, nanogames_size_max / ICON_PARTICLES_AMOUNT_INCREASE)
+			maxi(1, nanogames_size_max / ICON_PARTICLES_AMOUNT_INCREASE)
 	particles_left.emitting = true
 	particles_right.texture = sheet_texture
 	particles_right.amount = particles_left.amount

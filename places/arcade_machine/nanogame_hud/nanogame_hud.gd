@@ -287,8 +287,8 @@ func update_status_labels() -> void:
 				Color.DODGER_BLUE, STATUS_TWEEN_SPEED_BASE)
 
 		tween.tween_method(_set_difficulty_label, difficulty_old, _difficulty,
-				min(STATUS_TWEEN_SPEED_MAX, STATUS_TWEEN_SPEED_BASE *
-						abs(difficulty_old - _difficulty)))
+				minf(STATUS_TWEEN_SPEED_MAX, STATUS_TWEEN_SPEED_BASE *
+						absi(difficulty_old - _difficulty)))
 
 		tween.tween_property(difficulty_icon, "self_modulate",
 				Color.WHITE if _difficulty < NanogamePlayer.DIFFICULTY_MAX
@@ -309,8 +309,8 @@ func update_status_labels() -> void:
 				Color.DODGER_BLUE, STATUS_TWEEN_SPEED_BASE)
 
 		tween.tween_method(_set_speed_label, speed_old, _speed,
-				min(STATUS_TWEEN_SPEED_MAX, STATUS_TWEEN_SPEED_BASE *
-						abs(speed_old - _speed)))
+				minf(STATUS_TWEEN_SPEED_MAX, STATUS_TWEEN_SPEED_BASE *
+						absi(speed_old - _speed)))
 
 		tween.tween_property(%SpeedIcon as TextureRect, "self_modulate",
 				Color.WHITE if _speed < NanogamePlayer.SPEED_MAX\
@@ -347,8 +347,8 @@ func update_status_labels() -> void:
 					STATUS_TWEEN_SPEED_BASE)
 
 			tween.tween_method(_set_energy_label, energy_old, _energy,
-					min(STATUS_TWEEN_SPEED_MAX, STATUS_TWEEN_SPEED_BASE *
-							abs(energy_old - _energy)))
+					minf(STATUS_TWEEN_SPEED_MAX, STATUS_TWEEN_SPEED_BASE *
+							absi(energy_old - _energy)))
 
 			var color: Color
 			if _energy <= NanogamePlayer.ENERGY_LOSS:
