@@ -107,7 +107,7 @@ func _archive_and_clean() -> void:
 		return
 
 	var zip := ZIPPacker.new()
-	zip.open(EXPORT_PATH.path_join("librerama_" + _os + "_x" + _arch + ".zip"),
+	zip.open(EXPORT_PATH.path_join("librerama_%s_x%s.zip" % [_os, _arch]),
 			ZIPPacker.APPEND_CREATE)
 
 	dir.list_dir_begin()

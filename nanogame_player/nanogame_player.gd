@@ -420,8 +420,8 @@ func set_timer_lock(is_locked: bool) -> void:
 func set_difficulty(value: int) -> void:
 	if value < DIFFICULTY_MIN or value > DIFFICULTY_MAX:
 		push_error("Nanogame player's `difficulty` value must be above or " +
-				'equal to "' + str(DIFFICULTY_MIN) + '", or below or equal ' +
-				'to "' + str(DIFFICULTY_MAX) + '".')
+				'equal to "%d", or below or equal to "%d".' %
+				[DIFFICULTY_MIN, DIFFICULTY_MAX])
 
 		return
 
@@ -431,8 +431,7 @@ func set_difficulty(value: int) -> void:
 func set_speed(value: int) -> void:
 	if value < SPEED_MIN or value > SPEED_MAX:
 		push_error("Nanogame player's `speed` value must be above or equal " +
-				'to "' + str(SPEED_MIN) + '", or below or equal to "' +
-				str(SPEED_MAX) + '".')
+				'to "%d", or below or equal to "%d".' % [SPEED_MIN, SPEED_MAX])
 
 		return
 
@@ -449,8 +448,8 @@ func set_speed(value: int) -> void:
 func set_energy(value: int) -> void:
 	if value < ENERGY_MIN or value > ENERGY_MAX:
 		push_error("Nanogame player's `energy` value must be above or equal " +
-				'to "' + str(ENERGY_MIN) + '", or below or equal to "' +
-				str(ENERGY_MAX) + '".')
+				'to "%d", or below or equal to "%d".' %
+				[ENERGY_MIN, ENERGY_MAX])
 
 		return
 

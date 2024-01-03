@@ -100,7 +100,7 @@ var _translations := {}
 
 
 func _to_string() -> String:
-	return "[Nanogame: " + (_name if not _name.is_empty() else "(Empty)") + "]"
+	return "[Nanogame: %d]" % (_name if not _name.is_empty() else "(Empty)")
 
 
 func load_data(path: String, is_nanogame_official:=false) -> int:
@@ -217,9 +217,9 @@ func load_data(path: String, is_nanogame_official:=false) -> int:
 							i, "license", TYPE_STRING, Licenses) or\
 					not validate_key.call(i, "source", TYPE_STRING):
 				push_error("Invalid third-party information in nanogame " +
-						'file at path "' + path + '". ' +
-						"It either doesn't have all properties necessary, " +
-						"or their values are incorrect.")
+						"file at path \"%s\". It either doesn't have all " +
+						"properties necessary, or their values are " +
+						"incorrect." % path)
 
 				continue
 
@@ -243,8 +243,8 @@ func load_data(path: String, is_nanogame_official:=false) -> int:
 						get_locale_name(translation.get_locale()).is_empty():
 					_translations[translation.locale] = translation
 				else:
-					push_error('Unable to load translation file "' + i +
-							'" of nanogame at path "' + path + '".')
+					push_error('Unable to load translation file "%s" ' +
+							'of nanogame at path "%s".' % [i, path])
 
 
 	return OK
@@ -312,9 +312,9 @@ func get_icon() -> CompressedTexture2D:
 		return null
 
 	if icon.get_size() != ICON_SIZE:
-		push_error('Unable to load icon file for nanogame at path "' +
-			_directory_path + '". Image size resolution must be "' +
-			str(ICON_SIZE.x) + "x" + str(ICON_SIZE.y) + '".')
+		push_error('Unable to load icon file for nanogame at path "%s". '+
+			'Image size resolution must be "%dx%d".' %
+			[_directory_path, ICON_SIZE.x, ICON_SIZE.y])
 
 		return null
 

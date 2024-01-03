@@ -104,10 +104,10 @@ func _update_text(is_invalid:=false) -> void:
 
 	var input_status := ""
 	if is_invalid:
-		input_status = "[color=#" + Color.TOMATO.to_html() + "]" +\
-				tr("[Invalid Input]") + "[/color]"
+		input_status = "[color=#%s]%s[/color]" %\
+				[Color.TOMATO.to_html(), tr("[Invalid Input]")]
 	elif _event == null:
-		input_status = "[color=silver]" + tr("[None Selected]") + "[/color]"
+		input_status = "[color=silver]%s[/color]" % tr("[None Selected]")
 	else:
 		if GameManager.is_using_joypad():
 			input_status = format_joypad_input_text(_event)
@@ -119,8 +119,9 @@ func _update_text(is_invalid:=false) -> void:
 
 		_input_name = input_status
 
-	($InputStatus as RichTextLabel).text = ("[center]" + tr(instructions) +
-			"\n\n[b]" + tr(input_status) + "[/b][/center]")
+	($InputStatus as RichTextLabel).text =\
+			"[center]%s\n\n[b]%s[/b][/center]" %\
+			[tr(instructions), tr(input_status)]
 
 
 func format_joypad_input_text(event: InputEvent) -> String:

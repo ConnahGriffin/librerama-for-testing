@@ -57,13 +57,13 @@ func generate(looks_correct:Array[int]=[], imitate:=0) -> void:
 
 	if not looks_correct.is_empty():
 		if looks_correct.size() != LOOKS_TYPE_SIZE:
-			push_error('`looks_correct` array must be of size "' +
-					str(LOOKS_TYPE_SIZE) + '".')
+			push_error('`looks_correct` array must be of size "%d".' %
+					LOOKS_TYPE_SIZE)
 
 			return
 
 		if imitate < 0 or imitate > LOOKS_TYPE_SIZE:
-			push_error('Invalid `imitate` value of "' + str(imitate) + '".')
+			push_error('Invalid `imitate` value of "%d".' % imitate)
 
 			return
 

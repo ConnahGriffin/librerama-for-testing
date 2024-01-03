@@ -316,7 +316,7 @@ func fade_out() -> void:
 
 func set_main_control(control: int) -> void:
 	if control < 0 or control >= ControlTypes.size():
-		push_error('Invalid control type of index "' + str(control) + '".')
+		push_error('Invalid control type of index "%d".' % control)
 
 	if control == main_control:
 		return
@@ -400,7 +400,7 @@ func get_locales() -> PackedStringArray:
 func _load_scene(path: String) -> PackedScene:
 	var scene: Variant = load(path)
 	if not scene is PackedScene:
-		push_error('Path3D "' + path + '" is not a scene to be switched to.')
+		push_error('Path "%s" is not a scene to be switched to.' % path)
 
 		return null
 
