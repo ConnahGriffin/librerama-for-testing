@@ -219,7 +219,7 @@ func _update_texts() -> void:
 	_contributors.newline()
 
 	_contributors.push_bold()
-	_contributors.add_text(bullet_point_colon % tr("Portuguese (Brazil)"))
+	_contributors.add_text(bullet_point_colon % tr("Portuguese, Brazil"))
 	_contributors.pop()
 	_contributors.add_text("Cavernosa")
 

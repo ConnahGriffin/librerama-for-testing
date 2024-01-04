@@ -44,7 +44,9 @@ func _ready() -> void:
 	for i: String in GameManager.get_locales():
 		var item_name: String = TranslationServer.get_locale_name(i)
 
-		if i != "en_US":
+		if i == "en_US":
+			item_name = item_name.split(",")[0]
+		else:
 			var locale_name: String = TranslationServer.\
 					get_translation_object(i).get_message(item_name)
 			if not locale_name.is_empty():
@@ -53,7 +55,7 @@ func _ready() -> void:
 		locales.add_item(item_name)
 		locales.set_item_metadata(-1, i)
 
-		if is_locale_system_default or locales.selected != 0:
+		if is_locale_system_default or locales.selected != -1:
 			continue
 
 		if i == TranslationServer.get_locale():
