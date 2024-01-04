@@ -201,15 +201,9 @@ func _update_texts() -> void:
 	_contributors.newline()
 
 	_contributors.push_bold()
-	_contributors.add_text(bullet_point_colon % tr("German"))
+	_contributors.add_text(bullet_point_colon % tr("Dutch"))
 	_contributors.pop()
-	_contributors.add_text("fnetX, HaSa, Wuzzy")
-	_contributors.newline()
-
-	_contributors.push_bold()
-	_contributors.add_text(bullet_point_colon % tr("Espanish"))
-	_contributors.pop()
-	_contributors.add_text("jorgesumle")
+	_contributors.add_text("Vistaus")
 	_contributors.newline()
 
 	_contributors.push_bold()
@@ -219,15 +213,21 @@ func _update_texts() -> void:
 	_contributors.newline()
 
 	_contributors.push_bold()
-	_contributors.add_text(bullet_point_colon % tr("Dutch"))
+	_contributors.add_text(bullet_point_colon % tr("German"))
 	_contributors.pop()
-	_contributors.add_text("Vistaus")
+	_contributors.add_text("fnetX, HaSa, Wuzzy")
 	_contributors.newline()
 
 	_contributors.push_bold()
 	_contributors.add_text(bullet_point_colon % tr("Portuguese (Brazil)"))
 	_contributors.pop()
 	_contributors.add_text("Cavernosa")
+
+	_contributors.push_bold()
+	_contributors.add_text(bullet_point_colon % tr("Spanish"))
+	_contributors.pop()
+	_contributors.add_text("jorgesumle")
+	_contributors.newline()
 
 
 	### Third-party ###
