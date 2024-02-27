@@ -26,7 +26,7 @@ const DEBUG_SESSION_PATH = "res://tools/nanogame_debugger/debug_session.ini"
 const BARS_ALPHA_ON_PLAY = 0.6
 
 var _timer := 0
-var _time_left = 0.0
+var _time_left := 0.0
 
 var _is_saving_blocked := false
 
@@ -152,13 +152,13 @@ func _load_session() -> void:
 
 	# Timer Lock.
 	if config.has_section_key("status", "lock_timer"):
-		var value = config.get_value("status", "lock_timer", null)
+		var value: Variant = config.get_value("status", "lock_timer", null)
 		if value != null and value is bool:
 			($TopBar/HBoxContainer/LockTimer as Button).button_pressed = value
 
 	# Difficulty.
 	if config.has_section_key("status", "difficulty"):
-		var value = config.get_value("status", "difficulty", null)
+		var value: Variant = config.get_value("status", "difficulty", null)
 		if value != null and value is int and\
 				value >= NanogamePlayer.DIFFICULTY_MIN and\
 				value <= NanogamePlayer.DIFFICULTY_MAX:
@@ -166,14 +166,15 @@ func _load_session() -> void:
 
 	# Difficulty Lock.
 	if config.has_section_key("status", "lock_difficulty"):
-		var value = config.get_value("status", "lock_difficulty", null)
+		var value: Variant =\
+				config.get_value("status", "lock_difficulty", null)
 		if value != null and value is bool:
 			($TopBar/HBoxContainer/LockDifficulty as Button).button_pressed =\
 					value
 
 	# Speed.
 	if config.has_section_key("status", "speed"):
-		var value = config.get_value("status", "speed", null)
+		var value: Variant = config.get_value("status", "speed", null)
 		if value != null and value is int and\
 				value >= NanogamePlayer.SPEED_MIN and\
 				value <= NanogamePlayer.SPEED_MAX:
@@ -181,7 +182,7 @@ func _load_session() -> void:
 
 	# Speed Lock.
 	if config.has_section_key("status", "lock_speed"):
-		var value = config.get_value("status", "lock_speed", null)
+		var value: Variant = config.get_value("status", "lock_speed", null)
 		if value != null and value is bool:
 			($TopBar/HBoxContainer/LockSpeed as Button).button_pressed = value
 
@@ -195,20 +196,20 @@ func _load_session() -> void:
 
 	# Debug Code.
 	if config.has_section_key("nanogame", "code"):
-		var value = config.get_value("nanogame", "code", null)
+		var value: Variant = config.get_value("nanogame", "code", null)
 		if value != null and value is int and value >= 0:
 			($BottomBar/HBoxContainer/Code as SpinBox).value = value
 			_nanogame_player.debug_code = value
 
 	# References.
 	if config.has_section_key("hud", "references"):
-		var value = config.get_value("hud", "references", null)
+		var value: Variant = config.get_value("hud", "references", null)
 		if value != null and value is bool:
 			(%ToggleReferences as Button).button_pressed = value
 
 	# Auto Hide.
 	if config.has_section_key("hud", "auto_hide"):
-		var value = config.get_value("hud", "auto_hide", null)
+		var value: Variant = config.get_value("hud", "auto_hide", null)
 		if value != null and value is bool:
 			(%ToggleAutoHide as Button).button_pressed = value
 

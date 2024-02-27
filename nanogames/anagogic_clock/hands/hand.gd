@@ -47,7 +47,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	event.position.x -= get_canvas_transform().origin.x
 
-	var rotation_old = rotation
+	var rotation_old: float = rotation
 	rotation = position.angle_to_point(event.position) + PI / 2
 	if rotation != rotation_old:
 		if not _turn.playing:
