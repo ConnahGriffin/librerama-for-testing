@@ -32,8 +32,8 @@ radius = 45.0
 height = 120.0
 
 [sub_resource type="AudioStreamRandomizer" id="3"]
+random_pitch = 1.1
 streams_count = 1
-random_volume_offset_db = 0.0
 stream_0/stream = ExtResource("6_53gpt")
 stream_0/weight = 1.0
 
@@ -443,10 +443,10 @@ bus = &"Effects"
 bus = &"Effects"
 
 [node name="FrogAnimation" type="AnimationPlayer" parent="."]
-autoplay = "appear"
 libraries = {
 "": SubResource("AnimationLibrary_vcyfb")
 }
+autoplay = "appear"
 
 [node name="IndicatorAnimation" type="AnimationPlayer" parent="."]
 libraries = {
