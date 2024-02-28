@@ -62,8 +62,9 @@ func _ready() -> void:
 			FileAccess.READ)
 	var json := JSON.new()
 	json.parse(file.get_as_text())
-	_messages = json.data
 	file.close()
+
+	_messages = json.data
 
 	GameManager.control_type_changed.connect(_update_input_elements)
 
