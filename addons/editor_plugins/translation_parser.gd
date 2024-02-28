@@ -8,20 +8,9 @@ const _KEYS_NANOGAME = ["name", "kickoff", "description", "tags"]
 func _parse_file(path: String,
 		msgids: Array[String], msgids_context_plural: Array[Array]) -> void:
 	var file: FileAccess = FileAccess.open(path, FileAccess.READ)
-	if file == null:
-		push_error('Unable to load JSON file for translation at path "' +
-				path + '". Error code: ' + str(FileAccess.get_open_error()))
-
-		return
-
 	var json := JSON.new()
-	var error_code: int = json.parse(file.get_as_text())
-	if error_code != OK:
-		push_error("Unable to parse JSON data for translation from file at " +
-				'path "%s" for translation. Error code: %d' %
-				[path, FileAccess.get_open_error()])
-
-		return
+	json.parse(file.get_as_text())
+	file.close()
 
 	match path.get_file():
 		"nanogame.json":
