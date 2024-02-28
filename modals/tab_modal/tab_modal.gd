@@ -94,10 +94,10 @@ func set_tab_title(index: int, tab_title: String) -> void:
 	var child := _tab_bar.get_tab_metadata(index) as Control
 
 	if child.name == tab_title:
-		if child.has_meta("_tab_title"):
-			child.remove_meta("_tab_title")
+		if child.has_meta("tab_title"):
+			child.remove_meta("tab_title")
 	else:
-		child.set_meta("_tab_title", tab_title)
+		child.set_meta("tab_title", tab_title)
 
 
 func _sort_children_custom(children: Array[Node], control_rect: Rect2) -> void:
@@ -119,8 +119,8 @@ func _sort_children_custom(children: Array[Node], control_rect: Rect2) -> void:
 		if i is Control and not i.top_level:
 			i.hide()
 
-			_tab_bar.add_tab(i.name if not i.has_meta("_tab_title")
-					else i.get_meta("_tab_title"))
+			_tab_bar.add_tab(i.name if not i.has_meta("tab_title")
+					else i.get_meta("tab_title"))
 			_tab_bar.set_tab_metadata(_tab_bar.tab_count - 1, i)
 
 	if current_tab > 0 and current_tab >= _tab_bar.tab_count:
@@ -147,8 +147,8 @@ func _sort_children_custom(children: Array[Node], control_rect: Rect2) -> void:
 
 
 func _on_child_exiting_tree(node: Node) -> void:
-	if node.has_meta("_tab_title"):
-		node.remove_meta("_tab_title")
+	if node.has_meta("tab_title"):
+		node.remove_meta("tab_title")
 
 
 func _on_tab_bar_background_draw() -> void:
