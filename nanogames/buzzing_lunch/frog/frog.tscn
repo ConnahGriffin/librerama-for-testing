@@ -16,10 +16,12 @@ colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_c4o1l"]
 gradient = SubResource("Gradient_0eiay")
+width = 1
 height = 128
 fill_from = Vector2(0.5, 1)
 fill_to = Vector2(0.5, 0)
 metadata/_snap_enabled = true
+metadata/_snap_count = 2
 
 [sub_resource type="ShaderMaterial" id="1"]
 shader = ExtResource("5")
