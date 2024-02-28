@@ -7,3 +7,6 @@ addons/*
 tools/nanogame_debugger/debug_session.ini
 _export/*
 !_export/.gdignore
+
+# GNU/Linux
+*.directory
