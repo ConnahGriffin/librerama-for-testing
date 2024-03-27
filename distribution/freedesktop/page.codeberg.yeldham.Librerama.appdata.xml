@@ -13,6 +13,10 @@
         <category>Game</category>
         <category>ArcadeGame</category>
     </categories>
+    <branding>
+        <color type="primary" scheme_preference="light">#6c5d53</color>
+        <color type="primary" scheme_preference="dark">#241f1c</color>
+    </branding>
     <keywords>
         <keyword>game</keyword>
         <keyword>godot</keyword>
