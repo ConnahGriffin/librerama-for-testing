@@ -30,6 +30,8 @@ const MOVE_FADE_LENTGH = 0.1
 var _direction_speed := 0
 
 var _has_moved := false
+var _tween: Tween
+
 @onready var _move := $CollisionShape2D/Move as AudioStreamPlayer2D
 
 
@@ -43,25 +45,20 @@ func _unhandled_input(_event: InputEvent) -> void:
 	# capture inputs when it shouldn't.
 	_direction_speed = int(Input.get_axis("nanogame_right", "nanogame_left"))
 
-	var tween: Tween = create_tween()
-	hit.connect(tween.kill)
-
 	# Toggle particles and fade in/out the movement volume.
 	if not _has_moved:
 		if _direction_speed != 0:
 			_has_moved = true
 
-			($CollisionShape2D/Trail as GPUParticles2D).emitting = true
+			_update_move_volume(1)
 
-			tween.tween_method(_update_move_volume,
-					db_to_linear(_move.volume_db), 1, MOVE_FADE_LENTGH)
+			($CollisionShape2D/Trail as GPUParticles2D).emitting = true
 	elif _direction_speed == 0:
 		_has_moved = false
 
-		($CollisionShape2D/Trail as GPUParticles2D).emitting = false
+		_update_move_volume(0)
 
-		tween.tween_method(_update_move_volume,
-				db_to_linear(_move.volume_db), 0, MOVE_FADE_LENTGH)
+		($CollisionShape2D/Trail as GPUParticles2D).emitting = false
 
 	_direction_speed *= SPEED
 
@@ -76,7 +73,16 @@ func disable_hitbox() -> void:
 
 
 func _update_move_volume(volume: float) -> void:
-	_move.volume_db = linear_to_db(volume)
+	if _tween != null:
+		_tween.kill()
+
+	var set_volume := func(new_volume: float) -> void:
+		_move.volume_db = linear_to_db(new_volume)
+
+	_tween = create_tween()
+	_tween.tween_method(set_volume, db_to_linear(_move.volume_db), volume,
+			MOVE_FADE_LENTGH)
+	hit.connect(_tween.kill)
 
 
 func _on_area_entered(_area: Area2D) -> void:
