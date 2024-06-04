@@ -94,12 +94,6 @@ func _physics_process(delta: float) -> void:
 
 		if not _is_flying:
 			_is_flying = true
-
-			# .
-			if ($AnimationPlayer as AnimationPlayer).current_animation.\
-					is_empty():
-				_buzz.play()
-
 			($AnimationPlayer as AnimationPlayer).play("fly")
 
 	position = position.lerp(_position_target, SPEED_LERP_WEIGHT * delta).\
