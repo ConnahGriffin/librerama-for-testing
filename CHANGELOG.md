@@ -10,6 +10,8 @@ and this project adheres to
 
 ### Added
 
+- Add nanogames:
+  - Swatter Swindler
 - Add Esperanto and Spanish translations (thanks to jorgesumle).
 
 ### Changed
