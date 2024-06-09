@@ -13,274 +13,125 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Generator: Weblate 4.17\n"
 
-#: ../dialogs/settings_dialog/settings_dialog.gd:51
-msgid "Language:"
-msgstr "Linguagem:"
-
-#: ../dialogs/settings_dialog/settings_dialog.gd:62
-msgid "System Default"
-msgstr "Padrão do Sistema"
-
-#: ../dialogs/settings_dialog/settings_dialog.gd:103
-msgid "Fullscreen Window"
-msgstr "Tela Cheia"
-
-#: ../dialogs/settings_dialog/settings_dialog.gd:113
-msgid "Pause When the Game Loses Focus"
-msgstr "Pausar Quando o Jogo Perder Foco"
-
-#: ../dialogs/settings_dialog/settings_dialog.gd:125
-msgid "Mute When the Game Loses Focus"
-msgstr "Mutar Quando o Jogo Perder Foco"
-
-#: ../dialogs/settings_dialog/settings_dialog.gd:135
-msgid "Show Warning About Community Nanogames"
-msgstr "Mostrar Aviso Sobre Nanojogos da Comunidade"
-
-#: ../dialogs/settings_dialog/settings_dialog.gd:145
-msgid "General"
-msgstr "Geral"
-
-#: ../dialogs/settings_dialog/settings_dialog.gd:157
-msgid "Main Control:"
-msgstr "Controle Principal:"
-
-#: ../dialogs/settings_dialog/settings_dialog.gd:166
-msgid "Automatic"
-msgstr "Automático"
-
-#: ../dialogs/settings_dialog/settings_dialog.gd:169
-msgid "Touchscreen"
-msgstr "Tela Sensível ao Toque"
-
-#: ../dialogs/settings_dialog/settings_dialog.gd:171
-msgid "Joypad"
-msgstr "Joypad"
-
-#: ../dialogs/settings_dialog/settings_dialog.gd:173
-msgid "Joypad and Touchscreen"
-msgstr "Joypad e Touchscreen"
-
-#: ../dialogs/settings_dialog/settings_dialog.gd:176
-msgid "Keyboard and Mouse"
-msgstr "Teclado e Mouse"
-
-#: ../dialogs/settings_dialog/settings_dialog.gd:192
-msgid "Switch Touch Controls Positions"
-msgstr "Trocar Posições dos Controles de Toque"
-
-#: ../dialogs/settings_dialog/settings_dialog.gd:206
-msgid "Up:"
-msgstr "Cima:"
-
-#: ../dialogs/settings_dialog/settings_dialog.gd:208
-msgid "Down:"
-msgstr "Baixo:"
-
-#: ../dialogs/settings_dialog/settings_dialog.gd:210
-msgid "Left:"
-msgstr "Esquerda:"
-
-#: ../dialogs/settings_dialog/settings_dialog.gd:212
-msgid "Right:"
-msgstr "Direita:"
-
-#: ../dialogs/settings_dialog/settings_dialog.gd:214
-msgid "Action:"
-msgstr "Ação:"
-
-#: ../dialogs/settings_dialog/settings_dialog.gd:254
-msgid "Controls"
-msgstr "Controles"
-
-#: ../dialogs/settings_dialog/settings_dialog.gd:270
-msgid "Everything:"
-msgstr "Tudo:"
-
-#: ../dialogs/settings_dialog/settings_dialog.gd:271
-msgid "Music:"
-msgstr "Música:"
-
-#: ../dialogs/settings_dialog/settings_dialog.gd:272
-msgid "Effects:"
-msgstr "Efeitos:"
-
-#: ../dialogs/settings_dialog/settings_dialog.gd:298
-msgid "Volume"
-msgstr "Volume"
-
-#: ../dialogs/settings_dialog/settings_dialog.gd:334
-#: ../dialogs/settings_dialog/input_dialog.gd:118
-msgid "Up"
-msgstr "Cima"
-
-#: ../dialogs/settings_dialog/settings_dialog.gd:335
-#: ../dialogs/settings_dialog/input_dialog.gd:119
-msgid "Down"
-msgstr "Baixo"
-
-#: ../dialogs/settings_dialog/settings_dialog.gd:336
-#: ../dialogs/settings_dialog/input_dialog.gd:120
-msgid "Left"
-msgstr "Esquerda"
-
-#: ../dialogs/settings_dialog/settings_dialog.gd:337
-#: ../dialogs/settings_dialog/input_dialog.gd:121
-msgid "Right"
-msgstr "Direita"
-
-#: ../dialogs/settings_dialog/settings_dialog.gd:342
-#: ../dialogs/settings_dialog/input_dialog.gd:125
-msgid "Spacebar"
-msgstr "Espaço"
-
-#: ../dialogs/settings_dialog/input_dialog.gd:93
-msgid "Invalid input, try another."
-msgstr "Controle inválido, tente outro."
-
-#: ../dialogs/settings_dialog/input_dialog.gd:96
-msgid "Press the desired new input in your joypad."
-msgstr "Pressione o novo controle desejado em seu joypad."
-
-#: ../dialogs/settings_dialog/input_dialog.gd:97
-msgid "Press the desired new input in your keyboard."
-msgstr "Pressione o novo controle desejado em seu teclado."
-
-#: ../dialogs/settings_dialog/input_dialog.gd:106
-msgid "[Invalid Input]"
-msgstr "[Controle Inválido]"
-
-#: ../dialogs/settings_dialog/input_dialog.gd:110
-msgid "[None Selected]"
-msgstr "[Nenhum Selecionado]"
-
-#: ../dialogs/simple_dialog/simple_dialog.tscn:37
-msgid "Cancel"
-msgstr "Cancelar"
-
-#: ../dialogs/simple_dialog/simple_dialog.tscn:50
-#: ../dialogs/simple_dialog/simple_dialog.gd:59
-#: ../dialogs/tab_dialog/tab_dialog.tscn:39
+#: modals/modal/modal.tscn modals/modal/modal.gd
 msgid "Close"
 msgstr "Fechar"
 
-#: ../dialogs/simple_dialog/simple_dialog.gd:60 ../places/intro/intro.tscn:46
+#: modals/modal/modal.tscn modals/modal/modal.gd places/intro/intro.tscn
 msgid "OK"
 msgstr "OK"
 
-#: ../managers/game_manager/game_manager.gd:416
-msgid "Left Stick Up"
-msgstr "Analógico Esquerdo Cima"
+#: modals/modal/modal.tscn
+msgid "Cancel"
+msgstr "Cancelar"
 
-#: ../managers/game_manager/game_manager.gd:417
-msgid "Left Stick Down"
-msgstr "Analógico Esquerdo Baixo"
+#: modals/settings_modal/settings_modal.tscn
+msgid "Language:"
+msgstr "Linguagem:"
 
-#: ../managers/game_manager/game_manager.gd:418
-msgid "Left Stick Left"
-msgstr "Analógico Esquerdo Esquerda"
+#: modals/settings_modal/settings_modal.tscn
+msgid "Fullscreen Window"
+msgstr "Tela Cheia"
 
-#: ../managers/game_manager/game_manager.gd:419
-msgid "Left Stick Right"
-msgstr "Analógico Esquerdo Direita"
+#: modals/settings_modal/settings_modal.tscn
+msgid "Pause When the Game Loses Focus"
+msgstr "Pausar Quando o Jogo Perder Foco"
 
-#: ../managers/game_manager/game_manager.gd:420
-msgid "Right Stick Up"
-msgstr "Analógico Direito Cima"
+#: modals/settings_modal/settings_modal.tscn
+msgid "Mute When the Game Loses Focus"
+msgstr "Mutar Quando o Jogo Perder Foco"
 
-#: ../managers/game_manager/game_manager.gd:421
-msgid "Right Stick Down"
-msgstr "Analógico Direito Baixo"
+#: modals/settings_modal/settings_modal.tscn
+msgid "Show Warning About Community Nanogames"
+msgstr "Mostrar Aviso Sobre Nanojogos da Comunidade"
 
-#: ../managers/game_manager/game_manager.gd:422
-msgid "Right Stick Left"
-msgstr "Analógico Direito Esquerda"
+#: modals/settings_modal/settings_modal.tscn
+msgid "Main Control:"
+msgstr "Controle Principal:"
 
-#: ../managers/game_manager/game_manager.gd:423
-msgid "Right Stick Right"
-msgstr "Analógico Direito Direita"
+#: modals/settings_modal/settings_modal.tscn
+#, fuzzy
+#| msgid "Switch Touch Controls Positions"
+msgid "Switch Touch Controls' Positions"
+msgstr "Trocar Posições dos Controles de Toque"
 
-#: ../managers/game_manager/game_manager.gd:424
-msgid "DPAD Up"
-msgstr "DPAD Cima"
+#: modals/settings_modal/settings_modal.tscn
+msgid "Up:"
+msgstr "Cima:"
 
-#: ../managers/game_manager/game_manager.gd:425
-msgid "DPAD Down"
-msgstr "DPAD Baixo"
+#: modals/settings_modal/settings_modal.tscn
+msgid "Down:"
+msgstr "Baixo:"
 
-#: ../managers/game_manager/game_manager.gd:426
-msgid "DPAD Left"
-msgstr "DPAD Esquerda"
+#: modals/settings_modal/settings_modal.tscn
+msgid "Left:"
+msgstr "Esquerda:"
 
-#: ../managers/game_manager/game_manager.gd:427
-msgid "DPAD Right"
-msgstr "DPAD Direita"
+#: modals/settings_modal/settings_modal.tscn
+msgid "Right:"
+msgstr "Direita:"
 
-#: ../managers/game_manager/game_manager.gd:428
-msgid "Face Button Top"
-msgstr "Botão Frontal Superior"
+#: modals/settings_modal/settings_modal.tscn
+msgid "Action:"
+msgstr "Ação:"
 
-#: ../managers/game_manager/game_manager.gd:429
-msgid "Face Button Bottom"
-msgstr "Botão Frontal Inferior"
+#: modals/settings_modal/settings_modal.tscn
+msgid "Everything:"
+msgstr "Tudo:"
 
-#: ../managers/game_manager/game_manager.gd:430
-msgid "Face Button Left"
-msgstr "Botão Frontal Esquerdo"
+#: modals/settings_modal/settings_modal.tscn
+msgid "Music:"
+msgstr "Música:"
 
-#: ../managers/game_manager/game_manager.gd:431
-msgid "Face Button Right"
-msgstr "Botão Frontal Direito"
+#: modals/settings_modal/settings_modal.tscn
+msgid "Effects:"
+msgstr "Efeitos:"
 
-#: ../nanogame_player/nanogame.gd:397
-msgid "%s, %s"
-msgstr "%s, %s"
+#: modals/settings_modal/settings_modal.gd
+#: modals/settings_modal/input_modal/input_modal.gd
+#, fuzzy
+#| msgid "Space"
+msgctxt "Keyboard"
+msgid "Space"
+msgstr "Espaço"
 
-#: ../nanogame_player/nanogame.gd:446
-msgid "Navigation"
-msgstr "Navegação"
+#: nanogames/void_avoider/nanogame.json
+msgid "Space"
+msgstr "Espaço"
 
-#: ../nanogame_player/nanogame.gd:449
-msgid "Action"
-msgstr "Ação"
+#: modals/settings_modal/input_modal/input_modal.gd
+msgid "Invalid input, try another."
+msgstr "Controle inválido, tente outro."
 
-#: ../nanogame_player/nanogame.gd:452
-msgid "Navigation and Action"
-msgstr "Navegação e Ação"
+#: modals/settings_modal/input_modal/input_modal.gd
+msgid "Press the desired new input in your joypad."
+msgstr "Pressione o novo controle desejado em seu joypad."
 
-#: ../nanogame_player/nanogame.gd:455
-msgid "Drag and Drop"
-msgstr "Arrastar e Soltar"
+#: modals/settings_modal/input_modal/input_modal.gd
+msgid "Press the desired new input in your keyboard."
+msgstr "Pressione o novo controle desejado em seu teclado."
 
-#: ../nanogame_player/nanogame.gd:464
-msgid "Objective"
-msgstr "Objetivo"
+#: modals/settings_modal/input_modal/input_modal.gd
+msgid "Is this the new desired input?"
+msgstr ""
 
-#: ../nanogame_player/nanogame.gd:467
-msgid "Survival"
-msgstr "Sobrevivência"
+#: modals/settings_modal/input_modal/input_modal.gd
+msgid "[Invalid Input]"
+msgstr "[Controle Inválido]"
 
-#: ../nanogame_player/nanogame.gd:476
-msgid "Unknown"
-msgstr "Desconhecido"
+#: modals/settings_modal/input_modal/input_modal.gd
+msgid "[None Selected]"
+msgstr "[Nenhum Selecionado]"
 
-#: ../nanogame_player/nanogame.gd:526
-msgid "Public Domain"
-msgstr "Domínio Público"
-
-#: ../nanogame_player/nanogame.gd:530
-msgid "Non-Free"
-msgstr "Não-Livre"
-
-#: ../nanogames/anagogic_clock/nanogame.json:2
+#: nanogames/anagogic_clock/nanogame.json
 msgid "Anagogic Clock"
 msgstr "Relógio Anagógico"
 
-#: ../nanogames/anagogic_clock/nanogame.json:3
+#: nanogames/anagogic_clock/nanogame.json
 msgid "ADJUST!"
 msgstr "AJUSTE!"
 
-#: ../nanogames/anagogic_clock/nanogame.json:4
+#: nanogames/anagogic_clock/nanogame.json
 msgid ""
 "This peculiar clock seems broken, but its center panel can help you put the "
 "hands where they should be, as long as you know how analog clocks work. You "
@@ -290,23 +141,23 @@ msgstr ""
 "ajudá-lo a colocar os ponteiros no lugar, desde que saiba como relógios "
 "analógicos funcionam. Você SABE, não é?"
 
-#: ../nanogames/anagogic_clock/nanogame.json:9
+#: nanogames/anagogic_clock/nanogame.json
 msgid "Analog"
 msgstr "Analógico"
 
-#: ../nanogames/anagogic_clock/nanogame.json:9
+#: nanogames/anagogic_clock/nanogame.json
 msgid "Time"
 msgstr "Cronômetro"
 
-#: ../nanogames/ballkeep/nanogame.json:2
+#: nanogames/ballkeep/nanogame.json
 msgid "Ballkeep"
 msgstr "Guarda-Bola"
 
-#: ../nanogames/ballkeep/nanogame.json:3
+#: nanogames/ballkeep/nanogame.json
 msgid "KEEP IN!"
 msgstr "MANTENHA!"
 
-#: ../nanogames/ballkeep/nanogame.json:4
+#: nanogames/ballkeep/nanogame.json
 msgid ""
 "That metal ball really wants to get out this place. Why is that? I would "
 "worry more about keeping it within the paddle area until the timer runs out "
@@ -316,19 +167,19 @@ msgstr ""
 "mais em manter ela dentro da área das raquetes até que o cronômetro se "
 "esgote se eu fosse você."
 
-#: ../nanogames/ballkeep/nanogame.json:9
+#: nanogames/ballkeep/nanogame.json
 msgid "Paddle"
 msgstr "Raquete"
 
-#: ../nanogames/buzzing_lunch/nanogame.json:2
+#: nanogames/buzzing_lunch/nanogame.json
 msgid "Buzzing Lunch"
 msgstr "Lanchinho Zumbindo"
 
-#: ../nanogames/buzzing_lunch/nanogame.json:3
+#: nanogames/buzzing_lunch/nanogame.json
 msgid "EAT!"
 msgstr "COMA!"
 
-#: ../nanogames/buzzing_lunch/nanogame.json:4
+#: nanogames/buzzing_lunch/nanogame.json
 msgid ""
 "Did you know that large frogs, such as the Bullfrog, can eat small "
 "marsupials and even other frogs? This one is small however, so just worry "
@@ -338,27 +189,27 @@ msgstr ""
 "e até outras rãs? Está porém é pequena, então só se preocupe em comer essas "
 "mosquinhas deliciosas, evitando as mais indigestíveis."
 
-#: ../nanogames/buzzing_lunch/nanogame.json:9
+#: nanogames/buzzing_lunch/nanogame.json
 msgid "Flies"
 msgstr "Moscas"
 
-#: ../nanogames/buzzing_lunch/nanogame.json:9
+#: nanogames/buzzing_lunch/nanogame.json
 msgid "Frog"
 msgstr "Rã"
 
-#: ../nanogames/buzzing_lunch/nanogame.json:9
+#: nanogames/buzzing_lunch/nanogame.json
 msgid "Swamp"
 msgstr "Pantano"
 
-#: ../nanogames/carnival_shootout/nanogame.json:2
+#: nanogames/carnival_shootout/nanogame.json
 msgid "Carnival Shootout"
 msgstr "Tiroteio no Festival"
 
-#: ../nanogames/carnival_shootout/nanogame.json:3
+#: nanogames/carnival_shootout/nanogame.json
 msgid "HIT!"
 msgstr "ACERTE!"
 
-#: ../nanogames/carnival_shootout/nanogame.json:4
+#: nanogames/carnival_shootout/nanogame.json
 msgid ""
 "The carnival has come to town, and with it, the skill and completely not "
 "rigged game of hitting the targets! Sharp your aim and go for the good ones, "
@@ -368,19 +219,19 @@ msgstr ""
 "não trapaceiro, tiro ao alvo! Afie sua mira e mire nos alvos bons, enquanto "
 "evita os ruins."
 
-#: ../nanogames/carnival_shootout/nanogame.json:9
+#: nanogames/carnival_shootout/nanogame.json
 msgid "Target"
 msgstr "Alvo"
 
-#: ../nanogames/countin_candy/nanogame.json:2
+#: nanogames/countin_candy/nanogame.json
 msgid "Countin' Candy"
 msgstr "Contação-Doce"
 
-#: ../nanogames/countin_candy/nanogame.json:3
+#: nanogames/countin_candy/nanogame.json
 msgid "COUNT!"
 msgstr "CONTE!"
 
-#: ../nanogames/countin_candy/nanogame.json:4
+#: nanogames/countin_candy/nanogame.json
 msgid ""
 "Oh, the horror! Look at all those sweets being dumped right into the floor! "
 "HOW MANY DELICIOUS TREATS WERE MERCILESSLY WASTED?! Well, that's up to you "
@@ -390,31 +241,27 @@ msgstr ""
 "QUANTAS GULOSEIMAS DELICIOSAS FORAM DESPERDIÇADAS SEM PIEDADE?! Bem, isso "
 "cabe a você responder."
 
-#: ../nanogames/countin_candy/nanogame.json:9
+#: nanogames/countin_candy/nanogame.json
 msgid "Counting"
 msgstr "Contagem"
 
-#: ../nanogames/countin_candy/nanogame.json:9
+#: nanogames/countin_candy/nanogame.json
 msgid "Numbers"
 msgstr "Números"
 
-#: ../nanogames/countin_candy/nanogame.json:9
+#: nanogames/countin_candy/nanogame.json
 msgid "Sweet"
 msgstr "Doce"
 
-#: ../nanogames/countin_candy/main.tscn:267
-msgid "× ??"
-msgstr "× ??"
-
-#: ../nanogames/digital_warp/nanogame.json:2
+#: nanogames/digital_warp/nanogame.json
 msgid "Digital Warp"
 msgstr "Dobra Digital"
 
-#: ../nanogames/digital_warp/nanogame.json:3
+#: nanogames/digital_warp/nanogame.json
 msgid "EVADE!"
 msgstr "ESQUIVE!"
 
-#: ../nanogames/digital_warp/nanogame.json:4
+#: nanogames/digital_warp/nanogame.json
 msgid ""
 "The digital world is a place without the limitations of the real one, but "
 "only represented in basic shapes for some reason. Circumvent the incoming "
@@ -426,23 +273,23 @@ msgstr ""
 "(Dados corrompidos? Hackers?) se aproximando do seu veículo (Espaçonave? "
 "Avatar? Sei lá)."
 
-#: ../nanogames/digital_warp/nanogame.json:9
+#: nanogames/digital_warp/nanogame.json
 msgid "Synth"
 msgstr "Synth"
 
-#: ../nanogames/digital_warp/nanogame.json:9
+#: nanogames/digital_warp/nanogame.json
 msgid "Virtual"
 msgstr "Virtual"
 
-#: ../nanogames/gadget_inspection/nanogame.json:2
+#: nanogames/gadget_inspection/nanogame.json
 msgid "Gadget Inspection"
 msgstr "Inspeção de Bugiganga"
 
-#: ../nanogames/gadget_inspection/nanogame.json:3
+#: nanogames/gadget_inspection/nanogame.json
 msgid "CALIBRATE!"
 msgstr "CALIBRE!"
 
-#: ../nanogames/gadget_inspection/nanogame.json:4
+#: nanogames/gadget_inspection/nanogame.json
 msgid ""
 "Machinery needs calibration from time to time, and this one is no different. "
 "Stop the pointer on the mark enough times, so this hunk of metal can go back "
@@ -452,23 +299,23 @@ msgstr ""
 "diferente. Pare o ponteiro na marca na quantidade suficiente, para que esse "
 "pedaço de lata volte a fazer... Seja lá o que faz."
 
-#: ../nanogames/gadget_inspection/nanogame.json:9
+#: nanogames/gadget_inspection/nanogame.json
 msgid "Machine"
 msgstr "Máquina"
 
-#: ../nanogames/gadget_inspection/nanogame.json:9
+#: nanogames/gadget_inspection/nanogame.json
 msgid "Timing"
 msgstr "Afinação"
 
-#: ../nanogames/garden_thyme/nanogame.json:2
+#: nanogames/garden_thyme/nanogame.json
 msgid "Garden Thyme"
 msgstr "Cuidados no Pátio"
 
-#: ../nanogames/garden_thyme/nanogame.json:3
+#: nanogames/garden_thyme/nanogame.json
 msgid "WATER!"
 msgstr "REGUE!"
 
-#: ../nanogames/garden_thyme/nanogame.json:4
+#: nanogames/garden_thyme/nanogame.json
 msgid ""
 "What a beautiful day outside! Perfect timing to give those thirsty flowers "
 "some well deserved water. Just watch out for your, erm, dog(?)... He really "
@@ -478,23 +325,23 @@ msgstr ""
 "uma merecida reguada. Só se cuide com o seu, hum, cachorro(?)... Ele não "
 "gosta de se molhar nem um pouco."
 
-#: ../nanogames/garden_thyme/nanogame.json:9
+#: nanogames/garden_thyme/nanogame.json
 msgid "Dog"
 msgstr "Cão"
 
-#: ../nanogames/garden_thyme/nanogame.json:9
+#: nanogames/garden_thyme/nanogame.json
 msgid "Flowers"
 msgstr "Flores"
 
-#: ../nanogames/gem_enchantment/nanogame.json:2
+#: nanogames/gem_enchantment/nanogame.json
 msgid "Gem Enchantment"
 msgstr "Encanta-Gemas"
 
-#: ../nanogames/gem_enchantment/nanogame.json:3
+#: nanogames/gem_enchantment/nanogame.json
 msgid "ENCHANT!"
 msgstr "ENCANTE!"
 
-#: ../nanogames/gem_enchantment/nanogame.json:4
+#: nanogames/gem_enchantment/nanogame.json
 msgid ""
 "The gems of Katrak, follow the pattern to make them reveal their true magic "
 "power and- No, for the last time, grandpa, those are NOT demonic symbols!"
@@ -502,30 +349,28 @@ msgstr ""
 "As gemas de Katrak, repita o padrão para faze-las revelar o seu verdadeiro "
 "poder mágico e- Não, pela última vez, vovô, isso NÃO são símbolos demoníacos!"
 
-#: ../nanogames/gem_enchantment/nanogame.json:9
+#: nanogames/gem_enchantment/nanogame.json
 msgid "Magic"
 msgstr "Magia"
 
-#: ../nanogames/gem_enchantment/nanogame.json:9
-#: ../nanogames/input_flow/nanogame.json:9
+#: nanogames/gem_enchantment/nanogame.json nanogames/input_flow/nanogame.json
 msgid "Match"
 msgstr "Combine"
 
-#: ../nanogames/gem_enchantment/nanogame.json:9
-#: ../nanogames/input_flow/nanogame.json:9
-#: ../nanogames/suitcase_by_case/nanogame.json:9
+#: nanogames/gem_enchantment/nanogame.json nanogames/input_flow/nanogame.json
+#: nanogames/suitcase_by_case/nanogame.json
 msgid "Memory"
 msgstr "Memória"
 
-#: ../nanogames/gravity_shift/nanogame.json:2
+#: nanogames/gravity_shift/nanogame.json
 msgid "Gravity Shift"
 msgstr "Troca Gravitacional"
 
-#: ../nanogames/gravity_shift/nanogame.json:3
+#: nanogames/gravity_shift/nanogame.json
 msgid "SHIFT!"
 msgstr "MUDE!"
 
-#: ../nanogames/gravity_shift/nanogame.json:4
+#: nanogames/gravity_shift/nanogame.json
 msgid ""
 "The law of gravity may dictate that objects with mass attract each other, "
 "unless you have the power of [insert technobabble here]! So make sure to use "
@@ -537,19 +382,19 @@ msgstr ""
 "questão de usá-lo para desviar dos pilares erguidos, pois as leis do "
 "movimento ainda estão presentes."
 
-#: ../nanogames/gravity_shift/nanogame.json:9
+#: nanogames/gravity_shift/nanogame.json
 msgid "Robot"
 msgstr "Robô"
 
-#: ../nanogames/hop_for_love/nanogame.json:2
+#: nanogames/hop_for_love/nanogame.json
 msgid "Hop for Love"
 msgstr "Amor Saltitante"
 
-#: ../nanogames/hop_for_love/nanogame.json:3
+#: nanogames/hop_for_love/nanogame.json
 msgid "CROSS!"
 msgstr "ATRAVESSE!"
 
-#: ../nanogames/hop_for_love/nanogame.json:4
+#: nanogames/hop_for_love/nanogame.json
 msgid ""
 "Love can make you conquer anything, \"anything\" being a small stream of "
 "water in this case. Help this little rabbit hop across to unite these "
@@ -559,27 +404,27 @@ msgstr ""
 "córrego d'água neste caso. Ajuda este coelhinho a pular até o outro lado "
 "para unir essas fofuras."
 
-#: ../nanogames/hop_for_love/nanogame.json:9
+#: nanogames/hop_for_love/nanogame.json
 msgid "Bunny"
 msgstr "Coelho"
 
-#: ../nanogames/hop_for_love/nanogame.json:9
+#: nanogames/hop_for_love/nanogame.json
 msgid "Rabbit"
 msgstr "Coelho"
 
-#: ../nanogames/hop_for_love/nanogame.json:9
+#: nanogames/hop_for_love/nanogame.json
 msgid "Water"
 msgstr "Água"
 
-#: ../nanogames/input_flow/nanogame.json:2
+#: nanogames/input_flow/nanogame.json
 msgid "Input Flow"
 msgstr "Fluxo de Controle"
 
-#: ../nanogames/input_flow/nanogame.json:3
+#: nanogames/input_flow/nanogame.json
 msgid "REPEAT!"
 msgstr "REPITA!"
 
-#: ../nanogames/input_flow/nanogame.json:4
+#: nanogames/input_flow/nanogame.json
 msgid ""
 "Try to not get too distracted by the beat and pay attention to match the "
 "flow of inputs that appear in the screen."
@@ -587,15 +432,15 @@ msgstr ""
 "Tente não se distrair pela batida e fique atento para igualar o fluxo de "
 "controles que aparecem na tela."
 
-#: ../nanogames/neo_highway/nanogame.json:2
+#: nanogames/neo_highway/nanogame.json
 msgid "Neo Highway"
 msgstr "Neo Rodovia"
 
-#: ../nanogames/neo_highway/nanogame.json:3
+#: nanogames/neo_highway/nanogame.json
 msgid "DODGE!"
 msgstr "ESQUIVE!"
 
-#: ../nanogames/neo_highway/nanogame.json:4
+#: nanogames/neo_highway/nanogame.json
 msgid ""
 "The future is now, old man! Get in your hover car and drive away in the neo "
 "highway. Just be aware of your fellow drivers, which are so reckless that "
@@ -605,27 +450,27 @@ msgstr ""
 "Só fique atento aos seus amigos motoristas, os quais são tão barbeiros que "
 "você poderia jurar que estão mirando em você."
 
-#: ../nanogames/neo_highway/nanogame.json:9
+#: nanogames/neo_highway/nanogame.json
 msgid "Car"
 msgstr "Carro"
 
-#: ../nanogames/neo_highway/nanogame.json:9
+#: nanogames/neo_highway/nanogame.json
 msgid "City"
 msgstr "Cidade"
 
-#: ../nanogames/neo_highway/nanogame.json:9
+#: nanogames/neo_highway/nanogame.json
 msgid "Future"
 msgstr "Futuro"
 
-#: ../nanogames/papercuts/nanogame.json:2
+#: nanogames/papercuts/nanogame.json
 msgid "Papercuts"
 msgstr "Cortes de Papel"
 
-#: ../nanogames/papercuts/nanogame.json:3
+#: nanogames/papercuts/nanogame.json
 msgid "CUTOUT!"
 msgstr "CORTE!"
 
-#: ../nanogames/papercuts/nanogame.json:4
+#: nanogames/papercuts/nanogame.json
 msgid ""
 "How about letting your inner child artist express themselves by cutting a "
 "piece of paper into something barely recognizable? So grab a pair of "
@@ -635,23 +480,23 @@ msgstr ""
 "de papel em algo quase irreconhecível? Então pegue uma tesoura e faça arte! "
 "Só não vai ficar correndo com ela por aí, está bem?"
 
-#: ../nanogames/papercuts/nanogame.json:9
+#: nanogames/papercuts/nanogame.json
 msgid "Crafts"
 msgstr "Trabalhos Manuais"
 
-#: ../nanogames/papercuts/nanogame.json:9
+#: nanogames/papercuts/nanogame.json
 msgid "Precision"
 msgstr "Precisão"
 
-#: ../nanogames/punchbag_wallop/nanogame.json:2
+#: nanogames/punchbag_wallop/nanogame.json
 msgid "Punchbag Wallop"
 msgstr "Sacos de Pancadaria"
 
-#: ../nanogames/punchbag_wallop/nanogame.json:3
+#: nanogames/punchbag_wallop/nanogame.json
 msgid "PUNCH!"
 msgstr "SOQUE!"
 
-#: ../nanogames/punchbag_wallop/nanogame.json:4
+#: nanogames/punchbag_wallop/nanogame.json
 msgid ""
 "Give those punching bags a good ol' pummeling by mashing the action button "
 "till they're torn apart! Careful though, some of them can swing in "
@@ -661,23 +506,23 @@ msgstr ""
 "botão de ação até que eles se rasguem! Mas cuidado, alguns deles podem "
 "balançar de maneiras inesperadas."
 
-#: ../nanogames/punchbag_wallop/nanogame.json:9
+#: nanogames/punchbag_wallop/nanogame.json
 msgid "Boxing"
 msgstr "Boxing"
 
-#: ../nanogames/punchbag_wallop/nanogame.json:9
+#: nanogames/punchbag_wallop/nanogame.json
 msgid "Old"
 msgstr "Antigo"
 
-#: ../nanogames/rope_hop/nanogame.json:2
+#: nanogames/rope_hop/nanogame.json
 msgid "Rope Hop"
 msgstr "Pulo Hop"
 
-#: ../nanogames/rope_hop/nanogame.json:3
+#: nanogames/rope_hop/nanogame.json
 msgid "JUMP!"
 msgstr "PULE!"
 
-#: ../nanogames/rope_hop/nanogame.json:4
+#: nanogames/rope_hop/nanogame.json
 msgid ""
 "What a better combination than rope jumping and the freestyle dancing of hip "
 "hop? Just worry about the rope first, but get ready for some challengers "
@@ -687,23 +532,23 @@ msgstr ""
 "hop? Se preocupe com a corda primeiro, mas prepare-se para alguns "
 "desafiantes depois."
 
-#: ../nanogames/rope_hop/nanogame.json:9
+#: nanogames/rope_hop/nanogame.json
 msgid "Hip Hop"
 msgstr "Hip Hop"
 
-#: ../nanogames/rope_hop/nanogame.json:9
+#: nanogames/rope_hop/nanogame.json
 msgid "Jump Rope"
 msgstr "Pular Corda"
 
-#: ../nanogames/shuffle_dance/nanogame.json:2
+#: nanogames/shuffle_dance/nanogame.json
 msgid "Shuffle Dance"
 msgstr "Dança do Baralho"
 
-#: ../nanogames/shuffle_dance/nanogame.json:3
+#: nanogames/shuffle_dance/nanogame.json
 msgid "PAY ATTENTION!"
 msgstr "PRESTE ATENÇÃO!"
 
-#: ../nanogames/shuffle_dance/nanogame.json:4
+#: nanogames/shuffle_dance/nanogame.json
 msgid ""
 "Eyes on the prize, baby! Follow where the first flipped card goes, and "
 "select it when all the shuffling is done. The thrill of testing basic "
@@ -713,23 +558,23 @@ msgstr ""
 "selecione-a quando o embaralhamento acabar. A emoção de testar o básico de "
 "atenção sem perder o seu dinheiro!"
 
-#: ../nanogames/shuffle_dance/nanogame.json:9
+#: nanogames/shuffle_dance/nanogame.json
 msgid "Cards"
 msgstr "Cartas"
 
-#: ../nanogames/shuffle_dance/nanogame.json:9
+#: nanogames/shuffle_dance/nanogame.json
 msgid "Deck"
 msgstr "Baralho"
 
-#: ../nanogames/suitcase_by_case/nanogame.json:2
+#: nanogames/suitcase_by_case/nanogame.json
 msgid "Suitcase-by-Case"
 msgstr "Para Qual Mala"
 
-#: ../nanogames/suitcase_by_case/nanogame.json:3
+#: nanogames/suitcase_by_case/nanogame.json
 msgid "FIND!"
 msgstr "ACHE!"
 
-#: ../nanogames/suitcase_by_case/nanogame.json:4
+#: nanogames/suitcase_by_case/nanogame.json
 msgid ""
 "Now, where is that baggage? It was certainly blue, or maybe red? It was a "
 "briefcase, or was it actually a backpack?! It seems that your memory looks "
@@ -739,24 +584,24 @@ msgstr ""
 "Era uma maleta, ou será que era uma mochila?! Parece que sua memória está "
 "tão boa quanto as chances que sua bagagem foi tratada com cuidado."
 
-#: ../nanogames/suitcase_by_case/nanogame.json:9
-#: ../nanogames/thing_factory/nanogame.json:9
+#: nanogames/suitcase_by_case/nanogame.json
+#: nanogames/thing_factory/nanogame.json
 msgid "Attention"
 msgstr "Atenção"
 
-#: ../nanogames/suitcase_by_case/nanogame.json:9
+#: nanogames/suitcase_by_case/nanogame.json
 msgid "Baggage"
 msgstr "Bagagem"
 
-#: ../nanogames/thing_factory/nanogame.json:2
+#: nanogames/thing_factory/nanogame.json
 msgid "Thing Factory"
 msgstr "Fábrica de Coisas"
 
-#: ../nanogames/thing_factory/nanogame.json:3
+#: nanogames/thing_factory/nanogame.json
 msgid "VALIDATE!"
 msgstr "VALIDE!"
 
-#: ../nanogames/thing_factory/nanogame.json:4
+#: nanogames/thing_factory/nanogame.json
 msgid ""
 "The thing is, things let's us do all sort of things. Our thing is to make "
 "things, so help eliminate the wrong things, because correctness is our kind "
@@ -766,19 +611,19 @@ msgstr ""
 "fazer coisas, então nos ajude a eliminar as coisas erradas, porque exatidão "
 "é coisa nossa."
 
-#: ../nanogames/thing_factory/nanogame.json:9
+#: nanogames/thing_factory/nanogame.json
 msgid "Conveyor"
 msgstr "Esteira"
 
-#: ../nanogames/void_avoider/nanogame.json:2
+#: nanogames/void_avoider/nanogame.json
 msgid "Void Avoider"
 msgstr "Desvio no Vazio"
 
-#: ../nanogames/void_avoider/nanogame.json:3
+#: nanogames/void_avoider/nanogame.json
 msgid "AVOID!"
 msgstr "DESVIE!"
 
-#: ../nanogames/void_avoider/nanogame.json:4
+#: nanogames/void_avoider/nanogame.json
 msgid ""
 "Space, the final frontier, and apparently filled with black holes that have "
 "no regard to the laws of physics. Make sure the spaceship stays out of their "
@@ -788,31 +633,27 @@ msgstr ""
 "estão nem aí para as leis da física. Garanta que a espaçonave fique fora do "
 "caminho deles!"
 
-#: ../nanogames/void_avoider/nanogame.json:9
+#: nanogames/void_avoider/nanogame.json
 msgid "Alien"
 msgstr "Alienígena"
 
-#: ../nanogames/void_avoider/nanogame.json:9
+#: nanogames/void_avoider/nanogame.json
 msgid "Black Hole"
 msgstr "Buraco Negro"
 
-#: ../nanogames/void_avoider/nanogame.json:9
+#: nanogames/void_avoider/nanogame.json
 msgid "Dodge"
 msgstr "Desvie"
 
-#: ../nanogames/void_avoider/nanogame.json:9
-msgid "Space"
-msgstr "Espaço"
-
-#: ../nanogames/woozy_chomper/nanogame.json:2
+#: nanogames/woozy_chomper/nanogame.json
 msgid "Woozy Chomper"
 msgstr "Malucão Mastigão"
 
-#: ../nanogames/woozy_chomper/nanogame.json:3
+#: nanogames/woozy_chomper/nanogame.json
 msgid "CHOMP!"
 msgstr "COMA!"
 
-#: ../nanogames/woozy_chomper/nanogame.json:4
+#: nanogames/woozy_chomper/nanogame.json
 msgid ""
 "Woozy hungry. Help Woozy eat fruit, yummy! Help Woozy not eat Woozy, not "
 "yummy!"
@@ -820,21 +661,23 @@ msgstr ""
 "Malucão com fome. Ajuda Malucão comer fruta, gostoso! Ajuda Malucão não "
 "comer Malucão, não gostoso!"
 
-#: ../nanogames/woozy_chomper/nanogame.json:9
+#: nanogames/woozy_chomper/nanogame.json
 msgid "Creature"
 msgstr "Criatura"
 
-#: ../nanogames/woozy_chomper/nanogame.json:9
+#: nanogames/woozy_chomper/nanogame.json
 msgid "Fruit"
 msgstr "Fruta"
 
-#: ../places/arcade_machine/arcade_machine.gd:91 ../places/lobby/lobby.gd:73
-#: ../places/lobby/buy_menu/buy_menu.gd:44
-#: ../places/lobby/buy_menu/buy_menu.gd:52
+#: places/arcade_machine/arcade_machine.tscn
+#: places/arcade_machine/arcade_machine.gd places/lobby/lobby.tscn
+#: places/lobby/lobby.gd places/lobby/buy_menu/buy_menu.tscn
+#: places/lobby/buy_menu/buy_menu.gd
 msgid "Coming Soon"
 msgstr "Em Breve"
 
-#: ../places/arcade_machine/arcade_machine.gd:495
+#: places/arcade_machine/arcade_machine.tscn
+#: places/arcade_machine/arcade_machine.gd
 msgid ""
 "An error occured while attempting to load the nanogame \"%s\", likely caused "
 "by it not being properly configured."
@@ -842,7 +685,8 @@ msgstr ""
 "Um erro ocorreu na tentativa de carregar o nanojogo \"%s\", provavelmente "
 "causado pelo mesmo não estando devidamente configurado."
 
-#: ../places/arcade_machine/arcade_machine.gd:502
+#: places/arcade_machine/arcade_machine.tscn
+#: places/arcade_machine/arcade_machine.gd
 msgid ""
 "\n"
 "\n"
@@ -852,7 +696,8 @@ msgstr ""
 "\n"
 "Por favor, reporte o bug no [url=%s]issue tracker[/url]."
 
-#: ../places/arcade_machine/arcade_machine.gd:507
+#: places/arcade_machine/arcade_machine.tscn
+#: places/arcade_machine/arcade_machine.gd
 msgid ""
 "\n"
 "\n"
@@ -866,55 +711,54 @@ msgstr ""
 "então o bug deverá ser reportado para o(s) seu(s) criador(es). Cheque as "
 "informações no \"Sobre\" do nanojogo."
 
-#: ../places/arcade_machine/arcade_machine.tscn:320
+#: places/arcade_machine/arcade_machine.tscn
 msgid "Play"
 msgstr "Jogar"
 
-#: ../places/arcade_machine/arcade_machine.tscn:328
+#: places/arcade_machine/arcade_machine.tscn
 msgid "Customize"
 msgstr "Customizar"
 
-#: ../places/arcade_machine/arcade_machine.tscn:335
+#: places/arcade_machine/arcade_machine.tscn
 msgid "Statistics"
 msgstr "Estatísticas"
 
-#: ../places/arcade_machine/arcade_machine.tscn:344
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1222
-#: ../places/lobby/lobby.tscn:260
+#: places/arcade_machine/arcade_machine.tscn
+#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn places/lobby/lobby.tscn
 msgid "Settings"
 msgstr "Configuração"
 
-#: ../places/arcade_machine/arcade_machine.tscn:355
+#: places/arcade_machine/arcade_machine.tscn
 msgid "Exit"
 msgstr "Sair"
 
-#: ../places/arcade_machine/arcade_machine.tscn:381
-#: ../places/lobby/buy_menu/buy_menu.tscn:68
+#: places/arcade_machine/arcade_machine.tscn
+#: places/lobby/buy_menu/buy_menu.tscn
 msgid "Go back."
 msgstr "Voltar."
 
-#: ../places/arcade_machine/arcade_machine.tscn:405
+#: places/arcade_machine/arcade_machine.tscn
 msgid "Start playing."
 msgstr "Começar a jogar."
 
-#: ../places/arcade_machine/arcade_machine.tscn:432
-#: ../places/lobby/buy_menu/buy_menu.tscn:93
+#: places/arcade_machine/arcade_machine.tscn
+#: places/lobby/buy_menu/buy_menu.tscn
 msgid "Ticket quantity."
 msgstr "Quantidade de bilhetes."
 
-#: ../places/arcade_machine/arcade_machine.tscn:471
+#: places/arcade_machine/arcade_machine.tscn
 msgid "See the basic tutorial."
 msgstr "Ver o tutorial básico."
 
-#: ../places/arcade_machine/arcade_machine.tscn:485
+#: places/arcade_machine/arcade_machine.tscn
 msgid "Switch from official to community made nanogames."
 msgstr "Alterne dos nanojogos oficiais para os da comunidade."
 
-#: ../places/arcade_machine/arcade_machine.tscn:486
+#: places/arcade_machine/arcade_machine.tscn
 msgid "Community Mode"
 msgstr "Modo Comunidade"
 
-#: ../places/arcade_machine/arcade_machine.tscn:539
+#: places/arcade_machine/arcade_machine.tscn
 msgid ""
 "[center][b]ATTENTION![/b][/center]\n"
 "\n"
@@ -938,7 +782,7 @@ msgstr ""
 "\n"
 "Bilhetes também não serão entregues quando jogá-los."
 
-#: ../places/arcade_machine/arcade_machine.tscn:550
+#: places/arcade_machine/arcade_machine.tscn
 msgid ""
 "[center][b]Need Some Help?[/b][/center]\n"
 "\n"
@@ -952,261 +796,120 @@ msgstr ""
 "uma olhada no tutorial[/b] primeiro. Você pode acessá-lo a qualquer momento "
 "clicando no botão [b]\"?\"[/b] no canto inferior esquerdo."
 
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:118
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:140
-#: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:114
-msgid "Input: %s"
-msgstr "Controle: %s"
-
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:165
-msgid "Starting"
-msgstr "Começando"
-
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:199
-msgid "Victory!"
-msgstr "Vitória!"
-
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:236
-msgid "Failure!"
-msgstr "Fracasso!"
-
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:573
-msgid "Up Next:"
-msgstr "A Seguir:"
-
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:576
-#: ../places/arcade_machine/nanogame_selection/nanogame_selection.gd:166
-#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:136
-#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:248
-#: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:68
-#: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:152
+#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
+#: places/arcade_machine/nanogame_selection/nanogame_selection.tscn
+#: places/arcade_machine/nanogame_selection/nanogame_selection.gd
+#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd
 msgid "[No Name]"
 msgstr "[Sem Nome]"
 
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:599
-#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:147
-#: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:76
-#: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:162
+#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
+#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd
 msgid "[No Kickoff]"
 msgstr "[Sem Pontapé]"
 
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:617
-#: ../places/lobby/buy_menu/submenus/nanogames/type_dialog.gd:78
+#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
+#: places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd
+msgid "Input: %s"
+msgstr "Controle: %s"
+
+#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
+#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.gd
+msgid "[No Description]"
+msgstr "[Sem Descrição]"
+
+#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
+msgid "Starting"
+msgstr "Começando"
+
+#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
+msgid "Victory!"
+msgstr "Vitória!"
+
+#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
+msgid "Failure!"
+msgstr "Fracasso!"
+
+#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
+msgid "Up Next:"
+msgstr "A Seguir:"
+
+#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
+#: places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
 msgid "Timer:"
 msgstr "Cronômetro:"
 
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.gd:647
+#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
 msgid "Game Over"
 msgstr "Fim de Jogo"
 
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:929
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:937
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1135
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1143
+#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
 msgid "Difficulty"
 msgstr "Dificuldade"
 
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:953
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:961
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1158
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1166
+#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
 msgid "Speed"
 msgstr "Velocidade"
 
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:977
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:985
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1181
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1189
+#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
 msgid "Energy"
 msgstr "Energia"
 
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1069
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1327
+#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
 msgid "Score:"
 msgstr "Pontuação:"
 
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1090
+#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
 msgid "Pause the nanogame."
 msgstr "Pausar o nanojogo."
 
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1206
+#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
 msgid "Paused"
 msgstr "Pausado"
 
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1230
+#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
 msgid "Continue"
 msgstr "Continuar"
 
-#: ../places/arcade_machine/nanogame_hud/nanogame_hud.tscn:1239
+#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
 msgid "Stop"
 msgstr "Parar"
 
-#: ../places/arcade_machine/nanogame_hud/messages.json:3
-msgid "And so it begins!"
-msgstr "E assim começa!"
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:4
-msgid "Better get ready!"
-msgstr "Melhor se preparar!"
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:5
-msgid "Buckle up!"
-msgstr "Se segura!"
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:6
-msgid "Here we go!"
-msgstr "Lá vamos nós!"
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:7
-msgid "Let's begin!"
-msgstr "Vamos começar!"
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:8
-msgid "Lock and load!"
-msgstr "Preparar e apontar!"
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:9
-msgid "Showtime!"
-msgstr "Hora do show!"
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:12
-msgid "Don't get cocky!"
-msgstr "Não se exiba muito!"
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:13
-msgid "Heck yes!"
-msgstr "Claro que sim!"
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:14
-msgid "Keep it up!"
-msgstr "Continua assim!"
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:15
-msgid "Nailed it!"
-msgstr "Na mosca!"
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:16
-msgid "Nice one!"
-msgstr "Boa!"
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:17
-msgid "Now we're talking!"
-msgstr "Agora sim!"
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:18
-msgid "Piece of cake!"
-msgstr "Moleza!"
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:19
-msgid "There we go!"
-msgstr "Isso aí!"
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:20
-msgid "You make it look easy!"
-msgstr "Você faz parecer fácil!"
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:21
-msgid "You're a natural!"
-msgstr "Você nasceu para isso!"
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:24
-msgid "Alright, time to really test those skills!"
-msgstr "Beleza, hora de realmente testar essas habilidades!"
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:25
-msgid "Fine, let's crank it up a notch!"
-msgstr "Tudo bem, vamos aumentar o nível!"
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:26
-msgid "Good job, but how about this!"
-msgstr "Bom trabalho, mas que tal isso!"
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:27
-msgid "Too easy? Let's change that then!"
-msgstr "Moleza? Vamos mudar isso!"
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:30
-msgid "Could have gone better..."
-msgstr "Podia ter sido melhor..."
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:31
-msgid "Close, but no cigar..."
-msgstr "Quase, mas não foi..."
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:32
-msgid "I felt that one..."
-msgstr "Eu senti essa..."
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:33
-msgid "It happens..."
-msgstr "Acontece..."
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:34
-msgid "I'm sure nobody saw that..."
-msgstr "Certeza de que ninguém viu essa..."
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:35
-msgid "Keep it together..."
-msgstr "Aguenta aí..."
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:36
-msgid "Not your finest moment..."
-msgstr "Não foi seu melhor momento..."
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:37
-msgid "That gotta sting..."
-msgstr "Essa doeu..."
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:38
-msgid "Too bad..."
-msgstr "Que pena..."
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:39
-msgid "Welp, that sucks..."
-msgstr "Bem, mas que droga..."
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:42
-msgid "End of the line!"
-msgstr "Fim da linha!"
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:43
-msgid "Good hustle!"
-msgstr "Boa partida!"
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:44
-msgid "See you next round!"
-msgstr "Te vejo na próxima rodada!"
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:45
-msgid "Thanks for playing!"
-msgstr "Obrigado por jogar!"
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:46
-msgid "That's a wrap!"
-msgstr "Acaba aqui!"
-
-#: ../places/arcade_machine/nanogame_hud/messages.json:47
-msgid "That's all, folks!"
-msgstr "Isso é tudo, pessoal!"
-
-#: ../places/arcade_machine/nanogame_selection/nanogame_selection.gd:54
+#: places/arcade_machine/nanogame_selection/nanogame_selection.tscn
+#: places/arcade_machine/nanogame_selection/nanogame_selection.gd
 msgid "Inputs"
 msgstr "Controles"
 
-#: ../places/arcade_machine/nanogame_selection/nanogame_selection.gd:60
+#: places/arcade_machine/nanogame_selection/nanogame_selection.tscn
+#: places/arcade_machine/nanogame_selection/nanogame_selection.gd
 msgid "Timers"
 msgstr "Cronômetros"
 
-#: ../places/arcade_machine/nanogame_selection/nanogame_selection.gd:330
-#: ../places/lobby/buy_menu/submenus/nanogames/specific_dialog.gd:69
+#: places/arcade_machine/nanogame_selection/nanogame_selection.tscn
+#: places/arcade_machine/nanogame_selection/nanogame_selection.gd
+#: places/lobby/buy_menu/submenus/nanogames/specific_modal/specific_modal.tscn
 msgid "No nanogames found."
 msgstr "Nenhum nanojogo encontrado."
 
-#: ../places/arcade_machine/nanogame_selection/nanogame_selection.gd:333
+#: places/arcade_machine/nanogame_selection/nanogame_selection.tscn
+#: places/arcade_machine/nanogame_selection/nanogame_selection.gd
 msgid "No nanogames available."
 msgstr "Não há nanojogos disponíveis."
 
-#: ../places/arcade_machine/nanogame_selection/nanogame_selection.gd:338
+#: places/arcade_machine/nanogame_selection/nanogame_selection.tscn
+#: places/arcade_machine/nanogame_selection/nanogame_selection.gd
 msgid ""
 "Place them in the \"[url=%s]%s[/url]\" directory,\n"
 "then restart the game."
@@ -1214,114 +917,16 @@ msgstr ""
 "Coloque-os na pasta \"[url=%s]%s[/url]\",\n"
 "e então reinicie o jogo."
 
-#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:40
-#: ../places/lobby/lobby.tscn:270 ../places/lobby/about_dialog.gd:78
-msgid "About"
-msgstr "Sobre"
-
-#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:52
-msgid ""
-"The practice mode lets your sharpen your skills on a particular nanogame, "
-"without needing to worry about energy points.\n"
-"\n"
-"Be aware that tickets will not be given, and statistics will not be updated."
-msgstr ""
-"O modo de prática lhe deixa afiar as suas habilidades em um nanojogo "
-"particular, sem precisar se preocupar com pontos de energia.\n"
-"\n"
-"Esteja ciente que bilhetes não serão entregues, e estatísticas não serão "
-"atualizadas."
-
-#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:66
-msgid "Choose Start Difficulty"
-msgstr "Escolher Dificuldade Inicial"
-
-#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:77
-msgid "Practice Mode"
-msgstr "Modo de Prática"
-
-#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:93
-#: ../places/lobby/about_dialog.gd:100
-msgid "Third-party"
-msgstr "Terceiros"
-
-#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:146
-#: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:75
-msgid "\"%s\""
-msgstr "\"%s\""
-
-#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:156
-#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:256
-#: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:84
-#: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:173
-#: ../places/lobby/about_dialog.gd:300
-msgid "By %s"
-msgstr "Por %s"
-
-#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:157
-#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:257
-#: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:85
-#: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:174
-msgid "[No Author]"
-msgstr "[Sem Autor]"
-
-#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:165
-#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:272
-#: ../places/lobby/about_dialog.gd:308
-msgid "Source"
-msgstr "Fonte"
-
-#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:170
-#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:276
-msgid "[No Source]"
-msgstr "[Sem Fonte]"
-
-#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:181
-msgid "[No Description]"
-msgstr "[Sem Descrição]"
-
-#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:190
-msgid "[b]Input:[/b] %s"
-msgstr "[b]Controle:[/b] %s"
-
-#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:196
-msgid "[b]Timer:[/b] %s"
-msgstr "[b]Cronômetro:[/b] %s"
-
-#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:202
-msgid "[b]Tags:[/b] %s"
-msgstr "[b]Etiquetas:[/b] %s"
-
-#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:203
-msgid "[None]"
-msgstr "[Nenhum]"
-
-#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:212
-msgid "[b]Code License:[/b] %s"
-msgstr "[b]Licença do Código:[/b] %s"
-
-#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:222
-msgid "[b]Assets License:[/b] %s"
-msgstr "[b]Licença da Mídia:[/b] %s"
-
-#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:288
-msgid "No third-party resources used."
-msgstr "Sem uso de recursos por terceiros."
-
-#: ../places/arcade_machine/nanogame_selection/about_nanogame_dialog.gd:304
-msgid "Difficulty %d"
-msgstr "Dificuldade %d"
-
-#: ../places/arcade_machine/nanogame_selection/nanogame_selection.tscn:56
-#: ../places/lobby/buy_menu/submenus/nanogames/specific_dialog.gd:51
+#: places/arcade_machine/nanogame_selection/nanogame_selection.tscn
+#: places/lobby/buy_menu/submenus/nanogames/specific_modal/specific_modal.tscn
 msgid "Search"
 msgstr "Procurar"
 
-#: ../places/arcade_machine/nanogame_selection/nanogame_selection.tscn:79
+#: places/arcade_machine/nanogame_selection/nanogame_selection.tscn
 msgid "Filter"
 msgstr "Filtrar"
 
-#: ../places/arcade_machine/nanogame_selection/nanogame_selection.tscn:87
+#: places/arcade_machine/nanogame_selection/nanogame_selection.tscn
 msgid ""
 "Select random nanogames based on filtered results.\n"
 "Available spots will be taken, but if it's full, everything\n"
@@ -1331,23 +936,23 @@ msgstr ""
 "filtrados. Espaços disponíveis serão pegos, mas se\n"
 "preenchido, tudo é randomizado."
 
-#: ../places/arcade_machine/nanogame_selection/nanogame_selection.tscn:128
+#: places/arcade_machine/nanogame_selection/nanogame_selection.tscn
 msgid "Go to first page."
 msgstr "Ir para a primeira página."
 
-#: ../places/arcade_machine/nanogame_selection/nanogame_selection.tscn:136
+#: places/arcade_machine/nanogame_selection/nanogame_selection.tscn
 msgid "Go to previous page."
 msgstr "Ir para a página anterior."
 
-#: ../places/arcade_machine/nanogame_selection/nanogame_selection.tscn:156
+#: places/arcade_machine/nanogame_selection/nanogame_selection.tscn
 msgid "Go to next page."
 msgstr "Ir para a próxima página."
 
-#: ../places/arcade_machine/nanogame_selection/nanogame_selection.tscn:165
+#: places/arcade_machine/nanogame_selection/nanogame_selection.tscn
 msgid "Go to last page."
 msgstr "Ir para a última página."
 
-#: ../places/arcade_machine/nanogame_selection/nanogame_selection.tscn:202
+#: places/arcade_machine/nanogame_selection/nanogame_selection.tscn
 msgid ""
 "[center][b]Search Help[/b][/center]\n"
 "\n"
@@ -1379,63 +984,133 @@ msgstr ""
 "[b]•[/b] Colocar \"[b]*[/b]\" no começo de uma palavra-chave fará com que "
 "todos os resultados devam conter a palavra-chave para ser válido."
 
-#: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd:130
+#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.tscn
+msgid ""
+"The practice mode lets your sharpen your skills on a particular nanogame, "
+"without needing to worry about energy points.\n"
+"\n"
+"Be aware that tickets will not be given, and statistics will not be updated."
+msgstr ""
+"O modo de prática lhe deixa afiar as suas habilidades em um nanojogo "
+"particular, sem precisar se preocupar com pontos de energia.\n"
+"\n"
+"Esteja ciente que bilhetes não serão entregues, e estatísticas não serão "
+"atualizadas."
+
+#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.tscn
+msgid "Choose Start Difficulty"
+msgstr "Escolher Dificuldade Inicial"
+
+#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.gd
+msgid "Practice Mode"
+msgstr "Modo de Prática"
+
+#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd
+msgid "\"%s\""
+msgstr "\"%s\""
+
+#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd
+#: places/lobby/about_modal/about_modal.gd
+msgid "By %s"
+msgstr "Por %s"
+
+#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd
+msgid "[No Author]"
+msgstr "[Sem Autor]"
+
+#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/lobby/about_modal/about_modal.gd
+msgid "Source"
+msgstr "Fonte"
+
+#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.gd
+msgid "[No Source]"
+msgstr "[Sem Fonte]"
+
+#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.gd
+msgid "[b]Input:[/b] %s"
+msgstr "[b]Controle:[/b] %s"
+
+#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.gd
+msgid "[b]Timer:[/b] %s"
+msgstr "[b]Cronômetro:[/b] %s"
+
+#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.gd
+msgid "[b]Tags:[/b] %s"
+msgstr "[b]Etiquetas:[/b] %s"
+
+#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.gd
+msgid "[None]"
+msgstr "[Nenhum]"
+
+#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.gd
+msgid "[b]Code License:[/b] %s"
+msgstr "[b]Licença do Código:[/b] %s"
+
+#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.gd
+msgid "[b]Assets License:[/b] %s"
+msgstr "[b]Licença da Mídia:[/b] %s"
+
+#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.gd
+msgid "No third-party resources used."
+msgstr "Sem uso de recursos por terceiros."
+
+#: places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd
 msgid "Timer: %s"
 msgstr "Cronômetro: %s"
 
-#: ../places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.tscn:111
-msgid ""
-"Show more information about the nanogame.\n"
-"Practice Mode can also be accessed here."
+#: places/arcade_machine/statistics/statistics.tscn
+msgid "-"
 msgstr ""
-"Mostrar mais informações sobre o nanojogo.\n"
-"O Modo de Prática também pode ser acessado aqui."
 
-#: ../places/arcade_machine/statistics/statistics.tscn:27
+#: places/arcade_machine/statistics/statistics.tscn
 msgid "Best Scores"
 msgstr "Melhores Pontuações"
 
-#: ../places/arcade_machine/statistics/statistics.tscn:45
+#: places/arcade_machine/statistics/statistics.tscn
 msgid "1º:"
 msgstr "1º:"
 
-#: ../places/arcade_machine/statistics/statistics.tscn:53
+#: places/arcade_machine/statistics/statistics.tscn
 msgid "2º:"
 msgstr "2º:"
 
-#: ../places/arcade_machine/statistics/statistics.tscn:61
+#: places/arcade_machine/statistics/statistics.tscn
 msgid "3º:"
 msgstr "3º:"
 
-#: ../places/arcade_machine/statistics/statistics.tscn:109
+#: places/arcade_machine/statistics/statistics.tscn
 msgid "4º:"
 msgstr "4º:"
 
-#: ../places/arcade_machine/statistics/statistics.tscn:117
+#: places/arcade_machine/statistics/statistics.tscn
 msgid "5º:"
 msgstr "5º:"
 
-#: ../places/arcade_machine/statistics/statistics.tscn:125
+#: places/arcade_machine/statistics/statistics.tscn
 msgid "6º:"
 msgstr "6º:"
 
-#: ../places/arcade_machine/statistics/statistics.tscn:163
+#: places/arcade_machine/statistics/statistics.tscn
 msgid "Nanogames Played"
 msgstr "Nanojogos Jogados"
 
-#: ../places/arcade_machine/statistics/statistics.tscn:181
+#: places/arcade_machine/statistics/statistics.tscn
 msgid "Total:"
 msgstr "Total:"
 
-#: ../places/arcade_machine/statistics/statistics.tscn:189
+#: places/arcade_machine/statistics/statistics.tscn
 msgid "Won / Lost:"
 msgstr "Vencidos / Perdidos:"
 
-#: ../places/arcade_machine/statistics/statistics.tscn:197
+#: places/arcade_machine/statistics/statistics.tscn
 msgid "Best Win Streak:"
 msgstr "Melhor Seq. de Vitórias:"
 
-#: ../places/arcade_machine/tutorial/tutorial.tscn:39
+#: places/arcade_machine/tutorial/tutorial.tscn
 msgid ""
 "[b]Welcome to Librerama![/b] This tutorial will show you the basics on how "
 "play your nanogames (our special nickname for \"mini-games\").\n"
@@ -1449,7 +1124,7 @@ msgstr ""
 "[b]Use os botões abaixo para navegar através das páginas[/b], e vamos "
 "começar!"
 
-#: ../places/arcade_machine/tutorial/tutorial.tscn:52
+#: places/arcade_machine/tutorial/tutorial.tscn
 msgid ""
 "When you press the [b]\"Play\"[/b] button, this screen will appear. Here you "
 "will [b]pick the nanogames you want to play[/b] (all boxes on the right need "
@@ -1466,7 +1141,7 @@ msgstr ""
 "[center][img]res://places/arcade_machine/tutorial/_assets/"
 "selecting_nanogames.png[/img][/center]"
 
-#: ../places/arcade_machine/tutorial/tutorial.tscn:65
+#: places/arcade_machine/tutorial/tutorial.tscn
 msgid ""
 "Now the game truly begins! Each time [b]you will be shown what nanogame is "
 "coming next and its objective[/b]. The nanogames only last for a few "
@@ -1482,7 +1157,7 @@ msgstr ""
 "[center][img]res://places/arcade_machine/tutorial/_assets/kickoff.png[/img][/"
 "center]"
 
-#: ../places/arcade_machine/tutorial/tutorial.tscn:78
+#: places/arcade_machine/tutorial/tutorial.tscn
 msgid ""
 "After winning (or losing) a nanogame, keep an eye at those indicators on the "
 "top. They indicate respectively: the [b]difficulty[/b], [b]speed[/b], and "
@@ -1506,7 +1181,7 @@ msgstr ""
 "[center][img]res://places/arcade_machine/tutorial/_assets/status_indicators."
 "png[/img][/center]"
 
-#: ../places/arcade_machine/tutorial/tutorial.tscn:95
+#: places/arcade_machine/tutorial/tutorial.tscn
 msgid ""
 "Once the inevitable happens and you get a game over (or just quit), [b]your "
 "score will be converted into tickets[/b]. They can be used to buy lots of "
@@ -1527,7 +1202,7 @@ msgstr ""
 "[center][img]res://places/arcade_machine/tutorial/_assets/ending.png[/img][/"
 "center]"
 
-#: ../places/intro/intro.gd:49
+#: places/intro/intro.tscn places/intro/intro.gd
 msgid ""
 "[center][b]THIS IS A WORK IN PROGRESS![/b][/center]\n"
 "\n"
@@ -1545,9 +1220,15 @@ msgstr ""
 "...\n"
 "Você vai ignorar tudo o que eu escrevi, não é?"
 
-#: ../places/intro/intro.gd:63
+#: places/intro/intro.tscn places/intro/intro.gd
+#, fuzzy
+#| msgid ""
+#| "[center][b]Can't Access User Data Directory![/b][/center]\n"
+#| "\n"
+#| "The user data directory is non-persistent, this means that [b]saving data "
+#| "will not be possible[/b]."
 msgid ""
-"[center][b]Can't Access User Data Directory![/b][/center]\n"
+"[center][b]Can't Access User Data DirAccess![/b][/center]\n"
 "\n"
 "The user data directory is non-persistent, this means that [b]saving data "
 "will not be possible[/b]."
@@ -1557,7 +1238,7 @@ msgstr ""
 "A pasta de dados do usuário não é persistente, isso significa que [b]salvar "
 "o jogo não será possível[/b]."
 
-#: ../places/intro/intro.gd:71
+#: places/intro/intro.tscn places/intro/intro.gd
 msgid ""
 "Make sure that you have third-party cookies enabled and that you're not in "
 "privacy mode."
@@ -1565,43 +1246,39 @@ msgstr ""
 "Verifique que cookies de terceiros estejam permitidos e que não esteja em "
 "modo privado."
 
-#: ../places/lobby/lobby.gd:60
+#: places/lobby/lobby.tscn places/lobby/lobby.gd
 msgid "Locked"
 msgstr "Bloqueado"
 
-#: ../places/lobby/lobby.tscn:191 ../places/lobby/buy_menu/buy_menu.tscn:78
-msgid "Buy"
-msgstr "Comprar"
-
-#: ../places/lobby/lobby.tscn:198
-msgid "Talk"
-msgstr "Conversar"
-
-#: ../places/lobby/lobby.tscn:219
+#: places/lobby/lobby.tscn places/lobby/lobby.gd
 msgid "Arcade"
 msgstr "Fliperama"
 
-#: ../places/lobby/lobby.tscn:227
+#: places/lobby/lobby.tscn places/lobby/buy_menu/buy_menu.tscn
+msgid "Buy"
+msgstr "Comprar"
+
+#: places/lobby/lobby.tscn
+msgid "Talk"
+msgstr "Conversar"
+
+#: places/lobby/lobby.tscn
 msgid "Backpack"
 msgstr "Mochila"
 
-#: ../places/lobby/lobby.tscn:243
+#: places/lobby/lobby.tscn
 msgid "Quit"
 msgstr "Sair"
 
-#: ../places/lobby/about_dialog.gd:85
-msgid "Donate"
-msgstr "Doe"
+#: places/lobby/lobby.tscn
+msgid "About"
+msgstr "Sobre"
 
-#: ../places/lobby/about_dialog.gd:92
-msgid "Contributors"
-msgstr "Contribuidores"
-
-#: ../places/lobby/about_dialog.gd:144
+#: places/lobby/about_modal/about_modal.gd
 msgid "A free/libre fast-paced arcade collection of mini-games."
 msgstr "Uma livre coleção de mini jogos de ritmo acelerado."
 
-#: ../places/lobby/about_dialog.gd:154
+#: places/lobby/about_modal/about_modal.gd
 msgid ""
 "This program is [url=%s]free software[/url]: you can redistribute it and/or "
 "modify it under the terms of the [url=%s]GNU General Public License[/url] as "
@@ -1613,14 +1290,14 @@ msgstr ""
 "conforme publicado pela Free Software Foundation, seja a versão 3 da Licença "
 "ou (a seu critério) qualquer versão posterior."
 
-#: ../places/lobby/about_dialog.gd:172
+#: places/lobby/about_modal/about_modal.gd
 msgid ""
 "The source code and assets can be found in its [url=%s]repository[/url]."
 msgstr ""
 "O código-fonte e assets podem ser encontrados em seu [url=%s]repositório[/"
 "url]."
 
-#: ../places/lobby/about_dialog.gd:186
+#: places/lobby/about_modal/about_modal.gd
 msgid ""
 "Librerama is not just free as in [i]freedom[/i], but also free as in [i]free "
 "of charge[/i], so donations are very much welcomed!"
@@ -1628,7 +1305,7 @@ msgstr ""
 "Librerama não é somente livre como em [i]liberdade[/i], mas também livre "
 "como em [i]livre de custo[/i], então doações são muito bem-vindas!"
 
-#: ../places/lobby/about_dialog.gd:198
+#: places/lobby/about_modal/about_modal.gd
 msgid ""
 "You can donate to me via [url=%s]Liberapay[/url]. The money will be used to "
 "help me put more work not just into this game, but also my general work in "
@@ -1638,7 +1315,7 @@ msgstr ""
 "para me ajudar a colocar mais trabalho não somente neste jogo, mas também em "
 "minhas outras contribuições para jogos livres."
 
-#: ../places/lobby/about_dialog.gd:214
+#: places/lobby/about_modal/about_modal.gd
 msgid ""
 "The wonderful people listed below offered sizable contributions to the game. "
 "Make sure to check them out."
@@ -1646,19 +1323,47 @@ msgstr ""
 "As maravilhosas pessoas listadas abaixo ofereceram contribuições "
 "consideráveis para o jogo. Faça questão de checar elas."
 
-#: ../places/lobby/about_dialog.gd:226
+#: places/lobby/about_modal/about_modal.gd
 msgid "Music"
 msgstr "Música"
 
-#: ../places/lobby/about_dialog.gd:236
+#: places/lobby/about_modal/about_modal.gd
+msgid "• %s: "
+msgstr ""
+
+#: places/lobby/about_modal/about_modal.gd
 msgid "Arcade Menu Theme and Jingles"
 msgstr "Tema de Menu do Fliperama e Toques"
 
-#: ../places/lobby/about_dialog.gd:250
+#: places/lobby/about_modal/about_modal.gd
 msgid "Translation"
 msgstr "Tradução"
 
-#: ../places/lobby/about_dialog.gd:316
+#: places/lobby/about_modal/about_modal.gd
+msgid "German"
+msgstr "Alemão"
+
+#: places/lobby/about_modal/about_modal.gd
+msgid "Espanish"
+msgstr ""
+
+#: places/lobby/about_modal/about_modal.gd
+msgid "Esperanto"
+msgstr ""
+
+#: places/lobby/about_modal/about_modal.gd
+msgid "Dutch"
+msgstr "Holandês"
+
+#: places/lobby/about_modal/about_modal.gd
+msgid "Portuguese (Brazil)"
+msgstr "Português (Brasil)"
+
+#: places/lobby/about_modal/about_modal.gd
+msgid "• %s"
+msgstr ""
+
+#: places/lobby/about_modal/about_modal.gd
 msgid ""
 "For the licenses of the third-party components used by the nanogames "
 "themselves, check their respective \"About\" information."
@@ -1666,15 +1371,15 @@ msgstr ""
 "Para as licenças dos componentes de terceiros usados pelos próprios "
 "nanojogos, cheque suas respectivas informações \"Sobre\"."
 
-#: ../places/lobby/assistants/placeholder/dialog.json:4
+#: places/lobby/assistants/placeholder/dialog.json
 msgid "This hopes that the time you've currently spent was enjoyable!"
 msgstr "Isto espera que o tempo que você passou aqui foi divertido!"
 
-#: ../places/lobby/assistants/placeholder/dialog.json:7
+#: places/lobby/assistants/placeholder/dialog.json
 msgid "This is programmed to be happy in helping you at any time!"
 msgstr "Isto é programado para ficar feliz em ajudar você a qualquer momento!"
 
-#: ../places/lobby/assistants/placeholder/dialog.json:11
+#: places/lobby/assistants/placeholder/dialog.json
 msgid ""
 "Remember to take breaks from time to time, about [color=#46323232]"
 "[i]print(SUGGESTED_TIME)[/i][/color] [color=#c35e5e][shake rate=5 "
@@ -1684,11 +1389,11 @@ msgstr ""
 "[i]print(SUGGESTED_TIME)[/i][/color] [color=#c35e5e][shake rate=5 "
 "level=10]ERROR: Value is NaN.[/shake][/color] minutos é o ideal."
 
-#: ../places/lobby/assistants/placeholder/dialog.json:18
+#: places/lobby/assistants/placeholder/dialog.json
 msgid "This also accepts rudeness as input for feedback. Thank you!"
 msgstr "Isto também aceita grosseria como forma de feedback. Obrigado!"
 
-#: ../places/lobby/assistants/placeholder/dialog.json:23
+#: places/lobby/assistants/placeholder/dialog.json
 msgid ""
 "[color=#46323232][i]if not clients.has(client_new):\n"
 "\twelcome_new()[/i][/color]\n"
@@ -1700,7 +1405,7 @@ msgstr ""
 "Boas-vindas ao fliperama Librerama, novo cliente! Isto será seu atendente "
 "por hoje."
 
-#: ../places/lobby/assistants/placeholder/dialog.json:25
+#: places/lobby/assistants/placeholder/dialog.json
 msgid ""
 "This is replacing our usual staff due to [color=#46323232]"
 "[i]print(REPLACEMENT_REASON)[/i][/color] [color=#c35e5e][shake rate=5 "
@@ -1710,7 +1415,7 @@ msgstr ""
 "[i]print(REPLACEMENT_REASON)[/i][/color] [color=#c35e5e][shake rate=5 "
 "level=10]ERROR: Value is Null.[/shake][/color]"
 
-#: ../places/lobby/assistants/placeholder/dialog.json:29
+#: places/lobby/assistants/placeholder/dialog.json
 msgid ""
 "We have a selection of multiple nanogames (mini-games) for you to enjoy, "
 "each a challenge of their own."
@@ -1718,7 +1423,7 @@ msgstr ""
 "Temos uma seleção de vários nanojogos (mini jogos) para você se divertir, "
 "cada um com um desafio próprio."
 
-#: ../places/lobby/assistants/placeholder/dialog.json:32
+#: places/lobby/assistants/placeholder/dialog.json
 msgid ""
 "You'll be given completely free of charge [color=#46323232]"
 "[i]print(nanogame_count)[/i][/color] [b]6[/b] nanogames to start with."
@@ -1726,7 +1431,7 @@ msgstr ""
 "Você receberá, completamente livre de custos, [color=#46323232]"
 "[i]print(nanogame_count)[/i][/color] [b]6[/b] nanojogos para começar."
 
-#: ../places/lobby/assistants/placeholder/dialog.json:33
+#: places/lobby/assistants/placeholder/dialog.json
 msgid ""
 "More nanogames and other niceties can be acquired through this at any time "
 "(extra costs apply)."
@@ -1734,7 +1439,7 @@ msgstr ""
 "Mais nanojogos e outras sutilezas podem ser adquiridas por isto a qualquer "
 "momento (custos adicionais se aplicam)."
 
-#: ../places/lobby/assistants/placeholder/dialog.json:35
+#: places/lobby/assistants/placeholder/dialog.json
 msgid ""
 "Please direct yourself to one of our arcade machines, so we can begin the [b]"
 "[wave freq=3][rainbow freq=0.4]F U N[/rainbow][/wave][/b]!"
@@ -1743,7 +1448,7 @@ msgstr ""
 "possamos começar a [b][wave freq=3][rainbow freq=0.4]D I V E R S Ã O[/"
 "rainbow][/wave][/b]!"
 
-#: ../places/lobby/assistants/placeholder/dialog.json:43
+#: places/lobby/assistants/placeholder/dialog.json
 msgid ""
 "Comeback whenever your [b][wave freq=3][rainbow freq=0.4]F U N[/rainbow][/"
 "wave][/b] needs a recharge!"
@@ -1751,19 +1456,19 @@ msgstr ""
 "Volte sempre que sua [b][wave freq=3][rainbow freq=0.4]D I V E R S Ã O[/"
 "rainbow][/wave][/b] precisar de uma recarga!"
 
-#: ../places/lobby/assistants/placeholder/dialog.json:48
+#: places/lobby/assistants/placeholder/dialog.json
 msgid "This hopes its service were of decent quality."
 msgstr "Isto espera que seu serviço foi de boa qualidade."
 
-#: ../places/lobby/assistants/placeholder/dialog.json:54
+#: places/lobby/assistants/placeholder/dialog.json
 msgid ""
 "Let the [b][wave freq=3][rainbow freq=0.4]F U N[/rainbow][/wave][/b] "
 "procedure commence!"
 msgstr ""
-"Que o procedimento de [b][wave freq=3][rainbow freq=0.4]D I V E R S Ã "
-"O[/rainbow][/wave][/b] comece!"
+"Que o procedimento de [b][wave freq=3][rainbow freq=0.4]D I V E R S Ã O[/"
+"rainbow][/wave][/b] comece!"
 
-#: ../places/lobby/assistants/placeholder/dialog.json:62
+#: places/lobby/assistants/placeholder/dialog.json
 msgid ""
 "This hopes you enjoy the new [color=#46323232][i]print(product_name)[/i][/"
 "color] [color=#c35e5e][shake rate=5 level=10]ERROR: Value is Int.[/shake][/"
@@ -1773,7 +1478,7 @@ msgstr ""
 "i][/color] [color=#c35e5e][shake rate=5 level=10]ERROR: Value is Int.[/ "
 "shake][/color] que você comprou!"
 
-#: ../places/lobby/assistants/placeholder/dialog.json:69
+#: places/lobby/assistants/placeholder/dialog.json
 msgid ""
 "[color=#46323232][ [color=#98fb98]OK[/color] ] Started System.\n"
 "[ [color=#98fb98]OK[/color] ] Loaded Dialog.[/color]\n"
@@ -1783,7 +1488,7 @@ msgstr ""
 "[ [color=#98fb98]OK[/color] ] Diálogo Carregado.[/color]\n"
 "Olá, caro cliente! Isto será seu atendente por hoje."
 
-#: ../places/lobby/assistants/placeholder/dialog.json:74
+#: places/lobby/assistants/placeholder/dialog.json
 msgid ""
 "This is programmed to inform and remind you that [b]Librerama[/b] is [b]free "
 "software[/b]."
@@ -1791,7 +1496,7 @@ msgstr ""
 "Isto é programado para informar e lembrar que [b]Librerama[/b] é [b]software "
 "livre[/b]."
 
-#: ../places/lobby/assistants/placeholder/dialog.json:75
+#: places/lobby/assistants/placeholder/dialog.json
 msgid ""
 "This means that its code and assets can be:\n"
 "[b]0.[/b] Used for any purpose.\n"
@@ -1805,7 +1510,7 @@ msgstr ""
 "[b]2.[/b] Copiados e redistribuídos.\n"
 "[b]3.[/b] Aprimorados ainda mais."
 
-#: ../places/lobby/assistants/placeholder/dialog.json:76
+#: places/lobby/assistants/placeholder/dialog.json
 msgid ""
 "Said code and assets can be viewed and acquired in its [url=https://codeberg."
 "org/Librerama/librerama]online repository[/url]."
@@ -1813,7 +1518,7 @@ msgstr ""
 "Dito código e recursos podem ser visualizados e adquiridos em seu "
 "[url=https://codeberg.org/Librerama/librerama]repositório online[/url]."
 
-#: ../places/lobby/assistants/placeholder/dialog.json:81
+#: places/lobby/assistants/placeholder/dialog.json
 msgid ""
 "[color=#46323232]if clients.has(client_new):\n"
 "\twelcome()[/color]\n"
@@ -1825,7 +1530,7 @@ msgstr ""
 "Boas-vindas novamente ao fliperama Librerama, caro cliente! Isto será seu "
 "atendente por hoje."
 
-#: ../places/lobby/buy_menu/buy_menu.gd:73
+#: places/lobby/buy_menu/buy_menu.tscn places/lobby/buy_menu/buy_menu.gd
 msgid ""
 "[center][b]Confirm Purchase[/b][/center]\n"
 "\n"
@@ -1837,88 +1542,331 @@ msgstr ""
 "Você quer comprar [b]\"%s\"[/b] pelo preço de [b]%d[/b] bilhetes? Isto o "
 "deixará com [b]%s[/b] bilhetes restantes."
 
-#: ../places/lobby/buy_menu/submenus/nanogames/nanogames.gd:123
+#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd
 msgid "Buy a Random Nanogame"
 msgstr "Comprar um Nanojogo Aleatório"
 
-#: ../places/lobby/buy_menu/submenus/nanogames/nanogames.gd:127
+#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd
 msgid "For those who aren't picky."
 msgstr "Para aqueles que não são exigentes."
 
-#: ../places/lobby/buy_menu/submenus/nanogames/nanogames.gd:131
-#: ../places/lobby/buy_menu/submenus/nanogames/nanogames.gd:146
-#: ../places/lobby/buy_menu/submenus/nanogames/nanogames.gd:162
-msgid "[b]Cost:[/b] %d"
+#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd
+#, fuzzy
+#| msgid "[b]Cost:[/b] %d"
+msgid "Cost: [b]%d[/b]"
 msgstr "[b]Custo:[/b] %d"
 
-#: ../places/lobby/buy_menu/submenus/nanogames/nanogames.gd:138
+#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd
 msgid "Buy a Type of Nanogame"
 msgstr "Comprar um Tipo de Nanojogo"
 
-#: ../places/lobby/buy_menu/submenus/nanogames/nanogames.gd:142
+#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd
 msgid "Everybody has a type, you know?"
 msgstr "Todo mundo tem um tipo, sabe?"
 
-#: ../places/lobby/buy_menu/submenus/nanogames/nanogames.gd:154
+#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd
 msgid "Buy a Specific Nanogame"
 msgstr "Comprar um Nanojogo Específico"
 
-#: ../places/lobby/buy_menu/submenus/nanogames/nanogames.gd:158
+#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd
 msgid "But I want THAT one!"
 msgstr "Mas eu quero aquele ALI!"
 
-#: ../places/lobby/buy_menu/submenus/nanogames/nanogames.gd:170
+#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd
 msgid "A Random Nanogame"
 msgstr "Um Nanojogo Aleatório"
 
-#: ../places/lobby/buy_menu/submenus/nanogames/nanogames.gd:183
+#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd
 msgid "A Type of Nanogame"
 msgstr "Um Tipo de Nanojogo"
 
-#: ../places/lobby/buy_menu/submenus/nanogames/nanogames.tscn:127
-msgid ""
-"Congratulations! You have all nanogames (currently) available! If you want "
-"more, go check out some community nanogames."
-msgstr ""
-"Parabéns! Você tem todos os nanojogos disponíveis (atualmente)! Se você "
-"quiser mais, dê uma olhada nos nanojogos da comunidade."
-
-#: ../places/lobby/buy_menu/submenus/nanogames/type_dialog.gd:48
+#: places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
 msgid "Input:"
 msgstr "Controle:"
 
-msgid "Cut"
-msgstr "Cortar"
+#~ msgid "System Default"
+#~ msgstr "Padrão do Sistema"
 
-msgid "Copy"
-msgstr "Copiar"
+#~ msgid "General"
+#~ msgstr "Geral"
 
-msgid "Paste"
-msgstr "Colar"
+#~ msgid "Automatic"
+#~ msgstr "Automático"
 
-msgid "Select All"
-msgstr "Selecionar Tudo"
+#~ msgid "Touchscreen"
+#~ msgstr "Tela Sensível ao Toque"
 
-msgid "Clear"
-msgstr "Limpar"
+#~ msgid "Joypad"
+#~ msgstr "Joypad"
 
-msgid "Undo"
-msgstr "Desfazer"
+#~ msgid "Joypad and Touchscreen"
+#~ msgstr "Joypad e Touchscreen"
 
-msgid "Redo"
-msgstr "Refazer"
+#~ msgid "Keyboard and Mouse"
+#~ msgstr "Teclado e Mouse"
 
-msgid "German"
-msgstr "Alemão"
+#~ msgid "Controls"
+#~ msgstr "Controles"
 
-msgid "English"
-msgstr "Inglês"
+#~ msgid "Volume"
+#~ msgstr "Volume"
 
-msgid "Dutch"
-msgstr "Holandês"
+#~ msgid "Up"
+#~ msgstr "Cima"
 
-msgid "Portuguese (Brazil)"
-msgstr "Português (Brasil)"
+#~ msgid "Down"
+#~ msgstr "Baixo"
+
+#~ msgid "Left"
+#~ msgstr "Esquerda"
+
+#~ msgid "Right"
+#~ msgstr "Direita"
+
+#~ msgid "Spacebar"
+#~ msgstr "Espaço"
+
+#~ msgid "Left Stick Up"
+#~ msgstr "Analógico Esquerdo Cima"
+
+#~ msgid "Left Stick Down"
+#~ msgstr "Analógico Esquerdo Baixo"
+
+#~ msgid "Left Stick Left"
+#~ msgstr "Analógico Esquerdo Esquerda"
+
+#~ msgid "Left Stick Right"
+#~ msgstr "Analógico Esquerdo Direita"
+
+#~ msgid "Right Stick Up"
+#~ msgstr "Analógico Direito Cima"
+
+#~ msgid "Right Stick Down"
+#~ msgstr "Analógico Direito Baixo"
+
+#~ msgid "Right Stick Left"
+#~ msgstr "Analógico Direito Esquerda"
+
+#~ msgid "Right Stick Right"
+#~ msgstr "Analógico Direito Direita"
+
+#~ msgid "DPAD Up"
+#~ msgstr "DPAD Cima"
+
+#~ msgid "DPAD Down"
+#~ msgstr "DPAD Baixo"
+
+#~ msgid "DPAD Left"
+#~ msgstr "DPAD Esquerda"
+
+#~ msgid "DPAD Right"
+#~ msgstr "DPAD Direita"
+
+#~ msgid "Face Button Top"
+#~ msgstr "Botão Frontal Superior"
+
+#~ msgid "Face Button Bottom"
+#~ msgstr "Botão Frontal Inferior"
+
+#~ msgid "Face Button Left"
+#~ msgstr "Botão Frontal Esquerdo"
+
+#~ msgid "Face Button Right"
+#~ msgstr "Botão Frontal Direito"
+
+#~ msgid "%s, %s"
+#~ msgstr "%s, %s"
+
+#~ msgid "Navigation"
+#~ msgstr "Navegação"
+
+#~ msgid "Action"
+#~ msgstr "Ação"
+
+#~ msgid "Navigation and Action"
+#~ msgstr "Navegação e Ação"
+
+#~ msgid "Drag and Drop"
+#~ msgstr "Arrastar e Soltar"
+
+#~ msgid "Objective"
+#~ msgstr "Objetivo"
+
+#~ msgid "Survival"
+#~ msgstr "Sobrevivência"
+
+#~ msgid "Unknown"
+#~ msgstr "Desconhecido"
+
+#~ msgid "Public Domain"
+#~ msgstr "Domínio Público"
+
+#~ msgid "Non-Free"
+#~ msgstr "Não-Livre"
+
+#~ msgid "× ??"
+#~ msgstr "× ??"
+
+#~ msgid "And so it begins!"
+#~ msgstr "E assim começa!"
+
+#~ msgid "Better get ready!"
+#~ msgstr "Melhor se preparar!"
+
+#~ msgid "Buckle up!"
+#~ msgstr "Se segura!"
+
+#~ msgid "Here we go!"
+#~ msgstr "Lá vamos nós!"
+
+#~ msgid "Let's begin!"
+#~ msgstr "Vamos começar!"
+
+#~ msgid "Lock and load!"
+#~ msgstr "Preparar e apontar!"
+
+#~ msgid "Showtime!"
+#~ msgstr "Hora do show!"
+
+#~ msgid "Don't get cocky!"
+#~ msgstr "Não se exiba muito!"
+
+#~ msgid "Heck yes!"
+#~ msgstr "Claro que sim!"
+
+#~ msgid "Keep it up!"
+#~ msgstr "Continua assim!"
+
+#~ msgid "Nailed it!"
+#~ msgstr "Na mosca!"
+
+#~ msgid "Nice one!"
+#~ msgstr "Boa!"
+
+#~ msgid "Now we're talking!"
+#~ msgstr "Agora sim!"
+
+#~ msgid "Piece of cake!"
+#~ msgstr "Moleza!"
+
+#~ msgid "There we go!"
+#~ msgstr "Isso aí!"
+
+#~ msgid "You make it look easy!"
+#~ msgstr "Você faz parecer fácil!"
+
+#~ msgid "You're a natural!"
+#~ msgstr "Você nasceu para isso!"
+
+#~ msgid "Alright, time to really test those skills!"
+#~ msgstr "Beleza, hora de realmente testar essas habilidades!"
+
+#~ msgid "Fine, let's crank it up a notch!"
+#~ msgstr "Tudo bem, vamos aumentar o nível!"
+
+#~ msgid "Good job, but how about this!"
+#~ msgstr "Bom trabalho, mas que tal isso!"
+
+#~ msgid "Too easy? Let's change that then!"
+#~ msgstr "Moleza? Vamos mudar isso!"
+
+#~ msgid "Could have gone better..."
+#~ msgstr "Podia ter sido melhor..."
+
+#~ msgid "Close, but no cigar..."
+#~ msgstr "Quase, mas não foi..."
+
+#~ msgid "I felt that one..."
+#~ msgstr "Eu senti essa..."
+
+#~ msgid "It happens..."
+#~ msgstr "Acontece..."
+
+#~ msgid "I'm sure nobody saw that..."
+#~ msgstr "Certeza de que ninguém viu essa..."
+
+#~ msgid "Keep it together..."
+#~ msgstr "Aguenta aí..."
+
+#~ msgid "Not your finest moment..."
+#~ msgstr "Não foi seu melhor momento..."
+
+#~ msgid "That gotta sting..."
+#~ msgstr "Essa doeu..."
+
+#~ msgid "Too bad..."
+#~ msgstr "Que pena..."
+
+#~ msgid "Welp, that sucks..."
+#~ msgstr "Bem, mas que droga..."
+
+#~ msgid "End of the line!"
+#~ msgstr "Fim da linha!"
+
+#~ msgid "Good hustle!"
+#~ msgstr "Boa partida!"
+
+#~ msgid "See you next round!"
+#~ msgstr "Te vejo na próxima rodada!"
+
+#~ msgid "Thanks for playing!"
+#~ msgstr "Obrigado por jogar!"
+
+#~ msgid "That's a wrap!"
+#~ msgstr "Acaba aqui!"
+
+#~ msgid "That's all, folks!"
+#~ msgstr "Isso é tudo, pessoal!"
+
+#~ msgid "Third-party"
+#~ msgstr "Terceiros"
+
+#~ msgid "Difficulty %d"
+#~ msgstr "Dificuldade %d"
+
+#~ msgid ""
+#~ "Show more information about the nanogame.\n"
+#~ "Practice Mode can also be accessed here."
+#~ msgstr ""
+#~ "Mostrar mais informações sobre o nanojogo.\n"
+#~ "O Modo de Prática também pode ser acessado aqui."
+
+#~ msgid "Donate"
+#~ msgstr "Doe"
+
+#~ msgid "Contributors"
+#~ msgstr "Contribuidores"
+
+#~ msgid ""
+#~ "Congratulations! You have all nanogames (currently) available! If you "
+#~ "want more, go check out some community nanogames."
+#~ msgstr ""
+#~ "Parabéns! Você tem todos os nanojogos disponíveis (atualmente)! Se você "
+#~ "quiser mais, dê uma olhada nos nanojogos da comunidade."
+
+#~ msgid "Cut"
+#~ msgstr "Cortar"
+
+#~ msgid "Copy"
+#~ msgstr "Copiar"
+
+#~ msgid "Paste"
+#~ msgstr "Colar"
+
+#~ msgid "Select All"
+#~ msgstr "Selecionar Tudo"
+
+#~ msgid "Clear"
+#~ msgstr "Limpar"
+
+#~ msgid "Undo"
+#~ msgstr "Desfazer"
+
+#~ msgid "Redo"
+#~ msgstr "Refazer"
+
+#~ msgid "English"
+#~ msgstr "Inglês"
 
 #~ msgid ""
 #~ "This program is [url=https://www.gnu.org/philosophy/free-sw.html]free "
