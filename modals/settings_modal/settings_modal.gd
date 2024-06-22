@@ -136,7 +136,7 @@ func _ready() -> void:
 
 
 func _notification(what: int) -> void:
-	if not Engine.is_editor_hint() and\
+	if is_node_ready() and not Engine.is_editor_hint() and\
 			what == NOTIFICATION_TRANSLATION_CHANGED:
 		_update_inputs_section()
 

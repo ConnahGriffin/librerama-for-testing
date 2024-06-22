@@ -21,6 +21,7 @@
 extends Node2D
 
 
+@warning_ignore("unused_signal")
 signal eat
 
 const SPEED = 1.75
@@ -127,7 +128,7 @@ func _retreat_tongue() -> void:
 			($Tongue/Anchor/FlyHitbox/CollisionShape2D as CollisionShape2D).
 			set_disabled.bind(false))
 
-	_tween.tween_callback(_tween.queue_free)
+	_tween.tween_callback(set.bind("_tween", null))
 
 
 func _on_fly_hitbox_body_entered(body: CharacterBody2D) -> void:

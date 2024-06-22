@@ -91,7 +91,7 @@ func set_tab_title(index: int, tab_title: String) -> void:
 	# Wait for the children to be settled first, as this method will be called
 	# mostly when the modal just finished being ready.
 	await get_tree().process_frame
-	var child := _tab_bar.get_tab_metadata(index) as Control
+	var child: Control = _tab_bar.get_tab_metadata(index)
 
 	if child.name == tab_title:
 		if child.has_meta("tab_title"):

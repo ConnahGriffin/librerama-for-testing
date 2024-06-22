@@ -22,6 +22,7 @@
 extends Modal
 
 
+@warning_ignore("unused_signal")
 signal nanogame_selected(nanogame: Nanogame)
 
 const LIST_QUANTITY = 4

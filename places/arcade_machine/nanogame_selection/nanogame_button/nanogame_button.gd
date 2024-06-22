@@ -22,6 +22,7 @@ extends Button
 
 
 # Emitted by a signal from the "AboutNanogame" button.
+@warning_ignore("unused_signal")
 signal about_nanogame_pressed
 
 var nanogame: Nanogame: set = set_nanogame

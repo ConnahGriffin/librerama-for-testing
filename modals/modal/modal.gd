@@ -82,7 +82,7 @@ func _notification(what: int) -> void:
 				GameManager.dim = false
 			else:
 				_modal_stack.back().unfocusable = false
-				(_modal_stack.back() as Modal).grab_focus()
+				_modal_stack.back().grab_focus()
 		NOTIFICATION_WM_WINDOW_FOCUS_OUT:
 			if Engine.is_editor_hint():
 				return

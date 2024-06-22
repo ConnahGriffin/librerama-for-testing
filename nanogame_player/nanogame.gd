@@ -205,8 +205,7 @@ func load_data(path: String, is_nanogame_official:=false) -> int:
 
 	### Thirdparty Assets ###
 
-	if (json.data as Dictionary).has("thirdParty") and\
-			json.data["thirdParty"] is Array:
+	if json.data.has("thirdParty") and json.data["thirdParty"] is Array:
 		for i: Variant in json.data["thirdParty"]:
 			if not i is Dictionary:
 				continue
@@ -280,7 +279,7 @@ func instantiate_scene() -> Node:
 
 		return null
 
-	var scene: Node = (nanogame_scene as PackedScene).instantiate()
+	var scene: Node = nanogame_scene.instantiate()
 
 	_is_instantiating_scene = false
 

@@ -124,8 +124,8 @@ func _miscut() -> void:
 	ended.emit(false)
 
 
-func _get_polygon_size(polygon: Array) -> float:
-	var count = polygon.size() - 1
+func _get_polygon_size(polygon: PackedVector2Array) -> float:
+	var count: int = polygon.size() - 1
 	var size := 0.0
 	for i: int in count:
 		size += (polygon[count].x + polygon[i].x) *\
@@ -189,7 +189,8 @@ func _on_area_valid_input_event(
 								polygon_main[polygon_index + 1],
 								polygon_main[j], polygon_main[j + 1])
 				if intersection != null:
-					var polygon: Array = polygon_main.slice(polygon_index, j)
+					var polygon: PackedVector2Array =\
+							polygon_main.slice(polygon_index, j)
 					polygon[0] = intersection
 					var area: float = _get_polygon_size(polygon)
 					if area > area_biggest:

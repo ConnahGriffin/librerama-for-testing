@@ -159,8 +159,8 @@ func _ready() -> void:
 	if config.has_section_key("statistics", "best_scores"):
 		var value: Variant = config.get_value("statistics", "best_scores")
 		if value is Array[int]:
-			if (value as Array[int]).size() > BEST_SCORES_SIZE_MAX:
-				(value as Array[int]).resize(BEST_SCORES_SIZE_MAX)
+			if value.size() > BEST_SCORES_SIZE_MAX:
+				value.resize(BEST_SCORES_SIZE_MAX)
 
 			for i: int in value:
 				if i < 1:
@@ -175,10 +175,10 @@ func _ready() -> void:
 		var value: Variant =\
 				config.get_value("statistics", "best_scores_highlighted")
 		if value is Array[bool]:
-			if (value as Array[bool]).size() > _best_scores.size():
-				(value as Array[bool]).resize(_best_scores.size())
-			while (value as Array[bool]).size() < BEST_SCORES_SIZE_MAX:
-				(value as Array[bool]).append(false)
+			if value.size() > _best_scores.size():
+				value.resize(_best_scores.size())
+			while value.size() < BEST_SCORES_SIZE_MAX:
+				value.append(false)
 
 			_best_scores_highlighted = value
 
@@ -402,8 +402,7 @@ func get_owned_official_nanogames() -> Array:
 
 func has_highlighted_owned_nanogames() -> bool:
 	return not _nanogames_official_owned.is_empty() and\
-			(_nanogames_official_owned.front() as Nanogame).has_meta(
-					"highlight")
+			_nanogames_official_owned.front().has_meta("highlight")
 
 
 func get_best_scores() -> Array[int]:

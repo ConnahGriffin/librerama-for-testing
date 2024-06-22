@@ -70,6 +70,7 @@ var joycursor_enabled := false: set = set_joycursor_enabled
 var debug_code := 0
 
 var _is_playing := false
+var _is_receiving_inputs := false
 
 var _joycursor_position := Vector2()
 var _joystick_direction := Vector2()
@@ -97,7 +98,6 @@ var _nanogame_translation: Translation
 
 
 func _ready() -> void:
-	set_process_unhandled_input(false)
 	set_physics_process(false)
 
 	_nanogame_viewport.msaa_2d = get_tree().root.msaa_2d
@@ -134,59 +134,6 @@ func _notification(what: int) -> void:
 				_nanogame_scene.ended.disconnect(_end_nanogame)
 
 
-# TODO: Use the upcoming function to filter inputs when it's merged.
-func _unhandled_input(event: InputEvent) -> void:
-	match _nanogame_current.get_input():
-		Nanogame.Inputs.NAVIGATION, Nanogame.Inputs.ACTION,\
-				Nanogame.Inputs.NAVIGATION_ACTION:
-			return
-		Nanogame.Inputs.DRAG_DROP:
-			if not joycursor_enabled:
-				if not event is InputEventMouse:
-					return
-			else:
-				if not event is InputEventJoypadMotion and\
-						not (event is InputEventJoypadButton and
-								event.is_action("nanogame_action")):
-					return
-
-				# Transform the joypad event into a mouse event.
-				if event is InputEventJoypadButton:
-					var is_pressed: bool = event.pressed
-
-					var event_mouse := InputEventMouseButton.new()
-					if is_pressed:
-						event_mouse.button_mask = MOUSE_BUTTON_LEFT
-					event_mouse.pressed = is_pressed
-					event_mouse.position = _joycursor_position
-					event_mouse.global_position = _joycursor_position
-
-					event = event_mouse
-				elif event is InputEventJoypadMotion:
-					match event.axis:
-						JOY_AXIS_LEFT_X:
-							_joystick_direction.x =\
-									event.axis_value * JOYCURSOR_SPEED\
-									if absf(event.axis_value) >=\
-									JOYSTICK_DEADZONE else 0.0
-						JOY_AXIS_LEFT_Y:
-							_joystick_direction.y =\
-									event.axis_value * JOYCURSOR_SPEED\
-									if absf(event.axis_value) >=\
-									JOYSTICK_DEADZONE else 0.0
-
-					if _joystick_direction != Vector2.ZERO:
-						set_physics_process(true)
-					else:
-						# Turn the processing off deferred, so it can process
-						# the last "(0, 0)" value.
-						set_physics_process.call_deferred(false)
-
-					return
-
-	_nanogame_viewport.push_input(event)
-
-
 func _physics_process(delta: float) -> void:
 	_joycursor_position += _joystick_direction * delta
 
@@ -204,6 +151,9 @@ func _physics_process(delta: float) -> void:
 
 
 func _propagate_input_event(event: InputEvent) -> bool:
+	if not _is_receiving_inputs:
+		return false
+
 	match _nanogame_current.get_input():
 		Nanogame.Inputs.NAVIGATION:
 			match _nanogame_current.get_input_modifier():
@@ -332,7 +282,7 @@ func stop() -> void:
 		_nanogame_scene_instantiator.wait_to_finish()
 
 	if _nanogame_current != null:
-		set_process_unhandled_input(false)
+		_is_receiving_inputs = false
 		set_physics_process(false)
 
 		# Avoid crashing in case the nanogame has something that triggers the
@@ -465,7 +415,7 @@ func set_joycursor_enabled(is_enabled: bool) -> void:
 		# Place the "Joycursor" in the center of the screen.
 		_joycursor_position = size / 2
 
-	set_physics_process(is_processing_unhandled_input())
+	set_physics_process(_is_receiving_inputs)
 
 
 func set_yield_nanogame_swapping(is_enabled: bool) -> void:
@@ -610,13 +560,10 @@ func _end_nanogame(has_won: bool) -> void:
 	if not _nanogame_scene.ended.is_connected(_end_nanogame):
 		return
 
-	set_process_unhandled_input(false)
+	_is_receiving_inputs = false
 	set_physics_process(false)
 
 	_nanogame_scene.ended.disconnect(_end_nanogame)
-
-	# TODO: Remove once input filtering is reimplemented.
-	_nanogame_viewport.gui_disable_input = true
 
 	match _nanogame_timer:
 		Nanogame.Timers.OBJECTIVE:
@@ -711,15 +658,12 @@ func _lose_nanogame() -> void:
 
 
 func _on_kickoff_timeout() -> void:
-	set_process_unhandled_input(true)
+	_is_receiving_inputs = true
 
 	_nanogame_scene.ended.connect(_end_nanogame)
 
 	if _nanogame_scene.has_method("nanogame_start"):
 		_nanogame_scene.nanogame_start()
-
-	# TODO: Remove once input filtering is reimplemented.
-	_nanogame_viewport.gui_disable_input = false
 
 	if not timer_lock:
 		_goal_timer.start()

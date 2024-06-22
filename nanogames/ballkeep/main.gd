@@ -52,4 +52,4 @@ func _on_stay_body_exited() -> void:
 	($Alarm as AudioStreamPlayer).play()
 	($AnimationPlayer as AnimationPlayer).play("alarm")
 
-	emit_signal("ended", false)
+	ended.emit(false)

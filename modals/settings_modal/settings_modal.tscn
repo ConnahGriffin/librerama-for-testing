@@ -10,6 +10,7 @@
 script = ExtResource("2_0wwwk")
 
 [node name="TabBar" parent="." index="2"]
+current_tab = 0
 tab_count = 3
 tab_0/title = "General"
 tab_1/title = "Controls"
@@ -38,8 +39,6 @@ size_flags_horizontal = 3
 text_overrun_behavior = 1
 item_count = 2
 popup/item_0/text = "System Default"
-popup/item_0/id = 0
-popup/item_1/text = ""
 popup/item_1/id = 1
 popup/item_1/separator = true
 
@@ -80,8 +79,6 @@ layout_mode = 2
 size_flags_horizontal = 3
 item_count = 6
 popup/item_0/text = "Automatic"
-popup/item_0/id = 0
-popup/item_1/text = ""
 popup/item_1/id = 1
 popup/item_1/separator = true
 popup/item_2/text = "Touchscreen"

@@ -91,4 +91,4 @@ func _on_area_entered() -> void:
 
 	($AnimationPlayer as AnimationPlayer).play("fall")
 
-	emit_signal("hit")
+	hit.emit()

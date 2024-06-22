@@ -26,6 +26,7 @@ signal control_type_changed
 signal dim_changed
 
 signal faded_in
+@warning_ignore("unused_signal")
 signal faded_out
 
 enum ControlTypes {

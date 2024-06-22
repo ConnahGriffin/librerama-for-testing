@@ -83,14 +83,15 @@ func _notification(what: int) -> void:
 			_update_column_quantity()
 			_focus_correct_ui_element()
 
-			emit_signal("start_status_changed", _nanogames_selected.is_empty() or\
+			start_status_changed.emit(_nanogames_selected.is_empty() or\
 					_nanogames_selected.size() < mini(
 							ArcadeManager.get_owned_official_nanogames().size()
 							if not ArcadeManager.community_mode else
 							ArcadeManager.get_community_nanogames().size(),
 							_start_quantity))
 		NOTIFICATION_TRANSLATION_CHANGED:
-			_update_filtered_nanogames()
+			if is_node_ready():
+				_update_filtered_nanogames()
 
 
 func _input(event: InputEvent) -> void:

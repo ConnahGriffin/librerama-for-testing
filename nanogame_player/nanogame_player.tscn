@@ -4,7 +4,6 @@
 
 [node name="NanogamePlayer" type="SubViewportContainer"]
 process_mode = 1
-mouse_filter = 2
 stretch = true
 script = ExtResource("1")
 
@@ -12,7 +11,6 @@ script = ExtResource("1")
 handle_input_locally = false
 audio_listener_enable_2d = true
 audio_listener_enable_3d = true
-gui_disable_input = true
 size = Vector2i(2, 2)
 size_2d_override_stretch = true
 render_target_update_mode = 4

@@ -22,11 +22,13 @@ extends Control
 
 
 # Emitted by a signal from the "Settings" button.
+@warning_ignore("unused_signal")
 signal settings_requested
 
 signal stop_requested
 
 # Emitted from the gates animations.
+@warning_ignore("unused_signal")
 signal gates_changed
 
 signal animation_finished

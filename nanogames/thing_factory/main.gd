@@ -83,7 +83,7 @@ func _spawn_things() -> void:
 	for i: Node in conveyors:
 		var thing := Thing.instantiate() as Area2D
 
-		var thing_index = randi() % thing.get_thing_index_size()
+		var thing_index: int = randi() % thing.get_thing_index_size()
 		if _difficulty > 1:
 			# Make one (and only one) conveyor have a thing with the wrong index.
 			if i.get_index() != conveyor_wrong:
