@@ -385,6 +385,7 @@ func _on_game_manager_faded_out() -> void:
 
 			arcade.text = "Arcade"
 			arcade.disabled = false
+			arcade.theme_type_variation = "ButtonPositive"
 			arcade.grab_focus()
 
 			return
