@@ -46,6 +46,10 @@ func nanogame_start() -> void:
 
 
 func _on_stay_body_exited() -> void:
+	# Avoid error when stopping mid-game.
+	if not ($Alarm as AudioStreamPlayer).is_inside_tree():
+		return
+
 	# Avoid it spinning wildly if the player is still moving them.
 	($Paddle as StaticBody2D).set_physics_process(false)
 
