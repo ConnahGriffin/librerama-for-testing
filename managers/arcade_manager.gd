@@ -388,15 +388,15 @@ func set_community_mode(is_enabled: bool) -> void:
 	community_mode_changed.emit()
 
 
-func get_official_nanogames() -> Array:
+func get_official_nanogames() -> Array[Nanogame]:
 	return _nanogames_official.duplicate()
 
 
-func get_community_nanogames() -> Array:
+func get_community_nanogames() -> Array[Nanogame]:
 	return _nanogames_community.duplicate()
 
 
-func get_owned_official_nanogames() -> Array:
+func get_owned_official_nanogames() -> Array[Nanogame]:
 	return _nanogames_official_owned.duplicate()
 
 
