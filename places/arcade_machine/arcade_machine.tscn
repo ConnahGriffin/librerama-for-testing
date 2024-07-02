@@ -139,37 +139,60 @@ size_flags_horizontal = 4
 theme_override_constants/h_separation = 80
 columns = 2
 
-[node name="Play" type="Button" parent="MainMenu/Main"]
+[node name="Play" type="PanelContainer" parent="MainMenu/Main"]
+layout_mode = 2
+
+[node name="Contents" type="VBoxContainer" parent="MainMenu/Main/Play"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MainMenu/Main/Play/Contents"]
+layout_mode = 2
+text = "Play"
+horizontal_alignment = 1
+
+[node name="Quickplay" type="Button" parent="MainMenu/Main/Play/Contents"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 theme_type_variation = &"ButtonPositive"
-text = "Play"
+text = "Quickplay"
+
+[node name="Collection" type="Button" parent="MainMenu/Main/Play/Contents"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+theme_type_variation = &"ButtonPositive"
+text = "Collection"
 clip_text = true
 
-[node name="Customize" type="Button" parent="MainMenu/Main"]
+[node name="Other" type="VBoxContainer" parent="MainMenu/Main"]
+layout_mode = 2
+
+[node name="Customize" type="Button" parent="MainMenu/Main/Other"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 text = "Customize"
 
-[node name="Statistics" type="Button" parent="MainMenu/Main"]
+[node name="Statistics" type="Button" parent="MainMenu/Main/Other"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 text = "Statistics"
 clip_text = true
 
-[node name="Settings" type="Button" parent="MainMenu/Main"]
+[node name="Settings" type="Button" parent="MainMenu/Main/Other"]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 text = "Settings"
 clip_text = true
 
-[node name="Exit" type="Button" parent="MainMenu"]
-custom_minimum_size = Vector2(250, 0)
+[node name="BackLobby" type="Button" parent="MainMenu"]
+custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_type_variation = &"ButtonNegative"
-text = "Exit"
+text = "Back to Lobby"
 clip_text = true
 
 [node name="SubmenuContext" type="VBoxContainer" parent="."]
@@ -209,18 +232,22 @@ layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 theme_override_styles/panel = SubResource("6")
+current_tab = 0
 tabs_visible = false
 
 [node name="NanogameSelection" parent="SubmenuContext/Submenus" instance=ExtResource("13")]
 layout_mode = 2
+metadata/_tab_index = 0
 
 [node name="Statistics" parent="SubmenuContext/Submenus" instance=ExtResource("4")]
 visible = false
 layout_mode = 2
+metadata/_tab_index = 1
 
 [node name="Tutorial" parent="SubmenuContext/Submenus" instance=ExtResource("22")]
 visible = false
 layout_mode = 2
+metadata/_tab_index = 2
 
 [node name="Tickets" type="HBoxContainer" parent="."]
 layout_mode = 0
@@ -237,9 +264,9 @@ texture = ExtResource("15")
 
 [node name="Quantity" type="Label" parent="Tickets"]
 unique_name_in_owner = true
+auto_translate_mode = 2
 layout_mode = 2
 size_flags_horizontal = 0
-auto_translate = false
 theme_type_variation = &"LabelBold"
 text = "0"
 
@@ -341,10 +368,11 @@ bus = &"Effects"
 [connection signal="next_nanogame_yielded" from="NanogamePlayer" to="." method="_on_nanogame_player_next_nanogame_yielded"]
 [connection signal="stopped" from="NanogamePlayer" to="." method="_on_nanogame_player_stopped"]
 [connection signal="timer_stopped" from="NanogamePlayer" to="." method="set_process" binds= [false]]
-[connection signal="pressed" from="MainMenu/Main/Play" to="." method="_show_submenu" binds= [0, "Play", true]]
-[connection signal="pressed" from="MainMenu/Main/Statistics" to="." method="_show_submenu" binds= [1, "Statistics"]]
-[connection signal="pressed" from="MainMenu/Main/Settings" to="SettingsModal" method="popup_centered"]
-[connection signal="pressed" from="MainMenu/Exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="MainMenu/Main/Play/Contents/Quickplay" to="." method="_on_quickplay_pressed"]
+[connection signal="pressed" from="MainMenu/Main/Play/Contents/Collection" to="." method="_show_submenu" binds= [0, "Play", true]]
+[connection signal="pressed" from="MainMenu/Main/Other/Statistics" to="." method="_show_submenu" binds= [1, "Statistics"]]
+[connection signal="pressed" from="MainMenu/Main/Other/Settings" to="SettingsModal" method="popup_centered"]
+[connection signal="pressed" from="MainMenu/BackLobby" to="." method="_on_back_lobby_pressed"]
 [connection signal="pressed" from="SubmenuContext/TopBar/Back" to="." method="_hide_submenu"]
 [connection signal="pressed" from="SubmenuContext/TopBar/Start" to="." method="_on_start_pressed"]
 [connection signal="practice_mode_started" from="SubmenuContext/Submenus/NanogameSelection" to="." method="_on_nanogame_selection_practice_mode_started"]

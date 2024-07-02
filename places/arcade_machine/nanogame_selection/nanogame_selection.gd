@@ -66,7 +66,7 @@ func _ready() -> void:
 	_nanogames_filtered = ArcadeManager.get_owned_official_nanogames()\
 			if not ArcadeManager.community_mode else\
 			ArcadeManager.get_community_nanogames()
-	_update_filtered_nanogames()
+	update_filtered_nanogames()
 
 	ArcadeManager.community_mode_changed.connect(
 			_on_arcade_manager_community_mode_changed)
@@ -91,14 +91,14 @@ func _notification(what: int) -> void:
 							_start_quantity))
 		NOTIFICATION_TRANSLATION_CHANGED:
 			if is_node_ready():
-				_update_filtered_nanogames()
+				update_filtered_nanogames()
 
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("menu_search"):
 		# Delay focus grab to avoid entering the typed key into the search box.
 		await get_tree().process_frame
-		($HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Search as\
+		($HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Search as
 				LineEdit).grab_focus()
 
 
@@ -112,88 +112,10 @@ func clear_selected_highlight() -> void:
 
 	if has_highlight:
 		ArcadeManager.sort_owned_official_nanogames()
-		_update_filtered_nanogames()
+		update_filtered_nanogames()
 
 
-func set_start_quantity(value: int) -> void:
-	if value <= 0:
-		push_error('Start quantity for selected nanogames must be above "0".')
-
-		return
-
-	_start_quantity = value
-
-	_update_nanogame_spots()
-
-	if _nanogames_selected.is_empty():
-		return
-
-	var nanogames_selected_size: int = _nanogames_selected.size()
-	_nanogames_selected.clear()
-
-	_update_start_ready_status()
-
-	var nanogames_available := %NanogamesAvailable as GridContainer
-	for i: int in nanogames_available.get_child_count():
-		if nanogames_available.get_child(i).pressed:
-			nanogames_available.get_child(i).button_pressed = false
-
-			nanogames_selected_size -= 1
-			if nanogames_selected_size == 0:
-				break
-
-	for i: Node in (%NanogamesActive as VBoxContainer).get_children():
-		i.queue_free()
-
-
-func get_nanogames_selected() -> Array:
-	return _nanogames_selected.duplicate()
-
-
-func _add_nanogame_selected(nanogame: Nanogame) -> void:
-	_nanogames_selected.append(nanogame)
-
-	var button := TextureButton.new()
-	button.ignore_texture_size = true
-	button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
-	button.texture_normal = nanogame.get_icon() if nanogame.get_icon() != null\
-			else preload("res://places/_assets/unknown.svg")
-	button.tooltip_text = nanogame.get_nanogame_name(true)\
-			if not nanogame.get_nanogame_name(true).is_empty() else\
-			tr("[No Name]")
-
-	# Make the button a perfect square.
-	button.custom_minimum_size.y = (%NanogamesActive as VBoxContainer).size.x
-	(%NanogamesActive as VBoxContainer).add_child(button)
-
-	button.pressed.connect(_on_nanogame_selected_button_pressed.bind(button))
-
-	button.button_down.connect(
-			button.set_self_modulate.bind(Color.DARK_RED))
-
-	button.focus_entered.connect(
-			button.set_self_modulate.bind(Color.TOMATO))
-	button.mouse_entered.connect(
-			button.set_self_modulate.bind(Color.TOMATO))
-
-	button.focus_exited.connect(
-			button.set_self_modulate.bind(Color.WHITE))
-	button.mouse_exited.connect(
-			button.set_self_modulate.bind(Color.WHITE))
-
-	_update_nanogame_spots()
-	_update_start_ready_status()
-
-
-func _focus_correct_ui_element() -> void:
-	if GameManager.get_control_type() == GameManager.ControlTypes.KEYBOARD:
-		($HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Search\
-					as LineEdit).grab_focus()
-	elif (%NanogamesAvailable as GridContainer).get_child_count() > 0:
-		(%NanogamesAvailable as GridContainer).get_child(0).grab_focus()
-
-
-func _update_filtered_nanogames() -> void:
+func update_filtered_nanogames() -> void:
 	_nanogames_filtered = ArcadeManager.get_owned_official_nanogames()\
 			if not ArcadeManager.community_mode else\
 			ArcadeManager.get_community_nanogames()
@@ -324,6 +246,87 @@ func _update_filtered_nanogames() -> void:
 							get_base_dir().get_file()])
 
 	empty_message.pop()
+
+
+func set_start_quantity(value: int) -> void:
+	if value <= 0:
+		push_error('Start quantity for selected nanogames must be above "0".')
+
+		return
+
+	_start_quantity = value
+
+	_update_nanogame_spots()
+
+	if _nanogames_selected.is_empty():
+		return
+
+	var nanogames_selected_size: int = _nanogames_selected.size()
+	_nanogames_selected.clear()
+
+	_update_start_ready_status()
+
+	var nanogames_available := %NanogamesAvailable as GridContainer
+	for i: int in nanogames_available.get_child_count():
+		if nanogames_available.get_child(i).pressed:
+			nanogames_available.get_child(i).button_pressed = false
+
+			nanogames_selected_size -= 1
+			if nanogames_selected_size == 0:
+				break
+
+	for i: Node in (%NanogamesActive as VBoxContainer).get_children():
+		i.queue_free()
+
+
+func get_nanogames_selected() -> Array:
+	return _nanogames_selected.duplicate()
+
+
+func _add_nanogame_selected(nanogame: Nanogame) -> void:
+	_nanogames_selected.append(nanogame)
+
+	var button := TextureButton.new()
+	button.ignore_texture_size = true
+	button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+	button.texture_normal = nanogame.get_icon() if nanogame.get_icon() != null\
+			else preload("res://places/_assets/unknown.svg")
+	button.tooltip_text = nanogame.get_nanogame_name(true)\
+			if not nanogame.get_nanogame_name(true).is_empty() else\
+			tr("[No Name]")
+
+	# Make the button a perfect square.
+	button.custom_minimum_size.y = (%NanogamesActive as VBoxContainer).size.x
+	(%NanogamesActive as VBoxContainer).add_child(button)
+
+	button.pressed.connect(_on_nanogame_selected_button_pressed.bind(button))
+
+	button.button_down.connect(
+			button.set_self_modulate.bind(Color.DARK_RED))
+
+	button.focus_entered.connect(
+			button.set_self_modulate.bind(Color.TOMATO))
+	button.mouse_entered.connect(
+			button.set_self_modulate.bind(Color.TOMATO))
+
+	button.focus_exited.connect(
+			button.set_self_modulate.bind(Color.WHITE))
+	button.mouse_exited.connect(
+			button.set_self_modulate.bind(Color.WHITE))
+
+	_update_nanogame_spots()
+	_update_start_ready_status()
+
+
+func _focus_correct_ui_element() -> void:
+	if GameManager.get_control_type() == GameManager.ControlTypes.KEYBOARD:
+		($HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Search\
+					as LineEdit).grab_focus()
+	elif (%NanogamesAvailable as GridContainer).get_child_count() > 0:
+		(%NanogamesAvailable as GridContainer).get_child(0).grab_focus()
+
+
+
 
 
 func _update_nanogame_available_buttons() -> void:
@@ -545,7 +548,7 @@ func _on_nanogame_selected_button_pressed(button: TextureButton) -> void:
 
 
 func _on_search_text_changed(new_text: String) -> void:
-	_update_filtered_nanogames()
+	update_filtered_nanogames()
 
 	($HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Search/Help\
 			as Button).visible = new_text.is_empty()
@@ -555,7 +558,7 @@ func _on_filter_index_pressed(index: int) -> void:
 	(%Filter as MenuButton).get_popup().set_item_checked(index,
 			not (%Filter as MenuButton).get_popup().is_item_checked(index))
 
-	_update_filtered_nanogames()
+	update_filtered_nanogames()
 
 
 func _on_randomize_pressed() -> void:
@@ -662,5 +665,5 @@ func _on_arcade_manager_community_mode_changed() -> void:
 	for i: Node in (%NanogamesActive as VBoxContainer).get_children():
 		i.queue_free()
 
-	_update_filtered_nanogames()
+	update_filtered_nanogames()
 	_update_nanogame_spots()

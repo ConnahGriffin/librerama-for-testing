@@ -86,7 +86,7 @@ func _ready() -> void:
 #	if ArcadeManager.get_owned_official_nanogames().size() <\
 #			ArcadeManager.THEMES_UNLOCK_NANOGAME_QUANTITY:
 	if true:
-		var customize := $MainMenu/Main/Customize as Button
+		var customize := %Customize as Button
 		customize.text = tr("Coming Soon")
 		customize.disabled = true
 		customize.theme_type_variation = "ButtonLocked"
@@ -98,7 +98,8 @@ func _ready() -> void:
 		community_mode.button_pressed = true
 		community_mode.set_block_signals(false)
 	elif ArcadeManager.has_highlighted_owned_nanogames():
-		(%Play as Button).theme_type_variation = "ButtonHighlight"
+		(%Quickplay as Button).theme_type_variation = "ButtonHighlight"
+		(%Collection as Button).theme_type_variation = "ButtonHighlight"
 
 	($SubmenuContext/Submenus/NanogameSelection as Control).set_start_quantity(
 			START_QUANTITY)
@@ -106,7 +107,7 @@ func _ready() -> void:
 	($Tickets/Quantity as Label).text = str(ArcadeManager.tickets)
 
 	if ArcadeManager.is_statistics_highlighted():
-		var statistics_button := $MainMenu/Main/Statistics as Button
+		var statistics_button := %Statistics as Button
 		statistics_button.theme_type_variation = "ButtonHighlight"
 
 		statistics_button.pressed.connect(
@@ -123,9 +124,9 @@ func _ready() -> void:
 
 	if _is_user_new:
 		($TutorialOffer as Modal).closed.connect(
-				(%Play as Button).grab_focus, CONNECT_ONE_SHOT)
+				(%Quickplay as Button).grab_focus, CONNECT_ONE_SHOT)
 	else:
-		GameManager.faded_out.connect((%Play as Button).grab_focus)
+		GameManager.faded_out.connect((%Quickplay as Button).grab_focus)
 
 
 func _notification(what: int) -> void:
@@ -194,25 +195,37 @@ func _show_submenu(index: int, title: String, is_showing_start:=false) -> void:
 
 
 func _hide_submenu(is_hiding_main_menu := false) -> void:
-	if _is_player_starting or not ($SubmenuContext as VBoxContainer).visible:
+	if _is_player_starting:
 		return
 
 	($SubmenuContext as VBoxContainer).hide()
 	(%Start as Button).disabled = true
 
+	($IconParticles as Control).visible = not is_hiding_main_menu
+	($MainMenu as VBoxContainer).visible = not is_hiding_main_menu
+	($Tickets as HBoxContainer).visible = not is_hiding_main_menu
+	($Tutorial as Button).visible = not is_hiding_main_menu
+	($CommunityMode as CheckButton).visible = not is_hiding_main_menu
+
 	if is_hiding_main_menu:
 		return
-
-	($IconParticles as Control).show()
-	($MainMenu as VBoxContainer).show()
-	($Tickets as HBoxContainer).show()
-	($Tutorial as Button).show()
-	($CommunityMode as CheckButton).show()
 
 	if _button_focus_last != null:
 		_button_focus_last.grab_focus()
 
 	($MenuNoise as AudioStreamPlayer).play()
+
+
+func _start_playing(nanogames: Array[Nanogame]) -> void:
+	_is_player_starting = true
+
+	_nanogame_player.add_nanogames(nanogames)
+	_nanogame_player.start()
+
+	_nanogame_hud.animate_player_start(_nanogame_player.get_current_nanogame())
+
+	await _nanogame_hud.gates_changed
+	_finish_player_start()
 
 
 func _finish_player_start() -> void:
@@ -362,7 +375,8 @@ func _on_nanogame_player_stopped() -> void:
 					clear_selected_highlight()
 
 			if not ArcadeManager.has_highlighted_owned_nanogames():
-				(%Play as Button).theme_type_variation = "ButtonPositive"
+				(%Quickplay as Button).theme_type_variation = "ButtonPositive"
+				(%Collection as Button).theme_type_variation = "ButtonPositive"
 
 	if _score > 0:
 		ArcadeManager.claim_best_score(_score)
@@ -370,10 +384,9 @@ func _on_nanogame_player_stopped() -> void:
 
 	ArcadeManager.save_data()
 
-	var statistics := $SubmenuContext/Submenus/Statistics as Control
-	statistics.update_played_nanogames()
+	($SubmenuContext/Submenus/Statistics as Control).update_played_nanogames()
 
-	var statistics_button := $MainMenu/Main/Statistics as Button
+	var statistics_button := %Statistics as Button
 	if ArcadeManager.is_statistics_highlighted() and\
 			not statistics_button.pressed.is_connected(
 					statistics_button.set_theme_type_variation):
@@ -468,26 +481,60 @@ func _on_nanogame_player_free_nanogame_yielded() -> void:
 func _on_nanogame_player_error_occured(nanogame: Nanogame) -> void:
 	_was_player_error = true
 
-	var _nanogame_error := $NanogameError/RichTextLabel as RichTextLabel
-	_nanogame_error.text = tr("An error occured while attempting to load " +
-			'the nanogame "%s", likely caused by it not being properly ' +
+	var _nanogame_error_text := $NanogameError/RichTextLabel as RichTextLabel
+	_nanogame_error_text.text = tr("An error occured while attempting to " +
+			'load the nanogame "%s", likely caused by it not being properly ' +
 			"configured.") % nanogame.get_nanogame_name(true)
 
 	if not ArcadeManager.community_mode:
-		_nanogame_error.text += tr("\n\nPlease open a bug report in " +
+		_nanogame_error_text.text += tr("\n\nPlease open a bug report in " +
 				"the [url=%s]issue tracker[/url].") % ISSUE_TRACKER_LINK
 	else:
-		_nanogame_error.text += tr("\n\n[b]Do not open a bug report " +
+		_nanogame_error_text.text += tr("\n\n[b]Do not open a bug report " +
 				"in the issue tracker[/b], this is a community nanogame, " +
 				"so the bug should be reported to its creator(s). " +
 				'Check the nanogame\'s "About" information.')
 
 	# Delay popup to ensure the close button grabs the focus.
 	await get_tree().process_frame
-	_nanogame_error.popup_centered()
+	($NanogameError as Modal).popup_centered()
 
 
-func _on_exit_pressed() -> void:
+func _on_quickplay_pressed() -> void:
+	var nanogames_available: Array[Nanogame] = ArcadeManager.\
+			get_owned_official_nanogames() if not ArcadeManager.community_mode\
+			else ArcadeManager.get_community_nanogames()
+	var nanogames_highlighted: Array[Nanogame] = []
+	var nanogames: Array[Nanogame] = []
+
+	if not ArcadeManager.community_mode and\
+			ArcadeManager.has_highlighted_owned_nanogames():
+		# Prioritize unplayed nanogames.
+		for i: Nanogame in nanogames_available:
+			if not i.has_meta("highlight"):
+				break
+
+			nanogames_highlighted.append(i)
+
+		if not nanogames_highlighted.is_empty():
+			nanogames_highlighted.shuffle()
+
+			for i: Nanogame in nanogames_highlighted:
+				nanogames.append(i)
+				i.remove_meta("highlight")
+
+			ArcadeManager.sort_owned_official_nanogames()
+			($SubmenuContext/Submenus/NanogameSelection as Control).\
+					update_filtered_nanogames()
+
+	for i: int in min(nanogames_available.size(),
+			START_QUANTITY - nanogames_highlighted.size()):
+		nanogames.append(nanogames_available.pick_random())
+
+	_start_playing(nanogames_available)
+
+
+func _on_back_lobby_pressed() -> void:
 	if _is_user_new:
 		return # Let the tutorial modal appear first.
 
@@ -495,16 +542,8 @@ func _on_exit_pressed() -> void:
 
 
 func _on_start_pressed() -> void:
-	_is_player_starting = true
-
-	_nanogame_player.add_nanogames(($SubmenuContext/Submenus as TabContainer).\
+	_start_playing(($SubmenuContext/Submenus as TabContainer).
 			get_current_tab_control().get_nanogames_selected())
-	_nanogame_player.start()
-
-	_nanogame_hud.animate_player_start(_nanogame_player.get_current_nanogame())
-
-	await _nanogame_hud.gates_changed
-	_finish_player_start()
 
 
 func _on_nanogame_selection_practice_mode_started(
@@ -534,9 +573,10 @@ func _on_community_mode_toggled(is_enabled: bool) -> void:
 	ArcadeManager.community_mode = is_enabled
 	ArcadeManager.save_data()
 
-	(%Play as Button).theme_type_variation = "ButtonHighlight"\
+	var button_variation: String = "ButtonHighlight"\
 			if not ArcadeManager.community_mode and ArcadeManager.\
 			has_highlighted_owned_nanogames() else "ButtonPositive"
+	(%Collection as Button).theme_type_variation = button_variation
 
 	### Icon Particles Switch Fade ###
 

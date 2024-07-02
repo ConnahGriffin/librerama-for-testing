@@ -10,6 +10,9 @@ and this project adheres to
 
 ### Added
 
+- Add quickplay! Just click the button and you'll immediately start playing.
+The nanogame selection screen can still be accessed via the "Collection"
+button.
 - Add nanogames:
   - Swatter Swindler
 - Add Esperanto and Spanish translations (thanks to jorgesumle).
