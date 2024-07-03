@@ -43,7 +43,7 @@ func _enter_tree() -> void:
 
 func _exit_tree() -> void:
 	remove_export_plugin(_export_handler)
-	_export_handler.free()
+	_export_handler = null
 
 	remove_translation_parser_plugin(_translation_parser)
-	_translation_parser.free()
+	_translation_parser = null
