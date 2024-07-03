@@ -61,7 +61,7 @@ func _ready() -> void:
 		arcade.disabled = true
 		arcade.theme_type_variation = "ButtonLocked"
 	else:
-		(%Arcade as Button).theme_type_variation = "ButtonHighlight"\
+		(%Arcade as Button).theme_type_variation = "ButtonPositiveHighlight"\
 				if ArcadeManager.has_highlighted_owned_nanogames() or\
 				ArcadeManager.is_statistics_highlighted() else "ButtonPositive"
 
@@ -349,7 +349,7 @@ func _on_buy_menu_hidden() -> void:
 
 		_start_dialog("purchaseMade")
 
-		(%Arcade as Button).theme_type_variation = "ButtonHighlight"\
+		(%Arcade as Button).theme_type_variation = "ButtonPositiveHighlight"\
 				if ArcadeManager.has_highlighted_owned_nanogames() or\
 				ArcadeManager.is_statistics_highlighted() else "ButtonPositive"
 
