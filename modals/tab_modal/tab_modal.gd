@@ -80,6 +80,10 @@ func set_current_tab(index: int) -> void:
 
 
 func set_tab_title(index: int, tab_title: String) -> void:
+	# Avoid modifications when opened in the editor.
+	if is_part_of_edited_scene():
+		return
+
 	if _tab_bar.tab_count == 0 or index < 0 or index >= _tab_bar.tab_count:
 		push_error('Invalid tab index "' + str(index) +
 				'" to be renamed in `TabModal`.')
