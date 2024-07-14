@@ -1,7 +1,8 @@
-[gd_scene load_steps=34 format=3 uid="uid://dvn0ccbgksfbn"]
+[gd_scene load_steps=35 format=3 uid="uid://dvn0ccbgksfbn"]
 
 [ext_resource type="AudioStream" uid="uid://bc86t80mxpk4b" path="res://places/arcade_machine/nanogame_hud/_assets/gate_noise.wav" id="2"]
 [ext_resource type="Shader" path="res://shaders/texture_scroll.gdshader" id="3"]
+[ext_resource type="Texture2D" uid="uid://bw6ufn1y6raq0" path="res://places/arcade_machine/nanogame_hud/_assets/input_elements/action.svg" id="3_3tny8"]
 [ext_resource type="AudioStream" uid="uid://cw7kwptfc56q" path="res://places/arcade_machine/nanogame_hud/_assets/player_start.ogg" id="4"]
 [ext_resource type="Texture2D" uid="uid://imiiteqyebnt" path="res://places/arcade_machine/nanogame_hud/_assets/input_elements/joycursor.svg" id="5"]
 [ext_resource type="Script" path="res://places/arcade_machine/nanogame_hud/nanogame_hud.gd" id="8"]
@@ -838,6 +839,7 @@ offset_right = -252.0
 offset_bottom = -206.0
 
 [node name="Action" type="TouchScreenButton" parent="TouchAction"]
+texture_normal = ExtResource("3_3tny8")
 passby_press = true
 action = "nanogame_action"
 
