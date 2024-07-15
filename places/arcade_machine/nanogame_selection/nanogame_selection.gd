@@ -326,9 +326,6 @@ func _focus_correct_ui_element() -> void:
 		(%NanogamesAvailable as GridContainer).get_child(0).grab_focus()
 
 
-
-
-
 func _update_nanogame_available_buttons() -> void:
 	# Avoid visual glitches when updating at the same frame.
 	if _is_updating_nanogame_buttons:
