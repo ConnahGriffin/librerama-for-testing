@@ -139,7 +139,8 @@ func load_data(path: String, is_nanogame_official:=false) -> int:
 
 		return ERR_INVALID_DATA
 
-	if not FileAccess.file_exists(path.path_join("main.tscn")):
+	# Use `ResourceLoader` to check, as original path isn't kept on export.
+	if not ResourceLoader.exists(path.path_join("main.tscn")):
 		push_error('Unable to load nanogame data at path "' + path +
 				'". Main scene file is missing.')
 
