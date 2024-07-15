@@ -739,6 +739,7 @@ tracks/1/keys = {
 [sub_resource type="Animation" id="12"]
 resource_name = "stop"
 length = 0.2
+capture_included = true
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
