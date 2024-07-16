@@ -498,7 +498,8 @@ func _update_input_elements() -> void:
 
 		touch_action.anchor_left = ANCHOR_END
 		touch_action.offset_left = -TOUCH_CONTROLS_MARGIN -\
-				($TouchAction/Action as TouchScreenButton).normal.get_width()
+				($TouchAction/Action as TouchScreenButton).texture_normal.\
+				get_width()
 
 	match nanogame_input:
 		Nanogame.Inputs.NAVIGATION:
@@ -516,10 +517,10 @@ func _update_input_elements() -> void:
 				touch_navigation.texture =\
 						preload("_assets/input_elements/navigation_full.svg")
 			Nanogame.InputModifiers.HORIZONTAL:
-				touch_navigation.texture = preload(\
+				touch_navigation.texture = preload(
 						"_assets/input_elements/navigation_horizontal.svg")
 			Nanogame.InputModifiers.VERTICAL:
-				touch_navigation.texture = preload(\
+				touch_navigation.texture = preload(
 						"_assets/input_elements/navigation_vertical.svg")
 
 
