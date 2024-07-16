@@ -21,7 +21,7 @@
 extends EditorExportPlugin
 
 
-const EXPORT_PATH = "res://_export/"
+const EXPORT_PATH = "_export/"
 const ARTIFACTS_PATH = EXPORT_PATH + "_artifacts/"
 const FILES_PATH = "res://addons/editor_plugins/export_handler/files/"
 
@@ -106,9 +106,13 @@ func _archive_and_clean() -> void:
 
 		return
 
+	var zip_name: String = "librerama_" + _os
+	if not _arch.is_empty():
+		zip_name += "_x" + _arch
+	zip_name += ".zip"
+
 	var zip := ZIPPacker.new()
-	zip.open(EXPORT_PATH.path_join("librerama_%s_x%s.zip" % [_os, _arch]),
-			ZIPPacker.APPEND_CREATE)
+	zip.open(EXPORT_PATH.path_join(zip_name), ZIPPacker.APPEND_CREATE)
 
 	dir.list_dir_begin()
 	var file_name: String = dir.get_next()
