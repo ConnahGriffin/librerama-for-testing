@@ -41,7 +41,7 @@ window/stretch/aspect="keep_height"
 
 [editor]
 
-search_in_file_extensions=PackedStringArray("gd", "gdshader", "json")
+script/search_in_file_extensions=PackedStringArray("gd", "gdshader", "json")
 
 [editor_plugins]
 
