@@ -13,8 +13,8 @@
 [ext_resource type="Texture2D" uid="uid://cjuradn5c1ea2" path="res://places/arcade_machine/nanogame_hud/_assets/status_energy.svg" id="13"]
 [ext_resource type="Texture2D" uid="uid://b8qkoovev6ig4" path="res://places/arcade_machine/nanogame_hud/_assets/input_elements/navigation_full.svg" id="14"]
 
-[sub_resource type="ConcavePolygonShape2D" id="ConcavePolygonShape2D_h6rl6"]
-segments = PackedVector2Array(-122, 16, -70, -36, -70, -36, -36, -50, -36, -50, 36, -50, 36, -50, 70, -36, 70, -36, 122, 16, 122, 16, 24, 72, 24, 72, 24, 110, 24, 110, -24, 110, -24, 110, -24, 72, -24, 72, -122, 16)
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_pa1dj"]
+points = PackedVector2Array(-175, -13, -143, -55, -143, -55, -101, -87, -101, -87, -52, -107, -52, -107, 0, -114, 0, -114, 52, -107, 52, -107, 101, -87, 101, -87, 143, -55, 143, -55, 175, -13, 175, -13, 24, 72, 24, 72, 24, 110, 24, 110, -24, 110, -24, 110, -24, 72, -24, 72, -175, -13)
 
 [sub_resource type="ShaderMaterial" id="2"]
 shader = ExtResource("3")
@@ -797,7 +797,7 @@ texture = ExtResource("14")
 
 [node name="Up" type="TouchScreenButton" parent="TouchNavigation"]
 position = Vector2(152, 64)
-shape = SubResource("ConcavePolygonShape2D_h6rl6")
+shape = SubResource("ConvexPolygonShape2D_pa1dj")
 shape_centered = false
 passby_press = true
 action = "nanogame_up"
@@ -805,7 +805,7 @@ action = "nanogame_up"
 [node name="Left" type="TouchScreenButton" parent="TouchNavigation"]
 position = Vector2(66, 150)
 rotation = -1.5708
-shape = SubResource("ConcavePolygonShape2D_h6rl6")
+shape = SubResource("ConvexPolygonShape2D_pa1dj")
 shape_centered = false
 passby_press = true
 action = "nanogame_left"
@@ -813,7 +813,7 @@ action = "nanogame_left"
 [node name="Right" type="TouchScreenButton" parent="TouchNavigation"]
 position = Vector2(238, 150)
 rotation = 1.5708
-shape = SubResource("ConcavePolygonShape2D_h6rl6")
+shape = SubResource("ConvexPolygonShape2D_pa1dj")
 shape_centered = false
 passby_press = true
 action = "nanogame_right"
@@ -821,7 +821,7 @@ action = "nanogame_right"
 [node name="Down" type="TouchScreenButton" parent="TouchNavigation"]
 position = Vector2(152, 236)
 rotation = 3.14159
-shape = SubResource("ConcavePolygonShape2D_h6rl6")
+shape = SubResource("ConvexPolygonShape2D_pa1dj")
 shape_centered = false
 passby_press = true
 action = "nanogame_down"
