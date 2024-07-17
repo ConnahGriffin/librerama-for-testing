@@ -487,19 +487,19 @@ func _update_input_elements() -> void:
 
 	if ProjectSettings.get_setting("game_settings/switch_touch_controls"):
 		touch_navigation.anchor_left = ANCHOR_END
-		touch_navigation.offset_left =\
-				-TOUCH_CONTROLS_MARGIN - touch_navigation.texture.get_width()
+		touch_navigation.position.x = get_viewport_rect().size.x -\
+				TOUCH_CONTROLS_MARGIN - touch_navigation.texture.get_width()
 
 		touch_action.anchor_right = ANCHOR_BEGIN
-		touch_action.offset_left = TOUCH_CONTROLS_MARGIN
+		touch_action.position.x = TOUCH_CONTROLS_MARGIN
 	else:
 		touch_navigation.anchor_right = ANCHOR_BEGIN
-		touch_navigation.offset_left = TOUCH_CONTROLS_MARGIN
+		touch_navigation.position.x = TOUCH_CONTROLS_MARGIN
 
 		touch_action.anchor_left = ANCHOR_END
-		touch_action.offset_left = -TOUCH_CONTROLS_MARGIN -\
-				($TouchAction/Action as TouchScreenButton).texture_normal.\
-				get_width()
+		touch_action.position.x = get_viewport_rect().size.x -\
+				TOUCH_CONTROLS_MARGIN - ($TouchAction/Action as
+						TouchScreenButton).texture_normal.get_width()
 
 	match nanogame_input:
 		Nanogame.Inputs.NAVIGATION:
