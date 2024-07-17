@@ -3,17 +3,17 @@
 [ext_resource type="Texture2D" uid="uid://bvbpoo82ptuei" path="res://places/_assets/pagination/last_page.svg" id="2"]
 [ext_resource type="Texture2D" uid="uid://bu7lp4s66p63a" path="res://places/_assets/pagination/previous_page.svg" id="3"]
 [ext_resource type="Texture2D" uid="uid://caheu8b8drqvb" path="res://places/arcade_machine/_assets/spot.svg" id="4"]
-[ext_resource type="Script" path="res://places/arcade_machine/nanogame_selection/nanogame_selection.gd" id="5"]
+[ext_resource type="Script" path="res://places/arcade_machine/nanogame_collection/nanogame_collection.gd" id="5"]
 [ext_resource type="Texture2D" uid="uid://cm7bkf4nyxfyf" path="res://places/_assets/pagination/first_page.svg" id="7"]
 [ext_resource type="Texture2D" uid="uid://d4csqaw6ukmfi" path="res://places/_assets/pagination/next_page.svg" id="8"]
-[ext_resource type="Texture2D" uid="uid://dgy53vkkxmily" path="res://places/arcade_machine/nanogame_selection/_assets/randomize.svg" id="9"]
+[ext_resource type="Texture2D" uid="uid://dgy53vkkxmily" path="res://places/arcade_machine/nanogame_collection/_assets/randomize.svg" id="9"]
 [ext_resource type="Texture2D" uid="uid://dui7ibkvpcq02" path="res://places/arcade_machine/_assets/help.svg" id="10"]
-[ext_resource type="PackedScene" uid="uid://4y3abds4vyia" path="res://places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.tscn" id="10_4vyvs"]
+[ext_resource type="PackedScene" uid="uid://4y3abds4vyia" path="res://places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.tscn" id="10_4vyvs"]
 [ext_resource type="PackedScene" uid="uid://b5frslx0xhpxc" path="res://modals/modal/modal.tscn" id="11"]
 
 [sub_resource type="StyleBoxEmpty" id="1"]
 
-[node name="NanogameSelection" type="Control"]
+[node name="NanogameCollection" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

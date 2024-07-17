@@ -621,7 +621,7 @@ func _on_randomize_pressed() -> void:
 			return
 
 
-func _on_empty_message_meta_clicked(meta: Variant) -> void:
+func _on_empty_message_meta_clicked(meta: String) -> void:
 	OS.shell_open(meta)
 
 

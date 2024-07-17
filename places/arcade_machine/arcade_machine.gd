@@ -102,8 +102,8 @@ func _ready() -> void:
 		(%Collection as Button).theme_type_variation =\
 				"ButtonPositiveHighlight"
 
-	($SubmenuContext/Submenus/NanogameSelection as Control).set_start_quantity(
-			START_QUANTITY)
+	($SubmenuContext/Submenus/NanogameCollection as Control).\
+			set_start_quantity(START_QUANTITY)
 
 	($Tickets/Quantity as Label).text = str(ArcadeManager.tickets)
 
@@ -372,7 +372,7 @@ func _on_nanogame_player_stopped() -> void:
 		ArcadeManager.tickets += _score / SCORE_BASE
 
 		if ArcadeManager.has_highlighted_owned_nanogames():
-			($SubmenuContext/Submenus/NanogameSelection as Control).\
+			($SubmenuContext/Submenus/NanogameCollection as Control).\
 					clear_selected_highlight()
 
 			if not ArcadeManager.has_highlighted_owned_nanogames():
@@ -525,7 +525,7 @@ func _on_quickplay_pressed() -> void:
 				i.remove_meta("highlight")
 
 			ArcadeManager.sort_owned_official_nanogames()
-			($SubmenuContext/Submenus/NanogameSelection as Control).\
+			($SubmenuContext/Submenus/NanogameCollection as Control).\
 					update_filtered_nanogames()
 
 	for i: int in min(nanogames_available.size(),
@@ -547,7 +547,7 @@ func _on_start_pressed() -> void:
 			get_current_tab_control().get_nanogames_selected())
 
 
-func _on_nanogame_selection_practice_mode_started(
+func _on_nanogame_collection_practice_mode_started(
 		nanogame: Nanogame, difficulty: int) -> void:
 	_is_player_starting = true
 

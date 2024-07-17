@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bax8nsgl8ai50"
-path="res://.godot/imported/about.svg-671dd9fb05eb2c591287179114a1b451.ctex"
+path="res://.godot/imported/about.svg-e74d8596d99c8e1a90eb648dfce7b004.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://places/arcade_machine/nanogame_selection/nanogame_button/_assets/about.svg"
-dest_files=["res://.godot/imported/about.svg-671dd9fb05eb2c591287179114a1b451.ctex"]
+source_file="res://places/arcade_machine/nanogame_collection/nanogame_button/_assets/about.svg"
+dest_files=["res://.godot/imported/about.svg-e74d8596d99c8e1a90eb648dfce7b004.ctex"]
 
 [params]
 
