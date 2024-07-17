@@ -63,5 +63,5 @@ offset_bottom = 569.0
 focus_mode = 2
 bbcode_enabled = true
 
-[connection signal="meta_clicked" from="About" to="." method="_on_rich_text_labe_metal_clicked"]
-[connection signal="meta_clicked" from="Thirdparty" to="." method="_on_rich_text_labe_metal_clicked"]
+[connection signal="meta_clicked" from="About" to="." method="_on_rich_text_label_meta_clicked"]
+[connection signal="meta_clicked" from="Thirdparty" to="." method="_on_rich_text_label_meta_clicked"]

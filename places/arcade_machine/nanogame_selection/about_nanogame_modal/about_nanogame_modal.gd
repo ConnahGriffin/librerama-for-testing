@@ -227,8 +227,9 @@ func _on_practice_menu_visibility_changed() -> void:
 	if practice_menu.visible:
 		# Adjust the position so it's spawn above the button, to avoid it
 		# hugging the bottom of the screen.
-		practice_menu.position.y -=\
-				int((%Practice as MenuButton).size.y + practice_menu.size.y)
+		@warning_ignore("narrowing_conversion")
+		practice_menu.position.y = (%Practice as MenuButton).\
+				get_screen_transform().origin.y - practice_menu.size.y
 
 
 func _on_practice_menu_id_pressed(id: int) -> void:
@@ -237,5 +238,5 @@ func _on_practice_menu_id_pressed(id: int) -> void:
 	hide() # Hide later, to avoid nulling the last reference of the nanogame.
 
 
-func _on_rich_text_labe_metal_clicked(meta: String) -> void:
+func _on_rich_text_label_meta_clicked(meta: String) -> void:
 	OS.shell_open(meta)
