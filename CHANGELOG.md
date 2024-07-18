@@ -19,6 +19,9 @@ button.
 
 ### Changed
 
+- Make directional touch controls more forgiven. Now once pressed, they will
+still remain active if your finger slides outside of the touch area to a
+certain extent.
 - Nanogames:
   - Punchbag Wallop: Make the boxer translucent when missing a punch.
   - Rope Hop: Add arrows to hint that the player can move while jumping. Also

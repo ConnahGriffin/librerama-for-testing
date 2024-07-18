@@ -34,6 +34,8 @@ signal gates_changed
 signal animation_finished
 
 const TOUCH_CONTROLS_MARGIN = 112
+const TOUCH_NAVIGATION_RADIUS = 140
+const TOUCH_NAVIGATION_RADIUS_PRESSED = 200
 
 const STATUS_TWEEN_SPEED_BASE = 0.25
 const STATUS_TWEEN_SPEED_MAX = 1
@@ -634,6 +636,26 @@ func _set_energy_label(value: int) -> void:
 
 func _set_score_label(value: int) -> void:
 	(%ScoreValue as Label).text = "%06d" % value
+
+
+func _on_expand_touch_pressed() -> void:
+	($TouchNavigation/Up as TouchScreenButton).show()
+	($TouchNavigation/Left as TouchScreenButton).show()
+	($TouchNavigation/Right as TouchScreenButton).show()
+	($TouchNavigation/Down as TouchScreenButton).show()
+
+	(($TouchNavigation/ExpandTouch as TouchScreenButton).
+			shape as CircleShape2D).radius = TOUCH_NAVIGATION_RADIUS_PRESSED
+
+
+func _on_expand_touch_released() -> void:
+	($TouchNavigation/Up as TouchScreenButton).hide()
+	($TouchNavigation/Left as TouchScreenButton).hide()
+	($TouchNavigation/Right as TouchScreenButton).hide()
+	($TouchNavigation/Down as TouchScreenButton).hide()
+
+	(($TouchNavigation/ExpandTouch as TouchScreenButton).
+			shape as CircleShape2D).radius = TOUCH_NAVIGATION_RADIUS
 
 
 func _on_pause_changed(is_paused: bool) -> void:
