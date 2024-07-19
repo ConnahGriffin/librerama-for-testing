@@ -549,6 +549,7 @@ CheckButton/styles/hover = SubResource("StyleBoxEmpty_yjbq2")
 CheckButton/styles/hover_pressed = SubResource("StyleBoxEmpty_v8axs")
 CheckButton/styles/normal = SubResource("16")
 CheckButton/styles/pressed = SubResource("16")
+DropShadow/base_type = &"PanelContainer"
 DropShadow/styles/panel = SubResource("StyleBoxFlat_e5r1p")
 Focus/styles/focus = ExtResource("3")
 Focus/styles/focus_joypad = ExtResource("4")
