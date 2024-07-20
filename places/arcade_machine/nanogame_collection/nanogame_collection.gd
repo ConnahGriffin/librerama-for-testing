@@ -21,7 +21,7 @@
 extends Control
 
 
-signal start_status_changed(is_disabled: bool)
+signal start_status_updated(is_disabled: bool)
 
 signal practice_mode_started(nanogame: Nanogame, difficulty: int)
 
@@ -83,7 +83,7 @@ func _notification(what: int) -> void:
 			_update_column_quantity()
 			_focus_correct_ui_element()
 
-			start_status_changed.emit(_nanogames_selected.is_empty() or\
+			start_status_updated.emit(_nanogames_selected.is_empty() or
 					_nanogames_selected.size() < mini(
 							ArcadeManager.get_owned_official_nanogames().size()
 							if not ArcadeManager.community_mode else
@@ -477,7 +477,7 @@ func _update_start_ready_status() -> void:
 		_is_start_ready = true
 
 	if is_visible_in_tree():
-		start_status_changed.emit(not _is_start_ready)
+		start_status_updated.emit(not _is_start_ready)
 
 
 func _is_filter_checked(type: Dictionary, index: int) -> bool:
