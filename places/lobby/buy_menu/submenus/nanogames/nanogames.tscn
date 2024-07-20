@@ -46,9 +46,9 @@ texture = ExtResource("1")
 stretch_mode = 4
 
 [node name="Info" type="RichTextLabel" parent="Buttons/BuyRandom/HBoxContainer"]
+auto_translate_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
-auto_translate = false
 mouse_filter = 2
 bbcode_enabled = true
 scroll_active = false
@@ -74,9 +74,9 @@ texture = ExtResource("7")
 stretch_mode = 4
 
 [node name="Info" type="RichTextLabel" parent="Buttons/BuyType/HBoxContainer"]
+auto_translate_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
-auto_translate = false
 mouse_filter = 2
 bbcode_enabled = true
 scroll_active = false
@@ -102,9 +102,9 @@ texture = ExtResource("6")
 stretch_mode = 4
 
 [node name="Info" type="RichTextLabel" parent="Buttons/BuySpecific/HBoxContainer"]
+auto_translate_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
-auto_translate = false
 mouse_filter = 2
 bbcode_enabled = true
 scroll_active = false

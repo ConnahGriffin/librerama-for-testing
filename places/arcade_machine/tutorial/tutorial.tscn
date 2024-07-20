@@ -19,20 +19,25 @@ layout_mode = 2
 size_flags_horizontal = 4
 
 [node name="Pages" type="TabContainer" parent="Contents"]
+auto_translate_mode = 2
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("1")
+current_tab = 0
 tabs_visible = false
 
 [node name="Introduction" type="RichTextLabel" parent="Contents/Pages"]
+auto_translate_mode = 1
 layout_mode = 2
 focus_mode = 2
 bbcode_enabled = true
 text = "[b]Welcome to Librerama![/b] This tutorial will show you the basics on how play your nanogames (our special nickname for \"mini-games\").
 
 [b]Use the buttons below to navigate between pages[/b], and let's get started!"
+metadata/_tab_index = 0
 
 [node name="SelectingNanogames" type="RichTextLabel" parent="Contents/Pages"]
+auto_translate_mode = 1
 visible = false
 layout_mode = 2
 focus_mode = 2
@@ -40,8 +45,10 @@ bbcode_enabled = true
 text = "When you press the [b]\"Play\"[/b] button, this screen will appear. Here you will [b]pick the nanogames you want to play[/b] (all boxes on the right need to be filled), then press the top-right button to begin.
 
 [center][img]res://places/arcade_machine/tutorial/_assets/selecting_nanogames.png[/img][/center]"
+metadata/_tab_index = 1
 
 [node name="Kickoff" type="RichTextLabel" parent="Contents/Pages"]
+auto_translate_mode = 1
 visible = false
 layout_mode = 2
 focus_mode = 2
@@ -49,8 +56,10 @@ bbcode_enabled = true
 text = "Now the game truly begins! Each time [b]you will be shown what nanogame is coming next and its objective[/b]. The nanogames only last for a few seconds, so you need to think on your feet!
 
 [center][img]res://places/arcade_machine/tutorial/_assets/kickoff.png[/img][/center]"
+metadata/_tab_index = 2
 
 [node name="StatusIndicators" type="RichTextLabel" parent="Contents/Pages"]
+auto_translate_mode = 1
 visible = false
 layout_mode = 2
 focus_mode = 2
@@ -60,8 +69,10 @@ text = "After winning (or losing) a nanogame, keep an eye at those indicators on
 Difficulty and speed increase as you win nanogames, and that means higher scores. Speed and energy decrease when you lose nanogames, and [b]if your energy reaches 0, the game is over[/b].
 
 [center][img]res://places/arcade_machine/tutorial/_assets/status_indicators.png[/img][/center]"
+metadata/_tab_index = 3
 
 [node name="Ending" type="RichTextLabel" parent="Contents/Pages"]
+auto_translate_mode = 1
 visible = false
 layout_mode = 2
 focus_mode = 2
@@ -71,6 +82,7 @@ text = "Once the inevitable happens and you get a game over (or just quit), [b]y
 So what are you waiting for? [b]Go play some nanogames![/b]
 
 [center][img]res://places/arcade_machine/tutorial/_assets/ending.png[/img][/center]"
+metadata/_tab_index = 4
 
 [node name="PageButtons" type="HBoxContainer" parent="Contents"]
 layout_mode = 2
