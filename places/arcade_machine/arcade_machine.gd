@@ -102,6 +102,11 @@ func _ready() -> void:
 		(%Collection as Button).theme_type_variation =\
 				"ButtonPositiveHighlight"
 
+	if not (ArcadeManager.get_owned_official_nanogames()
+			if not ArcadeManager.community_mode else
+			ArcadeManager.get_community_nanogames()).is_empty():
+		(%Quickplay as Button).disabled = false
+
 	($SubmenuContext/Submenus/NanogameCollection as Control).\
 			set_start_quantity(START_QUANTITY)
 
@@ -573,6 +578,10 @@ func _on_community_mode_toggled(is_enabled: bool) -> void:
 
 	ArcadeManager.community_mode = is_enabled
 	ArcadeManager.save_data()
+
+	(%Quickplay as Button).disabled = (ArcadeManager.
+			get_owned_official_nanogames() if not ArcadeManager.community_mode
+			else ArcadeManager.get_community_nanogames()).is_empty()
 
 	var button_variation: String = "ButtonPositiveHighlight"\
 			if not ArcadeManager.community_mode and ArcadeManager.\
