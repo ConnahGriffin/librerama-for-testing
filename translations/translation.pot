@@ -1042,7 +1042,7 @@ msgstr ""
 
 #: places/intro/intro.gd
 msgid ""
-"[center][b]Can't Access User Data DirAccess![/b][/center]\n"
+"[center][b]Can't Access User Data Directory![/b][/center]\n"
 "\n"
 "The user data directory is non-persistent, this means that [b]saving data will not be possible[/b]."
 msgstr ""

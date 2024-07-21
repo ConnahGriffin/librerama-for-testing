@@ -55,7 +55,7 @@ func _update_warnings() -> void:
 	($Contents/Warning as RichTextLabel).text = text
 
 	if not OS.is_userfs_persistent():
-		text = tr("[center][b]Can't Access User Data DirAccess![/b][/center]" +
+		text = tr("[center][b]Can't Access User Data Directory![/b][/center]" +
 				"\n\nThe user data directory is non-persistent, this means " +
 				"that [b]saving data will not be possible[/b].")
 
