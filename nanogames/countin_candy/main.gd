@@ -137,7 +137,7 @@ func nanogame_start() -> void:
 
 	# Stop the jar shaking animation.
 	get_tree().create_timer(CANDY_COUNTING_TIME).timeout.connect(
-			($AnimationPlayer as AnimationPlayer).stop)
+			($AnimationPlayer as AnimationPlayer).stop.bind(true))
 
 
 func _show_answers() -> void:
