@@ -42,6 +42,7 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "Search"
+context_menu_enabled = false
 clear_button_enabled = true
 caret_blink = true
 

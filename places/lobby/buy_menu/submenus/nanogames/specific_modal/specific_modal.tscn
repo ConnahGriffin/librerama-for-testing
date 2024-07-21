@@ -20,6 +20,7 @@ offset_bottom = 569.0
 unique_name_in_owner = true
 layout_mode = 2
 placeholder_text = "Search"
+context_menu_enabled = false
 clear_button_enabled = true
 caret_blink = true
 
