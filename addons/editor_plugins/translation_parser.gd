@@ -31,6 +31,9 @@ func _parse_file(path: String,
 		"messages.json":
 			for i: Array in json.data:
 				msgids.append_array(i)
+		"translation_extract.json":
+			for i: String in json.data:
+				msgids.append(i)
 
 
 func _get_recognized_extensions() -> PackedStringArray:

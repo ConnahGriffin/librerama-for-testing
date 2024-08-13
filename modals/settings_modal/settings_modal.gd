@@ -160,22 +160,10 @@ func _update_inputs_section() -> void:
 						not j is InputEventJoypadMotion:
 					continue
 
-				# translation-extract:"D-pad Up"
-				# translation-extract:"D-pad Down"
-				# translation-extract:"D-pad Left"
-				# translation-extract:"D-pad Right"
-				# translation-extract:"Top Action"
-				# translation-extract:"Bottom Action"
-				# translation-extract:"Left Action"
-				# translation-extract:"Right Action"
 				i.text = _input_modal.format_joypad_input_text(j)
 
 				break
 			elif j is InputEventKey:
-				# translation-extract:"Up"
-				# translation-extract:"Down"
-				# translation-extract:"Left"
-				# translation-extract:"Right"
 				i.text = j.as_text_keycode()
 
 				if i.text == "Space":

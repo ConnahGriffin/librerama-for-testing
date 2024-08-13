@@ -48,6 +48,8 @@
 # res://places/lobby/buy_menu/submenus/nanogames/specific_modal/specific_modal.tscn
 # res://places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
 # res://nanogames/swatter_swindler/nanogame.json
+# res://modals/settings_modal/translation_extract.json
+# res://nanogame_player/translation_extract.json
 #
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
@@ -1299,26 +1301,32 @@ msgid "Input:"
 msgstr ""
 
 #: places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
+#: nanogame_player/translation_extract.json
 msgid "Navigation"
 msgstr ""
 
 #: places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
+#: nanogame_player/translation_extract.json
 msgid "Action"
 msgstr ""
 
 #: places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
+#: nanogame_player/translation_extract.json
 msgid "Navigation and Action"
 msgstr ""
 
 #: places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
+#: nanogame_player/translation_extract.json
 msgid "Drag and Drop"
 msgstr ""
 
 #: places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
+#: nanogame_player/translation_extract.json
 msgid "Objective"
 msgstr ""
 
 #: places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
+#: nanogame_player/translation_extract.json
 msgid "Survival"
 msgstr ""
 
@@ -1332,4 +1340,64 @@ msgstr ""
 
 #: nanogames/swatter_swindler/nanogame.json
 msgid "Fly"
+msgstr ""
+
+#: modals/settings_modal/translation_extract.json
+msgid "Bottom Action"
+msgstr ""
+
+#: modals/settings_modal/translation_extract.json
+msgid "Down"
+msgstr ""
+
+#: modals/settings_modal/translation_extract.json
+msgid "D-pad Down"
+msgstr ""
+
+#: modals/settings_modal/translation_extract.json
+msgid "D-pad Left"
+msgstr ""
+
+#: modals/settings_modal/translation_extract.json
+msgid "D-pad Right"
+msgstr ""
+
+#: modals/settings_modal/translation_extract.json
+msgid "D-pad Up"
+msgstr ""
+
+#: modals/settings_modal/translation_extract.json
+msgid "Left"
+msgstr ""
+
+#: modals/settings_modal/translation_extract.json
+msgid "Left Action"
+msgstr ""
+
+#: modals/settings_modal/translation_extract.json
+msgid "Right"
+msgstr ""
+
+#: modals/settings_modal/translation_extract.json
+msgid "Right Action"
+msgstr ""
+
+#: modals/settings_modal/translation_extract.json
+msgid "Top Action"
+msgstr ""
+
+#: modals/settings_modal/translation_extract.json
+msgid "Up"
+msgstr ""
+
+#: nanogame_player/translation_extract.json
+msgid "Non-Free"
+msgstr ""
+
+#: nanogame_player/translation_extract.json
+msgid "Public Domain"
+msgstr ""
+
+#: nanogame_player/translation_extract.json
+msgid "Unknown"
 msgstr ""

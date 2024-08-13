@@ -441,16 +441,12 @@ func get_current_translation() -> Translation:
 static func get_input_name(input: int) -> String:
 	match input:
 		Inputs.NAVIGATION:
-			# translation-extract:"Navigation"
 			return "Navigation"
 		Inputs.ACTION:
-			# translation-extract:"Action"
 			return "Action"
 		Inputs.NAVIGATION_ACTION:
-			# translation-extract:"Navigation and Action"
 			return "Navigation and Action"
 		Inputs.DRAG_DROP:
-			# translation-extract:"Drag and Drop"
 			return "Drag and Drop"
 		_:
 			return ""
@@ -459,10 +455,8 @@ static func get_input_name(input: int) -> String:
 static func get_timer_name(timer: int) -> String:
 	match timer:
 		Timers.OBJECTIVE:
-			# translation-extract:"Objective"
 			return "Objective"
 		Timers.SURVIVAL:
-			# translation-extract:"Survival"
 			return "Survival"
 		_:
 			return ""
@@ -471,7 +465,6 @@ static func get_timer_name(timer: int) -> String:
 static func get_license_name(license: int) -> String:
 	match license:
 		Licenses.UNKNOWN:
-			# translation-extract:"Unknown"
 			return "Unknown"
 
 		Licenses.MIT:
@@ -521,11 +514,9 @@ static func get_license_name(license: int) -> String:
 		Licenses.OFL:
 			return "OFL"
 
-		# translation-extract:"Public Domain"
 		Licenses.PUBLIC_DOMAIN:
 			return "Public Domain"
 
-		# translation-extract:"Non-Free"
 		Licenses.NON_FREE:
 			return "Non-Free"
 
