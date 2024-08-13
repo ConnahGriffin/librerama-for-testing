@@ -21,7 +21,7 @@
 extends Control
 
 
-const DEBUG_SESSION_PATH = "res://tools/nanogame_debugger/debug_session.ini"
+const DEBUG_SESSION_PATH = "user://debug_session.ini"
 
 const BARS_ALPHA_ON_PLAY = 0.6
 

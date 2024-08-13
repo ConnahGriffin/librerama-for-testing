@@ -3,10 +3,9 @@
 addons/*
 
 # Librerama
-!addons/editor_plugins/
-tools/nanogame_debugger/debug_session.ini
 _export/*
 !_export/.gdignore
+!addons/editor_plugins/
 
 # GNU/Linux
 *.directory
