@@ -39,7 +39,7 @@ func _ready() -> void:
 	### General ###
 
 	var locales := %Locales as OptionButton
-	var is_locale_system_default := GameManager.is_locale_system_default()
+	var is_locale_system_default: bool = GameManager.is_locale_system_default()
 	var selected_id := 2 # Skip the "System Default" and the separator IDs.
 	for i: String in GameManager.get_locales():
 		var item_name: String = TranslationServer.get_locale_name(i)
@@ -183,8 +183,8 @@ func _on_tab_changed(tab: int) -> void:
 			(%Locales as OptionButton).grab_focus()
 		1: # "Controls".
 			($Controls/MainControl/ControlTypes as OptionButton).grab_focus()
-#		2: # "Volume".
-#			_volume_buttons.front().grab_focus()
+		2: # "Volume".
+			($Volume/EverythingSlider as HSlider).grab_focus()
 
 
 func _on_languages_item_selected(index: int) -> void:
