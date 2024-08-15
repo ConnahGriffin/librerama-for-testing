@@ -28,6 +28,7 @@ certain extent.
   lower the volume of enemy jumps.
   - Void Avoider: Limit width of playable area to a fixed size, and make black
   holes reach top speed gradually instead of immediately.
+- Make focused state of volume sliders clearer.
 
 ### Fixed
 

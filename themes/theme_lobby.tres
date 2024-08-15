@@ -1,15 +1,17 @@
-[gd_resource type="Theme" load_steps=62 format=3 uid="uid://bhgiqje5djp63"]
+[gd_resource type="Theme" load_steps=63 format=3 uid="uid://bhgiqje5djp63"]
 
 [ext_resource type="StyleBox" path="res://themes/_resources/focus/style_focus_round.tres" id="3"]
 [ext_resource type="StyleBox" path="res://themes/_resources/focus/style_focus_round_joypad.tres" id="4"]
-[ext_resource type="StyleBox" path="res://themes/_resources/slider_grabber.tres" id="5"]
+[ext_resource type="StyleBox" uid="uid://clcm36y4pv0pm" path="res://themes/_resources/slider_grabber_area_highlight.tres" id="5"]
 [ext_resource type="Texture2D" uid="uid://dk3l6amfakhtc" path="res://themes/_assets/switch_on_rtl.svg" id="5_uisrm"]
-[ext_resource type="StyleBox" path="res://themes/_resources/slider_grabber_highlight.tres" id="6"]
-[ext_resource type="StyleBox" path="res://themes/_resources/slider.tres" id="7"]
+[ext_resource type="StyleBox" uid="uid://dxrf8wya22jbr" path="res://themes/_resources/slider_grabber_area.tres" id="6"]
+[ext_resource type="StyleBox" uid="uid://c1qhj4r1owuip" path="res://themes/_resources/slider.tres" id="7"]
 [ext_resource type="Texture2D" uid="uid://bamotmpa4emmq" path="res://themes/_assets/switch_off_rtl.svg" id="7_wtxc3"]
 [ext_resource type="Texture2D" uid="uid://cns508de5gebq" path="res://themes/_assets/checkbox.svg" id="8"]
 [ext_resource type="Texture2D" uid="uid://dfyf0puvsu1n" path="res://themes/_assets/arrow_down.svg" id="9"]
 [ext_resource type="Texture2D" uid="uid://716wd0vu356u" path="res://themes/_assets/switch_on.svg" id="11"]
+[ext_resource type="Texture2D" uid="uid://cexkx5ekifwei" path="res://themes/_assets/slider_grabber_highlight.svg" id="11_ed2dq"]
+[ext_resource type="Texture2D" uid="uid://bo6nssdxt8v1h" path="res://themes/_assets/slider_grabber.svg" id="11_exb3q"]
 [ext_resource type="Texture2D" uid="uid://bu66bo3dwxf4p" path="res://themes/_assets/radio_checked.svg" id="12"]
 [ext_resource type="StyleBox" path="res://themes/_resources/separator.tres" id="13"]
 [ext_resource type="Texture2D" uid="uid://dv8sampi4u6uh" path="res://themes/_assets/switch_off.svg" id="14"]
@@ -230,8 +232,6 @@ corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 shadow_size = 4
 shadow_offset = Vector2(0, 2)
-
-[sub_resource type="ImageTexture" id="29"]
 
 [sub_resource type="StyleBoxFlat" id="40"]
 content_margin_left = 4.0
@@ -557,10 +557,10 @@ GridContainer/constants/h_separation = 8
 GridContainer/constants/v_separation = 8
 HBoxContainer/constants/separation = 8
 HSeparator/styles/separator = ExtResource("13")
-HSlider/icons/grabber = SubResource("29")
-HSlider/icons/grabber_highlight = SubResource("29")
-HSlider/styles/grabber_area = ExtResource("5")
-HSlider/styles/grabber_area_highlight = ExtResource("6")
+HSlider/icons/grabber = ExtResource("11_exb3q")
+HSlider/icons/grabber_highlight = ExtResource("11_ed2dq")
+HSlider/styles/grabber_area = ExtResource("6")
+HSlider/styles/grabber_area_highlight = ExtResource("5")
 HSlider/styles/slider = ExtResource("7")
 Label/colors/font_outline_color = Color(0.0588235, 0.0588235, 0.0588235, 0.490196)
 Label/constants/outline_size = 4

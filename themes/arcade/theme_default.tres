@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=62 format=3 uid="uid://bo8hqd7sq8q2o"]
+[gd_resource type="Theme" load_steps=63 format=3 uid="uid://bo8hqd7sq8q2o"]
 
 [ext_resource type="Texture2D" uid="uid://dv8sampi4u6uh" path="res://themes/_assets/switch_off.svg" id="1"]
 [ext_resource type="FontFile" uid="uid://kimyjbsdhjdf" path="res://fonts/noto_sans_bold.ttf" id="1_rw73u"]
@@ -12,11 +12,13 @@
 [ext_resource type="Texture2D" uid="uid://bamotmpa4emmq" path="res://themes/_assets/switch_off_rtl.svg" id="9_fqi5e"]
 [ext_resource type="StyleBox" path="res://themes/_resources/separator.tres" id="10"]
 [ext_resource type="Texture2D" uid="uid://tte1c0ua3ff8" path="res://themes/_assets/clear.svg" id="11"]
-[ext_resource type="StyleBox" path="res://themes/_resources/slider.tres" id="12"]
+[ext_resource type="StyleBox" uid="uid://c1qhj4r1owuip" path="res://themes/_resources/slider.tres" id="12"]
+[ext_resource type="Texture2D" uid="uid://bo6nssdxt8v1h" path="res://themes/_assets/slider_grabber.svg" id="13_nipit"]
 [ext_resource type="Texture2D" uid="uid://bltg6iw4hqxy3" path="res://themes/_assets/checkbox_checked.svg" id="14"]
+[ext_resource type="Texture2D" uid="uid://cexkx5ekifwei" path="res://themes/_assets/slider_grabber_highlight.svg" id="14_cn3yt"]
 [ext_resource type="Texture2D" uid="uid://cns508de5gebq" path="res://themes/_assets/checkbox.svg" id="15"]
-[ext_resource type="StyleBox" path="res://themes/_resources/slider_grabber_highlight.tres" id="16"]
-[ext_resource type="StyleBox" path="res://themes/_resources/slider_grabber.tres" id="17"]
+[ext_resource type="StyleBox" uid="uid://dxrf8wya22jbr" path="res://themes/_resources/slider_grabber_area.tres" id="15_0p1qh"]
+[ext_resource type="StyleBox" uid="uid://clcm36y4pv0pm" path="res://themes/_resources/slider_grabber_area_highlight.tres" id="16_2h1mm"]
 [ext_resource type="StyleBox" path="res://themes/_resources/focus/style_focus_square.tres" id="18"]
 [ext_resource type="FontFile" uid="uid://c73a056a482s3" path="res://fonts/noto_sans_italic.ttf" id="18_hbm1c"]
 [ext_resource type="StyleBox" path="res://themes/_resources/focus/style_focus_square_joypad.tres" id="19"]
@@ -202,8 +204,6 @@ content_margin_left = 4.0
 content_margin_top = 4.0
 content_margin_right = 4.0
 content_margin_bottom = 4.0
-
-[sub_resource type="ImageTexture" id="19"]
 
 [sub_resource type="StyleBoxFlat" id="23"]
 content_margin_left = 4.0
@@ -426,10 +426,10 @@ GridContainer/constants/h_separation = 8
 GridContainer/constants/v_separation = 8
 HBoxContainer/constants/separation = 8
 HSeparator/styles/separator = ExtResource("10")
-HSlider/icons/grabber = SubResource("19")
-HSlider/icons/grabber_highlight = SubResource("19")
-HSlider/styles/grabber_area = ExtResource("17")
-HSlider/styles/grabber_area_highlight = ExtResource("16")
+HSlider/icons/grabber = ExtResource("13_nipit")
+HSlider/icons/grabber_highlight = ExtResource("14_cn3yt")
+HSlider/styles/grabber_area = ExtResource("15_0p1qh")
+HSlider/styles/grabber_area_highlight = ExtResource("16_2h1mm")
 HSlider/styles/slider = ExtResource("12")
 Label/colors/font_outline_color = Color(0.0588235, 0.0588235, 0.0588235, 0.490196)
 Label/constants/outline_size = 4
