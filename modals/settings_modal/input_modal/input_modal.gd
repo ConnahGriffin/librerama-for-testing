@@ -60,10 +60,10 @@ func _input(event: InputEvent) -> void:
 		return
 
 	if _has_joypad:
-		if not event is InputEventJoypadButton and\
-				not event is InputEventJoypadMotion:
+		if event is not InputEventJoypadButton and\
+				event is not InputEventJoypadMotion:
 			return
-	elif not event is InputEventKey:
+	elif event is not InputEventKey:
 		return
 
 	if event.is_action("pause"):
@@ -125,8 +125,8 @@ func _update_text(is_invalid:=false) -> void:
 
 
 func format_joypad_input_text(event: InputEvent) -> String:
-	if not event is InputEventJoypadButton and\
-			not event is InputEventJoypadMotion:
+	if event is not InputEventJoypadButton and\
+			event is not InputEventJoypadMotion:
 		return ""
 
 	var input_text: String = event.as_text()

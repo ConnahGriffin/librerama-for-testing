@@ -460,7 +460,7 @@ func _update_start_ready_status() -> void:
 			# Re-enable the nanogame buttons if they were disabled.
 			for i: Node in (%NanogamesAvailable as GridContainer).\
 					get_children():
-				if not i is Button:
+				if i is not Button:
 					break
 
 				i.disabled = false
@@ -468,7 +468,7 @@ func _update_start_ready_status() -> void:
 			_is_start_ready = false
 	else:
 		for i: Node in (%NanogamesAvailable as GridContainer).get_children():
-			if not i is Button:
+			if i is not Button:
 				break
 
 			if not i.button_pressed:
@@ -515,7 +515,7 @@ func _on_nanogame_selected_button_pressed(button: TextureButton) -> void:
 	var nanogame_index: int = button.get_index()
 	var button_found := false
 	for i: Node in (%NanogamesAvailable as GridContainer).get_children():
-		if not i is Button:
+		if i is not Button:
 			break
 
 		if i.nanogame == _nanogames_selected[nanogame_index]:
@@ -565,7 +565,7 @@ func _on_randomize_pressed() -> void:
 	# Ramdomize all nanogames if all spots are taken.
 	if _nanogames_selected.size() == _start_quantity:
 		for i: Node in nanogames_available_buttons:
-			if not i is Button:
+			if i is not Button:
 				break
 
 			i.disabled = false
@@ -586,7 +586,7 @@ func _on_randomize_pressed() -> void:
 
 		var button_found := false
 		for j: Node in nanogames_available_buttons:
-			if not j is Button:
+			if j is not Button:
 				break
 
 			if j.nanogame == i:

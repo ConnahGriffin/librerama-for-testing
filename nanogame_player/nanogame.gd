@@ -133,7 +133,7 @@ func load_data(path: String, is_nanogame_official:=false) -> int:
 		return error_code
 
 	json.parse(info_text)
-	if not json.data is Dictionary:
+	if json.data is not Dictionary:
 		push_error('Unable to load nanogame data at path "' + path +
 				"\". JSON contents aren't in a dictionary format.")
 
@@ -208,7 +208,7 @@ func load_data(path: String, is_nanogame_official:=false) -> int:
 
 	if json.data.has("thirdParty") and json.data["thirdParty"] is Array:
 		for i: Variant in json.data["thirdParty"]:
-			if not i is Dictionary:
+			if i is not Dictionary:
 				continue
 
 			if not validate_key.call(i, "name", TYPE_STRING) or\
@@ -271,7 +271,7 @@ func instantiate_scene() -> Node:
 
 		return null
 
-	if not nanogame_scene is PackedScene:
+	if nanogame_scene is not PackedScene:
 		push_error('Unable to instance nanogame scene at path "' +
 				_directory_path +
 				"\". Main scene file doesn't contain a valid scene.")

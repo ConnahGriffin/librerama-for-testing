@@ -36,7 +36,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _input_event(
 		_viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:
-	if _is_touched or not event is InputEventMouse or\
+	if _is_touched or event is not InputEventMouse or\
 			event.button_mask != MOUSE_BUTTON_LEFT:
 		return
 

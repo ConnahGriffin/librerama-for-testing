@@ -93,7 +93,7 @@ func _notification(what: int) -> void:
 				var subwindows: Array[Window] =\
 						get_tree().root.get_embedded_subwindows()
 				if not subwindows.is_empty() and\
-						not subwindows.back() is Popup:
+						subwindows.back() is not Popup:
 					grab_focus.call_deferred()
 			else:
 				unfocusable = true

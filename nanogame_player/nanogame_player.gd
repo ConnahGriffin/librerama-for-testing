@@ -203,10 +203,10 @@ func _propagate_input_event(event: InputEvent) -> bool:
 				event.axis_value = 0
 		Nanogame.Inputs.DRAG_DROP:
 			if not joycursor_enabled:
-				if not event is InputEventMouse:
+				if event is not InputEventMouse:
 					return false
 			else:
-				if not event is InputEventJoypadMotion and\
+				if event is not InputEventJoypadMotion and\
 						not (event is InputEventJoypadButton and
 								event.is_action("nanogame_action")):
 					return false

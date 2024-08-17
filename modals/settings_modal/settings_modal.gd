@@ -156,8 +156,8 @@ func _update_inputs_section() -> void:
 	for i: Button in _inputs_group.get_buttons():
 		for j: InputEvent in InputMap.action_get_events(i.get_meta("action")):
 			if has_joypad:
-				if not j is InputEventJoypadButton and\
-						not j is InputEventJoypadMotion:
+				if j is not InputEventJoypadButton and\
+						j is not InputEventJoypadMotion:
 					continue
 
 				i.text = _input_modal.format_joypad_input_text(j)

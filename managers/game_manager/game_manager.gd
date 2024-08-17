@@ -400,7 +400,7 @@ func get_locales() -> PackedStringArray:
 
 func _load_scene(path: String) -> PackedScene:
 	var scene: Variant = load(path)
-	if not scene is PackedScene:
+	if scene is not PackedScene:
 		push_error('Path "%s" is not a scene to be switched to.' % path)
 
 		return null

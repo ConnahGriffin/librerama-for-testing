@@ -140,7 +140,7 @@ func _sort_children_custom(children: Array[Node], control_rect: Rect2) -> void:
 
 		var tab_index: int = _tab_bar.get_index() + current_tab + 1
 		for i: Node in children:
-			if not i is Control or i.top_level:
+			if i is not Control or i.top_level:
 				continue
 
 			i.position = control_rect.position

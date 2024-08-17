@@ -43,7 +43,7 @@ var _mouse_position_correct := Vector2()
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not _is_cutting or not event is InputEventMouse:
+	if not _is_cutting or event is not InputEventMouse:
 		return
 
 	# Workaround for Godot bug that makes 'get_*_mouse_position()' have
