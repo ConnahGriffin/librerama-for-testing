@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Librerama\n"
-"PO-Revision-Date: 2023-12-31 10:56+0000\n"
-"Last-Translator: Vistaus <vistausss@fastmail.com>\n"
+"PO-Revision-Date: 2024-08-14 18:03+0000\n"
+"Last-Translator: Vistaus <Vistaus@users.noreply.translate.codeberg.org>\n"
 "Language-Team: Dutch <https://translate.codeberg.org/projects/librerama/"
 "librerama/nl/>\n"
 "Language: nl\n"
@@ -10,23 +10,28 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.3.1\n"
-
-#: modals/modal/modal.tscn modals/modal/modal.gd
-msgid "Close"
-msgstr "Sluiten"
-
-#: modals/modal/modal.tscn modals/modal/modal.gd places/intro/intro.tscn
-msgid "OK"
-msgstr "Oké"
+"X-Generator: Weblate 5.6.2\n"
 
 #: modals/modal/modal.tscn
 msgid "Cancel"
 msgstr "Annuleren"
 
+#: modals/modal/modal.tscn modals/modal/modal.gd
+msgid "Close"
+msgstr "Sluiten"
+
+#: modals/modal/modal.gd places/intro/intro.tscn
+#: places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
+msgid "OK"
+msgstr "Oké"
+
 #: modals/settings_modal/settings_modal.tscn
 msgid "Language:"
 msgstr "Taal:"
+
+#: modals/settings_modal/settings_modal.tscn
+msgid "System Default"
+msgstr "Systeemtaal"
 
 #: modals/settings_modal/settings_modal.tscn
 msgid "Fullscreen Window"
@@ -47,6 +52,26 @@ msgstr "Waarschuwing tonen over nanogames"
 #: modals/settings_modal/settings_modal.tscn
 msgid "Main Control:"
 msgstr "Algemene bediening:"
+
+#: modals/settings_modal/settings_modal.tscn
+msgid "Automatic"
+msgstr "Automatisch"
+
+#: modals/settings_modal/settings_modal.tscn
+msgid "Touchscreen"
+msgstr "Touchscreen"
+
+#: modals/settings_modal/settings_modal.tscn
+msgid "Joypad"
+msgstr "Joypad"
+
+#: modals/settings_modal/settings_modal.tscn
+msgid "Joypad and Touchscreen"
+msgstr "Joypad en touchscreen"
+
+#: modals/settings_modal/settings_modal.tscn
+msgid "Keyboard and Mouse"
+msgstr "Muis en toetsenbord"
 
 #: modals/settings_modal/settings_modal.tscn
 msgid "Switch Touch Controls' Positions"
@@ -430,7 +455,7 @@ msgstr ""
 msgid "Neo Highway"
 msgstr "Neon snelweg"
 
-#: nanogames/neo_highway/nanogame.json
+#: nanogames/neo_highway/nanogame.json nanogames/swatter_swindler/nanogame.json
 msgid "DODGE!"
 msgstr "ONTWIJK!"
 
@@ -662,50 +687,16 @@ msgid "Fruit"
 msgstr "Fruit"
 
 #: places/arcade_machine/arcade_machine.tscn
-#: places/arcade_machine/arcade_machine.gd places/lobby/lobby.tscn
-#: places/lobby/lobby.gd places/lobby/buy_menu/buy_menu.tscn
-#: places/lobby/buy_menu/buy_menu.gd
-msgid "Coming Soon"
-msgstr "Binnenkort"
-
-#: places/arcade_machine/arcade_machine.tscn
-#: places/arcade_machine/arcade_machine.gd
-msgid ""
-"An error occured while attempting to load the nanogame \"%s\", likely caused "
-"by it not being properly configured."
-msgstr ""
-"Er is een fout opgetreden tijdens het laden van het minispel ‘%s’. "
-"Waarschijnlijk is het spel niet goed ingesteld."
-
-#: places/arcade_machine/arcade_machine.tscn
-#: places/arcade_machine/arcade_machine.gd
-msgid ""
-"\n"
-"\n"
-"Please open a bug report in the [url=%s]issue tracker[/url]."
-msgstr ""
-"\n"
-"\n"
-"Open een bugmelding op de [url=%s]probleemtracker[/url]."
-
-#: places/arcade_machine/arcade_machine.tscn
-#: places/arcade_machine/arcade_machine.gd
-msgid ""
-"\n"
-"\n"
-"[b]Do not open a bug report in the issue tracker[/b], this is a community "
-"nanogame, so the bug should be reported to its creator(s). Check the "
-"nanogame's \"About\" information."
-msgstr ""
-"\n"
-"\n"
-"[b]Open geen bugmelding op de probleemtracker[/b]! Dit is een minispel "
-"vanuit de gemeenschap, dus de bug dient gemeld te worden aan de maker(s). "
-"Bekijk hiervoor de spelinformatie."
-
-#: places/arcade_machine/arcade_machine.tscn
 msgid "Play"
 msgstr "Spelen"
+
+#: places/arcade_machine/arcade_machine.tscn
+msgid "Quickplay"
+msgstr "Snel spel"
+
+#: places/arcade_machine/arcade_machine.tscn
+msgid "Collection"
+msgstr "Verzameling"
 
 #: places/arcade_machine/arcade_machine.tscn
 msgid "Customize"
@@ -721,8 +712,8 @@ msgid "Settings"
 msgstr "Instellingen"
 
 #: places/arcade_machine/arcade_machine.tscn
-msgid "Exit"
-msgstr "Afsluiten"
+msgid "Back to Lobby"
+msgstr "Terug naar lobby"
 
 #: places/arcade_machine/arcade_machine.tscn
 #: places/lobby/buy_menu/buy_menu.tscn
@@ -787,64 +778,42 @@ msgstr ""
 "snelstartgids[/b] voordat je aan de slag gaat. Je kunt de gids te allen "
 "tijde openen door linksonder op de [b]‘?’[/b]-knop te klikken."
 
-#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
-#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
-#: places/arcade_machine/nanogame_selection/nanogame_selection.tscn
-#: places/arcade_machine/nanogame_selection/nanogame_selection.gd
-#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.gd
-#: places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd
-msgid "[No Name]"
-msgstr "[Naamloos]"
+#: places/arcade_machine/arcade_machine.gd places/lobby/lobby.gd
+#: places/lobby/buy_menu/buy_menu.gd
+msgid "Coming Soon"
+msgstr "Binnenkort"
 
-#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
-#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
-#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.gd
-#: places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd
-msgid "[No Kickoff]"
-msgstr "[Geen startschot]"
+#: places/arcade_machine/arcade_machine.gd
+msgid ""
+"An error occured while attempting to load the nanogame \"%s\", likely caused "
+"by it not being properly configured."
+msgstr ""
+"Er is een fout opgetreden tijdens het laden van het minispel ‘%s’. "
+"Waarschijnlijk is het spel niet goed ingesteld."
 
-#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
-#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
-#: places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd
-msgid "Input: %s"
-msgstr "Invoer: %s"
+#: places/arcade_machine/arcade_machine.gd
+msgid ""
+"\n"
+"\n"
+"Please open a bug report in the [url=%s]issue tracker[/url]."
+msgstr ""
+"\n"
+"\n"
+"Open een bugmelding op de [url=%s]probleemtracker[/url]."
 
-#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
-#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
-#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.gd
-msgid "[No Description]"
-msgstr "[Geen omschrijving]"
-
-#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
-#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
-msgid "Starting"
-msgstr "Bezig met starten…"
-
-#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
-#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
-msgid "Victory!"
-msgstr "Overwinning!"
-
-#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
-#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
-msgid "Failure!"
-msgstr "Mislukking!"
-
-#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
-#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
-msgid "Up Next:"
-msgstr "Hierna:"
-
-#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
-#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
-#: places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
-msgid "Timer:"
-msgstr "Tijdklok:"
-
-#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
-#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
-msgid "Game Over"
-msgstr "Spel afgelopen"
+#: places/arcade_machine/arcade_machine.gd
+msgid ""
+"\n"
+"\n"
+"[b]Do not open a bug report in the issue tracker[/b], this is a community "
+"nanogame, so the bug should be reported to its creator(s). Check the "
+"nanogame's \"About\" information."
+msgstr ""
+"\n"
+"\n"
+"[b]Open geen bugmelding op de probleemtracker[/b]! Dit is een minispel "
+"vanuit de gemeenschap, dus de bug dient gemeld te worden aan de maker(s). "
+"Bekijk hiervoor de spelinformatie."
 
 #: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
 msgid "Difficulty"
@@ -878,46 +847,64 @@ msgstr "Hervatten"
 msgid "Stop"
 msgstr "Stoppen"
 
-#: places/arcade_machine/nanogame_selection/nanogame_selection.tscn
-#: places/arcade_machine/nanogame_selection/nanogame_selection.gd
-msgid "Inputs"
-msgstr "Invoer"
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
+#: places/arcade_machine/nanogame_collection/nanogame_collection.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd
+msgid "[No Name]"
+msgstr "[Naamloos]"
 
-#: places/arcade_machine/nanogame_selection/nanogame_selection.tscn
-#: places/arcade_machine/nanogame_selection/nanogame_selection.gd
-msgid "Timers"
-msgstr "Tijdklokken"
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd
+msgid "[No Kickoff]"
+msgstr "[Geen startschot]"
 
-#: places/arcade_machine/nanogame_selection/nanogame_selection.tscn
-#: places/arcade_machine/nanogame_selection/nanogame_selection.gd
-#: places/lobby/buy_menu/submenus/nanogames/specific_modal/specific_modal.tscn
-msgid "No nanogames found."
-msgstr "Er zijn geen minispellen aangetroffen."
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
+#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd
+msgid "Input: %s"
+msgstr "Invoer: %s"
 
-#: places/arcade_machine/nanogame_selection/nanogame_selection.tscn
-#: places/arcade_machine/nanogame_selection/nanogame_selection.gd
-msgid "No nanogames available."
-msgstr "En zijn geen minispellen beschikbaar."
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
+msgid "[No Description]"
+msgstr "[Geen omschrijving]"
 
-#: places/arcade_machine/nanogame_selection/nanogame_selection.tscn
-#: places/arcade_machine/nanogame_selection/nanogame_selection.gd
-msgid ""
-"Place them in the \"[url=%s]%s[/url]\" directory,\n"
-"then restart the game."
-msgstr ""
-"Plaats ze in de map ‘[url=%s]%s[/url]’ en\n"
-"herstart het spel."
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
+msgid "Starting"
+msgstr "Bezig met starten…"
 
-#: places/arcade_machine/nanogame_selection/nanogame_selection.tscn
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
+msgid "Victory!"
+msgstr "Overwinning!"
+
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
+msgid "Failure!"
+msgstr "Mislukking!"
+
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
+msgid "Up Next:"
+msgstr "Hierna:"
+
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
+#: places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
+msgid "Timer:"
+msgstr "Tijdklok:"
+
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
+msgid "Game Over"
+msgstr "Spel afgelopen"
+
+#: places/arcade_machine/nanogame_collection/nanogame_collection.tscn
 #: places/lobby/buy_menu/submenus/nanogames/specific_modal/specific_modal.tscn
 msgid "Search"
 msgstr "Zoeken"
 
-#: places/arcade_machine/nanogame_selection/nanogame_selection.tscn
+#: places/arcade_machine/nanogame_collection/nanogame_collection.tscn
 msgid "Filter"
 msgstr "Filteren"
 
-#: places/arcade_machine/nanogame_selection/nanogame_selection.tscn
+#: places/arcade_machine/nanogame_collection/nanogame_collection.tscn
 msgid ""
 "Select random nanogames based on filtered results.\n"
 "Available spots will be taken, but if it's full, everything\n"
@@ -927,23 +914,23 @@ msgstr ""
 "Er worden beschikbare plekjes getoond, maar als er geen plek meer is,\n"
 "dan is alles willekeurig."
 
-#: places/arcade_machine/nanogame_selection/nanogame_selection.tscn
+#: places/arcade_machine/nanogame_collection/nanogame_collection.tscn
 msgid "Go to first page."
 msgstr "Ga naar de voorpagina."
 
-#: places/arcade_machine/nanogame_selection/nanogame_selection.tscn
+#: places/arcade_machine/nanogame_collection/nanogame_collection.tscn
 msgid "Go to previous page."
 msgstr "Ga naar de vorige pagina."
 
-#: places/arcade_machine/nanogame_selection/nanogame_selection.tscn
+#: places/arcade_machine/nanogame_collection/nanogame_collection.tscn
 msgid "Go to next page."
 msgstr "Ga naar de volgende pagina."
 
-#: places/arcade_machine/nanogame_selection/nanogame_selection.tscn
+#: places/arcade_machine/nanogame_collection/nanogame_collection.tscn
 msgid "Go to last page."
 msgstr "Ga naar de laatste pagina."
 
-#: places/arcade_machine/nanogame_selection/nanogame_selection.tscn
+#: places/arcade_machine/nanogame_collection/nanogame_collection.tscn
 msgid ""
 "[center][b]Search Help[/b][/center]\n"
 "\n"
@@ -975,7 +962,32 @@ msgstr ""
 "[b]•[/b] ‘[b]*[/b]’ aan het begin van een trefwoord zorgt er voor dat het "
 "woord in kwestie altijd aanwezig moet zijn."
 
-#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.tscn
+#: places/arcade_machine/nanogame_collection/nanogame_collection.gd
+msgid "Inputs"
+msgstr "Invoer"
+
+#: places/arcade_machine/nanogame_collection/nanogame_collection.gd
+msgid "Timers"
+msgstr "Tijdklokken"
+
+#: places/arcade_machine/nanogame_collection/nanogame_collection.gd
+#: places/lobby/buy_menu/submenus/nanogames/specific_modal/specific_modal.tscn
+msgid "No nanogames found."
+msgstr "Er zijn geen minispellen aangetroffen."
+
+#: places/arcade_machine/nanogame_collection/nanogame_collection.gd
+msgid "No nanogames available."
+msgstr "En zijn geen minispellen beschikbaar."
+
+#: places/arcade_machine/nanogame_collection/nanogame_collection.gd
+msgid ""
+"Place them in the \"[url=%s]%s[/url]\" directory,\n"
+"then restart the game."
+msgstr ""
+"Plaats ze in de map ‘[url=%s]%s[/url]’ en\n"
+"herstart het spel."
+
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.tscn
 msgid ""
 "The practice mode lets your sharpen your skills on a particular nanogame, "
 "without needing to worry about energy points.\n"
@@ -988,74 +1000,82 @@ msgstr ""
 "Let op: er worden geen tickets uitgedeeld en de statistieken worden niet "
 "bijgewerkt."
 
-#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.tscn
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.tscn
 msgid "Choose Start Difficulty"
 msgstr "Kies een moeilijkheidsgraad"
 
-#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.tscn
+msgid "Difficulty 1"
+msgstr "Moeilijkheidsgraad 1"
+
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.tscn
+msgid "Difficulty 2"
+msgstr "Moeilijkheidsgraad 2"
+
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.tscn
+msgid "Difficulty 3"
+msgstr "Moeilijkheidsgraad 3"
+
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
 msgid "Practice Mode"
 msgstr "Oefenmodus"
 
-#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.gd
-#: places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd
 msgid "\"%s\""
 msgstr "‘%s’"
 
-#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.gd
-#: places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd
 #: places/lobby/about_modal/about_modal.gd
 msgid "By %s"
 msgstr "Van ‘%s’"
 
-#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.gd
-#: places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd
 msgid "[No Author]"
 msgstr "[Geen maker]"
 
-#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
 #: places/lobby/about_modal/about_modal.gd
 msgid "Source"
 msgstr "Broncode"
 
-#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
 msgid "[No Source]"
 msgstr "[Geen broncode]"
 
-#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
 msgid "[b]Input:[/b] %s"
 msgstr "[b]Invoer:[/b] %s"
 
-#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
 msgid "[b]Timer:[/b] %s"
 msgstr "[b]Tijdklok:[/b] %s"
 
-#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
 msgid "[b]Tags:[/b] %s"
 msgstr "[b]Labels:[/b] %s"
 
-#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
 msgid "[None]"
 msgstr "[Geen]"
 
-#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
 msgid "[b]Code License:[/b] %s"
 msgstr "[b]Broncodelicentie:[/b] %s"
 
-#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
 msgid "[b]Assets License:[/b] %s"
 msgstr "[b]Inhoudslicentie:[/b] %s"
 
-#: places/arcade_machine/nanogame_selection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
 msgid "No third-party resources used."
 msgstr "Er wordt geen externe inhoud gebruikt."
 
-#: places/arcade_machine/nanogame_selection/nanogame_button/nanogame_button.gd
+#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd
 msgid "Timer: %s"
 msgstr "Tijdklok: %s"
-
-#: places/arcade_machine/statistics/statistics.tscn
-msgid "-"
-msgstr "-"
 
 #: places/arcade_machine/statistics/statistics.tscn
 msgid "Best Scores"
@@ -1191,7 +1211,7 @@ msgstr ""
 "[center][img]res://places/arcade_machine/tutorial/_assets/ending.png[/img][/"
 "center]"
 
-#: places/intro/intro.tscn places/intro/intro.gd
+#: places/intro/intro.gd
 msgid ""
 "[center][b]THIS IS A WORK IN PROGRESS![/b][/center]\n"
 "\n"
@@ -1209,9 +1229,9 @@ msgstr ""
 "…\n"
 "Maar je gaat dat gewoon negeren, of niet soms?"
 
-#: places/intro/intro.tscn places/intro/intro.gd
+#: places/intro/intro.gd
 msgid ""
-"[center][b]Can't Access User Data DirAccess![/b][/center]\n"
+"[center][b]Can't Access User Data Directory![/b][/center]\n"
 "\n"
 "The user data directory is non-persistent, this means that [b]saving data "
 "will not be possible[/b]."
@@ -1221,21 +1241,13 @@ msgstr ""
 "De gegevensmap is ontoegankelijk. Het [b]opslaan van gegevens is hierdoor "
 "niet mogelijk[/b]."
 
-#: places/intro/intro.tscn places/intro/intro.gd
+#: places/intro/intro.gd
 msgid ""
 "Make sure that you have third-party cookies enabled and that you're not in "
 "privacy mode."
 msgstr ""
 "Sta externe cookies toe en zorg er voor dat je je niet in de privémodus "
 "bevindt."
-
-#: places/lobby/lobby.tscn places/lobby/lobby.gd
-msgid "Locked"
-msgstr "Vergrendeld"
-
-#: places/lobby/lobby.tscn places/lobby/lobby.gd
-msgid "Arcade"
-msgstr "Vermaak"
 
 #: places/lobby/lobby.tscn places/lobby/buy_menu/buy_menu.tscn
 msgid "Buy"
@@ -1244,6 +1256,10 @@ msgstr "Kopen"
 #: places/lobby/lobby.tscn
 msgid "Talk"
 msgstr "Praten"
+
+#: places/lobby/lobby.tscn places/lobby/lobby.gd
+msgid "Arcade"
+msgstr "Vermaak"
 
 #: places/lobby/lobby.tscn
 msgid "Backpack"
@@ -1256,6 +1272,10 @@ msgstr "Afsluiten"
 #: places/lobby/lobby.tscn
 msgid "About"
 msgstr "Over"
+
+#: places/lobby/lobby.gd
+msgid "Locked"
+msgstr "Vergrendeld"
 
 #: places/lobby/about_modal/about_modal.gd
 msgid "A free/libre fast-paced arcade collection of mini-games."
@@ -1322,24 +1342,24 @@ msgid "Translation"
 msgstr "Vertalingen"
 
 #: places/lobby/about_modal/about_modal.gd
-msgid "German"
-msgstr "Duits"
-
-#: places/lobby/about_modal/about_modal.gd
-msgid "Espanish"
-msgstr "Spaans"
+msgid "Dutch"
+msgstr "Nederlands"
 
 #: places/lobby/about_modal/about_modal.gd
 msgid "Esperanto"
 msgstr "Esperanto"
 
 #: places/lobby/about_modal/about_modal.gd
-msgid "Dutch"
-msgstr "Nederlands"
+msgid "German"
+msgstr "Duits"
 
 #: places/lobby/about_modal/about_modal.gd
-msgid "Portuguese (Brazil)"
+msgid "Portuguese, Brazil"
 msgstr "Portugees (Brazilië)"
+
+#: places/lobby/about_modal/about_modal.gd
+msgid "Spanish"
+msgstr "Spaans"
 
 #: places/lobby/about_modal/about_modal.gd
 msgid "• %s"
@@ -1511,7 +1531,19 @@ msgstr ""
 "\twelcome()[/color]\n"
 "Wederom van harte welkom in Librerama, beste klant! Vandaag is dit je gids."
 
-#: places/lobby/buy_menu/buy_menu.tscn places/lobby/buy_menu/buy_menu.gd
+#: places/lobby/buy_menu/buy_menu.tscn
+msgid "Nanogames"
+msgstr "Minispellen"
+
+#: places/lobby/buy_menu/buy_menu.tscn
+msgid "Prizes"
+msgstr "Prijzen"
+
+#: places/lobby/buy_menu/buy_menu.tscn
+msgid "Themes"
+msgstr "Thema's"
+
+#: places/lobby/buy_menu/buy_menu.gd
 msgid ""
 "[center][b]Confirm Purchase[/b][/center]\n"
 "\n"
@@ -1563,44 +1595,174 @@ msgstr "Bepaald type minispel"
 msgid "Input:"
 msgstr "Invoer:"
 
-#~ msgid "System Default"
-#~ msgstr "Systeemtaal"
+#: places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
+#: nanogame_player/translation_extract.json
+msgid "Navigation"
+msgstr "Navigatie"
+
+#: places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
+#: nanogame_player/translation_extract.json
+msgid "Action"
+msgstr "Actie"
+
+#: places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
+#: nanogame_player/translation_extract.json
+msgid "Navigation and Action"
+msgstr "Navigatie en actie"
+
+#: places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
+#: nanogame_player/translation_extract.json
+msgid "Drag and Drop"
+msgstr "Slepen-en-neerzetten"
+
+#: places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
+#: nanogame_player/translation_extract.json
+msgid "Objective"
+msgstr "Doel"
+
+#: places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
+#: nanogame_player/translation_extract.json
+msgid "Survival"
+msgstr "Overleven"
+
+#: nanogames/swatter_swindler/nanogame.json
+msgid "Swatter Swindler"
+msgstr "Vliegenmepperbedrieger"
+
+#: nanogames/swatter_swindler/nanogame.json
+msgid ""
+"Finding difficult to hit the target when swatting flies? Then be the little "
+"nuisance for a change, and fly around to avoid the incoming swatter. Wait, "
+"this place feels kinda familiar."
+msgstr ""
+"Vind je het ook zo moeilijk om vliegen te raken met een vliegenmepper? Dan "
+"is dit je kans: nu mag jíj die vervelende zoemert zijn en de vliegenmepper "
+"proberen te ontwijken. Maar wacht eens, dit klinkt zeer bekend."
+
+#: nanogames/swatter_swindler/nanogame.json
+msgid "Fly"
+msgstr "Vlieg"
+
+#: modals/settings_modal/translation_extract.json
+msgid "Bottom Action"
+msgstr "Actie aan onderkant"
+
+#: modals/settings_modal/translation_extract.json
+msgid "Down"
+msgstr "Omlaag"
+
+#: modals/settings_modal/translation_extract.json
+msgid "D-pad Down"
+msgstr "D-pad omlaag"
+
+#: modals/settings_modal/translation_extract.json
+msgid "D-pad Left"
+msgstr "D-pad naar links"
+
+#: modals/settings_modal/translation_extract.json
+msgid "D-pad Right"
+msgstr "D-pad naar rechts"
+
+#: modals/settings_modal/translation_extract.json
+msgid "D-pad Up"
+msgstr "D-pad omhoog"
+
+#: modals/settings_modal/translation_extract.json
+msgid "Left"
+msgstr "Links"
+
+#: modals/settings_modal/translation_extract.json
+msgid "Left Action"
+msgstr "Actie aan linkerkant"
+
+#: modals/settings_modal/translation_extract.json
+msgid "Right"
+msgstr "Rechts"
+
+#: modals/settings_modal/translation_extract.json
+msgid "Right Action"
+msgstr "Actie aan rechterkant"
+
+#: modals/settings_modal/translation_extract.json
+msgid "Top Action"
+msgstr "Actie aan bovenkant"
+
+#: modals/settings_modal/translation_extract.json
+msgid "Up"
+msgstr "Omhoog"
+
+#: nanogame_player/translation_extract.json
+msgid "Non-Free"
+msgstr "Niet-vrij"
+
+#: nanogame_player/translation_extract.json
+msgid "Public Domain"
+msgstr "Publiek domein"
+
+#: nanogame_player/translation_extract.json
+msgid "Unknown"
+msgstr "Onbekend"
+
+#, fuzzy
+#~| msgid "Go to previous page."
+#~ msgid "Go to previous folder."
+#~ msgstr "Ga naar de vorige pagina."
+
+#, fuzzy
+#~| msgid "Go to next page."
+#~ msgid "Go to next folder."
+#~ msgstr "Ga naar de volgende pagina."
+
+#, fuzzy
+#~| msgid "Go to next page."
+#~ msgid "Go to parent folder."
+#~ msgstr "Ga naar de volgende pagina."
+
+#, fuzzy
+#~| msgid "Left Stick Right"
+#~ msgid "Left-to-Right"
+#~ msgstr "Linkerstick naar rechts"
+
+#, fuzzy
+#~| msgid "Right Stick Left"
+#~ msgid "Right-to-Left"
+#~ msgstr "Rechterstick naar links"
+
+#~ msgid "Cut"
+#~ msgstr "Knippen"
+
+#~ msgid "Copy"
+#~ msgstr "Kopiëren"
+
+#~ msgid "Paste"
+#~ msgstr "Plakken"
+
+#~ msgid "Select All"
+#~ msgstr "Alles selecteren"
+
+#~ msgid "Clear"
+#~ msgstr "Wissen"
+
+#~ msgid "Undo"
+#~ msgstr "Ongedaan maken"
+
+#~ msgid "Redo"
+#~ msgstr "Opnieuw uitvoeren"
+
+#~ msgid "Exit"
+#~ msgstr "Afsluiten"
+
+#~ msgid "-"
+#~ msgstr "-"
 
 #~ msgid "General"
 #~ msgstr "Algemeen"
-
-#~ msgid "Automatic"
-#~ msgstr "Automatisch"
-
-#~ msgid "Touchscreen"
-#~ msgstr "Touchscreen"
-
-#~ msgid "Joypad"
-#~ msgstr "Joypad"
-
-#~ msgid "Joypad and Touchscreen"
-#~ msgstr "Joypad en touchscreen"
-
-#~ msgid "Keyboard and Mouse"
-#~ msgstr "Muis en toetsenbord"
 
 #~ msgid "Controls"
 #~ msgstr "Bediening"
 
 #~ msgid "Volume"
 #~ msgstr "Volume"
-
-#~ msgid "Up"
-#~ msgstr "Omhoog"
-
-#~ msgid "Down"
-#~ msgstr "Omlaag"
-
-#~ msgid "Left"
-#~ msgstr "Links"
-
-#~ msgid "Right"
-#~ msgstr "Rechts"
 
 #~ msgid "Spacebar"
 #~ msgstr "Spatiebalk"
@@ -1614,32 +1776,14 @@ msgstr "Invoer:"
 #~ msgid "Left Stick Left"
 #~ msgstr "Linkerstick naar links"
 
-#~ msgid "Left Stick Right"
-#~ msgstr "Linkerstick naar rechts"
-
 #~ msgid "Right Stick Up"
 #~ msgstr "Rechterstick omhoog"
-
-#~ msgid "Right Stick Down"
-#~ msgstr "Rechterstick omlaag"
-
-#~ msgid "Right Stick Left"
-#~ msgstr "Rechterstick naar links"
 
 #~ msgid "Right Stick Right"
 #~ msgstr "Rechterstick naar rechts"
 
 #~ msgid "DPAD Up"
 #~ msgstr "DPAD omhoog"
-
-#~ msgid "DPAD Down"
-#~ msgstr "DPAD omlaag"
-
-#~ msgid "DPAD Left"
-#~ msgstr "DPAD naar links"
-
-#~ msgid "DPAD Right"
-#~ msgstr "DPAD naar rechts"
 
 #~ msgid "Face Button Top"
 #~ msgstr "Gezichtsknop bovenaan"
@@ -1655,33 +1799,6 @@ msgstr "Invoer:"
 
 #~ msgid "%s, %s"
 #~ msgstr "%s, %s"
-
-#~ msgid "Navigation"
-#~ msgstr "Navigatie"
-
-#~ msgid "Action"
-#~ msgstr "Actie"
-
-#~ msgid "Navigation and Action"
-#~ msgstr "Navigatie en actie"
-
-#~ msgid "Drag and Drop"
-#~ msgstr "Slepen-en-neerzetten"
-
-#~ msgid "Objective"
-#~ msgstr "Doel"
-
-#~ msgid "Survival"
-#~ msgstr "Overleven"
-
-#~ msgid "Unknown"
-#~ msgstr "Onbekend"
-
-#~ msgid "Public Domain"
-#~ msgstr "Publiek domein"
-
-#~ msgid "Non-Free"
-#~ msgstr "Niet-vrij"
 
 #~ msgid "× ??"
 #~ msgstr "x ??"
@@ -1823,27 +1940,6 @@ msgstr "Invoer:"
 #~ "Gefeliciteerd! Je beschikt momenteel over alle beschikbare minispellen! "
 #~ "Als je meer spellen wilt spelen, bekijk dan de door onze gemeenschap "
 #~ "gemaakte."
-
-#~ msgid "Cut"
-#~ msgstr "Knippen"
-
-#~ msgid "Copy"
-#~ msgstr "Kopiëren"
-
-#~ msgid "Paste"
-#~ msgstr "Plakken"
-
-#~ msgid "Select All"
-#~ msgstr "Alles selecteren"
-
-#~ msgid "Clear"
-#~ msgstr "Wissen"
-
-#~ msgid "Undo"
-#~ msgstr "Ongedaan maken"
-
-#~ msgid "Redo"
-#~ msgstr "Opnieuw uitvoeren"
 
 #~ msgid "English"
 #~ msgstr "Engels"
