@@ -15,26 +15,22 @@ width = 32
 
 [sub_resource type="ParticleProcessMaterial" id="3"]
 particle_flag_disable_z = true
+angle_max = 360.0
 spread = 180.0
-gravity = Vector3(0, 0, 0)
 initial_velocity_min = 200.0
 initial_velocity_max = 200.0
 angular_velocity_min = 300.0
 angular_velocity_max = 300.0
-orbit_velocity_min = 0.0
-orbit_velocity_max = 0.0
-angle_max = 360.0
+gravity = Vector3(0, 0, 0)
 color_ramp = SubResource("GradientTexture1D_f22d4")
 
 [sub_resource type="RectangleShape2D" id="4"]
 size = Vector2(144, 144)
 
 [sub_resource type="AudioStreamRandomizer" id="5"]
-streams_count = 1
 random_pitch = 1.2
-random_volume_offset_db = 0.0
+streams_count = 1
 stream_0/stream = ExtResource("4_86oty")
-stream_0/weight = 1.0
 
 [node name="Thing" type="Area2D"]
 monitoring = false

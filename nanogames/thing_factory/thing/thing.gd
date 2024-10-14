@@ -49,6 +49,16 @@ func set_thing_index(index: int) -> void:
 	thing_index = index
 	($Sprite2D as Sprite2D).frame = index
 
+	var explosion_color := Color()
+	match index:
+		0:
+			explosion_color = Color.DODGER_BLUE
+		1:
+			explosion_color = Color.RED
+		2:
+			explosion_color = Color.LIME_GREEN
+	($Explosion as GPUParticles2D).self_modulate = explosion_color
+
 
 func is_destroyed() -> bool:
 	return ($CollisionShape2D as CollisionShape2D).disabled

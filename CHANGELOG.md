@@ -26,6 +26,8 @@ certain extent.
   - Punchbag Wallop: Make the boxer translucent when missing a punch.
   - Rope Hop: Add arrows to hint that the player can move while jumping. Also
   lower the volume of enemy jumps.
+  - Thing Factory: Make destruction particles have the same color as the thing
+  they came from.
   - Void Avoider: Limit width of playable area to a fixed size, and make black
   holes reach top speed gradually instead of immediately.
 - Make focused state of volume sliders clearer.
