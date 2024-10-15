@@ -23,6 +23,7 @@ button.
 still remain active if your finger slides outside of the touch area to a
 certain extent.
 - Nanogames:
+  - Gravity Shift: Improve particles on robot destruction.
   - Punchbag Wallop: Make the boxer translucent when missing a punch.
   - Rope Hop: Add arrows to hint that the player can move while jumping. Also
   lower the volume of enemy jumps.
