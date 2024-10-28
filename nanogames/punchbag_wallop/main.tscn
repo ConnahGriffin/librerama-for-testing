@@ -1,10 +1,11 @@
-[gd_scene load_steps=10 format=3 uid="uid://eb3xksjh53io"]
+[gd_scene load_steps=11 format=3 uid="uid://eb3xksjh53io"]
 
 [ext_resource type="Script" path="res://nanogames/punchbag_wallop/main.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://bgnbw4f1o2iib" path="res://nanogames/punchbag_wallop/boxer/boxer.tscn" id="2"]
 [ext_resource type="AudioStream" uid="uid://jwsohtgnvhjt" path="res://nanogames/punchbag_wallop/_assets/music.ogg" id="3"]
 [ext_resource type="AudioStream" uid="uid://dlo7bi3pxc1ru" path="res://nanogames/punchbag_wallop/_assets/gasp.wav" id="5"]
 [ext_resource type="Texture2D" uid="uid://pmn4pbasnf02" path="res://nanogames/punchbag_wallop/_assets/background.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://72xfwmo0nvpm" path="res://nanogames/punchbag_wallop/_assets/indicator.png" id="6_t8mt0"]
 [ext_resource type="Shader" path="res://shaders/noise_grain.gdshader" id="8"]
 
 [sub_resource type="Gradient" id="Gradient_p4aod"]
@@ -55,6 +56,43 @@ stretch_mode = 1
 metadata/_edit_lock_ = true
 
 [node name="Foreground" type="CanvasLayer" parent="."]
+
+[node name="Hits" type="HBoxContainer" parent="Foreground"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.588235)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -202.0
+offset_top = 24.0
+offset_right = 202.0
+offset_bottom = 88.0
+grow_horizontal = 2
+theme_override_constants/separation = 16
+
+[node name="1" type="TextureRect" parent="Foreground/Hits"]
+layout_mode = 2
+texture = ExtResource("6_t8mt0")
+
+[node name="2" type="TextureRect" parent="Foreground/Hits"]
+layout_mode = 2
+texture = ExtResource("6_t8mt0")
+
+[node name="3" type="TextureRect" parent="Foreground/Hits"]
+layout_mode = 2
+texture = ExtResource("6_t8mt0")
+
+[node name="4" type="TextureRect" parent="Foreground/Hits"]
+layout_mode = 2
+texture = ExtResource("6_t8mt0")
+
+[node name="5" type="TextureRect" parent="Foreground/Hits"]
+layout_mode = 2
+texture = ExtResource("6_t8mt0")
+
+[node name="6" type="TextureRect" parent="Foreground/Hits"]
+layout_mode = 2
+texture = ExtResource("6_t8mt0")
 
 [node name="Vignette" type="NinePatchRect" parent="Foreground"]
 anchors_preset = 15

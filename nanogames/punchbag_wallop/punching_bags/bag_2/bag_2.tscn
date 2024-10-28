@@ -1,6 +1,6 @@
 [gd_scene load_steps=12 format=3 uid="uid://cetucgee0tors"]
 
-[ext_resource type="Script" path="res://nanogames/punchbag_wallop/punching_bags/bag_2/bag_2.gd" id="1"]
+[ext_resource type="Script" path="res://nanogames/punchbag_wallop/punching_bags/punching_bag.gd" id="1_kj7pw"]
 [ext_resource type="AudioStream" uid="uid://dmx5tw2vikvoh" path="res://nanogames/punchbag_wallop/punching_bags/_assets/hit.wav" id="2"]
 [ext_resource type="AudioStream" uid="uid://d4h73j7lh35fr" path="res://nanogames/punchbag_wallop/punching_bags/_assets/break.wav" id="3"]
 [ext_resource type="Texture2D" uid="uid://cxdyem5e5h5g" path="res://nanogames/punchbag_wallop/punching_bags/_assets/rip_effect.png" id="4"]
@@ -294,7 +294,9 @@ _data = {
 }
 
 [node name="Bag2" type="Node2D"]
-script = ExtResource("1")
+script = ExtResource("1_kj7pw")
+hits_to_break = 6
+hit_sways = 3
 
 [node name="PunchingBag" type="Sprite2D" parent="."]
 show_behind_parent = true
@@ -319,7 +321,6 @@ offset = Vector2(0, 515)
 
 [node name="Effects" type="AudioStreamPlayer2D" parent="."]
 position = Vector2(0, 470)
-stream = ExtResource("2")
 bus = &"Effects"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]

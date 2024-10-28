@@ -1,7 +1,7 @@
 {
     "name": "Punchbag Wallop",
     "kickoff": "PUNCH!",
-    "description": "Give those punching bags a good ol' pummeling by mashing the action button till they're torn apart! Careful though, some of them can swing in unexpected ways.",
+    "description": "Give those punching bags a good ol' pummeling by pressing the action button till they're torn apart! Careful though, some of them can swing in unexpected ways.",
     "author": "Librerama",
     "input": "ACTION",
     "inputModifier": "NONE",

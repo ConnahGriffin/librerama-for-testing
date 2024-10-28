@@ -29,13 +29,13 @@ var _punching_bag: Node2D
 func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 	match difficulty:
 		1:
-			_punching_bag = load("res://nanogames/punchbag_wallop/" +\
+			_punching_bag = load("res://nanogames/punchbag_wallop/" +
 					"punching_bags/bag_1/bag_1.tscn").instantiate()
 		2:
-			_punching_bag = load("res://nanogames/punchbag_wallop/" +\
+			_punching_bag = load("res://nanogames/punchbag_wallop/" +
 					"punching_bags/bag_2/bag_2.tscn").instantiate()
 		3:
-			_punching_bag = load("res://nanogames/punchbag_wallop/" +\
+			_punching_bag = load("res://nanogames/punchbag_wallop/" +
 					"punching_bags/bag_3/bag_3.tscn").instantiate()
 
 	($BagPosition as Marker2D).add_child(_punching_bag)
@@ -53,4 +53,10 @@ func _on_punching_bag_broke() -> void:
 
 
 func _on_boxer_punched() -> void:
-	($Boxer as Node2D).set_punch_hit(_punching_bag.hit())
+	var did_hit: bool = _punching_bag.hit()
+	if did_hit:
+		(%Hits as HBoxContainer).get_child(_punching_bag.get_hit_count() - 1).\
+				texture = preload("res://nanogames/punchbag_wallop/_assets/" +
+						"indicator_hit.png")
+
+	($Boxer as Node2D).set_punch_hit(did_hit)
