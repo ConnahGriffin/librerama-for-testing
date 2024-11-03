@@ -16,6 +16,7 @@ button.
 - Add nanogames:
   - Swatter Swindler
 - Add Esperanto and Spanish translations (thanks to jorgesumle).
+- Add a bouncing animation when lobby assistants are speaking.
 
 ### Changed
 

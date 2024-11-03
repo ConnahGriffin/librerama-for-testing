@@ -94,7 +94,7 @@ func _notification(what: int) -> void:
 		NOTIFICATION_TRANSLATION_CHANGED:
 			(%Text as RichTextLabel).text = tr(_dialog_text_current)
 		NOTIFICATION_LAYOUT_DIRECTION_CHANGED:
-			($Assistant as TextureRect).flip_h = is_layout_rtl()
+			(%Assistant as Sprite2D).flip_h = is_layout_rtl()
 
 
 # Only active when yielding is forced in the last bit of dialog.
@@ -127,7 +127,7 @@ func _update_day_state() -> void:
 	_can_talk = true
 	(%Talk as Button).show()
 
-	var assistant := $Assistant as TextureRect
+	var assistant := %Assistant as Sprite2D
 
 	# Update assistant immediately if there's no name set, as that means
 	# none was loaded before.
@@ -136,6 +136,7 @@ func _update_day_state() -> void:
 
 		assistant.texture =\
 				load(_assistant_path.path_join("_assets/poses/idle.png"))
+		assistant.offset.y = -assistant.texture.get_height() / 2.0
 
 		_music.stream = load(_assistant_path.path_join("_assets/music.ogg"))
 		_music.play()
@@ -196,9 +197,8 @@ func _start_dialog(topic: String, is_leaving:=false) -> void:
 			_dialog_tree[topic][randi() % _dialog_tree[topic].size()]
 	var dialog_size: int = dialog.size()
 
-	var assistant := $Assistant as TextureRect
+	var assistant := %Assistant as Sprite2D
 	var skip := $Speech/Skip as Button
-
 	skip.hide()
 	next.hide()
 
@@ -267,6 +267,7 @@ func _speak_dialog_text(text: String) -> void:
 			text.length() *  SPEAK_LETTER_TIME_VALUE).from(0.0)
 
 	($AssistantNoise as AudioStreamPlayer).play()
+	($AssistantPlayer as AnimationPlayer).play("speak")
 
 	tween.finished.connect(_yielder.resume, CONNECT_ONE_SHOT)
 	_yielder.resumed.connect(tween.kill, CONNECT_ONE_SHOT)
@@ -275,6 +276,8 @@ func _speak_dialog_text(text: String) -> void:
 	# Wait for assistant to finish speaking, or for the player to skip it.
 	# Either will resume the yield.
 	await _yielder.resumed
+
+	($AssistantPlayer as AnimationPlayer).play("speak_end")
 
 	text_node.visible_ratio = 1
 
