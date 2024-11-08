@@ -36,15 +36,20 @@ text = "[b]Welcome to Librerama![/b] This tutorial will show you the basics on h
 [b]Use the buttons below to navigate between pages[/b], and let's get started!"
 metadata/_tab_index = 0
 
-[node name="SelectingNanogames" type="RichTextLabel" parent="Contents/Pages"]
+[node name="PlayModes" type="RichTextLabel" parent="Contents/Pages"]
 auto_translate_mode = 1
 visible = false
 layout_mode = 2
 focus_mode = 2
 bbcode_enabled = true
-text = "When you press the [b]\"Play\"[/b] button, this screen will appear. Here you will [b]pick the nanogames you want to play[/b] (all boxes on the right need to be filled), then press the top-right button to begin.
+text = "On the arcade menu, you have two ways to start playing:
 
-[center][img]res://places/arcade_machine/tutorial/_assets/selecting_nanogames.png[/img][/center]"
+[ul]
+ [b]Quickplay:[/b] Immediately start playing with whatever nanogames are available.
+ [b]Collection:[/b] Will show you a menu with all nanogames that are currently available to you to choose manually.
+[/ul]
+
+[b]It's recommended to go with \"Quickplay\" at first[/b], but whichever option you prefer, will later take you to the game screen..."
 metadata/_tab_index = 1
 
 [node name="Kickoff" type="RichTextLabel" parent="Contents/Pages"]
@@ -53,7 +58,7 @@ visible = false
 layout_mode = 2
 focus_mode = 2
 bbcode_enabled = true
-text = "Now the game truly begins! Each time [b]you will be shown what nanogame is coming next and its objective[/b]. The nanogames only last for a few seconds, so you need to think on your feet!
+text = "...And now the game truly begins! Each time [b]you will be shown what nanogame is coming next and its objective[/b]. The nanogames only last for a few seconds, so you need to think on your feet!
 
 [center][img]res://places/arcade_machine/tutorial/_assets/kickoff.png[/img][/center]"
 metadata/_tab_index = 2
