@@ -57,7 +57,7 @@ var _win_streak_best := 0
 var _win_streak_best_highlighted := false
 
 
-func _ready() -> void:
+func _init() -> void:
 	for i: int in BEST_SCORES_SIZE_MAX:
 		_best_scores_highlighted.append(false)
 
