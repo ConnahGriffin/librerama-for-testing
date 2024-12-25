@@ -487,7 +487,7 @@ msgid "PUNCH!"
 msgstr ""
 
 #: nanogames/punchbag_wallop/nanogame.json
-msgid "Give those punching bags a good ol' pummeling by mashing the action button till they're torn apart! Careful though, some of them can swing in unexpected ways."
+msgid "Give those punching bags a good ol' pummeling by pressing the action button till they're torn apart! Careful though, some of them can swing in unexpected ways."
 msgstr ""
 
 #: nanogames/punchbag_wallop/nanogame.json
@@ -1002,14 +1002,19 @@ msgstr ""
 
 #: places/arcade_machine/tutorial/tutorial.tscn
 msgid ""
-"When you press the [b]\"Play\"[/b] button, this screen will appear. Here you will [b]pick the nanogames you want to play[/b] (all boxes on the right need to be filled), then press the top-right button to begin.\n"
+"On the arcade menu, you have two ways to start playing:\n"
 "\n"
-"[center][img]res://places/arcade_machine/tutorial/_assets/selecting_nanogames.png[/img][/center]"
+"[ul]\n"
+" [b]Quickplay:[/b] Immediately start playing with whatever nanogames are available.\n"
+" [b]Collection:[/b] Will show you a menu with all nanogames that are currently available to you to choose manually.\n"
+"[/ul]\n"
+"\n"
+"[b]It's recommended to go with \"Quickplay\" at first[/b], but whichever option you prefer, will later take you to the game screen..."
 msgstr ""
 
 #: places/arcade_machine/tutorial/tutorial.tscn
 msgid ""
-"Now the game truly begins! Each time [b]you will be shown what nanogame is coming next and its objective[/b]. The nanogames only last for a few seconds, so you need to think on your feet!\n"
+"...And now the game truly begins! Each time [b]you will be shown what nanogame is coming next and its objective[/b]. The nanogames only last for a few seconds, so you need to think on your feet!\n"
 "\n"
 "[center][img]res://places/arcade_machine/tutorial/_assets/kickoff.png[/img][/center]"
 msgstr ""
@@ -1141,6 +1146,10 @@ msgstr ""
 
 #: places/lobby/about_modal/about_modal.gd
 msgid "Spanish"
+msgstr ""
+
+#: places/lobby/about_modal/about_modal.gd
+msgid "Turkish"
 msgstr ""
 
 #: places/lobby/about_modal/about_modal.gd

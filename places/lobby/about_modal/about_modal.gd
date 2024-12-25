@@ -229,6 +229,11 @@ func _update_texts() -> void:
 	_contributors.add_text("jorgesumle")
 	_contributors.newline()
 
+	_contributors.push_bold()
+	_contributors.add_text(bullet_point_colon % tr("Turkish"))
+	_contributors.pop()
+	_contributors.add_text("furkanunsalan")
+
 
 	### Third-party ###
 
