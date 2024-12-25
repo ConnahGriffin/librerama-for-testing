@@ -95,6 +95,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="10"]
 length = 1.1
+capture_included = true
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -165,7 +166,6 @@ tracks/4/use_blend = true
 random_pitch = 1.1
 streams_count = 1
 stream_0/stream = ExtResource("7")
-stream_0/weight = 1.0
 
 [sub_resource type="Animation" id="12"]
 length = 1.6
@@ -214,7 +214,6 @@ tracks/2/use_blend = true
 random_pitch = 1.1
 streams_count = 1
 stream_0/stream = ExtResource("7_nlcj6")
-stream_0/weight = 1.0
 
 [sub_resource type="Animation" id="14"]
 length = 1.2

@@ -185,6 +185,7 @@ tracks/5/keys = {
 [sub_resource type="Animation" id="4"]
 resource_name = "pre_idle"
 length = 0.2
+capture_included = true
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -299,6 +300,7 @@ tracks/1/keys = {
 }
 
 [sub_resource type="Animation" id="6"]
+capture_included = true
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -412,6 +414,7 @@ tracks/3/keys = {
 [sub_resource type="Animation" id="Animation_oiyxp"]
 resource_name = "animate"
 length = 0.5
+capture_included = true
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -464,6 +467,7 @@ tracks/3/keys = {
 [sub_resource type="Animation" id="Animation_5n5hn"]
 resource_name = "hide"
 length = 0.1
+capture_included = true
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true

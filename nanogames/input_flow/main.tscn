@@ -20,9 +20,9 @@ emission_shape = 3
 emission_box_extents = Vector3(1, 1, 1)
 direction = Vector3(0, -1, 0)
 spread = 0.0
-gravity = Vector3(0, 0, 0)
 initial_velocity_min = 500.0
 initial_velocity_max = 500.0
+gravity = Vector3(0, 0, 0)
 color_ramp = SubResource("GradientTexture1D_cm1l1")
 
 [sub_resource type="Animation" id="15"]
@@ -42,6 +42,7 @@ tracks/0/keys = {
 }
 
 [sub_resource type="Animation" id="10"]
+capture_included = true
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -102,6 +103,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="13"]
 length = 0.3
+capture_included = true
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true

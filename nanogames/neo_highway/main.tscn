@@ -163,7 +163,6 @@ shape = SubResource("1")
 disabled = true
 
 [node name="Vroom" type="AudioStreamPlayer2D" parent="CrashHitbox"]
-stream = ExtResource("10")
 bus = &"Effects"
 
 [node name="Camera2D" type="Camera2D" parent="."]
@@ -273,7 +272,7 @@ wait_time = 0.8
 one_shot = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-playback_process_mode = 0
+callback_mode_process = 0
 libraries = {
 "": SubResource("AnimationLibrary_1b5gd")
 }

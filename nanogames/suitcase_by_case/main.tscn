@@ -34,9 +34,9 @@ curve = SubResource("Curve_mprqf")
 
 [sub_resource type="ParticleProcessMaterial" id="4"]
 spread = 180.0
-gravity = Vector3(0, 0, 0)
 initial_velocity_min = 90.0
 initial_velocity_max = 90.0
+gravity = Vector3(0, 0, 0)
 scale_curve = SubResource("CurveTexture_xfqh1")
 color_ramp = SubResource("GradientTexture1D_387pf")
 

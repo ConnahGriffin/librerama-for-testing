@@ -21,9 +21,9 @@ curve = SubResource("3")
 [sub_resource type="ParticleProcessMaterial" id="5"]
 direction = Vector3(0, -1, 0)
 spread = 0.0
-gravity = Vector3(0, 0, 0)
 initial_velocity_min = 200.0
 initial_velocity_max = 200.0
+gravity = Vector3(0, 0, 0)
 scale_curve = SubResource("4")
 color_ramp = SubResource("GradientTexture1D_5ygon")
 
@@ -138,7 +138,7 @@ shape = SubResource("6")
 disabled = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-playback_process_mode = 0
+callback_mode_process = 0
 libraries = {
 "": SubResource("AnimationLibrary_p18yx")
 }

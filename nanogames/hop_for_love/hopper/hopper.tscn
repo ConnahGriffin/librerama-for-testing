@@ -113,6 +113,7 @@ tracks/7/keys = {
 
 [sub_resource type="Animation" id="3"]
 length = 0.6
+capture_included = true
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -155,6 +156,7 @@ tracks/2/use_blend = true
 
 [sub_resource type="Animation" id="4"]
 length = 0.4
+capture_included = true
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -194,6 +196,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="2"]
 resource_name = "land_blush"
+capture_included = true
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true

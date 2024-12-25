@@ -26,9 +26,7 @@ metadata/_snap_enabled = true
 
 [sub_resource type="AudioStreamRandomizer" id="1"]
 streams_count = 1
-random_volume_offset_db = 0.0
 stream_0/stream = ExtResource("7")
-stream_0/weight = 1.0
 
 [sub_resource type="Animation" id="4"]
 resource_name = "RESET"
@@ -268,10 +266,10 @@ antialiased = true
 texture = ExtResource("4")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-autoplay = "indicator_blink"
 libraries = {
 "": SubResource("AnimationLibrary_jkekq")
 }
+autoplay = "indicator_blink"
 
 [connection signal="input_event" from="AreaValid" to="." method="_on_area_valid_input_event" unbinds=1]
 [connection signal="mouse_exited" from="AreaValid" to="." method="_miscut"]
