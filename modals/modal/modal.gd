@@ -84,7 +84,7 @@ func _notification(what: int) -> void:
 				_modal_stack.back().unfocusable = false
 				_modal_stack.back().grab_focus()
 		NOTIFICATION_WM_WINDOW_FOCUS_OUT:
-			if Engine.is_editor_hint():
+			if Engine.is_editor_hint() or _modal_stack.is_empty():
 				return
 
 			if _modal_stack.back() == self:
