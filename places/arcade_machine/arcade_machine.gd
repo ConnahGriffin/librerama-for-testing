@@ -201,8 +201,14 @@ func _show_submenu(index: int, title: String, is_showing_start:=false) -> void:
 
 
 func _hide_submenu(is_hiding_main_menu := false) -> void:
-	if _is_player_starting or not ($SubmenuContext as VBoxContainer).visible:
+	if _is_player_starting:
 		return
+
+	if not is_hiding_main_menu and ($SubmenuContext as VBoxContainer).visible:
+		if _button_focus_last != null:
+			_button_focus_last.grab_focus()
+
+		($MenuNoise as AudioStreamPlayer).play()
 
 	($SubmenuContext as VBoxContainer).hide()
 	(%Start as Button).disabled = true
@@ -212,14 +218,6 @@ func _hide_submenu(is_hiding_main_menu := false) -> void:
 	($Tickets as HBoxContainer).visible = not is_hiding_main_menu
 	($Tutorial as Button).visible = not is_hiding_main_menu
 	($CommunityMode as CheckButton).visible = not is_hiding_main_menu
-
-	if is_hiding_main_menu:
-		return
-
-	if _button_focus_last != null:
-		_button_focus_last.grab_focus()
-
-	($MenuNoise as AudioStreamPlayer).play()
 
 
 func _start_playing(nanogames: Array[Nanogame]) -> void:
