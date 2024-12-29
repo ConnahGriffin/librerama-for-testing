@@ -61,22 +61,20 @@ func renew_target(type: Types) -> void:
 
 func _change_to_target_texture(is_back:=false) -> void:
 	if is_back:
-		($Base/Hitbox/Target as Sprite2D).region_rect.position.x = REGION_BACK
+		(%Target as Sprite2D).region_rect.position.x = REGION_BACK
 
 		return
 
 	match _type:
 		Types.GOOD:
-			($Base/Hitbox/Target as Sprite2D).region_rect.position.x =\
-					REGION_GOOD
+			(%Target as Sprite2D).region_rect.position.x = REGION_GOOD
 		Types.BAD:
-			($Base/Hitbox/Target as Sprite2D).region_rect.position.x = REGION_BAD
+			(%Target as Sprite2D).region_rect.position.x = REGION_BAD
 		Types.UGLY:
-			($Base/Hitbox/Target as Sprite2D).region_rect.position.x =\
-					REGION_UGLY
+			(%Target as Sprite2D).region_rect.position.x = REGION_UGLY
 
 
-func _on_hitbox_input_event(_viewport: Node ,event: InputEvent) -> void:
+func _on_hitbox_input_event(_viewport: Node, event: InputEvent) -> void:
 	if not event is InputEventMouseButton or not event.is_pressed() or\
 			event.button_mask != MOUSE_BUTTON_LEFT:
 		return
@@ -86,7 +84,7 @@ func _on_hitbox_input_event(_viewport: Node ,event: InputEvent) -> void:
 	($Effects as AudioStreamPlayer2D).play()
 
 	($Hit as AnimationPlayer).play("hit_right"
-			if event.position.x - get_canvas_transform().origin.x >\
+			if event.position.x - get_canvas_transform().origin.x >
 					global_position.x else "hit_left")
 
 	hit.emit(_type)

@@ -364,6 +364,7 @@ position = Vector2(0, -34)
 monitorable = false
 
 [node name="Target" type="Sprite2D" parent="Base/Hitbox"]
+unique_name_in_owner = true
 position = Vector2(-8, 0)
 scale = Vector2(1e-05, 1)
 texture = ExtResource("2")
