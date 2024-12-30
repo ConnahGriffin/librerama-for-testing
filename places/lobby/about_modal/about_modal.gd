@@ -84,8 +84,6 @@ func _ready() -> void:
 	if not Engine.is_editor_hint():
 		_update_texts()
 
-		tab_changed.connect(_on_tab_changed)
-
 
 func _notification(what: int) -> void:
 	# Check if an tab is ready first, as this can trigger before it.
@@ -93,6 +91,18 @@ func _notification(what: int) -> void:
 			what == NOTIFICATION_TRANSLATION_CHANGED and _about != null:
 		# Defer it, so the result doesn't get wiped out.
 		_update_texts.call_deferred()
+
+
+func _tab_focused(tab: int) -> void:
+	match tab:
+		0:
+			_about.grab_focus()
+		1:
+			_donate.grab_focus()
+		2:
+			_contributors.grab_focus()
+		3:
+			_thirdparty.grab_focus()
 
 
 func _update_texts() -> void:
@@ -271,18 +281,6 @@ func _update_texts() -> void:
 	_thirdparty.add_text(tr("For the licenses of the third-party " +\
 			"components used by the nanogames themselves, check their " +\
 			'respective "About" information.'))
-
-
-func _on_tab_changed(tab: int) -> void:
-	match tab:
-		0:
-			_about.grab_focus()
-		1:
-			_donate.grab_focus()
-		2:
-			_contributors.grab_focus()
-		3:
-			_thirdparty.grab_focus()
 
 
 func _on_rich_text_label_meta_clicked(meta: String) -> void:

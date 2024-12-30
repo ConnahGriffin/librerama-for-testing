@@ -23,8 +23,6 @@ class_name TabModal
 extends Modal
 
 
-signal tab_changed(tab: int)
-
 var current_tab := 0: set = set_current_tab
 
 @onready var _tab_bar := $TabBar as TabBar
@@ -34,6 +32,12 @@ func _ready() -> void:
 	super()
 
 	child_exiting_tree.connect(_on_child_exiting_tree)
+
+
+func _notification(what: int) -> void:
+	if not Engine.is_editor_hint() and\
+			what == NOTIFICATION_VISIBILITY_CHANGED and visible:
+		_tab_focused(current_tab)
 
 
 func _input(event: InputEvent) -> void:
@@ -65,6 +69,10 @@ func _get_property_list() -> Array[Dictionary]:
 	return properties
 
 
+func _tab_focused(_tab: int) -> void:
+	pass
+
+
 func set_current_tab(index: int) -> void:
 	if current_tab == index:
 		return
@@ -73,10 +81,11 @@ func set_current_tab(index: int) -> void:
 
 	sort_children()
 
+	# Defer calls, so they are called after the children are sorted.
 	if not Engine.is_editor_hint():
-		give_close_focus()
+		give_close_focus.call_deferred()
 
-		tab_changed.emit(index)
+		_tab_focused.call_deferred(index)
 
 
 func set_tab_title(index: int, tab_title: String) -> void:

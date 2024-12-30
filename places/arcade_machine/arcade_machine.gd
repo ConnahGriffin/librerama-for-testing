@@ -505,6 +505,8 @@ func _on_nanogame_player_error_occured(nanogame: Nanogame) -> void:
 
 
 func _on_quickplay_pressed() -> void:
+	_button_focus_last = %Quickplay as Button
+
 	var nanogames_available: Array[Nanogame] = ArcadeManager.\
 			get_owned_official_nanogames() if not ArcadeManager.community_mode\
 			else ArcadeManager.get_community_nanogames()

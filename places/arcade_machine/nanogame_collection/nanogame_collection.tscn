@@ -41,6 +41,7 @@ layout_mode = 2
 [node name="Search" type="LineEdit" parent="HBoxContainer/NanogameSelector/VBoxContainer/TopBar"]
 layout_mode = 2
 size_flags_horizontal = 3
+focus_neighbor_right = NodePath("Help")
 placeholder_text = "Search"
 context_menu_enabled = false
 clear_button_enabled = true
@@ -177,6 +178,7 @@ offset_left = 4.0
 offset_top = 4.0
 offset_right = 844.0
 offset_bottom = 569.0
+focus_mode = 2
 bbcode_enabled = true
 text = "[center][b]Search Help[/b][/center]
 

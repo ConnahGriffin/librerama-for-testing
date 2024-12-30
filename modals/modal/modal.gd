@@ -45,6 +45,9 @@ func _ready() -> void:
 	else:
 		get_tree().root.size_changed.connect(_on_root_size_changed)
 
+		get_viewport().gui_focus_changed.connect(
+				GameManager.pass_focused_control_node)
+
 
 func _notification(what: int) -> void:
 	if not is_inside_tree():
@@ -100,7 +103,57 @@ func _notification(what: int) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if has_focus() and event.is_action_pressed("menu_back"):
+	if not has_focus():
+		return
+
+	# Allow to focus to/away from the "Cancel" and "Close/OK" buttons. Since
+	# the neighbor focus system ignores simbling nodes when in a non-`Control`
+	# parent, some workarounds are necessary.
+	if event.is_action_pressed("ui_down"):
+		set_input_as_handled()
+
+		var focused: Control = gui_get_focus_owner()
+		if focused != null:
+			if focused == (%Cancel as Button) or\
+					focused == (%CloseOK as Button):
+				return
+
+			var next_focus: Control =\
+					focused.find_valid_focus_neighbor(SIDE_BOTTOM)
+			if next_focus != null:
+				next_focus.grab_focus()
+				return
+
+		if confirmation_mode:
+			(%Cancel as Button).grab_focus()
+		else:
+			(%CloseOK as Button).grab_focus()
+	elif event.is_action_pressed("ui_up"):
+		var focused: Control = gui_get_focus_owner()
+		if focused != (%Cancel as Button) and focused != (%CloseOK as Button):
+			return
+
+		set_input_as_handled()
+
+		var internal_limit: int = ($Buttons as HBoxContainer).get_index()
+		for i: int in range(get_child_count() - 1, internal_limit, -1):
+			var node: Node = get_child(i)
+			if node is not Control:
+				continue
+
+			var control := node as Control
+			if not control.is_visible_in_tree():
+				continue
+
+			if control.focus_mode == Control.FOCUS_ALL:
+				control.grab_focus()
+				break
+
+			control = control.find_prev_valid_focus()
+			if control != null:
+				control.grab_focus()
+				break
+	elif event.is_action_pressed("menu_back"):
 		hide()
 
 
@@ -118,7 +171,7 @@ func give_close_focus() -> void:
 		await ready
 
 	if confirmation_mode:
-		($Buttons/Cancel as Button).grab_focus()
+		(%Cancel as Button).grab_focus()
 	else:
 		(%CloseOK as Button).grab_focus()
 
@@ -126,7 +179,7 @@ func give_close_focus() -> void:
 func set_confirmation_mode(is_enabled: bool) -> void:
 	confirmation_mode = is_enabled
 
-	($Buttons/Cancel as Button).visible = is_enabled
+	(%Cancel as Button).visible = is_enabled
 	($Buttons/Space as Control).visible = is_enabled
 
 	(%CloseOK as Button).text = tr("Close") if not is_enabled else tr("OK")

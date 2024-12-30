@@ -213,16 +213,17 @@ func _propagate_input_event(event: InputEvent) -> bool:
 
 				# Transform the joypad event into a mouse event.
 				if event is InputEventJoypadButton:
-					var is_pressed: bool = event.pressed
+					# Lie to the engine that the mouse is still inside the
+					# window in case it isn't.
+					_nanogame_viewport.notification(
+							NOTIFICATION_VP_MOUSE_ENTER)
 
 					var event_mouse := InputEventMouseButton.new()
-					if is_pressed:
-						event_mouse.button_mask = MOUSE_BUTTON_LEFT
-					event_mouse.pressed = is_pressed
+					event_mouse.button_mask = MOUSE_BUTTON_LEFT
+					event_mouse.pressed = event.pressed
 					event_mouse.position = _joycursor_position
 					event_mouse.global_position = _joycursor_position
-
-					event = event_mouse
+					_nanogame_viewport.push_input(event_mouse)
 				elif event is InputEventJoypadMotion:
 					match event.axis:
 						JOY_AXIS_LEFT_X:
@@ -242,6 +243,8 @@ func _propagate_input_event(event: InputEvent) -> bool:
 						# Turn the processing off deferred, so it can process
 						# the last "(0, 0)" value.
 						set_physics_process.call_deferred(false)
+
+				return false
 
 	return true
 

@@ -174,7 +174,7 @@ func _ready() -> void:
 
 	save_settings()
 
-	get_viewport().gui_focus_changed.connect(_on_viewport_gui_focus_changed)
+	get_viewport().gui_focus_changed.connect(pass_focused_control_node)
 
 	Input.joy_connection_changed.connect(
 			_on_input_joy_connection_changed.unbind(2))
@@ -203,6 +203,7 @@ func _notification(what: int) -> void:
 
 func _process(delta: float) -> void:
 	if _rtl_focused == null:
+		set_process(false)
 		return
 
 	if Input.is_action_pressed("menu_scroll_up"):
@@ -315,6 +316,12 @@ func fade_out() -> void:
 	tween.chain().tween_callback(emit_signal.bind("faded_out"))
 
 
+func pass_focused_control_node(node: Control) -> void:
+	_rtl_focused = node as RichTextLabel if node is RichTextLabel else null
+	if _rtl_focused != null:
+		set_process(true)
+
+
 func set_main_control(control: int) -> void:
 	if control < 0 or control >= ControlTypes.size():
 		push_error('Invalid control type of index "%d".' % control)
@@ -410,10 +417,6 @@ func _load_scene(path: String) -> PackedScene:
 
 func _update_volume_fade(volume: float) -> void:
 	AudioServer.set_bus_volume_db(0, linear_to_db(volume))
-
-
-func _on_viewport_gui_focus_changed(node: Control) -> void:
-	_rtl_focused = node as RichTextLabel if node is RichTextLabel else null
 
 
 func _on_input_joy_connection_changed() -> void:

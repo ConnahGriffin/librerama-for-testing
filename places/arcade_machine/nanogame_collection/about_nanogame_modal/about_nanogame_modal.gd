@@ -42,8 +42,6 @@ func _ready() -> void:
 			_on_practice_menu_visibility_changed)
 	practice_popup.id_pressed.connect(_on_practice_menu_id_pressed)
 
-	tab_changed.connect(_on_tab_changed)
-
 
 func _notification(what: int) -> void:
 	if Engine.is_editor_hint():
@@ -58,6 +56,16 @@ func _notification(what: int) -> void:
 		NOTIFICATION_TRANSLATION_CHANGED:
 			if _nanogame != null:
 				popup_nanogame(_nanogame)
+
+
+func _tab_focused(tab: int) -> void:
+	match tab:
+		0:
+			($About as RichTextLabel).grab_focus()
+		1: # "Practice Mode".
+			(%Practice as MenuButton).grab_focus()
+		2:
+			($Thirdparty as RichTextLabel).grab_focus()
 
 
 func popup_nanogame(nanogame: Nanogame) -> void:
@@ -210,16 +218,6 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 		thirdparty.pop()
 
 	popup_centered()
-
-
-func _on_tab_changed(tab: int) -> void:
-	match tab:
-		0:
-			($About as RichTextLabel).grab_focus()
-		1: # "Practice Mode".
-			(%Practice as MenuButton).grab_focus()
-		2:
-			($Thirdparty as RichTextLabel).grab_focus()
 
 
 func _on_practice_menu_visibility_changed() -> void:
