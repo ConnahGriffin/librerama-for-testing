@@ -69,7 +69,9 @@ func _notification(what: int) -> void:
 
 				unfocusable = false
 				grab_focus()
-				give_close_focus()
+
+				# Defer it, so it's called after the children are sorted.
+				update_focused_control.call_deferred()
 
 				GameManager.dim = true
 
@@ -142,7 +144,7 @@ func _input(event: InputEvent) -> void:
 				continue
 
 			var control := node as Control
-			if not control.is_visible_in_tree():
+			if control.top_level and not control.is_visible_in_tree():
 				continue
 
 			if control.focus_mode == Control.FOCUS_ALL:
@@ -155,6 +157,33 @@ func _input(event: InputEvent) -> void:
 				break
 	elif event.is_action_pressed("menu_back"):
 		hide()
+
+
+func update_focused_control() -> void:
+	if has_method("override_focused_control") and\
+			call("override_focused_control"):
+		return
+
+	for i: int in range(($Buttons as HBoxContainer).get_index() + 1,
+			get_child_count()):
+		var node: Node = get_child(i)
+		if node is not Control:
+			continue
+
+		var control := node as Control
+		if control.top_level and not control.is_visible_in_tree():
+			continue
+
+		if control.focus_mode == Control.FOCUS_ALL:
+			control.grab_focus()
+			return
+
+		control = control.find_next_valid_focus()
+		if control != null:
+			control.grab_focus()
+			return
+
+	give_close_focus()
 
 
 func sort_children() -> void:

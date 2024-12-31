@@ -141,16 +141,6 @@ func _notification(what: int) -> void:
 		_update_inputs_section()
 
 
-func _tab_focused(tab: int) -> void:
-	match tab:
-		0: # "General".
-			(%Locales as OptionButton).grab_focus()
-		1: # "Controls".
-			($Controls/MainControl/ControlTypes as OptionButton).grab_focus()
-		2: # "Volume".
-			($Volume/EverythingSlider as HSlider).grab_focus()
-
-
 func _update_inputs_section() -> void:
 	var control_type: int = GameManager.get_control_type()
 

@@ -42,9 +42,6 @@ func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_VISIBILITY_CHANGED:
 			set_process_input(visible)
-
-			if visible:
-				_focus_correct_ui_element()
 		NOTIFICATION_TRANSLATION_CHANGED:
 			_sort_nanogames()
 
@@ -75,11 +72,14 @@ func remove_nanogame(nanogame: Nanogame) -> void:
 	_update_nanogame_list()
 
 
-func _focus_correct_ui_element() -> void:
-	if GameManager.get_control_type() == GameManager.ControlTypes.KEYBOARD:
-		(%Search as LineEdit).grab_focus()
-	elif (%NanogameList as VBoxContainer).get_child_count() > 0:
+func override_focused_control() -> bool:
+	if GameManager.get_control_type() != GameManager.ControlTypes.KEYBOARD and\
+			(%NanogameList as VBoxContainer).get_child_count() > 0:
 		((%NanogameList as VBoxContainer).get_child(0) as Button).grab_focus()
+
+		return true
+
+	return false
 
 
 func _sort_nanogames() -> void:
@@ -169,7 +169,7 @@ func _update_nanogame_list() -> void:
 		($Contents/Panel/EmptyMessage as Label).show()
 
 		if had_focus:
-			_focus_correct_ui_element()
+			update_focused_control()
 
 		return
 
@@ -211,7 +211,7 @@ func _update_nanogame_list() -> void:
 		nanogame_list.add_child(space)
 
 	if had_focus:
-		_focus_correct_ui_element()
+		update_focused_control()
 
 
 func _on_first_pressed() -> void:

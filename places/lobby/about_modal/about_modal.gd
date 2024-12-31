@@ -93,18 +93,6 @@ func _notification(what: int) -> void:
 		_update_texts.call_deferred()
 
 
-func _tab_focused(tab: int) -> void:
-	match tab:
-		0:
-			_about.grab_focus()
-		1:
-			_donate.grab_focus()
-		2:
-			_contributors.grab_focus()
-		3:
-			_thirdparty.grab_focus()
-
-
 func _update_texts() -> void:
 	### About ###
 

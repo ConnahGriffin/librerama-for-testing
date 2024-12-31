@@ -58,16 +58,6 @@ func _notification(what: int) -> void:
 				popup_nanogame(_nanogame)
 
 
-func _tab_focused(tab: int) -> void:
-	match tab:
-		0:
-			($About as RichTextLabel).grab_focus()
-		1: # "Practice Mode".
-			(%Practice as MenuButton).grab_focus()
-		2:
-			($Thirdparty as RichTextLabel).grab_focus()
-
-
 func popup_nanogame(nanogame: Nanogame) -> void:
 	if not nanogame.has_data():
 		push_error("Can't show information about a nanogame without data.")
