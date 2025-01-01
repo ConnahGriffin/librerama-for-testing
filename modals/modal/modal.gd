@@ -171,7 +171,7 @@ func update_focused_control() -> void:
 			continue
 
 		var control := node as Control
-		if control.top_level and not control.is_visible_in_tree():
+		if control.top_level or not control.is_visible_in_tree():
 			continue
 
 		if control.focus_mode == Control.FOCUS_ALL:
