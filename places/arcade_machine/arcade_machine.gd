@@ -150,11 +150,11 @@ func _input(event: InputEvent) -> void:
 	if _is_player_starting or not (get_viewport() as Window).has_focus():
 		return
 
-	if event.is_action_pressed("menu_back"):
-		if not _nanogame_player.is_playing():
-			_hide_submenu()
-	elif event.is_action_pressed("pause") and _nanogame_player.is_playing():
-		get_tree().paused = not get_tree().paused
+	if _nanogame_player.is_playing():
+		if event.is_action_pressed("pause"):
+			get_tree().paused = not get_tree().paused
+	elif event.is_action_pressed("menu_back"):
+		_hide_submenu()
 
 
 func _process(_delta: float) -> void:
