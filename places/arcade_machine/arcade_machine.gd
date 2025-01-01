@@ -136,12 +136,8 @@ func _ready() -> void:
 
 
 func _notification(what: int) -> void:
-	match what:
-		NOTIFICATION_PAUSED, NOTIFICATION_UNPAUSED:
-			if _nanogame_player.is_playing():
-				($MenuNoise as AudioStreamPlayer).play()
-		NOTIFICATION_APPLICATION_FOCUS_OUT:
-			if _nanogame_player.is_playing() and ProjectSettings.get_setting(
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and\
+			_nanogame_player.is_playing() and ProjectSettings.get_setting(
 					"game_settings/pause_focus_lost"):
 				get_tree().paused = true
 
@@ -153,6 +149,8 @@ func _input(event: InputEvent) -> void:
 	if _nanogame_player.is_playing():
 		if event.is_action_pressed("pause"):
 			get_tree().paused = not get_tree().paused
+
+			($MenuNoise as AudioStreamPlayer).play()
 	elif event.is_action_pressed("menu_back"):
 		_hide_submenu()
 
