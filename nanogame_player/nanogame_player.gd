@@ -677,34 +677,6 @@ func _on_kickoff_timeout() -> void:
 
 	kickoff_ended.emit()
 
-	if not GameManager.is_using_joypad():
-		return
-
-	# Check if any bound joypad inputs were being held before the kickoff
-	# finished and parse them manually, so their actions can be triggered.
-	for i: int in Input.get_connected_joypads():
-		for j: String in GameManager.get_nanogame_input_actions():
-			for k: InputEvent in InputMap.action_get_events(j):
-				var is_input_valid: bool = k is InputEventJoypadButton and\
-						Input.is_joy_button_pressed(
-								i, (k as InputEventJoypadButton).button_index)
-
-				if not is_input_valid and k is InputEventJoypadMotion:
-					var axis_value: float = Input.get_joy_axis(
-							i, (k as InputEventJoypadMotion).axis)
-					if absf(axis_value) > JOYSTICK_DEADZONE:
-						is_input_valid = ((j == "nanogame_left" or
-								j == "nanogame_up") and axis_value < 0) or\
-								((j == "nanogame_right" or
-										j == "nanogame_down") and
-										axis_value > 0)
-
-				if is_input_valid:
-					var input := InputEventAction.new()
-					input.action = j
-					input.pressed = true
-					Input.parse_input_event(input)
-
 
 func _on_goal_timeout() -> void:
 	_end_nanogame(_nanogame_timer == Nanogame.Timers.SURVIVAL)
