@@ -286,6 +286,8 @@ func stop() -> void:
 
 	if _nanogame_current != null:
 		_is_receiving_inputs = false
+		_joystick_direction = Vector2.ZERO
+
 		set_physics_process(false)
 
 		# Avoid crashing in case the nanogame has something that triggers the
@@ -564,6 +566,8 @@ func _end_nanogame(has_won: bool) -> void:
 		return
 
 	_is_receiving_inputs = false
+	_joystick_direction = Vector2.ZERO
+
 	set_physics_process(false)
 
 	_nanogame_scene.ended.disconnect(_end_nanogame)
