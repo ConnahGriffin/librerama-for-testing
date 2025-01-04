@@ -248,3 +248,5 @@ visible = false
 [connection signal="pressed" from="Controls/InputsSection/Left" to="InputModal" method="popup_centered"]
 [connection signal="pressed" from="Controls/InputsSection/Right" to="InputModal" method="popup_centered"]
 [connection signal="pressed" from="Controls/InputsSection/Action" to="InputModal" method="popup_centered"]
+[connection signal="closed" from="InputModal" to="." method="_on_input_modal_closed"]
+[connection signal="ok_pressed" from="InputModal" to="." method="_on_input_modal_ok_pressed"]
