@@ -47,7 +47,6 @@ var _was_player_error := false
 var _is_user_new := false
 
 var _has_joypad := false
-var _joycursor_position_old := Vector2()
 
 var _button_focus_last: Control
 
@@ -162,14 +161,10 @@ func _process(_delta: float) -> void:
 
 		_nanogame_hud.set_time(time_adjusted)
 
-	if not _has_joypad:
-		return
-
-	var joycursor_position: Vector2 = _nanogame_player.get_joycursor_position()
-	if _joycursor_position_old != joycursor_position:
-		_joycursor_position_old = joycursor_position
-
-		_nanogame_hud.set_joycursor_position(joycursor_position)
+	if _has_joypad:
+		_nanogame_hud.set_joycursor_position(
+			_nanogame_player.get_joycursor_position(),
+			_nanogame_player.get_joycursor_position_snapped())
 
 
 func _show_submenu(index: int, title: String, is_showing_start:=false) -> void:
@@ -425,6 +420,16 @@ func _on_nanogame_player_stopped() -> void:
 	tween.tween_property(gain, "self_modulate:a", 0, TWEEN_SPEED_TRANSITION)
 
 
+func _on_nanogame_player_timer_stopped() -> void:
+	set_process(false)
+
+	if _has_joypad:
+		# Avoid corner cases where the joycursor may no be in the correct spot
+		# (e.g. when snapping into something that will end the nanogame).
+		_nanogame_hud.set_joycursor_position(
+				_nanogame_player.get_joycursor_position())
+
+
 func _on_nanogame_player_nanogame_won() -> void:
 	if not _nanogame_hud.practice_mode:
 		_score += SCORE_BASE * _nanogame_player.difficulty *\
@@ -456,8 +461,8 @@ func _on_nanogame_player_nanogame_freed() -> void:
 
 
 func _on_nanogame_player_next_nanogame_yielded() -> void:
-	_joycursor_position_old = _nanogame_player.get_joycursor_position()
-	_nanogame_hud.set_joycursor_position(_joycursor_position_old)
+	_nanogame_hud.set_joycursor_position(
+			_nanogame_player.get_joycursor_position())
 
 	# Avoid clashing with the player starting animation.
 	if _is_player_starting:

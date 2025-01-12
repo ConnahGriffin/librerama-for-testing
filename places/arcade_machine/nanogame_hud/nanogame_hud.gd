@@ -58,6 +58,9 @@ var _nanogame: Nanogame
 # Stored, as the methods that set their values can be called several times.
 @onready var _time := $Timer/HBoxContainer/Time as Label
 @onready var _joycursor := $Joycursor as Sprite2D
+@onready var _snap_line := $Joycursor/CanvasGroup/SnapLine as Line2D
+@onready var _joycursor_snapped :=\
+		$Joycursor/CanvasGroup/JoycursorSnapped as Sprite2D
 
 
 func _ready() -> void:
@@ -449,13 +452,24 @@ func set_score(value: int) -> void:
 	($PauseScreen/VBoxContainer/Score/Value as Label).text = "%06d" % value
 
 
-func set_joycursor_position(new_position: Vector2) -> void:
+func set_joycursor_position(new_position: Vector2,\
+		snapped_position:=Vector2.INF) -> void:
 	if not _has_joycursor_moved:
 		_has_joycursor_moved = true
 
 		($JoycursorBlink as AnimationPlayer).play("stop")
 
 	_joycursor.position = new_position
+
+	if not snapped_position.is_finite() or new_position == snapped_position:
+		# Set the end of the line to be as close as possible to the beginning,
+		# but not in the exact place, as that would make the line not be drawn.
+		_snap_line.points[1] = Vector2(0.001, 0)
+		_joycursor_snapped.hide()
+	else:
+		_snap_line.points[1] = snapped_position - _snap_line.global_position
+		_joycursor_snapped.show()
+		_joycursor_snapped.global_position = snapped_position
 
 
 func _update_input_elements() -> void:

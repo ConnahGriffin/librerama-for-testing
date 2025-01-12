@@ -372,7 +372,7 @@ bus = &"Effects"
 [connection signal="nanogame_won" from="NanogamePlayer" to="." method="_on_nanogame_player_nanogame_won"]
 [connection signal="next_nanogame_yielded" from="NanogamePlayer" to="." method="_on_nanogame_player_next_nanogame_yielded"]
 [connection signal="stopped" from="NanogamePlayer" to="." method="_on_nanogame_player_stopped"]
-[connection signal="timer_stopped" from="NanogamePlayer" to="." method="set_process" binds= [false]]
+[connection signal="timer_stopped" from="NanogamePlayer" to="." method="_on_nanogame_player_timer_stopped"]
 [connection signal="pressed" from="MainMenu/Main/Play/Contents/Quickplay" to="." method="_on_quickplay_pressed"]
 [connection signal="pressed" from="MainMenu/Main/Play/Contents/Collection" to="." method="_show_submenu" binds= [0, "Collection", true]]
 [connection signal="pressed" from="MainMenu/Main/Other/Statistics" to="." method="_show_submenu" binds= [1, "Statistics"]]

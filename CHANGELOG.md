@@ -15,6 +15,9 @@ The nanogame selection screen can still be accessed via the "Collection"
 button.
 - Add nanogames:
   - Swatter Swindler
+- Add snapping to the joystick cursor. Now if something that can be interacted
+with is close to the cursor, pressing the action command will snap it to that
+position and execute the action there.
 - Add Esperanto and Spanish translations (thanks to jorgesumle).
 - Add Turkish translation (thanks to furkanunsalan).
 - Add a bouncing animation when lobby assistants are speaking.
