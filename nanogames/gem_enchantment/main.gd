@@ -50,7 +50,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not _is_gem_touched or not event is InputEventMouse:
 		return
 
-	if event.button_mask != MOUSE_BUTTON_LEFT:
+	if event.button_mask != MOUSE_BUTTON_MASK_LEFT:
 		_is_gem_touched = false
 
 		if _trail.get_point_count() > 2:

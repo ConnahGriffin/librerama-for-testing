@@ -29,7 +29,7 @@ var thing_index := 0: set = set_thing_index
 func _input_event(
 		_viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:
 	if not event is InputEventMouseButton or not event.is_pressed() or\
-			event.button_mask != MOUSE_BUTTON_LEFT:
+			event.button_mask != MOUSE_BUTTON_MASK_LEFT:
 		return
 
 	($Sprite2D as Sprite2D).hide()

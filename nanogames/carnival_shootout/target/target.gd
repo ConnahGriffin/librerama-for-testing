@@ -76,7 +76,7 @@ func _change_to_target_texture(is_back:=false) -> void:
 
 func _on_hitbox_input_event(_viewport: Node, event: InputEvent) -> void:
 	if not event is InputEventMouseButton or not event.is_pressed() or\
-			event.button_mask != MOUSE_BUTTON_LEFT:
+			event.button_mask != MOUSE_BUTTON_MASK_LEFT:
 		return
 
 	($Base/Hitbox/CollisionShape2D as CollisionShape2D).disabled = true

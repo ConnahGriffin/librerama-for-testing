@@ -141,7 +141,7 @@ func _on_area_valid_input_event(
 		return
 
 	event.position.x -= get_canvas_transform().origin.x
-	if not _is_cutting and event.button_mask == MOUSE_BUTTON_LEFT:
+	if not _is_cutting and event.button_mask == MOUSE_BUTTON_MASK_LEFT:
 		if event.position.distance_to(_cut_position_current) >\
 				INDICATOR_RADIUS:
 			return
@@ -152,7 +152,7 @@ func _on_area_valid_input_event(
 
 		($ScissorsIndicator as Sprite2D).hide()
 		($AnimationPlayer as AnimationPlayer).stop()
-	elif event.button_mask != MOUSE_BUTTON_LEFT:
+	elif event.button_mask != MOUSE_BUTTON_MASK_LEFT:
 		if _is_cutting:
 			_is_cutting = false
 

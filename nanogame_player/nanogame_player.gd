@@ -303,7 +303,7 @@ func _propagate_input_event(event: InputEvent) -> bool:
 						_joycursor_position = _joycursor_position_snapped
 
 					var event_mouse := InputEventMouseButton.new()
-					event_mouse.button_mask = MOUSE_BUTTON_LEFT
+					event_mouse.button_mask = MOUSE_BUTTON_MASK_LEFT
 					event_mouse.pressed = event.pressed
 					event_mouse.position = _joycursor_position;
 					event_mouse.global_position = event_mouse.position

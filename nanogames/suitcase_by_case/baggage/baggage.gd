@@ -48,7 +48,7 @@ const LOOKS_INDEX_MAX = 3
 func _input_event(
 		_viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.is_pressed() and\
-			event.button_mask == MOUSE_BUTTON_LEFT:
+			event.button_mask == MOUSE_BUTTON_MASK_LEFT:
 		picked.emit(self)
 
 

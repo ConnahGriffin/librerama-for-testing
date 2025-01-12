@@ -36,7 +36,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not _is_grabbed or event is not InputEventMouse:
 		return
 
-	if event.button_mask != MOUSE_BUTTON_LEFT:
+	if event.button_mask != MOUSE_BUTTON_MASK_LEFT:
 		_is_grabbed = false
 
 		_switch_grab_effect()
@@ -59,7 +59,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _input_event(
 		_viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:
 	if _is_grabbed or event is not InputEventMouse or\
-			event.button_mask != MOUSE_BUTTON_LEFT:
+			event.button_mask != MOUSE_BUTTON_MASK_LEFT:
 		return
 
 	_is_grabbed = true
