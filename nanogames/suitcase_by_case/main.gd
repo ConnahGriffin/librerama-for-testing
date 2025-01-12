@@ -77,6 +77,7 @@ func _spawn_baggage() -> void:
 	baggage.picked.connect(_on_baggage_picked)
 
 	var tween: Tween = create_tween()
+	tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.tween_property(baggage, "position:x",
 			($SpawnEnd as Marker2D).position.x, BAGGAGE_MOVE_DURATION)
 	tween.tween_callback(baggage.queue_free)
@@ -93,6 +94,7 @@ func _on_baggage_picked(baggage: Area2D) -> void:
 	baggage.global_position = baggage_position_old
 
 	var tween: Tween = create_tween().set_parallel()
+	tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	var thought_bubble := $ToughtBubble as GPUParticles2D
 
 	tween.tween_property(
