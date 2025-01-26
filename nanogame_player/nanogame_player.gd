@@ -193,7 +193,9 @@ func _physics_process(delta: float) -> void:
 			_physics_point_query.exclude = excluded
 			result = _physics_space.intersect_point(_physics_point_query, 1)
 			if not result.is_empty():
-				if result[0]["collider"].input_pickable:
+				var collider: CollisionObject2D = result[0]["collider"]
+				if collider.input_pickable and\
+						not collider.has_meta("joycursor_snap_ignore"):
 					var distance := int(joycursor_no_canvas.
 							distance_squared_to(collision_current))
 					if distance_closest == 0 or distance <= distance_closest:
@@ -205,7 +207,7 @@ func _physics_process(delta: float) -> void:
 						if collision == _joycursor_position_snapped:
 							has_previous_collision = true
 				else:
-					excluded.append(result[0]["collider"].get_rid())
+					excluded.append(collider.get_rid())
 
 		# Avoid constantly snapping between multiple targets with the same
 		# distance.
