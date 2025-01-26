@@ -153,7 +153,7 @@ func _physics_process(delta: float) -> void:
 		shape.radius = JOYCURSOR_SNAP_RANGE
 		_physics_shape_query.shape = shape
 
-	_joycursor_position += _joystick_direction * delta
+	_joycursor_position += _joystick_direction * delta / Engine.time_scale
 	# Keep the joycursor inside the screen.
 	_joycursor_position = _joycursor_position.clamp(
 			Vector2.ZERO, Vector2(size.x, VIEW_SIZE.y))
