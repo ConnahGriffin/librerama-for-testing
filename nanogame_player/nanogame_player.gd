@@ -158,19 +158,24 @@ func _physics_process(delta: float) -> void:
 	_joycursor_position = _joycursor_position.clamp(
 			Vector2.ZERO, Vector2(size.x, VIEW_SIZE.y))
 
+	var is_snapping_allowed := true
 	var is_inside_body := false
 
-	_physics_point_query.position = _joycursor_position -\
-			_nanogame_viewport.canvas_transform.origin
-	var result: Array[Dictionary] =\
-			_physics_space.intersect_point(_physics_point_query)
-	for i: Dictionary in result:
-		if result[0]["collider"].input_pickable:
-			is_inside_body = true
+	if Input.is_action_pressed("nanogame_action"):
+		is_snapping_allowed = false
+		_joycursor_position_snapped = _joycursor_position
+	else:
+		_physics_point_query.position = _joycursor_position -\
+				_nanogame_viewport.canvas_transform.origin
+		var result: Array[Dictionary] =\
+				_physics_space.intersect_point(_physics_point_query)
+		for i: Dictionary in result:
+			if result[0]["collider"].input_pickable:
+				is_inside_body = true
 
-			break
+				break
 
-	if not is_inside_body:
+	if is_snapping_allowed and not is_inside_body:
 		_physics_shape_query.transform.origin = _physics_point_query.position
 		var collisions: Array[Vector2] =\
 				_physics_space.collide_shape(_physics_shape_query)
@@ -191,7 +196,8 @@ func _physics_process(delta: float) -> void:
 							collisions[i]) * JOYCURSOR_SNAP_DEPTH
 			_physics_point_query.position = collision_current
 			_physics_point_query.exclude = excluded
-			result = _physics_space.intersect_point(_physics_point_query, 1)
+			var result: Array[Dictionary] =\
+					_physics_space.intersect_point(_physics_point_query, 1)
 			if not result.is_empty():
 				var collider: CollisionObject2D = result[0]["collider"]
 				if collider.input_pickable and\
