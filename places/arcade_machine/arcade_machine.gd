@@ -540,7 +540,7 @@ func _on_quickplay_pressed() -> void:
 			START_QUANTITY - nanogames_highlighted.size()):
 		nanogames.append(nanogames_available.pick_random())
 
-	_start_playing(nanogames_available)
+	_start_playing(nanogames)
 
 
 func _on_back_lobby_pressed() -> void:
