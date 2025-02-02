@@ -53,6 +53,12 @@ func _input(event: InputEvent) -> void:
 		# Delay focus grab to avoid entering the typed key into the search box.
 		await get_tree().process_frame
 		(%Search as LineEdit).grab_focus()
+	elif event.is_action_pressed("menu_page_first"):
+		# Program the shortcut manually, as the `shortcut` property isn't
+		# working for this.
+		_on_first_pressed()
+	elif event.is_action_pressed("menu_page_last"):
+		_on_last_pressed() # Same as above.
 
 
 func set_nanogames(nanogames: Array[Nanogame]) -> void:

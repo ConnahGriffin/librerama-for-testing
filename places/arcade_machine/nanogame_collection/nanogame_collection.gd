@@ -100,6 +100,12 @@ func _input(event: InputEvent) -> void:
 		await get_tree().process_frame
 		($HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Search as
 				LineEdit).grab_focus()
+	elif event.is_action_pressed("menu_page_first"):
+		# Program the shortcut manually, as the `shortcut` property isn't
+		# working for this.
+		_on_first_pressed()
+	elif event.is_action_pressed("menu_page_last"):
+		_on_last_pressed() # Same as above.
 
 
 func clear_selected_highlight() -> void:
@@ -335,7 +341,7 @@ func _update_nanogame_available_buttons() -> void:
 
 	var nanogames_available := %NanogamesAvailable as GridContainer
 	for i: Node in nanogames_available.get_children():
-		if i.has_focus():
+		if i.has_focus() or i.does_about_button_has_focus():
 			had_focus = true
 
 		nanogames_available.remove_child(i)
@@ -352,16 +358,16 @@ func _update_nanogame_available_buttons() -> void:
 		if page_max > 0:
 			_page_current -= 1
 
-	($HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/First\
+	($HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/First
 			as Button).disabled = _page_current == 0
-	($HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/Previous\
+	($HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/Previous
 			as Button).disabled = _page_current == 0
-	($HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/Next\
+	($HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/Next
 			as Button).disabled = _page_current >= page_max - 1
-	($HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/Last\
+	($HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/Last
 			as Button).disabled = _page_current >= page_max - 1
 
-	($HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/Pages\
+	($HBoxContainer/NanogameSelector/VBoxContainer/PageButtons/Pages
 			as Label).text = str(_page_current + 1 if page_max > 0
 			else _page_current) + " / " + str(page_max)
 

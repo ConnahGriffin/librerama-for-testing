@@ -38,9 +38,9 @@ func _input(event: InputEvent) -> void:
 	super(event)
 
 	var tab_direction := 0
-	if event.is_action_pressed("menu_tab_left"):
+	if event.is_action_pressed("menu_page_previous"):
 		tab_direction -= 1
-	elif event.is_action_pressed("menu_tab_right"):
+	elif event.is_action_pressed("menu_page_next"):
 		tab_direction += 1
 
 	if tab_direction != 0:

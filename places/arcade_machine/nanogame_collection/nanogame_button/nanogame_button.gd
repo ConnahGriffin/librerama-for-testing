@@ -43,6 +43,10 @@ func _notification(what: int) -> void:
 			set_nanogame(nanogame)
 
 
+func does_about_button_has_focus() -> bool:
+	return ($Contents/Information/Main/AboutNanogame as Button).has_focus()
+
+
 func set_nanogame(new_nanogame: Nanogame) -> void:
 	if new_nanogame == null or not new_nanogame.has_data():
 		return
