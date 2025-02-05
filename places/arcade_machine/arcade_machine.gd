@@ -46,8 +46,6 @@ var _was_player_error := false
 
 var _is_user_new := false
 
-var _has_joypad := false
-
 var _button_focus_last: Control
 
 @onready var _nanogame_player := $NanogamePlayer as NanogamePlayer
@@ -161,7 +159,7 @@ func _process(_delta: float) -> void:
 
 		_nanogame_hud.set_time(time_adjusted)
 
-	if _has_joypad:
+	if _nanogame_player.joycursor_enabled:
 		_nanogame_hud.set_joycursor_position(
 			_nanogame_player.get_joycursor_position(),
 			_nanogame_player.get_joycursor_position_snapped())
@@ -423,7 +421,7 @@ func _on_nanogame_player_stopped() -> void:
 func _on_nanogame_player_timer_stopped() -> void:
 	set_process(false)
 
-	if _has_joypad:
+	if _nanogame_player.joycursor_enabled:
 		# Avoid corner cases where the joycursor may no be in the correct spot
 		# (e.g. when snapping into something that will end the nanogame).
 		_nanogame_hud.set_joycursor_position(
@@ -613,9 +611,7 @@ func _on_game_manager_faded_out() -> void:
 
 
 func _on_game_manager_control_type_changed() -> void:
-	_has_joypad = GameManager.is_using_joypad()
-
-	if _has_joypad:
+	if GameManager.is_using_joypad():
 		var focus_joypad: StyleBox =\
 				theme.get_stylebox("focus_joypad", "Focus")
 		theme.set_stylebox("focus", "Button", focus_joypad)
