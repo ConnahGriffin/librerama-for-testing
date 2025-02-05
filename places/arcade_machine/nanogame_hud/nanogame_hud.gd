@@ -454,7 +454,7 @@ func set_score(value: int) -> void:
 
 func set_joycursor_position(new_position: Vector2,\
 		snapped_position:=Vector2.INF) -> void:
-	if not _has_joycursor_moved:
+	if not _has_joycursor_moved and _joycursor.position != new_position:
 		_has_joycursor_moved = true
 
 		($JoycursorBlink as AnimationPlayer).play("stop")
