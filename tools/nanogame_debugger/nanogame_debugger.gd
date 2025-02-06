@@ -440,3 +440,6 @@ func _on_game_manager_control_type_changed() -> void:
 	# touchscreen available).
 	_nanogame_player.joycursor_enabled =\
 			GameManager.get_control_type() == GameManager.ControlTypes.JOYPAD
+
+	_joycursor.visible =\
+			_nanogame_uses_joycursor and _nanogame_player.joycursor_enabled
