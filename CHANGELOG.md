@@ -54,6 +54,8 @@ first nanogame.
   - Anagogic Clock: Fix incorrect area of validation for the hour hand when the
   answer was 12 o'clock.
 - Fix joycursor speed changing with the nanogame speed.
+- Fix joycursor not moving to the direction of the joystick if it was moved
+before the kickoff ended.
 - Fix incorrect button theme being used when finishing the new player
 introduction dialog in the lobby.
 
