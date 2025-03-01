@@ -56,6 +56,8 @@ const JOYSTICK_DEADZONE = 0.1
 const JOYCURSOR_SPEED = 750
 const JOYCURSOR_SNAP_RANGE = 150
 const JOYCURSOR_SNAP_DEPTH = 6.0
+const JOYCURSOR_SLOWDOWN_DISTANCE = 64
+const JOYCURSOR_SLOWDOWN_RATE = 2.5
 
 var difficulty: int = DIFFICULTY_MIN: set = set_difficulty
 var speed: int = SPEED_MIN: set = set_speed
@@ -73,6 +75,8 @@ var debug_code := 0
 
 var _is_playing := false
 var _is_receiving_inputs := false
+
+var _is_joycursor_precise := false
 
 var _joystick_direction := Vector2()
 var _joycursor_position := Vector2()
@@ -153,29 +157,54 @@ func _physics_process(delta: float) -> void:
 		shape.radius = JOYCURSOR_SNAP_RANGE
 		_physics_shape_query.shape = shape
 
-	_joycursor_position += _joystick_direction * delta / Engine.time_scale
+	var is_action_pressed: bool = Input.is_action_pressed("nanogame_action")
+	var result: Array[Dictionary] = []
+	var is_near_edge := true
+	var direction_adjusted: Vector2 = _joystick_direction
+
+	if is_action_pressed and _is_joycursor_precise and\
+			_joystick_direction != Vector2.ZERO:
+		# Slowdown joycursor speed if close to going outside a body.
+		_physics_point_query.position = _joycursor_position +\
+				_joystick_direction.normalized() *\
+				Vector2(JOYCURSOR_SLOWDOWN_DISTANCE,
+				JOYCURSOR_SLOWDOWN_DISTANCE) -\
+				_nanogame_viewport.canvas_transform.origin
+		result = _physics_space.intersect_point(_physics_point_query)
+		for i: Dictionary in result:
+			if result[0]["collider"].input_pickable:
+				is_near_edge = false
+
+				break
+
+		if is_near_edge:
+			var limit := Vector2(JOYCURSOR_SPEED, JOYCURSOR_SPEED) /\
+					JOYCURSOR_SLOWDOWN_RATE
+			direction_adjusted = _joystick_direction.clamp(-limit, limit)
+
+	_joycursor_position += direction_adjusted * delta / Engine.time_scale
 	# Keep the joycursor inside the screen.
 	_joycursor_position = _joycursor_position.clamp(
 			Vector2.ZERO, Vector2(size.x, VIEW_SIZE.y))
 
-	var is_snapping_allowed := true
+	if is_action_pressed:
+		_joycursor_position_snapped = _joycursor_position
+
 	var is_inside_body := false
 
-	if Input.is_action_pressed("nanogame_action"):
-		is_snapping_allowed = false
-		_joycursor_position_snapped = _joycursor_position
-	else:
-		_physics_point_query.position = _joycursor_position -\
-				_nanogame_viewport.canvas_transform.origin
-		var result: Array[Dictionary] =\
-				_physics_space.intersect_point(_physics_point_query)
-		for i: Dictionary in result:
-			if result[0]["collider"].input_pickable:
-				is_inside_body = true
+	_physics_point_query.position = _joycursor_position -\
+			_nanogame_viewport.canvas_transform.origin
+	result = _physics_space.intersect_point(_physics_point_query)
+	for i: Dictionary in result:
+		if result[0]["collider"].input_pickable:
+			is_inside_body = true
+			if result[0]["collider"].has_meta("joycursor_precise"):
+				_is_joycursor_precise = true
 
-				break
+			break
 
-	if is_snapping_allowed and not is_inside_body:
+	if not is_action_pressed and not is_inside_body:
+		# Show available snapping position.
 		_physics_shape_query.transform.origin = _physics_point_query.position
 		var collisions: Array[Vector2] =\
 				_physics_space.collide_shape(_physics_shape_query)
@@ -196,8 +225,7 @@ func _physics_process(delta: float) -> void:
 							collisions[i]) * JOYCURSOR_SNAP_DEPTH
 			_physics_point_query.position = collision_current
 			_physics_point_query.exclude = excluded
-			var result: Array[Dictionary] =\
-					_physics_space.intersect_point(_physics_point_query, 1)
+			result = _physics_space.intersect_point(_physics_point_query, 1)
 			if not result.is_empty():
 				var collider: CollisionObject2D = result[0]["collider"]
 				if collider.input_pickable and\
@@ -230,7 +258,7 @@ func _physics_process(delta: float) -> void:
 		_joycursor_position_snapped = _joycursor_position
 
 	var event: InputEventMouse
-	if Input.is_action_pressed("nanogame_action"):
+	if is_action_pressed:
 		event = InputEventMouseButton.new()
 		event.button_mask = MOUSE_BUTTON_MASK_LEFT
 	else:
@@ -371,6 +399,7 @@ func stop() -> void:
 
 	if _nanogame_current != null:
 		_is_receiving_inputs = false
+		_is_joycursor_precise = false
 		_joystick_direction = Vector2.ZERO
 
 		set_physics_process(false)
@@ -656,6 +685,7 @@ func _end_nanogame(has_won: bool) -> void:
 		return
 
 	_is_receiving_inputs = false
+	_is_joycursor_precise = false
 	_joystick_direction = Vector2.ZERO
 
 	set_physics_process(false)

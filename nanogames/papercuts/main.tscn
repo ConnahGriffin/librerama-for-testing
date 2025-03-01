@@ -173,6 +173,7 @@ texture = ExtResource("2")
 monitoring = false
 monitorable = false
 metadata/joycursor_snap_ignore = true
+metadata/joycursor_precise = true
 
 [node name="Triangle" type="CollisionPolygon2D" parent="AreaValid"]
 visible = false
