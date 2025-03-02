@@ -1,6 +1,6 @@
 [gd_scene load_steps=13 format=3 uid="uid://r315dx215gpi"]
 
-[ext_resource type="Script" path="res://tools/nanogame_debugger/nanogame_debugger.gd" id="1"]
+[ext_resource type="Script" uid="uid://caipmkqunrx8a" path="res://tools/nanogame_debugger/nanogame_debugger.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://cdefamk8oiv45" path="res://nanogame_player/nanogame_player.tscn" id="2"]
 [ext_resource type="Texture2D" uid="uid://jbvryolihli5" path="res://tools/nanogame_debugger/_assets/timer.svg" id="3"]
 [ext_resource type="Texture2D" uid="uid://c1q3u4nia1cx2" path="res://tools/nanogame_debugger/_assets/lock.svg" id="4"]

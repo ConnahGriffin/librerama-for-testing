@@ -1,7 +1,7 @@
 [gd_scene load_steps=11 format=3 uid="uid://dcemrtgwt5l3i"]
 
 [ext_resource type="PackedScene" uid="uid://b5frslx0xhpxc" path="res://modals/modal/modal.tscn" id="1_hdklq"]
-[ext_resource type="Script" path="res://places/lobby/buy_menu/submenus/nanogames/specific_modal/specific_modal.gd" id="2_fratf"]
+[ext_resource type="Script" uid="uid://cr1fadmfe8we6" path="res://places/lobby/buy_menu/submenus/nanogames/specific_modal/specific_modal.gd" id="2_fratf"]
 [ext_resource type="Texture2D" uid="uid://cm7bkf4nyxfyf" path="res://places/_assets/pagination/first_page.svg" id="3_a163h"]
 [ext_resource type="Texture2D" uid="uid://bu7lp4s66p63a" path="res://places/_assets/pagination/previous_page.svg" id="4_v3bwy"]
 [ext_resource type="Texture2D" uid="uid://d4csqaw6ukmfi" path="res://places/_assets/pagination/next_page.svg" id="5_3e5hn"]
