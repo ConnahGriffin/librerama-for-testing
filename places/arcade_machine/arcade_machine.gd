@@ -530,13 +530,17 @@ func _on_quickplay_pressed() -> void:
 				nanogames.append(i)
 				i.remove_meta("highlight")
 
+				nanogames_available.erase(i)
+
 			ArcadeManager.sort_owned_official_nanogames()
 			($SubmenuContext/Submenus/NanogameCollection as Control).\
 					update_filtered_nanogames()
 
-	for i: int in min(nanogames_available.size(),
-			START_QUANTITY - nanogames_highlighted.size()):
-		nanogames.append(nanogames_available.pick_random())
+	if nanogames_highlighted.size() < START_QUANTITY:
+		nanogames_available.shuffle()
+		for i: int in min(nanogames_available.size(),
+				START_QUANTITY - nanogames_highlighted.size()):
+			nanogames.append(nanogames_available.pop_back())
 
 	_start_playing(nanogames)
 
