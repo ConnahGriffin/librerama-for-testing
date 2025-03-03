@@ -22,6 +22,7 @@ class_name NanogamePlayer
 extends SubViewportContainer
 
 
+signal pause_changed
 signal stopped
 
 signal kickoff_started
@@ -126,8 +127,12 @@ func _notification(what: int) -> void:
 
 			Engine.time_scale = 1
 			AudioServer.playback_speed_scale = 1
+
+			pause_changed.emit()
 		NOTIFICATION_UNPAUSED:
 			set_speed(speed)
+
+			pause_changed.emit()
 		NOTIFICATION_TRANSLATION_CHANGED:
 			if _nanogame_translation != null:
 				TranslationServer.remove_translation(_nanogame_translation)

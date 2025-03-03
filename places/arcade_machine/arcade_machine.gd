@@ -146,8 +146,6 @@ func _input(event: InputEvent) -> void:
 	if _nanogame_player.is_playing():
 		if event.is_action_pressed("pause"):
 			get_tree().paused = not get_tree().paused
-
-			($MenuNoise as AudioStreamPlayer).play()
 	elif event.is_action_pressed("menu_back"):
 		_hide_submenu()
 
