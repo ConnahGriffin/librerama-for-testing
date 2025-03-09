@@ -179,6 +179,7 @@ visible = false
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_horizontal = 8
+focus_neighbor_left = NodePath("../../Menu/Play/Arcade")
 icon = ExtResource("10")
 icon_alignment = 1
 
@@ -187,6 +188,7 @@ visible = false
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_horizontal = 8
+focus_neighbor_left = NodePath("../../Menu/Play/Arcade")
 theme_type_variation = &"ButtonPositive"
 icon = ExtResource("7")
 icon_alignment = 1
@@ -195,6 +197,7 @@ icon_alignment = 1
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
+focus_neighbor_left = NodePath("../Talk")
 theme_type_variation = &"ButtonPositive"
 text = "Buy"
 
@@ -202,6 +205,8 @@ text = "Buy"
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
+focus_neighbor_left = NodePath("../../Menu/Play/Arcade")
+focus_neighbor_bottom = NodePath("../../Menu/Play/Arcade")
 text = "Talk"
 
 [node name="Menu" type="HBoxContainer" parent="."]
@@ -252,6 +257,7 @@ layout_mode = 2
 [node name="Settings" type="Button" parent="Menu/Misc"]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
+focus_neighbor_left = NodePath("../../Quit")
 text = "Settings"
 
 [node name="About" type="Button" parent="Menu/Misc"]

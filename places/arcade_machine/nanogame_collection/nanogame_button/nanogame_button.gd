@@ -31,6 +31,8 @@ var author_visible := true: set = set_author_visible
 
 var highlight := false: set = set_highlight
 
+var about_button_next_focus := NodePath(): set = set_about_button_next_focus
+
 var _is_ignoring_theme_notification := false
 
 
@@ -43,7 +45,7 @@ func _notification(what: int) -> void:
 			set_nanogame(nanogame)
 
 
-func does_about_button_has_focus() -> bool:
+func does_about_button_have_focus() -> bool:
 	return ($Contents/Information/Main/AboutNanogame as Button).has_focus()
 
 
@@ -118,13 +120,17 @@ func set_nanogame(new_nanogame: Nanogame) -> void:
 
 func set_author_visible(is_author_visible: bool) -> void:
 	author_visible = is_author_visible
-
 	(%Author as Label).visible = is_author_visible
 
 
 func set_highlight(is_highlighted: bool) -> void:
 	highlight = is_highlighted
 	_update_styleboxes()
+
+
+func set_about_button_next_focus(path: NodePath) -> void:
+	($Contents/Information/Main/AboutNanogame as Button).\
+			focus_neighbor_right = path
 
 
 func _update_styleboxes() -> void:

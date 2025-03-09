@@ -341,7 +341,7 @@ func _update_nanogame_available_buttons() -> void:
 
 	var nanogames_available := %NanogamesAvailable as GridContainer
 	for i: Node in nanogames_available.get_children():
-		if i.has_focus() or i.does_about_button_has_focus():
+		if i.has_focus() or i.does_about_button_have_focus():
 			had_focus = true
 
 		nanogames_available.remove_child(i)
@@ -380,6 +380,7 @@ func _update_nanogame_available_buttons() -> void:
 	var nanogame_index: int = _page_current * page_quantity
 	var nanogame_index_max := mini(_nanogames_filtered.size(),
 			(_page_current + 1) * page_quantity) - 1
+	var previous_button: Button
 	while true:
 		var new_button := NanogameButton.instantiate() as Button
 		var nanogame: Nanogame = _nanogames_filtered[nanogame_index]
@@ -399,15 +400,32 @@ func _update_nanogame_available_buttons() -> void:
 
 		nanogames_available.add_child(new_button)
 
+		@warning_ignore("unassigned_variable")
+		if previous_button != null:
+			# Prevent the button from taking the focus back instead of passing
+			# it to the next one when pressing right.
+			@warning_ignore("unassigned_variable")
+			previous_button.about_button_next_focus = new_button.get_path()
+
+			@warning_ignore("unassigned_variable")
+			new_button.focus_neighbor_left = previous_button.get_path()
+		previous_button = new_button
+
 		new_button.toggled.connect(
 				_on_nanogame_available_button_toggled.bind(nanogame))
 		new_button.about_nanogame_pressed.connect(($AboutNanogameModal
 				as TabModal).popup_nanogame.bind(nanogame))
 
 		if nanogame_index == nanogame_index_max:
+			new_button.about_button_next_focus =\
+					nanogames_available.get_child(0).get_path()
+
 			break
 
 		nanogame_index += 1
+
+	nanogames_available.get_child(0).focus_neighbor_left =\
+			previous_button.get_path()
 
 	# Add spacers to keep the buttons aligned in the grid.
 	while nanogames_available.get_child_count() <= nanogames_available.columns:
