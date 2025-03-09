@@ -76,6 +76,7 @@ var debug_code := 0
 var _is_playing := false
 var _is_receiving_inputs := false
 
+var _was_joycursor_used := false
 var _is_joycursor_precise := false
 
 var _joystick_direction := Vector2()
@@ -186,6 +187,8 @@ func _physics_process(delta: float) -> void:
 					JOYCURSOR_SLOWDOWN_RATE
 			direction_adjusted = _joystick_direction.clamp(-limit, limit)
 
+	var joycursor_position_old: Vector2 = _joycursor_position
+
 	_joycursor_position += direction_adjusted * delta / Engine.time_scale
 	# Keep the joycursor inside the screen.
 	_joycursor_position = _joycursor_position.clamp(
@@ -193,6 +196,9 @@ func _physics_process(delta: float) -> void:
 
 	if is_action_pressed:
 		_joycursor_position_snapped = _joycursor_position
+		_was_joycursor_used = true
+	elif _joycursor_position != joycursor_position_old:
+		_was_joycursor_used = true
 
 	var is_inside_body := false
 
@@ -264,8 +270,14 @@ func _physics_process(delta: float) -> void:
 	var event: InputEventMouse
 	if is_action_pressed:
 		event = InputEventMouseButton.new()
+		event.button_index = MOUSE_BUTTON_LEFT
 		event.button_mask = MOUSE_BUTTON_MASK_LEFT
 	else:
+		if not _was_joycursor_used:
+			return
+
+		_was_joycursor_used = false
+
 		event = InputEventMouseMotion.new()
 
 	event.position = _joycursor_position
@@ -335,6 +347,7 @@ func _propagate_input_event(event: InputEvent) -> bool:
 						_joycursor_position = _joycursor_position_snapped
 
 					var event_mouse := InputEventMouseButton.new()
+					event_mouse.button_index = MOUSE_BUTTON_LEFT
 					event_mouse.button_mask = MOUSE_BUTTON_MASK_LEFT
 					event_mouse.pressed = event.pressed
 					event_mouse.position = _joycursor_position;
@@ -391,6 +404,7 @@ func stop() -> void:
 
 	if _nanogame_current != null:
 		_is_receiving_inputs = false
+		_was_joycursor_used = false
 		_is_joycursor_precise = false
 		_joystick_direction = Vector2.ZERO
 
@@ -677,6 +691,7 @@ func _end_nanogame(has_won: bool) -> void:
 		return
 
 	_is_receiving_inputs = false
+	_was_joycursor_used = false
 	_is_joycursor_precise = false
 	_joystick_direction = Vector2.ZERO
 
