@@ -74,9 +74,6 @@ func _input(event: InputEvent) -> void:
 	gui_release_focus()
 
 	if event is InputEventJoypadMotion:
-		if absf(event.axis_value) < NanogamePlayer.JOYSTICK_DEADZONE:
-			return
-
 		event.axis_value = -1 if event.axis_value < 0 else 1
 	else:
 		event.pressed = true

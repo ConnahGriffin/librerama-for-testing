@@ -53,7 +53,6 @@ const ENERGY_LOSS = 4
 
 const VIEW_SIZE = Vector2(960, 720)
 
-const JOYSTICK_DEADZONE = 0.1
 const JOYCURSOR_SPEED = 750
 const JOYCURSOR_SNAP_RANGE = 150
 const JOYCURSOR_SNAP_DEPTH = 6.0
@@ -295,10 +294,6 @@ func _propagate_input_event(event: InputEvent) -> bool:
 					if not event.is_action("nanogame_up") and\
 							not event.is_action("nanogame_down"):
 						return false
-
-			if event is InputEventJoypadMotion and\
-					absf(event.axis_value) < JOYSTICK_DEADZONE:
-				event.axis_value = 0
 		Nanogame.Inputs.ACTION:
 			if not event.is_action("nanogame_action"):
 				return false
@@ -321,10 +316,6 @@ func _propagate_input_event(event: InputEvent) -> bool:
 							not event.is_action("nanogame_down") and\
 							not event.is_action("nanogame_action"):
 						return false
-
-			if event is InputEventJoypadMotion and\
-					absf(event.axis_value) < JOYSTICK_DEADZONE:
-				event.axis_value = 0
 		Nanogame.Inputs.DRAG_DROP:
 			if not joycursor_enabled:
 				if event is not InputEventMouse:
@@ -353,14 +344,10 @@ func _propagate_input_event(event: InputEvent) -> bool:
 					match event.axis:
 						JOY_AXIS_LEFT_X:
 							_joystick_direction.x =\
-									event.axis_value * JOYCURSOR_SPEED\
-									if absf(event.axis_value) >=\
-									JOYSTICK_DEADZONE else 0.0
+									event.axis_value * JOYCURSOR_SPEED
 						JOY_AXIS_LEFT_Y:
 							_joystick_direction.y =\
-									event.axis_value * JOYCURSOR_SPEED\
-									if absf(event.axis_value) >=\
-									JOYSTICK_DEADZONE else 0.0
+									event.axis_value * JOYCURSOR_SPEED
 
 				return false
 
