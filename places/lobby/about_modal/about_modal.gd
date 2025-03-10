@@ -1,6 +1,6 @@
-###############################################################################
+#=============================================================================#
 # Librerama                                                                   #
-# Copyright (C) 2023 Michael Alexsander                                       #
+# Copyright (c) 2020-present Michael Alexsander.                              #
 #-----------------------------------------------------------------------------#
 # This file is part of Librerama.                                             #
 #                                                                             #
@@ -16,7 +16,7 @@
 #                                                                             #
 # You should have received a copy of the GNU General Public License           #
 # along with Librerama.  If not, see <http://www.gnu.org/licenses/>.          #
-###############################################################################
+#=============================================================================#
 
 @tool
 extends TabModal
@@ -109,12 +109,13 @@ func _update_texts() -> void:
 			" v" + ProjectSettings.get_setting("application/config/version"))
 	_about.newline()
 
-	_about.add_text("Copyright © 2023 ")
+	_about.add_text("Copyright © 2020-present ")
 	_about.push_bold()
 	_about.push_meta(PERSONAL_WEBSITE_LINK)
 	_about.add_text("Michael Alexsander")
 	_about.pop()
 	_about.pop()
+	_about.add_text(".")
 	_about.newline()
 
 	_about.newline()
