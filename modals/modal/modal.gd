@@ -140,20 +140,7 @@ func _input(event: InputEvent) -> void:
 		var internal_limit: int = ($Buttons as HBoxContainer).get_index()
 		for i: int in range(get_child_count() - 1, internal_limit, -1):
 			var node: Node = get_child(i)
-			if node is not Control:
-				continue
-
-			var control := node as Control
-			if control.top_level and not control.is_visible_in_tree():
-				continue
-
-			if control.focus_mode == Control.FOCUS_ALL:
-				control.grab_focus()
-				break
-
-			control = control.find_prev_valid_focus()
-			if control != null:
-				control.grab_focus()
+			if node is Control and _find_valid_focus(node as Control, true):
 				break
 	elif event.is_action_pressed("menu_back"):
 		hide()
@@ -167,20 +154,7 @@ func update_focused_control() -> void:
 	for i: int in range(($Buttons as HBoxContainer).get_index() + 1,
 			get_child_count()):
 		var node: Node = get_child(i)
-		if node is not Control:
-			continue
-
-		var control := node as Control
-		if control.top_level or not control.is_visible_in_tree():
-			continue
-
-		if control.focus_mode == Control.FOCUS_ALL:
-			control.grab_focus()
-			return
-
-		control = control.find_next_valid_focus()
-		if control != null:
-			control.grab_focus()
+		if node is Control and _find_valid_focus(node as Control):
 			return
 
 	give_close_focus()
@@ -221,6 +195,23 @@ func set_ok_enabled(is_enabled: bool) -> void:
 
 	if confirmation_mode:
 		(%CloseOK as Button).disabled = not is_enabled
+
+
+func _find_valid_focus(control: Control, should_try_previous:=false) -> bool:
+	if control.top_level or not control.is_visible_in_tree():
+		return false
+
+	if control.focus_mode == Control.FOCUS_ALL:
+		control.grab_focus()
+		return true
+
+	control = control.find_prev_valid_focus() if should_try_previous\
+			else control.find_next_valid_focus()
+	if control != null:
+		control.grab_focus()
+		return true
+
+	return false
 
 
 func _update_panel() -> void:
