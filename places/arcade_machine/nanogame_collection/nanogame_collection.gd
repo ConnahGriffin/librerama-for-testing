@@ -341,7 +341,7 @@ func _update_nanogame_available_buttons() -> void:
 
 	var nanogames_available := %NanogamesAvailable as GridContainer
 	for i: Node in nanogames_available.get_children():
-		if i.has_focus() or i.does_about_button_have_focus():
+		if i is Button and (i.has_focus() or i.does_about_button_have_focus()):
 			had_focus = true
 
 		nanogames_available.remove_child(i)
