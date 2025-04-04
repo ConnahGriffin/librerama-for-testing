@@ -366,10 +366,9 @@ func _on_nanogame_player_stopped() -> void:
 		if ArcadeManager.has_highlighted_owned_nanogames():
 			($SubmenuContext/Submenus/NanogameCollection as Control).\
 					clear_selected_highlight()
-
-			if not ArcadeManager.has_highlighted_owned_nanogames():
-				(%Quickplay as Button).theme_type_variation = "ButtonPositive"
-				(%Collection as Button).theme_type_variation = "ButtonPositive"
+		if not ArcadeManager.has_highlighted_owned_nanogames():
+			(%Quickplay as Button).theme_type_variation = "ButtonPositive"
+			(%Collection as Button).theme_type_variation = "ButtonPositive"
 
 	if _score > 0:
 		ArcadeManager.claim_best_score(_score)
