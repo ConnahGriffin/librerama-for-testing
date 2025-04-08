@@ -271,6 +271,7 @@ func _physics_process(delta: float) -> void:
 	var event: InputEventMouse
 	if is_action_pressed:
 		event = InputEventMouseButton.new()
+		event.pressed = true
 		event.button_index = MOUSE_BUTTON_LEFT
 		event.button_mask = MOUSE_BUTTON_MASK_LEFT
 	else:
