@@ -54,6 +54,7 @@ const ENERGY_LOSS = 4
 const VIEW_SIZE = Vector2(960, 720)
 
 const JOYCURSOR_SPEED = 750
+const JOYSTICK_DEADZONE = 0.2
 const JOYCURSOR_SNAP_RANGE = 150
 const JOYCURSOR_SNAP_DEPTH = 6.0
 const JOYCURSOR_SLOWDOWN_DISTANCE = 64
@@ -357,10 +358,14 @@ func _propagate_input_event(event: InputEvent) -> bool:
 					match event.axis:
 						JOY_AXIS_LEFT_X:
 							_joystick_direction.x =\
-									event.axis_value * JOYCURSOR_SPEED
+									event.axis_value * JOYCURSOR_SPEED\
+									if absf(event.axis_value) >=\
+									JOYSTICK_DEADZONE else 0.0
 						JOY_AXIS_LEFT_Y:
 							_joystick_direction.y =\
-									event.axis_value * JOYCURSOR_SPEED
+									event.axis_value * JOYCURSOR_SPEED\
+									if absf(event.axis_value) >=\
+									JOYSTICK_DEADZONE else 0.0
 
 				return false
 
