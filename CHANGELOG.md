@@ -46,6 +46,7 @@ certain extent.
   - Void Avoider:
     - Limit width of playable area to a fixed size.
     - Make black holes reach top speed gradually instead of immediately.
+- Improve the coloration from the time of day in the lobby.
 - Make focused state of volume sliders clearer.
 
 ### Fixed

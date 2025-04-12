@@ -31,6 +31,9 @@ const SPEAK_LETTER_TIME_VALUE = 0.02
 
 const ASSISTANT_FADE_LENGTH = 1.0
 
+## Overrides the time of the day if the value is positive.
+@export_range(-0.1, 1) var daytime_override := -0.1: set = set_daytime_override
+
 var _assistant_name := ""
 var _assistant_path := ""
 
@@ -106,9 +109,15 @@ func _input(event: InputEvent) -> void:
 		_yielder.resume()
 
 
+func set_daytime_override(value: float) -> void:
+	daytime_override = value
+	_update_day_state()
+
+
 func _update_day_state() -> void:
 	var time: Dictionary = Time.get_time_dict_from_system()
-	($DayColor as ColorRect).color = DAY_COLOR.sample(
+	($DayColor as ColorRect).color = DAY_COLOR.sample(daytime_override
+			if daytime_override > 0 else
 			1.0 / DAY_MINUTES * (time.hour * 60 + time.minute))
 
 	# TODO: Handle multiple staff once they are available.
