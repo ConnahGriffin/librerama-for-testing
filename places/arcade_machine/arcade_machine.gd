@@ -613,26 +613,7 @@ func _on_game_manager_faded_out() -> void:
 
 
 func _on_game_manager_control_type_changed() -> void:
-	if GameManager.is_using_joypad():
-		var focus_joypad: StyleBox =\
-				theme.get_stylebox(&"focus_joypad", &"Focus")
-		theme.set_stylebox(&"focus", &"Button", focus_joypad)
-		theme.set_stylebox(&"focus", &"LineEdit", focus_joypad)
-		theme.set_stylebox(&"focus", &"RichTextLabel", focus_joypad)
-	else:
-		var style_empty := StyleBoxEmpty.new()
-
-		if not OS.has_feature("mobile"):
-			theme.set_stylebox(
-					&"focus", &"Button", theme.get_stylebox(&"focus", &"Focus"))
-		else:
-			theme.set_stylebox(&"focus", &"Button", style_empty)
-
-		# Use the empty style, as the blinking caret is enough to indicate that
-		# it's focused.
-		theme.set_stylebox(&"focus", &"LineEdit", style_empty)
-
-		theme.set_stylebox(&"focus", &"RichTextLabel", style_empty)
+	GameManager.update_theme_focus_style(theme)
 
 	# Enable the joycursor only if the control type is joypad-only (without a
 	# touchscreen available).

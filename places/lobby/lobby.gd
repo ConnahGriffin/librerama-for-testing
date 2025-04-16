@@ -83,8 +83,8 @@ func _ready() -> void:
 		($Door as AudioStreamPlayer).play()
 
 	GameManager.control_type_changed.connect(
-			_on_game_manager_control_type_changed)
-	_on_game_manager_control_type_changed()
+			func() -> void: GameManager.update_theme_focus_style(theme))
+	GameManager.update_theme_focus_style(theme)
 
 	GameManager.dim_changed.connect(($MenuNoise as AudioStreamPlayer).play)
 	GameManager.faded_out.connect(_on_game_manager_faded_out)
@@ -409,26 +409,3 @@ func _on_game_manager_faded_out() -> void:
 	(%Talk as Button).show()
 
 	arcade.grab_focus()
-
-
-func _on_game_manager_control_type_changed() -> void:
-	if GameManager.is_using_joypad():
-		var focus_joypad: StyleBox =\
-				theme.get_stylebox(&"focus_joypad", &"Focus")
-		theme.set_stylebox(&"focus", &"Button", focus_joypad)
-		theme.set_stylebox(&"focus", &"LineEdit", focus_joypad)
-		theme.set_stylebox(&"focus", &"RichTextLabel", focus_joypad)
-	else:
-		var style_empty := StyleBoxEmpty.new()
-
-		if not OS.has_feature("mobile"):
-			theme.set_stylebox(&"focus", &"Button",
-					theme.get_stylebox(&"focus", &"Focus"))
-		else:
-			theme.set_stylebox(&"focus", &"Button", style_empty)
-
-		# Use the empty style, as the blinking caret is enough to indicate that
-		# it's focused.
-		theme.set_stylebox(&"focus", &"LineEdit", style_empty)
-
-		theme.set_stylebox(&"focus", &"RichTextLabel", style_empty)
