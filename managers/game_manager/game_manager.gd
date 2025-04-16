@@ -202,10 +202,10 @@ func _process(delta: float) -> void:
 		set_process(false)
 		return
 
-	if Input.is_action_pressed("menu_scroll_up"):
+	if Input.is_action_pressed(&"menu_scroll_up"):
 		_rtl_focused.get_v_scroll_bar().value -= JOYSTICK_SCROLL_SPEED *\
 				Input.get_action_strength("menu_scroll_up") * delta
-	elif Input.is_action_pressed("menu_scroll_down"):
+	elif Input.is_action_pressed(&"menu_scroll_down"):
 		_rtl_focused.get_v_scroll_bar().value += JOYSTICK_SCROLL_SPEED *\
 				Input.get_action_strength("menu_scroll_down") * delta
 
@@ -293,9 +293,9 @@ func fade_in() -> void:
 		fade.get_viewport().gui_get_focus_owner().release_focus();
 
 	var tween: Tween = create_tween().set_parallel()
-	tween.tween_property(fade, "color:a", 1, FADE_SPEED)
+	tween.tween_property(fade, ^"color:a", 1, FADE_SPEED)
 	tween.tween_method(_update_volume_fade, 1.0, 0, FADE_SPEED)
-	tween.chain().tween_callback(emit_signal.bind("faded_in"))
+	tween.chain().tween_callback(emit_signal.bind(&"faded_in"))
 
 
 func fade_out() -> void:
@@ -310,9 +310,9 @@ func fade_out() -> void:
 		fade.set_mouse_filter(Control.MOUSE_FILTER_IGNORE)
 
 	var tween: Tween = create_tween().set_parallel()
-	tween.tween_property(fade, "color:a", 0, FADE_SPEED)
+	tween.tween_property(fade, ^"color:a", 0, FADE_SPEED)
 	tween.tween_method(_update_volume_fade, 0.0, 1, FADE_SPEED)
-	tween.chain().tween_callback(emit_signal.bind("faded_out"))
+	tween.chain().tween_callback(emit_signal.bind(&"faded_out"))
 
 
 func pass_focused_control_node(node: Control) -> void:

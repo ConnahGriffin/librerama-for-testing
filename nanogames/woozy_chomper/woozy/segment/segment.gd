@@ -28,11 +28,11 @@ func show_segment(is_skipping_animation:=false) -> void:
 
 		return
 
-	($AnimationPlayer as AnimationPlayer).play("show")
+	($AnimationPlayer as AnimationPlayer).play(&"show")
 
 
 func bloat() -> void:
-	($AnimationPlayer as AnimationPlayer).play("bloat")
+	($AnimationPlayer as AnimationPlayer).play(&"bloat")
 
 
 func get_hitbox_radius() -> float:

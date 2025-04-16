@@ -36,12 +36,12 @@ func _unhandled_input(_event: InputEvent) -> void:
 	# Use `Input` instead of the received event so multiple actions can be
 	# detected at once. Not directly placed in `_physics_process()` as to not
 	# capture inputs when it shouldn't.
-	_direction_speed = int(Input.get_axis("nanogame_left", "nanogame_right"))
+	_direction_speed = int(Input.get_axis(&"nanogame_left", &"nanogame_right"))
 
 	if not _was_moved and _direction_speed != 0:
 		_was_moved = true
 
-		($AnimationPlayer as AnimationPlayer).play("hide_arrows")
+		($AnimationPlayer as AnimationPlayer).play(&"hide_arrows")
 
 	_direction_speed *= SPEED
 

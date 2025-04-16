@@ -111,7 +111,7 @@ func _input(event: InputEvent) -> void:
 	# Allow to focus to/away from the "Cancel" and "Close/OK" buttons. Since
 	# the neighbor focus system ignores simbling nodes when in a non-`Control`
 	# parent, some workarounds are necessary.
-	if event.is_action_pressed("ui_down"):
+	if event.is_action_pressed(&"ui_down"):
 		set_input_as_handled()
 
 		var focused: Control = gui_get_focus_owner()
@@ -130,7 +130,7 @@ func _input(event: InputEvent) -> void:
 			(%Cancel as Button).grab_focus()
 		else:
 			(%CloseOK as Button).grab_focus()
-	elif event.is_action_pressed("ui_up"):
+	elif event.is_action_pressed(&"ui_up"):
 		var focused: Control = gui_get_focus_owner()
 		if focused != (%Cancel as Button) and focused != (%CloseOK as Button):
 			return
@@ -142,7 +142,7 @@ func _input(event: InputEvent) -> void:
 			var node: Node = get_child(i)
 			if node is Control and _find_valid_focus(node as Control, true):
 				break
-	elif event.is_action_pressed("menu_back"):
+	elif event.is_action_pressed(&"menu_back"):
 		hide()
 
 
@@ -185,7 +185,7 @@ func set_confirmation_mode(is_enabled: bool) -> void:
 	(%Cancel as Button).visible = is_enabled
 	($Buttons/Space as Control).visible = is_enabled
 
-	(%CloseOK as Button).text = tr("Close") if not is_enabled else tr("OK")
+	(%CloseOK as Button).text = tr(&"Close") if not is_enabled else tr(&"OK")
 	(%CloseOK as Button).disabled =\
 			not ok_enabled if confirmation_mode else false
 

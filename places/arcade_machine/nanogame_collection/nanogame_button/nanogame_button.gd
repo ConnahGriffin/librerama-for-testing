@@ -62,20 +62,20 @@ func set_nanogame(new_nanogame: Nanogame) -> void:
 	($Contents/Information/Main/Text/Name as Label).text =\
 			new_nanogame.get_nanogame_name(true)\
 			if not new_nanogame.get_nanogame_name().is_empty() else\
-			tr("[No Name]")
+			tr(&"[No Name]")
 	($Contents/Information/Main/Text/Name as Label).modulate =\
 			Color.WHITE if not new_nanogame.get_nanogame_name().is_empty()\
 			else Color.SILVER
 
-	($Contents/Information/Main/Text/Kickoff as Label).text = tr('"%s"') %\
+	($Contents/Information/Main/Text/Kickoff as Label).text = tr(&'"%s"') %\
 			tr(new_nanogame.get_kickoff(true)) if not new_nanogame.\
-			get_kickoff().is_empty() else tr("[No Kickoff]")
+			get_kickoff().is_empty() else tr(&"[No Kickoff]")
 	($Contents/Information/Main/Text/Kickoff as Label).modulate =\
 			Color.WHITE if not new_nanogame.get_kickoff().is_empty()\
 			else Color.SILVER
 
-	(%Author as Label).text = (tr("By %s") % new_nanogame.get_author())\
-			if not new_nanogame.get_author().is_empty() else tr("[No Author]")
+	(%Author as Label).text = (tr(&"By %s") % new_nanogame.get_author())\
+			if not new_nanogame.get_author().is_empty() else tr(&"[No Author]")
 	(%Author as Label).modulate =\
 			Color.WHITE if not new_nanogame.get_author().is_empty()\
 			else Color.SILVER
@@ -99,7 +99,7 @@ func set_nanogame(new_nanogame: Nanogame) -> void:
 
 	($Contents/Information/Extra/Input as TextureRect).texture = input_icon
 	($Contents/Information/Extra/Input as TextureRect).tooltip_text =\
-			tr("Input: %s") % tr(Nanogame.get_input_name(
+			tr(&"Input: %s") % tr(Nanogame.get_input_name(
 					new_nanogame.get_input()))
 
 
@@ -114,7 +114,7 @@ func set_nanogame(new_nanogame: Nanogame) -> void:
 
 	($Contents/Information/Extra/Timer as TextureRect).texture = timer_icon
 	($Contents/Information/Extra/Timer as TextureRect).tooltip_text =\
-			tr("Timer: %s") % tr(Nanogame.get_timer_name(
+			tr(&"Timer: %s") % tr(Nanogame.get_timer_name(
 					new_nanogame.get_timer()))
 
 

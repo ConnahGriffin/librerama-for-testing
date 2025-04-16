@@ -60,7 +60,7 @@ func swat(target_position: Vector2) -> void:
 
 	rotation = randf_range(-TILT_MAX, TILT_MAX)
 
-	($AnimationPlayer as AnimationPlayer).play("swat")
+	($AnimationPlayer as AnimationPlayer).play(&"swat")
 
 
 func _on_area_entered(_area: Area2D) -> void:

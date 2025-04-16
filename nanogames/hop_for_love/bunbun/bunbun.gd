@@ -25,8 +25,8 @@ func love() -> void:
 	($Hearts as GPUParticles2D).emitting = true
 	($Flourish as AudioStreamPlayer2D).play()
 
-	($AnimationPlayer as AnimationPlayer).play("blush")
+	($AnimationPlayer as AnimationPlayer).play(&"blush")
 
 
 func laugh() -> void:
-	($AnimationPlayer as AnimationPlayer).play("laugh")
+	($AnimationPlayer as AnimationPlayer).play(&"laugh")

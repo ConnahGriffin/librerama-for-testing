@@ -100,7 +100,7 @@ func _on_target_hit(type: int) -> void:
 						preload("_assets/bell.wav")
 				($Effects as AudioStreamPlayer).play()
 
-				($AnimationPlayer as AnimationPlayer).play("blink_lights")
+				($AnimationPlayer as AnimationPlayer).play(&"blink_lights")
 
 				ended.emit(true)
 		target_sample.Types.BAD:

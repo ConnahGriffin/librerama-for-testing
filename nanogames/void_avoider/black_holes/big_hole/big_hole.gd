@@ -60,4 +60,4 @@ func get_hitbox_radius() -> float:
 
 
 func _on_animation_player_animation_finished() -> void:
-	($AnimationPlayer as AnimationPlayer).play("pulse")
+	($AnimationPlayer as AnimationPlayer).play(&"pulse")

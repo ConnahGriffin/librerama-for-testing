@@ -84,7 +84,7 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("pause") and _nanogame_player.is_playing():
+	if event.is_action_pressed(&"pause") and _nanogame_player.is_playing():
 		(%Pause as Button).button_pressed = not get_tree().paused
 
 

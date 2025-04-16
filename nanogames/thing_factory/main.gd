@@ -108,7 +108,7 @@ func _fail() -> void:
 
 	($Alarm as AudioStreamPlayer).play()
 
-	($AnimationPlayer as AnimationPlayer).play("fail")
+	($AnimationPlayer as AnimationPlayer).play(&"fail")
 
 	ended.emit(false)
 

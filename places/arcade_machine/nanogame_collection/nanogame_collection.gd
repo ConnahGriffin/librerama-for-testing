@@ -50,12 +50,12 @@ func _ready() -> void:
 
 	var inputs_size: int = Nanogame.Inputs.size()
 
-	filter_popup.add_separator(tr("Inputs"))
+	filter_popup.add_separator(tr(&"Inputs"))
 	for i: int in inputs_size:
 		filter_popup.add_check_item(Nanogame.get_input_name(i))
 		filter_popup.set_item_checked(i + 1, true)
 
-	filter_popup.add_separator(tr("Timers"))
+	filter_popup.add_separator(tr(&"Timers"))
 	for i: int in Nanogame.Timers.size():
 		filter_popup.add_check_item(Nanogame.get_timer_name(i))
 		filter_popup.set_item_checked(i + inputs_size + 2, true)
@@ -95,24 +95,24 @@ func _notification(what: int) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("menu_search"):
+	if event.is_action_pressed(&"menu_search"):
 		# Delay focus grab to avoid entering the typed key into the search box.
 		await get_tree().process_frame
 		($HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Search as
 				LineEdit).grab_focus()
-	elif event.is_action_pressed("menu_page_first"):
+	elif event.is_action_pressed(&"menu_page_first"):
 		# Program the shortcut manually, as the `shortcut` property isn't
 		# working for this.
 		_on_first_pressed()
-	elif event.is_action_pressed("menu_page_last"):
+	elif event.is_action_pressed(&"menu_page_last"):
 		_on_last_pressed() # Same as above.
 
 
 func clear_selected_highlight() -> void:
 	var has_highlight := false
 	for i: Nanogame in _nanogames_selected:
-		if i.has_meta("highlight"):
-			i.remove_meta("highlight")
+		if i.has_meta(&"highlight"):
+			i.remove_meta(&"highlight")
 
 			has_highlight = true
 
@@ -237,9 +237,9 @@ func update_filtered_nanogames() -> void:
 	empty_message.push_paragraph(HORIZONTAL_ALIGNMENT_CENTER)
 
 	if has_nanogames:
-		empty_message.add_text(tr("No nanogames found."))
+		empty_message.add_text(tr(&"No nanogames found."))
 	else:
-		empty_message.add_text(tr("No nanogames available."))
+		empty_message.add_text(tr(&"No nanogames available."))
 		empty_message.newline()
 
 		if ArcadeManager.community_mode and OS.has_feature("pc"):
@@ -299,7 +299,7 @@ func _add_nanogame_selected(nanogame: Nanogame) -> void:
 			else preload("res://places/_assets/unknown.svg")
 	button.tooltip_text = nanogame.get_nanogame_name(true)\
 			if not nanogame.get_nanogame_name(true).is_empty() else\
-			tr("[No Name]")
+			tr(&"[No Name]")
 
 	# Make the button a perfect square.
 	button.custom_minimum_size.y = (%NanogamesActive as VBoxContainer).size.x
@@ -389,7 +389,7 @@ func _update_nanogame_available_buttons() -> void:
 		if not ArcadeManager.community_mode:
 			new_button.author_visible = false
 
-		if nanogame.has_meta("highlight"):
+		if nanogame.has_meta(&"highlight"):
 			new_button.highlight = true
 
 		if _nanogames_selected.has(nanogame):

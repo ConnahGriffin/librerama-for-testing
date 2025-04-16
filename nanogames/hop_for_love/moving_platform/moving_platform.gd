@@ -34,7 +34,7 @@ func move(remote_target: NodePath) -> void:
 			remote_target
 
 	if randi() % 2 == 0:
-		($AnimationPlayer as AnimationPlayer).play("move")
+		($AnimationPlayer as AnimationPlayer).play(&"move")
 	else:
 		($AnimationPlayer as AnimationPlayer).play_backwards("move")
 

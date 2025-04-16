@@ -60,21 +60,21 @@ func _ready() -> void:
 
 	if nanogames_owned == 0:
 		var arcade := %Arcade as Button
-		arcade.text = tr("Locked")
+		arcade.text = tr(&"Locked")
 		arcade.disabled = true
-		arcade.theme_type_variation = "ButtonLocked"
+		arcade.theme_type_variation = &"ButtonLocked"
 	else:
-		(%Arcade as Button).theme_type_variation = "ButtonPositiveHighlight"\
+		(%Arcade as Button).theme_type_variation = &"ButtonPositiveHighlight"\
 				if ArcadeManager.has_highlighted_owned_nanogames() or\
-				ArcadeManager.is_statistics_highlighted() else "ButtonPositive"
+				ArcadeManager.is_statistics_highlighted() else &"ButtonPositive"
 
 	# TODO: Uncomment once the feature is implemented.
 #	if nanogames_owned < ArcadeManager.PRIZES_UNLOCK_NANOGAME_QUANTITY:
 	if true:
 		var backpack := $Menu/Play/Backpack as Button
-		backpack.text = tr("Coming Soon")
+		backpack.text = tr(&"Coming Soon")
 		backpack.disabled = true
-		backpack.theme_type_variation = "ButtonLocked"
+		backpack.theme_type_variation = &"ButtonLocked"
 
 	if OS.has_feature("web"):
 		($Menu/Quit as Button).hide()
@@ -162,27 +162,23 @@ func _update_day_state() -> void:
 #	_yielder.resume()
 #	($Speech as VBoxContainer).hide()
 #
-#	var tween := $Tween as Tween
-#	tween.interpolate_method(
-#			assistant, "self_modulate:a", 1, 0, ASSISTANT_FADE_LENGTH)
-#	tween.interpolate_callback(assistant, ASSISTANT_FADE_LENGTH,
-#			"set_texture", load(_assistant_path + "_assets/poses/idle.png"))
-#	tween.interpolate_method(assistant, "self_modulate:a", 0, 1,
-#			ASSISTANT_FADE_LENGTH, Tween.TRANS_LINEAR, Tween.EASE_IN_OUT,
-#			ASSISTANT_FADE_LENGTH)
+#	var tween: Tween = create_tween()
+#	tween.tween_property(
+#			assistant, ^"self_modulate:a", 0, ASSISTANT_FADE_LENGTH)
+#	tween.tween_callback(assistant.texture.bind(
+#			load(_assistant_path.path_join("_assets/poses/idle.png"))))
+#	tween.tween_property(
+#			assistant, ^"self_modulate:a", 1, ASSISTANT_FADE_LENGTH)
 #
-#	tween.interpolate_method(
-#			self, "_set_volume_music", 1, 0, ASSISTANT_FADE_LENGTH)
-#	tween.interpolate_callback(_music, ASSISTANT_FADE_LENGTH, "set_stream",
-#			load(_assistant_path + "_assets/music.ogg"))
-#	tween.interpolate_method(self, "_set_volume_music", 0, 1,
-#			ASSISTANT_FADE_LENGTH, Tween.TRANS_LINEAR, Tween.EASE_IN_OUT,
-#			ASSISTANT_FADE_LENGTH)
+#	tween = create_tween()
+#	tween.tween_interval(ASSISTANT_FADE_LENGTH)
+#	tween.tween_method(_update_volume_music, 1, 0, ASSISTANT_FADE_LENGTH)
+#	tween.tween_callback(_music.stream.bind(
+#			load(_assistant_path + "_assets/music.ogg")))
+#	tween.tween_method(_update_volume_music, 0, 1, ASSISTANT_FADE_LENGTH)
 #
-#	tween.interpolate_callback(
-#			self, ASSISTANT_FADE_LENGTH, "_start_dialog", "replacedAssistant")
-#	tween.interpolate_callback(
-#			$Speech as VBoxContainer, ASSISTANT_FADE_LENGTH, "show")
+#	tween.tween_callback(_start_dialog.bind("replacedAssistant"))
+#	tween.tween_callback(($Speech as VBoxContainer).show)
 
 
 func _start_dialog(topic: String, is_leaving:=false) -> void:
@@ -272,11 +268,11 @@ func _speak_dialog_text(text: String) -> void:
 	text_node.text = tr(text)
 
 	var tween: Tween = create_tween()
-	tween.tween_property(text_node, "visible_ratio", 1,
+	tween.tween_property(text_node, ^"visible_ratio", 1,
 			text.length() *  SPEAK_LETTER_TIME_VALUE).from(0.0)
 
 	($AssistantNoise as AudioStreamPlayer).play()
-	($AssistantPlayer as AnimationPlayer).play("speak")
+	($AssistantPlayer as AnimationPlayer).play(&"speak")
 
 	tween.finished.connect(_yielder.resume, CONNECT_ONE_SHOT)
 	_yielder.resumed.connect(tween.kill, CONNECT_ONE_SHOT)
@@ -286,7 +282,7 @@ func _speak_dialog_text(text: String) -> void:
 	# Either will resume the yield.
 	await _yielder.resumed
 
-	($AssistantPlayer as AnimationPlayer).play("speak_end")
+	($AssistantPlayer as AnimationPlayer).play(&"speak_end")
 
 	text_node.visible_ratio = 1
 
@@ -361,9 +357,10 @@ func _on_buy_menu_hidden() -> void:
 
 		_start_dialog("purchaseMade")
 
-		(%Arcade as Button).theme_type_variation = "ButtonPositiveHighlight"\
+		(%Arcade as Button).theme_type_variation = &"ButtonPositiveHighlight"\
 				if ArcadeManager.has_highlighted_owned_nanogames() or\
-				ArcadeManager.is_statistics_highlighted() else "ButtonPositive"
+				ArcadeManager.is_statistics_highlighted() else\
+				&"ButtonPositive"
 
 		(%Buy as Button).show()
 		if _can_talk:
@@ -397,7 +394,7 @@ func _on_game_manager_faded_out() -> void:
 
 			arcade.text = "Arcade"
 			arcade.disabled = false
-			arcade.theme_type_variation = "ButtonPositive"
+			arcade.theme_type_variation = &"ButtonPositive"
 			arcade.grab_focus()
 
 			return
@@ -417,21 +414,21 @@ func _on_game_manager_faded_out() -> void:
 func _on_game_manager_control_type_changed() -> void:
 	if GameManager.is_using_joypad():
 		var focus_joypad: StyleBox =\
-				theme.get_stylebox("focus_joypad", "Focus")
-		theme.set_stylebox("focus", "Button", focus_joypad)
-		theme.set_stylebox("focus", "LineEdit", focus_joypad)
-		theme.set_stylebox("focus", "RichTextLabel", focus_joypad)
+				theme.get_stylebox(&"focus_joypad", &"Focus")
+		theme.set_stylebox(&"focus", &"Button", focus_joypad)
+		theme.set_stylebox(&"focus", &"LineEdit", focus_joypad)
+		theme.set_stylebox(&"focus", &"RichTextLabel", focus_joypad)
 	else:
 		var style_empty := StyleBoxEmpty.new()
 
 		if not OS.has_feature("mobile"):
-			theme.set_stylebox(
-					"focus", "Button", theme.get_stylebox("focus", "Focus"))
+			theme.set_stylebox(&"focus", &"Button",
+					theme.get_stylebox(&"focus", &"Focus"))
 		else:
-			theme.set_stylebox("focus", "Button", style_empty)
+			theme.set_stylebox(&"focus", &"Button", style_empty)
 
 		# Use the empty style, as the blinking caret is enough to indicate that
 		# it's focused.
-		theme.set_stylebox("focus", "LineEdit", style_empty)
+		theme.set_stylebox(&"focus", &"LineEdit", style_empty)
 
-		theme.set_stylebox("focus", "RichTextLabel", style_empty)
+		theme.set_stylebox(&"focus", &"RichTextLabel", style_empty)

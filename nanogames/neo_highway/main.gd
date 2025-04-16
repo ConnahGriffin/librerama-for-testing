@@ -90,7 +90,7 @@ func _spawn_enemy() -> void:
 func _on_driver_hit() -> void:
 	($Music as AudioStreamPlayer).stop()
 
-	($AnimationPlayer as AnimationPlayer).play("crash")
+	($AnimationPlayer as AnimationPlayer).play(&"crash")
 
 	($EnemySpawn as Timer).stop()
 
@@ -106,6 +106,6 @@ func _on_enemy_spawn_timeout() -> void:
 	($Foreground/Enemy as TextureRect).position.y =\
 			(%WarningAnchor as Control).position.y
 
-	($AnimationPlayer as AnimationPlayer).play("enemy_move")
+	($AnimationPlayer as AnimationPlayer).play(&"enemy_move")
 
 	_spawn_enemy()

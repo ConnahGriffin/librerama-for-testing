@@ -26,7 +26,7 @@ const DIRECTION_SPEED = 600
 
 func activate() -> void:
 	($Lift as AudioStreamPlayer2D).play()
-	($AnimationPlayer as AnimationPlayer).play("activate")
+	($AnimationPlayer as AnimationPlayer).play(&"activate")
 
 
 func _physics_process(delta: float) -> void:

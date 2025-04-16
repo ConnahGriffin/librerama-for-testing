@@ -56,13 +56,13 @@ func hit() -> bool:
 	if _hit_count < HITS_TO_BREAK:
 		if _sway_states[_hit_count - 1]:
 			_can_be_hit = false
-			($AnimationPlayer as AnimationPlayer).play("flinch_away")
+			($AnimationPlayer as AnimationPlayer).play(&"flinch_away")
 		else:
-			($AnimationPlayer as AnimationPlayer).play("flinch")
+			($AnimationPlayer as AnimationPlayer).play(&"flinch")
 	else:
 		_can_be_hit = false
 
-		($AnimationPlayer as AnimationPlayer).play("break")
+		($AnimationPlayer as AnimationPlayer).play(&"break")
 		broke.emit()
 
 	return true

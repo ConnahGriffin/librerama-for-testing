@@ -48,11 +48,11 @@ func jump(direction: int) -> void:
 
 	set_physics_process(true)
 
-	($AnimationPlayer as AnimationPlayer).play("jump")
-	($AnimationPlayer as AnimationPlayer).queue("idle")
+	($AnimationPlayer as AnimationPlayer).play(&"jump")
+	($AnimationPlayer as AnimationPlayer).queue(&"idle")
 
 
 func _on_area_entered() -> void:
 	set_physics_process(false)
 
-	($AnimationPlayer as AnimationPlayer).play("fall")
+	($AnimationPlayer as AnimationPlayer).play(&"fall")

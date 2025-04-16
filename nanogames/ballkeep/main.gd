@@ -54,6 +54,6 @@ func _on_stay_body_exited() -> void:
 	($Paddle as StaticBody2D).set_physics_process(false)
 
 	($Alarm as AudioStreamPlayer).play()
-	($AnimationPlayer as AnimationPlayer).play("alarm")
+	($AnimationPlayer as AnimationPlayer).play(&"alarm")
 
 	ended.emit(false)

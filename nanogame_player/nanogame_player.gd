@@ -163,7 +163,7 @@ func _physics_process(delta: float) -> void:
 		shape.radius = JOYCURSOR_SNAP_RANGE
 		_physics_shape_query.shape = shape
 
-	var is_action_pressed: bool = Input.is_action_pressed("nanogame_action")
+	var is_action_pressed: bool = Input.is_action_pressed(&"nanogame_action")
 	var result: Array[Dictionary] = []
 	var is_near_edge := true
 	var direction_adjusted: Vector2 = _joystick_direction
@@ -209,7 +209,7 @@ func _physics_process(delta: float) -> void:
 	for i: Dictionary in result:
 		if result[0]["collider"].input_pickable:
 			is_inside_body = true
-			if result[0]["collider"].has_meta("joycursor_precise"):
+			if result[0]["collider"].has_meta(&"joycursor_precise"):
 				_is_joycursor_precise = true
 
 			break
@@ -240,7 +240,7 @@ func _physics_process(delta: float) -> void:
 			if not result.is_empty():
 				var collider: CollisionObject2D = result[0]["collider"]
 				if collider.input_pickable and\
-						not collider.has_meta("joycursor_snap_ignore"):
+						not collider.has_meta(&"joycursor_snap_ignore"):
 					var distance := int(joycursor_no_canvas.
 							distance_squared_to(collision_current))
 					if distance_closest == 0 or distance <= distance_closest:
@@ -295,40 +295,40 @@ func _propagate_input_event(event: InputEvent) -> bool:
 		Nanogame.Inputs.NAVIGATION:
 			match _nanogame_current.get_input_modifier():
 				Nanogame.InputModifiers.NONE:
-					if not event.is_action("nanogame_left") and\
-							not event.is_action("nanogame_right") and\
-							not event.is_action("nanogame_up") and\
-							not event.is_action("nanogame_down"):
+					if not event.is_action(&"nanogame_left") and\
+							not event.is_action(&"nanogame_right") and\
+							not event.is_action(&"nanogame_up") and\
+							not event.is_action(&"nanogame_down"):
 						return false
 				Nanogame.InputModifiers.HORIZONTAL:
-					if not event.is_action("nanogame_left") and\
-							not event.is_action("nanogame_right"):
+					if not event.is_action(&"nanogame_left") and\
+							not event.is_action(&"nanogame_right"):
 						return false
 				Nanogame.InputModifiers.VERTICAL:
-					if not event.is_action("nanogame_up") and\
-							not event.is_action("nanogame_down"):
+					if not event.is_action(&"nanogame_up") and\
+							not event.is_action(&"nanogame_down"):
 						return false
 		Nanogame.Inputs.ACTION:
-			if not event.is_action("nanogame_action"):
+			if not event.is_action(&"nanogame_action"):
 				return false
 		Nanogame.Inputs.NAVIGATION_ACTION:
 			match _nanogame_current.get_input_modifier():
 				Nanogame.InputModifiers.NONE:
-					if not event.is_action("nanogame_left") and\
-							not event.is_action("nanogame_right") and\
-							not event.is_action("nanogame_up") and\
-							not event.is_action("nanogame_down") and\
-							not event.is_action("nanogame_action"):
+					if not event.is_action(&"nanogame_left") and\
+							not event.is_action(&"nanogame_right") and\
+							not event.is_action(&"nanogame_up") and\
+							not event.is_action(&"nanogame_down") and\
+							not event.is_action(&"nanogame_action"):
 						return false
 				Nanogame.InputModifiers.HORIZONTAL:
-					if not event.is_action("nanogame_left") and\
-							not event.is_action("nanogame_right") and\
-							not event.is_action("nanogame_action"):
+					if not event.is_action(&"nanogame_left") and\
+							not event.is_action(&"nanogame_right") and\
+							not event.is_action(&"nanogame_action"):
 						return false
 				Nanogame.InputModifiers.VERTICAL:
-					if not event.is_action("nanogame_up") and\
-							not event.is_action("nanogame_down") and\
-							not event.is_action("nanogame_action"):
+					if not event.is_action(&"nanogame_up") and\
+							not event.is_action(&"nanogame_down") and\
+							not event.is_action(&"nanogame_action"):
 						return false
 		Nanogame.Inputs.DRAG_DROP:
 			if not joycursor_enabled:
@@ -337,7 +337,7 @@ func _propagate_input_event(event: InputEvent) -> bool:
 			else:
 				# Transform the joypad event into a mouse event.
 				if event is InputEventJoypadButton:
-					if not event.is_action("nanogame_action"):
+					if not event.is_action(&"nanogame_action"):
 						return false
 
 					# Lie to the engine that the mouse is still inside the
@@ -345,7 +345,7 @@ func _propagate_input_event(event: InputEvent) -> bool:
 					_nanogame_viewport.notification(
 							NOTIFICATION_VP_MOUSE_ENTER)
 
-					if Input.is_action_just_pressed("nanogame_action"):
+					if Input.is_action_just_pressed(&"nanogame_action"):
 						_joycursor_position = _joycursor_position_snapped
 
 					var event_mouse := InputEventMouseButton.new()

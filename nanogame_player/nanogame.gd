@@ -394,7 +394,7 @@ func get_tags(is_translated:=false) -> String:
 	tags_translated.sort()
 
 	var position: String =\
-			str(tags_translated).replace(", ", tr("%s, %s").replace("%s", ""))
+			str(tags_translated).replace(", ", tr(&"%s, %s").replace("%s", ""))
 
 	position = position.erase(0)
 	position = position.erase(position.length() - 1)

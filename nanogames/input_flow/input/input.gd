@@ -54,11 +54,11 @@ func show_input() -> void:
 
 	($Beat as AudioStreamPlayer2D).play()
 
-	($AnimationPlayer as AnimationPlayer).play("show")
+	($AnimationPlayer as AnimationPlayer).play(&"show")
 
 
 func try_input(event: InputEvent) -> bool:
-	($AnimationPlayer as AnimationPlayer).play("pick")
+	($AnimationPlayer as AnimationPlayer).play(&"pick")
 
 	if not event.is_action_pressed(_action):
 		return false
