@@ -114,6 +114,7 @@ layout_mode = 2
 tab_alignment = 1
 current_tab = 0
 all_tabs_in_front = true
+tab_focus_mode = 0
 
 [node name="Nanogames" parent="VBoxContainer/Shadow/TabContainer" instance=ExtResource("6")]
 layout_mode = 2
