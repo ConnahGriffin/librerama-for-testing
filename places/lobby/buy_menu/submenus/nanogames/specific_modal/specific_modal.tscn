@@ -84,12 +84,14 @@ alignment = 1
 layout_mode = 2
 tooltip_text = "Go to first page."
 shortcut = SubResource("Shortcut_u4lqh")
+shortcut_in_tooltip = false
 icon = ExtResource("3_a163h")
 
 [node name="Previous" type="Button" parent="Contents/PageButtons" index="1"]
 layout_mode = 2
 tooltip_text = "Go to previous page."
 shortcut = SubResource("Shortcut_8iwtu")
+shortcut_in_tooltip = false
 icon = ExtResource("4_v3bwy")
 
 [node name="Pages" type="Label" parent="Contents/PageButtons" index="2"]
@@ -101,12 +103,14 @@ horizontal_alignment = 1
 layout_mode = 2
 tooltip_text = "Go to next page."
 shortcut = SubResource("Shortcut_lcwx0")
+shortcut_in_tooltip = false
 icon = ExtResource("5_3e5hn")
 
 [node name="Last" type="Button" parent="Contents/PageButtons" index="4"]
 layout_mode = 2
 tooltip_text = "Go to last page."
 shortcut = SubResource("Shortcut_i61fi")
+shortcut_in_tooltip = false
 icon = ExtResource("6_50t4j")
 
 [connection signal="text_changed" from="Contents/Search" to="." method="_update_filtered_nanogames" flags=3 unbinds=1]

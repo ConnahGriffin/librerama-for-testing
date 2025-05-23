@@ -134,6 +134,7 @@ layout_mode = 2
 tooltip_text = "Go to first page."
 disabled = true
 shortcut = SubResource("Shortcut_wa2js")
+shortcut_in_tooltip = false
 icon = ExtResource("7")
 
 [node name="Previous" type="Button" parent="HBoxContainer/NanogameSelector/VBoxContainer/PageButtons"]
@@ -142,6 +143,7 @@ tooltip_text = "Go to previous page."
 focus_neighbor_right = NodePath("../Next")
 disabled = true
 shortcut = SubResource("Shortcut_up2we")
+shortcut_in_tooltip = false
 icon = ExtResource("3")
 
 [node name="Pages" type="Label" parent="HBoxContainer/NanogameSelector/VBoxContainer/PageButtons"]
@@ -159,6 +161,7 @@ tooltip_text = "Go to next page."
 focus_neighbor_left = NodePath("../Previous")
 disabled = true
 shortcut = SubResource("Shortcut_moe85")
+shortcut_in_tooltip = false
 icon = ExtResource("8")
 
 [node name="Last" type="Button" parent="HBoxContainer/NanogameSelector/VBoxContainer/PageButtons"]
@@ -166,6 +169,7 @@ layout_mode = 2
 tooltip_text = "Go to last page."
 disabled = true
 shortcut = SubResource("Shortcut_q4p4b")
+shortcut_in_tooltip = false
 icon = ExtResource("2")
 
 [node name="NanogamesSelected" type="PanelContainer" parent="HBoxContainer"]

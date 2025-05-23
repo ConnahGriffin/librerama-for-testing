@@ -107,6 +107,7 @@ layout_mode = 2
 [node name="Previous" type="Button" parent="Contents/PageButtons"]
 layout_mode = 2
 shortcut = SubResource("Shortcut_v6ke3")
+shortcut_in_tooltip = false
 icon = ExtResource("2")
 
 [node name="Pages" type="Label" parent="Contents/PageButtons"]
@@ -116,6 +117,7 @@ size_flags_horizontal = 3
 [node name="Next" type="Button" parent="Contents/PageButtons"]
 layout_mode = 2
 shortcut = SubResource("Shortcut_u3txf")
+shortcut_in_tooltip = false
 icon = ExtResource("3")
 
 [connection signal="pressed" from="Contents/PageButtons/Previous" to="." method="_on_Previous_pressed"]
