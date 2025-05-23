@@ -147,8 +147,8 @@ func load_data(path: String, is_nanogame_official:=false) -> int:
 		return ERR_FILE_NOT_FOUND
 
 
-	var validate_key: Callable = func(source: Dictionary, key: String,
-			type: int, internal_source:={}) -> bool:
+	var validate_key := func(source: Dictionary, key: String, type: int,
+			internal_source:={}) -> bool:
 		return source.has(key) and typeof(source[key]) == type and\
 				(internal_source.is_empty() or\
 						internal_source.has(source[key]))
