@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://4kmw1pa5r8sj"]
+[gd_scene load_steps=22 format=3 uid="uid://4kmw1pa5r8sj"]
 
 [ext_resource type="Script" uid="uid://dco1dhx7ebv1" path="res://nanogames/countin_candy/main.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://ct6f1ev03hf58" path="res://nanogames/countin_candy/_assets/jar.png" id="2"]
@@ -30,6 +30,10 @@ corner_radius_top_left = 24
 corner_radius_top_right = 24
 corner_radius_bottom_right = 24
 corner_radius_bottom_left = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_mvo46"]
+font = ExtResource("8_xm0ws")
+font_size = 64
 
 [sub_resource type="RectangleShape2D" id="3"]
 size = Vector2(150, 110)
@@ -277,9 +281,8 @@ alignment = 1
 [node name="Label" type="Label" parent="GUI/Fade/CandyCounter/Answers"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("8_xm0ws")
-theme_override_font_sizes/font_size = 64
 theme_override_styles/normal = SubResource("2")
+label_settings = SubResource("LabelSettings_mvo46")
 horizontal_alignment = 1
 
 [node name="Anchor" type="Control" parent="GUI/Fade/CandyCounter/Answers/Label"]
@@ -302,9 +305,8 @@ shape = SubResource("3")
 [node name="Label2" type="Label" parent="GUI/Fade/CandyCounter/Answers"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("8_xm0ws")
-theme_override_font_sizes/font_size = 64
 theme_override_styles/normal = SubResource("2")
+label_settings = SubResource("LabelSettings_mvo46")
 horizontal_alignment = 1
 
 [node name="Anchor" type="Control" parent="GUI/Fade/CandyCounter/Answers/Label2"]
@@ -327,9 +329,8 @@ shape = SubResource("3")
 [node name="Label3" type="Label" parent="GUI/Fade/CandyCounter/Answers"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_fonts/font = ExtResource("8_xm0ws")
-theme_override_font_sizes/font_size = 64
 theme_override_styles/normal = SubResource("2")
+label_settings = SubResource("LabelSettings_mvo46")
 horizontal_alignment = 1
 
 [node name="Anchor" type="Control" parent="GUI/Fade/CandyCounter/Answers/Label3"]
@@ -364,7 +365,7 @@ metadata/_edit_lock_ = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_seupr")
+&"": SubResource("AnimationLibrary_seupr")
 }
 autoplay = "lid_open"
 
