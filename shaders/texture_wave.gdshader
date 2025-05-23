@@ -22,7 +22,7 @@ shader_type canvas_item;
 
 const float MODULUS = 1000.0;
 
-varying float modulate;
+varying float alpha;
 
 uniform vec2 speed;
 uniform vec2 waves;
@@ -31,7 +31,7 @@ uniform vec2 strength;
 uniform float interval;
 
 void vertex() {
-	modulate = COLOR.a;
+	alpha = COLOR.a;
 }
 
 void fragment() {
@@ -49,5 +49,5 @@ void fragment() {
 
 	vec4 result = texture(TEXTURE, UV + distortion * TEXTURE_PIXEL_SIZE);
 	COLOR = result;
-	COLOR.a *= modulate;
+	COLOR.a *= alpha;
 }
