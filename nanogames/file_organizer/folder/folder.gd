@@ -35,8 +35,15 @@ func _ready() -> void:
 	($Icon as Sprite2D).self_modulate = accent if accent.a == 1\
 			else Color.DEEP_SKY_BLUE
 
-	area_entered.connect(_on_area_entered)
-	area_exited.connect(_on_area_exited)
+
+func open() -> void:
+	($Icon as Sprite2D).frame = 1
+	($Icon/Symbol as Sprite2D).scale.y = 0.7
+
+
+func close() -> void:
+	($Icon as Sprite2D).frame = 0
+	($Icon/Symbol as Sprite2D).scale.y = 1
 
 
 func insert_file(file: Area2D) -> void:
@@ -59,13 +66,3 @@ func set_type(index: int, symbol: Texture2D) -> void:
 
 func get_type() -> int:
 	return _type
-
-
-func _on_area_entered(_area: Area2D) -> void:
-	($Icon as Sprite2D).frame = 1
-	($Icon/Symbol as Sprite2D).scale.y = 0.7
-
-
-func _on_area_exited(_area: Area2D) -> void:
-	($Icon as Sprite2D).frame = 0
-	($Icon/Symbol as Sprite2D).scale.y = 1

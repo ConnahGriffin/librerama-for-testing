@@ -9,6 +9,8 @@
 size = Vector2(160, 160)
 
 [node name="Folder" type="Area2D"]
+collision_layer = 2
+monitoring = false
 script = ExtResource("2_ail5m")
 
 [node name="Shadow" type="Sprite2D" parent="."]

@@ -77,6 +77,8 @@ _data = {
 }
 
 [node name="File" type="Area2D"]
+collision_mask = 2
+monitorable = false
 script = ExtResource("2_k3icd")
 
 [node name="Selection" type="PanelContainer" parent="."]

@@ -39,6 +39,9 @@ var _type := 0
 var _last_position := Vector2()
 var _cursor_offset := Vector2()
 
+var _folder_closest: Area2D
+var _folders_hovered: Array[Area2D] = []
+
 var _file_names: Array[Array] = [
 	# Document
 	[
@@ -80,12 +83,35 @@ func _ready() -> void:
 	($Selection as PanelContainer).self_modulate =\
 			Color(accent if accent.a == 1 else Color.DEEP_SKY_BLUE, 0)
 
+	area_entered.connect(
+			func(area: Area2D) -> void: _folders_hovered.append(area))
+	area_exited.connect(_on_area_exited)
+
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouse:
+		# Don't let the player place the file outside the screen.
 		var canvas_origin: Vector2 = get_canvas_transform().origin
 		global_position = (event.position + _cursor_offset).clamp(
 				-canvas_origin, NanogamePlayer.VIEW_SIZE + canvas_origin)
+
+		var closest: Area2D
+		var distance := INF
+		for i: Area2D in _folders_hovered:
+			var distance_current: float =\
+					position.distance_squared_to(i.position)
+			if distance_current < distance:
+				closest = i
+				distance = distance_current
+
+		if closest != _folder_closest:
+			_folder_closest = closest
+			if closest != null:
+				closest.open()
+
+			for i: Area2D in _folders_hovered:
+				if i != closest:
+					i.close()
 
 	if event is not InputEventMouseButton:
 		return
@@ -95,9 +121,8 @@ func _input(event: InputEvent) -> void:
 
 		($Selection as PanelContainer).self_modulate.a = 0
 
-		var areas: Array[Area2D] = get_overlapping_areas()
-		if not areas.is_empty() and areas[0].has_method("insert_file"):
-			areas[0].insert_file(self)
+		if _folder_closest != null:
+			_folder_closest.insert_file(self)
 
 
 func _input_event(
@@ -124,9 +149,6 @@ func accept() -> void:
 	placed.emit(true)
 
 	($Selection as PanelContainer).self_modulate.a = 0
-
-	# Defer it, to avoid error about flushing queries in physical objects.
-	($CollisionShape2D as CollisionShape2D).set_deferred(&"disabled", true)
 
 	($AnimationPlayer as AnimationPlayer).play(&"shrink")
 
@@ -181,3 +203,8 @@ func set_type(index: int, symbol: Texture2D) -> void:
 
 func get_type() -> int:
 	return _type
+
+
+func _on_area_exited(area: Area2D) -> void:
+	area.close()
+	_folders_hovered.erase(area)
