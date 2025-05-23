@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://dcemrtgwt5l3i"]
+[gd_scene load_steps=15 format=3 uid="uid://dcemrtgwt5l3i"]
 
 [ext_resource type="PackedScene" uid="uid://b5frslx0xhpxc" path="res://modals/modal/modal.tscn" id="1_hdklq"]
 [ext_resource type="Script" uid="uid://cr1fadmfe8we6" path="res://places/lobby/buy_menu/submenus/nanogames/specific_modal/specific_modal.gd" id="2_fratf"]
@@ -6,6 +6,12 @@
 [ext_resource type="Texture2D" uid="uid://bu7lp4s66p63a" path="res://places/_assets/pagination/previous_page.svg" id="4_v3bwy"]
 [ext_resource type="Texture2D" uid="uid://d4csqaw6ukmfi" path="res://places/_assets/pagination/next_page.svg" id="5_3e5hn"]
 [ext_resource type="Texture2D" uid="uid://bvbpoo82ptuei" path="res://places/_assets/pagination/last_page.svg" id="6_50t4j"]
+
+[sub_resource type="InputEventAction" id="InputEventAction_vkknl"]
+action = &"menu_page_first"
+
+[sub_resource type="Shortcut" id="Shortcut_u4lqh"]
+events = [SubResource("InputEventAction_vkknl")]
 
 [sub_resource type="InputEventAction" id="InputEventAction_yayfh"]
 action = &"menu_page_previous"
@@ -18,6 +24,12 @@ action = &"menu_page_next"
 
 [sub_resource type="Shortcut" id="Shortcut_lcwx0"]
 events = [SubResource("InputEventAction_m55lu")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_xpgoq"]
+action = &"menu_page_last"
+
+[sub_resource type="Shortcut" id="Shortcut_i61fi"]
+events = [SubResource("InputEventAction_xpgoq")]
 
 [node name="SpecificModal" instance=ExtResource("1_hdklq")]
 script = ExtResource("2_fratf")
@@ -70,10 +82,13 @@ alignment = 1
 
 [node name="First" type="Button" parent="Contents/PageButtons" index="0"]
 layout_mode = 2
+tooltip_text = "Go to first page."
+shortcut = SubResource("Shortcut_u4lqh")
 icon = ExtResource("3_a163h")
 
 [node name="Previous" type="Button" parent="Contents/PageButtons" index="1"]
 layout_mode = 2
+tooltip_text = "Go to previous page."
 shortcut = SubResource("Shortcut_8iwtu")
 icon = ExtResource("4_v3bwy")
 
@@ -84,11 +99,14 @@ horizontal_alignment = 1
 
 [node name="Next" type="Button" parent="Contents/PageButtons" index="3"]
 layout_mode = 2
+tooltip_text = "Go to next page."
 shortcut = SubResource("Shortcut_lcwx0")
 icon = ExtResource("5_3e5hn")
 
 [node name="Last" type="Button" parent="Contents/PageButtons" index="4"]
 layout_mode = 2
+tooltip_text = "Go to last page."
+shortcut = SubResource("Shortcut_i61fi")
 icon = ExtResource("6_50t4j")
 
 [connection signal="text_changed" from="Contents/Search" to="." method="_update_filtered_nanogames" flags=3 unbinds=1]
