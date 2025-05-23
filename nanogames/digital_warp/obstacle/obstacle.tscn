@@ -129,9 +129,9 @@ texture = ExtResource("2")
 
 [node name="Trail" type="GPUParticles2D" parent="Sprite2D"]
 amount = 4
-process_material = SubResource("5")
 texture = ExtResource("2")
 local_coords = true
+process_material = SubResource("5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("6")
@@ -140,7 +140,7 @@ disabled = true
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 callback_mode_process = 0
 libraries = {
-"": SubResource("AnimationLibrary_p18yx")
+&"": SubResource("AnimationLibrary_p18yx")
 }
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished" unbinds=1]

@@ -146,7 +146,7 @@ bus = &"Effects"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_6dpyf")
+&"": SubResource("AnimationLibrary_6dpyf")
 }
 
 [connection signal="pressed" from="VBoxContainer/TopBar/Back" to="." method="hide"]

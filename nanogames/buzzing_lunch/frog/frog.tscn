@@ -445,13 +445,13 @@ bus = &"Effects"
 
 [node name="FrogAnimation" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_vcyfb")
+&"": SubResource("AnimationLibrary_vcyfb")
 }
 autoplay = "appear"
 
 [node name="IndicatorAnimation" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_sjlyd")
+&"": SubResource("AnimationLibrary_sjlyd")
 }
 
 [connection signal="body_entered" from="Tongue/Anchor/FlyHitbox" to="." method="_on_fly_hitbox_body_entered"]

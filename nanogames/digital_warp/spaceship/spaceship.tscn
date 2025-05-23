@@ -120,9 +120,9 @@ metadata/_edit_group_ = true
 self_modulate = Color(1, 1, 1, 0.784314)
 emitting = false
 amount = 2
-process_material = SubResource("4")
 texture = ExtResource("2")
 lifetime = 0.2
+process_material = SubResource("4")
 
 [node name="Sprite2D" type="Sprite2D" parent="CollisionShape2D"]
 texture = ExtResource("2")
@@ -139,5 +139,5 @@ bus = &"Effects"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_76flv")
+&"": SubResource("AnimationLibrary_76flv")
 }

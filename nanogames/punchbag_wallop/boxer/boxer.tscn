@@ -518,7 +518,7 @@ bus = &"Effects"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_q003r")
+&"": SubResource("AnimationLibrary_q003r")
 }
 autoplay = "idle"
 

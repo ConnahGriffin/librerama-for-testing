@@ -116,7 +116,7 @@ metadata/_edit_lock_ = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_nnvlm")
+&"": SubResource("AnimationLibrary_nnvlm")
 }
 
 [connection signal="body_exited" from="Stay" to="." method="_on_stay_body_exited" unbinds=1]

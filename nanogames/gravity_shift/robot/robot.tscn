@@ -383,19 +383,19 @@ frame = 2
 emitting = false
 amount = 3
 sub_emitter = NodePath("Smoke")
-process_material = SubResource("5")
 texture = ExtResource("3")
 lifetime = 1.2
 one_shot = true
 explosiveness = 1.0
+process_material = SubResource("5")
 
 [node name="Smoke" type="GPUParticles2D" parent="ShiftScaler/Explosion"]
 show_behind_parent = true
 emitting = false
 amount = 64
-process_material = SubResource("ParticleProcessMaterial_24ewf")
 texture = ExtResource("4_iw38t")
 lifetime = 0.4
+process_material = SubResource("ParticleProcessMaterial_24ewf")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("6")
@@ -406,6 +406,6 @@ bus = &"Effects"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_h3dxj")
+&"": SubResource("AnimationLibrary_h3dxj")
 }
 autoplay = "idle"

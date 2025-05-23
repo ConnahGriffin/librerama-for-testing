@@ -233,7 +233,7 @@ metadata/_edit_lock_ = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_g6oux")
+&"": SubResource("AnimationLibrary_g6oux")
 }
 
 [connection signal="area_entered" from="Flowers/Flower" to="." method="_on_flower_area_entered" unbinds=1]

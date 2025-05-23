@@ -269,7 +269,7 @@ texture = ExtResource("4")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_jkekq")
+&"": SubResource("AnimationLibrary_jkekq")
 }
 autoplay = "indicator_blink"
 

@@ -136,17 +136,17 @@ texture = ExtResource("2")
 
 [node name="Waves" type="GPUParticles2D" parent="."]
 amount = 2
-process_material = SubResource("3")
 texture = ExtResource("4")
 visibility_rect = Rect2(-64, -64, 128, 128)
 local_coords = true
+process_material = SubResource("3")
 
 [node name="Particles" type="GPUParticles2D" parent="."]
 amount = 12
-process_material = SubResource("6")
 texture = ExtResource("2")
 visibility_rect = Rect2(-64, -64, 128, 128)
 local_coords = true
+process_material = SubResource("6")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
 rect = Rect2(-64, -64, 128, 128)
@@ -162,7 +162,7 @@ bus = &"Effects"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_x22bu")
+&"": SubResource("AnimationLibrary_x22bu")
 }
 autoplay = "start"
 

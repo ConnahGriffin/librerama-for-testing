@@ -136,18 +136,18 @@ metadata/_edit_group_ = true
 
 [node name="Hint" type="GPUParticles2D" parent="."]
 amount = 4
-process_material = SubResource("1")
 texture = ExtResource("3")
 lifetime = 0.3
+process_material = SubResource("1")
 
 [node name="Burst" type="GPUParticles2D" parent="."]
 emitting = false
 amount = 12
-process_material = SubResource("1")
 texture = ExtResource("3")
 lifetime = 0.5
 one_shot = true
 explosiveness = 0.6
+process_material = SubResource("1")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 scale = Vector2(1e-05, 1e-05)
@@ -163,5 +163,5 @@ bus = &"Effects"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_ds3n2")
+&"": SubResource("AnimationLibrary_ds3n2")
 }

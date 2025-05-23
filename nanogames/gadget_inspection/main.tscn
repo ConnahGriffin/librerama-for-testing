@@ -402,6 +402,6 @@ flip_h = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_l0pfb")
+&"": SubResource("AnimationLibrary_l0pfb")
 }
 autoplay = "pointer_move"

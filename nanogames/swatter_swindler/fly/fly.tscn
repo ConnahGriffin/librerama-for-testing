@@ -197,5 +197,5 @@ bus = &"Effects"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_5t2mn")
+&"": SubResource("AnimationLibrary_5t2mn")
 }

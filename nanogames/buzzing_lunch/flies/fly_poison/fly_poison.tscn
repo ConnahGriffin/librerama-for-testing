@@ -74,7 +74,7 @@ wait_time = 0.5
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_xy7t2")
+&"": SubResource("AnimationLibrary_xy7t2")
 }
 
 [connection signal="timeout" from="MoveSwitch" to="." method="_on_move_switch_timeout"]

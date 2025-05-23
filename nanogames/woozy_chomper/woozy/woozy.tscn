@@ -395,11 +395,11 @@ region_rect = Rect2(8, 128, 128, 64)
 position = Vector2(0, -64)
 emitting = false
 amount = 32
-process_material = SubResource("3")
 texture = ExtResource("4")
 lifetime = 0.8
 one_shot = true
 visibility_rect = Rect2(-300, -250, 600, 600)
+process_material = SubResource("3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -72)
@@ -428,7 +428,7 @@ autostart = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_yftfc")
+&"": SubResource("AnimationLibrary_yftfc")
 }
 autoplay = "idle"
 

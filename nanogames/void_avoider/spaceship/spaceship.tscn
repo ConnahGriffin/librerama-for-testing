@@ -141,9 +141,9 @@ metadata/_edit_group_ = true
 [node name="Trail" type="GPUParticles2D" parent="."]
 emitting = false
 amount = 4
-process_material = SubResource("5")
 texture = ExtResource("2")
 lifetime = 0.25
+process_material = SubResource("5")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("3")
@@ -157,6 +157,6 @@ bus = &"Effects"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_jng35")
+&"": SubResource("AnimationLibrary_jng35")
 }
 autoplay = "idle"

@@ -101,5 +101,5 @@ disabled = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_83ll4")
+&"": SubResource("AnimationLibrary_83ll4")
 }

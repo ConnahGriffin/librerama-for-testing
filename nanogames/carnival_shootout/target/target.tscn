@@ -381,12 +381,12 @@ bus = &"Effects"
 
 [node name="Renew" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_p73ee")
+&"": SubResource("AnimationLibrary_p73ee")
 }
 
 [node name="Hit" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_fbmyn")
+&"": SubResource("AnimationLibrary_fbmyn")
 }
 
 [connection signal="input_event" from="Base/Hitbox" to="." method="_on_hitbox_input_event" unbinds=1]
