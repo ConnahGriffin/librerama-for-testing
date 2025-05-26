@@ -26,9 +26,8 @@ signal ended(has_won: bool)
 const FLY_GOAL = 4
 const FLY_POISON_QUANTITY = 2
 
-const Fly = preload("res://nanogames/buzzing_lunch/flies/fly/fly.tscn")
-const FlyPoison = preload(\
-		"res://nanogames/buzzing_lunch/flies/fly_poison/fly_poison.tscn")
+const Fly = preload("flies/fly/fly.tscn")
+const FlyPoison = preload("flies/fly_poison/fly_poison.tscn")
 
 var _flies_eaten := 0
 

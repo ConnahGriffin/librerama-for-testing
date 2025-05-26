@@ -55,7 +55,7 @@ func _swat() -> void:
 func _on_fly_hit() -> void:
 	var music := $Music as AudioStreamPlayer
 	music.stop()
-	music.stream = preload("res://nanogames/swatter_swindler/_assets/fail.wav")
+	music.stream = preload("_assets/fail.wav")
 	music.play()
 
 	ended.emit(false)

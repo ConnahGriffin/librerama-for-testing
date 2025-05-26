@@ -24,7 +24,7 @@ extends Node2D
 signal ended(has_won: bool)
 
 const OBSTACLE_DISTANCE = 0.5
-const Obstacle = preload("res://nanogames/digital_warp/obstacle/obstacle.tscn")
+const Obstacle = preload("obstacle/obstacle.tscn")
 
 var _difficulty := 0
 

@@ -22,10 +22,8 @@
 extends EditorPlugin
 
 
-const ExportHandler =\
-		preload("res://addons/editor_plugins/export_handler/export_handler.gd")
-const TranslationParser =\
-		preload("res://addons/editor_plugins/translation_parser.gd")
+const ExportHandler = preload("export_handler/export_handler.gd")
+const TranslationParser = preload("translation_parser.gd")
 
 var _export_handler: EditorExportPlugin
 var _translation_parser: EditorTranslationParserPlugin

@@ -56,7 +56,6 @@ func _on_boxer_punched() -> void:
 	var did_hit: bool = _punching_bag.hit()
 	if did_hit:
 		(%Hits as HBoxContainer).get_child(_punching_bag.get_hit_count() - 1).\
-				texture = preload("res://nanogames/punchbag_wallop/_assets/" +
-						"indicator_hit.png")
+				texture = preload("_assets/indicator_hit.png")
 
 	($Boxer as Node2D).set_punch_hit(did_hit)
