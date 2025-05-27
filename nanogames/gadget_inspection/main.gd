@@ -76,6 +76,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 		animation_player.play(&"pointer_move")
 		animation_player.seek(pointer_time)
+		# Avoid the pointer showing at the start for a frame.
+		animation_player.advance(0)
 
 	($PointerCooldown as Timer).start()
 	await ($PointerCooldown as Timer).timeout
