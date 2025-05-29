@@ -137,7 +137,7 @@
                     <li>- Buzzing Lunch</li>
                     <li>- Countin' Candy</li>
                     <li>- Shuffle Dance</li>
-					<li>- Suitcase-by-Case</li>
+                    <li>- Suitcase-by-Case</li>
                     <li>- Woozy Chomper</li>
                     <li>Add labels showing how much was gained on score and tickets counters.</li>
                     <li>Add "Contributors" tab to the "About" dialog.</li>
@@ -150,10 +150,10 @@
                     <li>Nanogames:</li>
                     <li>- Anagogic Clock: Add a "x" mark to empty slots in the time display, to better convey that any number is acceptable for them.</li>
                     <li>- Ballkeep: Slow down the ball at the start, but raise the speed further after the first bounce. Also add arrows on the dominant paddle that disappear after moving it.</li>
-					<li>- Rope Hop: Slightly increase jump distance of enemies.</li>
+                    <li>- Rope Hop: Slightly increase jump distance of enemies.</li>
                     <li>- Punchbag Wallop: Make punching bags translucent when they flinch away and can't be hit.</li>
                     <li>- Thing Factory: Make "things" spawn indefinitely instead of a fixed amount. Also increase size of their touch area.</li>
-					<li>- Void Avoider: Increase minimum distance between the player and black hole spawns.</li>
+                    <li>- Void Avoider: Increase minimum distance between the player and black hole spawns.</li>
                     <li>Allow choosing which difficulty to start from in practice mode.</li>
                     <li>It's now possible to pause/quit at the very start of nanogame playing.</li>
                     <li>Double best score slots in the statistics screen from 3 to 6.</li>
