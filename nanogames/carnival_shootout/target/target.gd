@@ -85,6 +85,6 @@ func _on_hitbox_input_event(_viewport: Node, event: InputEvent) -> void:
 
 	($Hit as AnimationPlayer).play(&"hit_right"
 			if event.position.x - get_canvas_transform().origin.x >
-					global_position.x else "hit_left")
+					global_position.x else &"hit_left")
 
 	hit.emit(_type)
