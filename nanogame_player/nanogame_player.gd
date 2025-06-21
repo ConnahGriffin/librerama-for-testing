@@ -90,6 +90,7 @@ var _nanogame_scene_instantiator := Thread.new()
 
 var _yielder := GameManager.Yielder.new()
 
+var _physics_ticks: int = Engine.physics_ticks_per_second
 var _physics_point_query := PhysicsPointQueryParameters2D.new()
 var _physics_shape_query := PhysicsShapeQueryParameters2D.new()
 
@@ -127,6 +128,7 @@ func _notification(what: int) -> void:
 			_joystick_direction = Vector2.ZERO
 
 			Engine.time_scale = 1
+			Engine.physics_ticks_per_second = _physics_ticks
 			AudioServer.playback_speed_scale = 1
 
 			pause_changed.emit()
@@ -439,6 +441,7 @@ func stop() -> void:
 		energy = ENERGY_MAX
 
 	Engine.time_scale = 1
+	Engine.physics_ticks_per_second = _physics_ticks
 	AudioServer.playback_speed_scale = 1
 
 	stopped.emit()
@@ -523,6 +526,7 @@ func set_speed(value: int) -> void:
 
 	var speed_adjusted: float = (value - 1) * SPEED_INCREMENT
 	Engine.time_scale = 1 + speed_adjusted
+	Engine.physics_ticks_per_second = int(_physics_ticks * Engine.time_scale)
 	AudioServer.playback_speed_scale = Engine.time_scale
 
 
@@ -750,6 +754,8 @@ func _win_nanogame() -> void:
 			speed += 1
 
 			Engine.time_scale += SPEED_INCREMENT
+			Engine.physics_ticks_per_second =\
+					int(_physics_ticks * Engine.time_scale)
 			AudioServer.playback_speed_scale = Engine.time_scale
 	elif difficulty < DIFFICULTY_MAX and not (difficulty_lock or speed_lock):
 		difficulty += 1
@@ -757,6 +763,7 @@ func _win_nanogame() -> void:
 		speed = SPEED_MIN
 
 		Engine.time_scale = 1
+		Engine.physics_ticks_per_second = _physics_ticks
 		AudioServer.playback_speed_scale = 1
 
 	_free_nanogame()
@@ -787,6 +794,8 @@ func _lose_nanogame() -> void:
 
 		var speed_adjusted: float = (speed - 1) * SPEED_INCREMENT
 		Engine.time_scale = 1 + speed_adjusted
+		Engine.physics_ticks_per_second =\
+				int(_physics_ticks * Engine.time_scale)
 		AudioServer.playback_speed_scale = Engine.time_scale
 
 	_free_nanogame()
