@@ -113,8 +113,12 @@ func _sort_children_custom(children: Array[Node], control_rect: Rect2) -> void:
 
 	_tab_bar.set_block_signals(true)
 	_tab_bar.clear_tabs()
-
 	children.erase(_tab_bar)
+
+	# The current focused `Control` will lose focus when the tabs are hidden,
+	# so preserve it.
+	var focused: Control = gui_get_focus_owner()
+
 	# Add tabs first, so the height of the `TabBar` can be calculated.
 	for i: Node in children:
 		if i is Control and not i.top_level:
@@ -145,6 +149,9 @@ func _sort_children_custom(children: Array[Node], control_rect: Rect2) -> void:
 
 			if i.get_index() == tab_index:
 				i.show()
+
+	if focused != null:
+		focused.grab_focus()
 
 
 func _on_child_exiting_tree(node: Node) -> void:
