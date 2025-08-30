@@ -22,11 +22,11 @@ extends RigidBody2D
 
 @onready var _sprite := ($Sprite2D as Sprite2D)
 
-const MAX_SPEED = 1_500
+const SPEED_MAX = 1_500
 
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
-	if state.linear_velocity.length() > MAX_SPEED:
-		state.linear_velocity = state.linear_velocity.normalized() * MAX_SPEED
+	if state.linear_velocity.length() > SPEED_MAX:
+		state.linear_velocity = state.linear_velocity.normalized() * SPEED_MAX
 
 	_sprite.global_rotation = 0 # Lock the sprite's rotation.
