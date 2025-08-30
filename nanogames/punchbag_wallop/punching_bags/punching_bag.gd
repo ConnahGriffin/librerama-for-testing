@@ -32,19 +32,6 @@ var _sway_states: Array[bool] = []
 var _can_be_hit := true
 
 
-func _ready() -> void:
-	for i: int in hit_sways:
-		_sway_states.append(true)
-	for i: int in HITS_TO_BREAK - hit_sways:
-		_sway_states.append(false)
-	_sway_states.shuffle()
-
-	# Make sure that the final hit isn't a sway, as it would be ignored.
-	if _sway_states.back():
-		_sway_states[HITS_TO_BREAK - 1] = false
-		_sway_states[_sway_states.find(false)] = true
-
-
 func hit() -> bool:
 	if not _can_be_hit:
 		return false
@@ -76,7 +63,22 @@ func set_hit_sways(sways: int) -> void:
 		push_error('Sway value must be below "%d".' % HITS_TO_BREAK)
 		return
 
+	for i: int in sways:
+		_sway_states.append(true)
+	for i: int in HITS_TO_BREAK - sways:
+		_sway_states.append(false)
+	_sway_states.shuffle()
+
+	# Make sure that the final hit isn't a sway, as it would be ignored.
+	if _sway_states.back():
+		_sway_states[HITS_TO_BREAK - 1] = false
+		_sway_states[_sway_states.find(false)] = true
+
 	hit_sways = sways
+
+
+func get_sway_states() -> Array[bool]:
+	return _sway_states.duplicate()
 
 
 func get_hit_count() -> int:

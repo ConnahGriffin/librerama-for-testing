@@ -40,6 +40,13 @@ func nanogame_prepare(difficulty: int, _debug_code: int) -> void:
 
 	($BagPosition as Marker2D).add_child(_punching_bag)
 
+	var sway_states: Array[bool] = _punching_bag.get_sway_states()
+	var hits := %Hits as HBoxContainer
+	for i: int in sway_states.size():
+		if sway_states[i]:
+			(hits.get_child(i) as TextureRect).texture =\
+					preload("_assets/indicator_sway.png")
+
 	_punching_bag.broke.connect(_on_punching_bag_broke)
 
 

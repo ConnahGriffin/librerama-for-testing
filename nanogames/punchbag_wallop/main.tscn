@@ -57,18 +57,33 @@ metadata/_edit_lock_ = true
 
 [node name="Foreground" type="CanvasLayer" parent="."]
 
+[node name="Vignette" type="NinePatchRect" parent="Foreground"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_48li6")
+draw_center = false
+region_rect = Rect2(0, 0, 512, 512)
+patch_margin_left = 180
+patch_margin_top = 200
+patch_margin_right = 180
+patch_margin_bottom = 200
+metadata/_edit_lock_ = true
+
 [node name="Hits" type="HBoxContainer" parent="Foreground"]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0.588235)
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -202.0
-offset_top = 24.0
-offset_right = 202.0
-offset_bottom = 88.0
+offset_left = -240.0
+offset_top = 16.0
+offset_right = 240.0
+offset_bottom = 96.0
 grow_horizontal = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 0
 
 [node name="1" type="TextureRect" parent="Foreground/Hits"]
 layout_mode = 2
@@ -93,21 +108,6 @@ texture = ExtResource("6_t8mt0")
 [node name="6" type="TextureRect" parent="Foreground/Hits"]
 layout_mode = 2
 texture = ExtResource("6_t8mt0")
-
-[node name="Vignette" type="NinePatchRect" parent="Foreground"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = SubResource("GradientTexture2D_48li6")
-draw_center = false
-region_rect = Rect2(0, 0, 512, 512)
-patch_margin_left = 180
-patch_margin_top = 200
-patch_margin_right = 180
-patch_margin_bottom = 200
-metadata/_edit_lock_ = true
 
 [node name="Grain" type="ColorRect" parent="Foreground"]
 self_modulate = Color(0.54902, 0.352941, 0.235294, 0.294118)
