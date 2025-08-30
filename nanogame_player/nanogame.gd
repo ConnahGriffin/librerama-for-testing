@@ -27,6 +27,7 @@ enum Inputs {
 	ACTION,
 	NAVIGATION_ACTION,
 	DRAG_DROP,
+	FLIPPERS,
 }
 
 enum InputModifiers {
@@ -65,6 +66,8 @@ enum Licenses {
 	CC_BY_SA_3,
 	CC_BY_4,
 	CC_BY_SA_4,
+
+	OGA_BY_3,
 
 	OFL,
 
@@ -448,6 +451,8 @@ static func get_input_name(input: int) -> String:
 			return "Navigation and Action"
 		Inputs.DRAG_DROP:
 			return "Drag and Drop"
+		Inputs.FLIPPERS:
+			return "Flippers"
 		_:
 			return ""
 
@@ -511,6 +516,9 @@ static func get_license_name(license: int) -> String:
 		Licenses.CC_BY_SA_4:
 			return "CC BY-SA 4.0"
 
+		Licenses.OGA_BY_3:
+			return "OGA BY 3.0"
+
 		Licenses.OFL:
 			return "OFL"
 
@@ -563,6 +571,9 @@ static func get_license_link(license: int) -> String:
 			return "https://creativecommons.org/licenses/by/4.0/"
 		Licenses.CC_BY_SA_4:
 			return "https://creativecommons.org/licenses/by-sa/4.0/"
+
+		Licenses.OGA_BY_3:
+			return "https://static.opengameart.org/OGA-BY-3.0.txt"
 
 		Licenses.OFL:
 			return "https://scripts.sil.org/OFL_web"

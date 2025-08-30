@@ -25,7 +25,7 @@ extends TabModal
 @onready var _input_modal := $InputModal as Modal
 
 @onready var _inputs_group: ButtonGroup =\
-		($Controls/InputsSection/Up as Button).button_group
+		($Controls/InputsSection/GridContainer/Up as Button).button_group
 
 
 func _ready() -> void:
@@ -147,12 +147,22 @@ func _update_inputs_section() -> void:
 	($Controls/SwitchTouchControls as CheckBox).visible =\
 			control_type == GameManager.ControlTypes.TOUCH
 
-	($Controls/InputsSection as GridContainer).visible =\
+	($Controls/InputsSection as ScrollContainer).visible =\
 			control_type != GameManager.ControlTypes.TOUCH
-	if not ($Controls/InputsSection as GridContainer).visible:
+	if not ($Controls/InputsSection as ScrollContainer).visible:
 		return
 
 	var has_joypad: bool = GameManager.is_using_joypad()
+	# TODO: Remove this check once multiple keys can be bound.
+	($Controls/InputsSection/GridContainer/Label6 as Label).visible =\
+			has_joypad
+	($Controls/InputsSection/GridContainer/FlipperLeft as Button).visible =\
+			has_joypad
+	($Controls/InputsSection/GridContainer/Label7 as Label).visible =\
+			has_joypad
+	($Controls/InputsSection/GridContainer/FlipperRight as Button).visible =\
+			has_joypad
+
 	for i: Button in _inputs_group.get_buttons():
 		for j: InputEvent in InputMap.action_get_events(i.get_meta(&"action")):
 			if has_joypad:
@@ -222,9 +232,6 @@ func _on_control_types_item_selected(index: int) -> void:
 		index -= 1
 
 	GameManager.main_control = index
-
-	_update_inputs_section()
-
 	GameManager.save_settings()
 
 

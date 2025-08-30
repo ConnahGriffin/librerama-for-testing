@@ -124,6 +124,9 @@ func _notification(what: int) -> void:
 				Nanogame.Inputs.DRAG_DROP:
 					input_icon = preload("res://places/_assets/" +
 							"input_types_small/drag_drop.svg")
+				Nanogame.Inputs.FLIPPERS:
+					input_icon = preload("res://places/_assets/" +
+							"input_types_small/flippers.svg")
 
 			($PauseScreen/VBoxContainer/NanogameInfo/Input as TextureRect).\
 					texture = input_icon
@@ -268,7 +271,8 @@ func hide_kickoff() -> void:
 		# Check if any `TouchScreenButton`s were being held before the kickoff
 		# finished and trigger their actions manually.
 		for i: Node in ($TouchNavigation as TextureRect).get_children() +\
-				[$TouchAction/Action as TouchScreenButton]:
+				[$TouchActionFlipperRight/Action as TouchScreenButton,
+						$TouchFlipperLeft/Action as TouchScreenButton]:
 			if i.is_pressed():
 				var input := InputEventAction.new()
 				input.action = i.action
@@ -404,7 +408,7 @@ func force_clear() -> void:
 	($Timer as PanelContainer).hide()
 
 	($TouchNavigation as Control).hide()
-	($TouchAction as Control).hide()
+	($TouchActionFlipperRight as Control).hide()
 
 	($Pause as Button).self_modulate.a = 0
 	($Pause as Button).hide()
@@ -483,8 +487,9 @@ func _update_input_elements() -> void:
 
 	var touch_navigation := $TouchNavigation as TextureRect
 	touch_navigation.hide()
-	var touch_action := $TouchAction as Control
-	touch_action.hide()
+	var touch_action_flipper_right := $TouchActionFlipperRight as Control
+	touch_action_flipper_right.hide()
+	($TouchFlipperLeft as Control).hide()
 
 	var nanogame_input: int = _nanogame.get_input()
 
@@ -501,30 +506,34 @@ func _update_input_elements() -> void:
 			control_type != GameManager.ControlTypes.TOUCH:
 		return
 
-	if ProjectSettings.get_setting("game_settings/switch_touch_controls"):
+	if control_type != Nanogame.Inputs.FLIPPERS and\
+			ProjectSettings.get_setting("game_settings/switch_touch_controls"):
 		touch_navigation.anchor_left = ANCHOR_END
 		touch_navigation.position.x = get_viewport_rect().size.x -\
 				TOUCH_CONTROLS_MARGIN - touch_navigation.texture.get_width()
 
-		touch_action.anchor_right = ANCHOR_BEGIN
-		touch_action.position.x = TOUCH_CONTROLS_MARGIN
+		touch_action_flipper_right.anchor_right = ANCHOR_BEGIN
+		touch_action_flipper_right.position.x = TOUCH_CONTROLS_MARGIN
 	else:
 		touch_navigation.anchor_right = ANCHOR_BEGIN
 		touch_navigation.position.x = TOUCH_CONTROLS_MARGIN
 
-		touch_action.anchor_left = ANCHOR_END
-		touch_action.position.x = get_viewport_rect().size.x -\
-				TOUCH_CONTROLS_MARGIN - ($TouchAction/Action as
+		touch_action_flipper_right.anchor_left = ANCHOR_END
+		touch_action_flipper_right.position.x = get_viewport_rect().size.x -\
+				TOUCH_CONTROLS_MARGIN - ($TouchActionFlipperRight/Action as
 						TouchScreenButton).texture_normal.get_width()
 
 	match nanogame_input:
 		Nanogame.Inputs.NAVIGATION:
 			touch_navigation.show()
 		Nanogame.Inputs.ACTION:
-			touch_action.show()
+			touch_action_flipper_right.show()
 		Nanogame.Inputs.NAVIGATION_ACTION:
 			touch_navigation.show()
-			touch_action.show()
+			touch_action_flipper_right.show()
+		Nanogame.Inputs.FLIPPERS:
+			touch_action_flipper_right.show()
+			($TouchFlipperLeft as Control).show()
 
 	if nanogame_input == Nanogame.Inputs.NAVIGATION or\
 			nanogame_input == Nanogame.Inputs.NAVIGATION_ACTION:
@@ -538,6 +547,10 @@ func _update_input_elements() -> void:
 			Nanogame.InputModifiers.VERTICAL:
 				touch_navigation.texture = preload(
 						"_assets/input_elements/navigation_vertical.svg")
+
+	($TouchActionFlipperRight/Action).action = "nanogame_flipper_right"\
+			if nanogame_input == Nanogame.Inputs.FLIPPERS else\
+			"nanogame_action"
 
 
 func _prepare_nanogame_start() -> void:
@@ -571,6 +584,8 @@ func _prepare_nanogame_start() -> void:
 					preload("_assets/input_types_big/navigation_action.svg")
 		Nanogame.Inputs.DRAG_DROP:
 			input_icon = preload("_assets/input_types_big/drag_drop.svg")
+		Nanogame.Inputs.FLIPPERS:
+			input_icon = preload("_assets/input_types_big/flippers.svg")
 	($KickoffScreen/VBoxContainer/Input as TextureRect).texture = input_icon
 
 	($KickoffScreen/VBoxContainer/Kickoff as Label).text =\

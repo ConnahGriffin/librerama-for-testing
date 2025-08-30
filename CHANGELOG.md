@@ -15,6 +15,7 @@ The nanogame selection screen can still be accessed via the "Collection"
 button.
 - Add nanogames:
   - File Organizer
+  - Fliperama
   - Swatter Swindler
 - Joystick cursor improvements:
   - Snapping! Now if something that can be interacted with is close to the

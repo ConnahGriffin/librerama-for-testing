@@ -96,6 +96,9 @@ func set_nanogame(new_nanogame: Nanogame) -> void:
 		Nanogame.Inputs.DRAG_DROP:
 			input_icon = preload(
 					"res://places/_assets/input_types_small/drag_drop.svg")
+		Nanogame.Inputs.FLIPPERS:
+			input_icon = preload(
+					"res://places/_assets/input_types_small/flippers.svg")
 
 	($Contents/Information/Extra/Input as TextureRect).texture = input_icon
 	($Contents/Information/Extra/Input as TextureRect).tooltip_text =\

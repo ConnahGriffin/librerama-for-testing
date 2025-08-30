@@ -575,7 +575,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("TouchAction:visible")
+tracks/4/path = NodePath("TouchActionFlipperRight:visible")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -803,7 +803,25 @@ position = Vector2(152, 150)
 shape = SubResource("CircleShape2D_sab5a")
 passby_press = true
 
-[node name="TouchAction" type="Control" parent="."]
+[node name="TouchFlipperLeft" type="Control" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0.490196)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 112.0
+offset_top = -246.0
+offset_right = 152.0
+offset_bottom = -206.0
+grow_vertical = 0
+
+[node name="Action" type="TouchScreenButton" parent="TouchFlipperLeft"]
+texture_normal = ExtResource("3_3tny8")
+passby_press = true
+action = "nanogame_flipper_left"
+
+[node name="TouchActionFlipperRight" type="Control" parent="."]
 visible = false
 modulate = Color(1, 1, 1, 0.490196)
 anchors_preset = 0
@@ -816,10 +834,9 @@ offset_top = -246.0
 offset_right = -252.0
 offset_bottom = -206.0
 
-[node name="Action" type="TouchScreenButton" parent="TouchAction"]
+[node name="Action" type="TouchScreenButton" parent="TouchActionFlipperRight"]
 texture_normal = ExtResource("3_3tny8")
 passby_press = true
-action = "nanogame_action"
 
 [node name="Joycursor" type="Sprite2D" parent="."]
 visible = false

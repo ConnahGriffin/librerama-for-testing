@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://bjhsg04wig6lm"]
+[gd_scene load_steps=10 format=3 uid="uid://bjhsg04wig6lm"]
 
 [ext_resource type="PackedScene" uid="uid://b5frslx0xhpxc" path="res://modals/modal/modal.tscn" id="1_4cqsg"]
 [ext_resource type="Script" uid="uid://d07kw70rnm402" path="res://places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.gd" id="2_sd0iw"]
@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://c8epp55bc7co4" path="res://places/_assets/input_types_small/action.svg" id="4_07rs5"]
 [ext_resource type="Texture2D" uid="uid://cqk0lfos1dcm4" path="res://places/_assets/input_types_small/navigation_action.svg" id="5_qccgt"]
 [ext_resource type="Texture2D" uid="uid://cv28dvh5ccr2n" path="res://places/_assets/input_types_small/drag_drop.svg" id="6_3r2tg"]
+[ext_resource type="Texture2D" uid="uid://b54qfb8he0f7r" path="res://places/_assets/input_types_small/flippers.svg" id="7_fqo2u"]
 [ext_resource type="Texture2D" uid="uid://6v0b8ldob8pp" path="res://places/_assets/timer_objective.svg" id="7_r0wbn"]
 [ext_resource type="Texture2D" uid="uid://dxg1j853d6n" path="res://places/_assets/timer_survival.svg" id="8_3li1i"]
 
@@ -40,8 +41,8 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 size_flags_horizontal = 4
-item_count = 4
 selected = 0
+item_count = 5
 popup/item_0/text = "Navigation"
 popup/item_0/icon = ExtResource("3_oxd0r")
 popup/item_0/id = 0
@@ -54,6 +55,9 @@ popup/item_2/id = 2
 popup/item_3/text = "Drag and Drop"
 popup/item_3/icon = ExtResource("6_3r2tg")
 popup/item_3/id = 3
+popup/item_4/text = "Flippers"
+popup/item_4/icon = ExtResource("7_fqo2u")
+popup/item_4/id = 4
 
 [node name="Label2" type="Label" parent="VBoxContainer" index="2"]
 layout_mode = 2
@@ -65,8 +69,8 @@ horizontal_alignment = 1
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 size_flags_horizontal = 4
-item_count = 2
 selected = 0
+item_count = 2
 popup/item_0/text = "Objective"
 popup/item_0/icon = ExtResource("7_r0wbn")
 popup/item_0/id = 0

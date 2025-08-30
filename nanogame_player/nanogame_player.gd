@@ -371,6 +371,29 @@ func _propagate_input_event(event: InputEvent) -> bool:
 									JOYSTICK_DEADZONE else 0.0
 
 				return false
+		Nanogame.Inputs.FLIPPERS:
+			# TODO: Remove this code once multiple keys can be bound in the
+			# game's settings.
+			if event is InputEventKey:
+				var parse_action := func(action: StringName) -> void:
+					var input := InputEventAction.new()
+					input.action = action
+					input.pressed = event.pressed
+					Input.parse_input_event(input)
+
+				if event.is_action(&"nanogame_action"):
+					parse_action.call(&"nanogame_flipper_left")
+				elif event.is_action(&"nanogame_left") or\
+						event.is_action(&"nanogame_right") or\
+						event.is_action(&"nanogame_up") or\
+						event.is_action(&"nanogame_down"):
+					parse_action.call(&"nanogame_flipper_right")
+
+				return false
+
+			if not event.is_action(&"nanogame_flipper_left") and\
+					not event.is_action(&"nanogame_flipper_right"):
+				return false
 
 	return true
 
