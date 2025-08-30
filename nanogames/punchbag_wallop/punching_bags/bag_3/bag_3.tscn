@@ -32,7 +32,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Rect2(16, 16, 232, 616)]
+"values": [Rect2(12, 12, 240, 620)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -108,7 +108,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [Rect2(16, 632, 64, 352)]
+"values": [Rect2(16, 628, 64, 360)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -188,7 +188,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.05, 0.25),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [Rect2(16, 16, 232, 616), Rect2(256, 15, 216, 616), Rect2(16, 16, 232, 616)]
+"values": [Rect2(12, 12, 240, 620), Rect2(256, 15, 216, 616), Rect2(12, 12, 240, 620)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -244,7 +244,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.05, 0.25),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [Rect2(16, 16, 232, 616), Rect2(256, 15, 216, 616), Rect2(16, 16, 232, 616)]
+"values": [Rect2(12, 12, 240, 620), Rect2(256, 15, 216, 616), Rect2(12, 12, 240, 620)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -303,14 +303,14 @@ show_behind_parent = true
 texture = ExtResource("5")
 offset = Vector2(0, 290)
 region_enabled = true
-region_rect = Rect2(16, 16, 232, 616)
+region_rect = Rect2(12, 12, 240, 620)
 region_filter_clip_enabled = true
 
 [node name="BrokenHalf" type="Sprite2D" parent="."]
 position = Vector2(0, 960)
 texture = ExtResource("5")
 region_enabled = true
-region_rect = Rect2(88, 632, 232, 328)
+region_rect = Rect2(84, 636, 240, 332)
 region_filter_clip_enabled = true
 
 [node name="RipEffect" type="Sprite2D" parent="."]

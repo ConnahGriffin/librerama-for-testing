@@ -32,7 +32,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Rect2(16, 16, 232, 744)]
+"values": [Rect2(8, 8, 248, 756)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -187,7 +187,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.05, 0.25),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [Rect2(16, 16, 232, 744), Rect2(256, 16, 240, 736), Rect2(16, 16, 232, 744)]
+"values": [Rect2(8, 8, 248, 756), Rect2(256, 16, 244, 756), Rect2(8, 8, 248, 756)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -243,7 +243,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.05, 0.25),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [Rect2(16, 16, 232, 744), Rect2(256, 16, 240, 736), Rect2(16, 16, 232, 744)]
+"values": [Rect2(8, 8, 248, 756), Rect2(256, 8, 244, 756), Rect2(8, 8, 248, 756)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -302,14 +302,14 @@ show_behind_parent = true
 texture = ExtResource("5")
 offset = Vector2(0, 355)
 region_enabled = true
-region_rect = Rect2(16, 16, 232, 744)
+region_rect = Rect2(8, 8, 248, 756)
 region_filter_clip_enabled = true
 
 [node name="BrokenHalf" type="Sprite2D" parent="."]
 position = Vector2(0, 1020)
 texture = ExtResource("5")
 region_enabled = true
-region_rect = Rect2(512, 608, 256, 336)
+region_rect = Rect2(504, 604, 268, 348)
 region_filter_clip_enabled = true
 
 [node name="RipEffect" type="Sprite2D" parent="."]
