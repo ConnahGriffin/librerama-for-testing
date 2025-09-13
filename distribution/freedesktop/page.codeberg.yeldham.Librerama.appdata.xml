@@ -273,46 +273,34 @@
     </recommends>
     <screenshots>
         <screenshot type="default" width="1024" height="600">
-            <image type="source">https://codeberg.org/Librerama/librerama/raw/branch/master/distribution/screenshots/punchbag_wallop.png</image>
-            <caption>The nanogame "Punchbag Wallop"</caption>
-            <caption xml:lang="de">Das Nanospiel „Sandsackrüpel“</caption>
-            <caption xml:lang="nl">Het minispel ‘Boksbalmoes’</caption>
-            <caption xml:lang="pt_BR">O nanojogo "Saco de Pancadaria"</caption>
+            <image type="source">https://codeberg.org/Librerama/librerama/raw/branch/master/distribution/screenshots/lobby.png</image>
+            <caption>The main lobby"</caption>
+            <caption xml:lang="pt_BR">O lobby principal"</caption>
         </screenshot>
         <screenshot type="default" width="1024" height="600">
-            <image type="source">https://codeberg.org/Librerama/librerama/raw/branch/master/distribution/screenshots/carnival_shootout.png</image>
-            <caption>The nanogame "Carnival Shootout"</caption>
-            <caption xml:lang="de">Das Nanospiel „Kirmes-Schießbude“</caption>
-            <caption xml:lang="nl">Het minispel ‘Schiettent’</caption>
-            <caption xml:lang="pt_BR">O nanojogo "Tiro ao Alvo no Festival"</caption>
+            <image type="source">https://codeberg.org/Librerama/librerama/raw/branch/master/distribution/screenshots/fliperama.png</image>
+            <caption>The nanogame "Fliperama"</caption>
+            <caption xml:lang="pt_BR">O nanojogo "Fliperama"</caption>
         </screenshot>
         <screenshot type="default" width="1024" height="600">
-            <image type="source">https://codeberg.org/Librerama/librerama/raw/branch/master/distribution/screenshots/rope_hop.png</image>
-            <caption>The nanogame "Rope Hop"</caption>
-            <caption xml:lang="de">Das Nanospiel „Seilhüpfen“</caption>
-            <caption xml:lang="nl">Het minispel ‘Touwtjespringen’</caption>
-            <caption xml:lang="pt_BR">O nanojogo "Pulo Hop"</caption>
+            <image type="source">https://codeberg.org/Librerama/librerama/raw/branch/master/distribution/screenshots/buzzing_lunch.png</image>
+            <caption>The nanogame "Buzzing Lunch"</caption>
+            <caption xml:lang="pt_BR">O nanojogo "Lanchinho Zumbindo"</caption>
         </screenshot>
         <screenshot type="default" width="1024" height="600">
-            <image type="source">https://codeberg.org/Librerama/librerama/raw/branch/master/distribution/screenshots/neo_highway.png</image>
-            <caption>The nanogame "Neo Highway"</caption>
-            <caption xml:lang="de">Das Nanospiel „Neoautobahn“</caption>
-            <caption xml:lang="nl">Het minispel ‘Neon snelweg’</caption>
-            <caption xml:lang="pt_BR">O nanojogo "Neo Rodovia"</caption>
+            <image type="source">https://codeberg.org/Librerama/librerama/raw/branch/master/distribution/screenshots/hop_for_love.png</image>
+            <caption>The nanogame "Hop for Love"</caption>
+            <caption xml:lang="pt_BR">O nanojogo "Amor Saltitante"</caption>
         </screenshot>
         <screenshot type="default" width="1024" height="600">
-            <image type="source">https://codeberg.org/Librerama/librerama/raw/branch/master/distribution/screenshots/anagogic_clock.png</image>
-            <caption>The nanogame "Anagogic Clock"</caption>
-            <caption xml:lang="de">Das Nanospiel „Anagoguhr“</caption>
-            <caption xml:lang="nl">Het minispel ‘Analoge klok’</caption>
-            <caption xml:lang="pt_BR">O nanojogo "Relógio Anagógico.</caption>
+            <image type="source">https://codeberg.org/Librerama/librerama/raw/branch/master/distribution/screenshots/papercuts.png</image>
+            <caption>The nanogame "Papercuts"</caption>
+            <caption xml:lang="pt_BR">O nanojogo "Cortes de Papel"</caption>
         </screenshot>
         <screenshot type="default" width="1024" height="600">
-            <image type="source">https://codeberg.org/Librerama/librerama/raw/branch/master/distribution/screenshots/void_avoider.png</image>
-            <caption>The nanogame "Void Avoider"</caption>
-            <caption xml:lang="de">Das Nanospiel „Leerenausweicher“</caption>
-            <caption xml:lang="nl">Het minispel ‘Geen lege leegte’</caption>
-            <caption xml:lang="pt_BR">O nanojogo "Desvio no Vazio"</caption>
+            <image type="source">https://codeberg.org/Librerama/librerama/raw/branch/master/distribution/screenshots/shuffle_dance.png</image>
+            <caption>The nanogame "Shuffle Dance"</caption>
+            <caption xml:lang="pt_BR">O nanojogo "Dança do Baralho"</caption>
         </screenshot>
     </screenshots>
     <content_rating type="oars-1.1">
