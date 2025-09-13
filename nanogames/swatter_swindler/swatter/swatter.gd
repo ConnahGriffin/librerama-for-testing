@@ -33,7 +33,7 @@ func _ready() -> void:
 
 
 func set_swatter_scale(swatter_scale: float) -> void:
-	var beam := $Beam as NinePatchRect
+	var beam := $CanvasGroup/Beam as NinePatchRect
 
 	var size: Vector2 = beam.custom_minimum_size * swatter_scale
 	var size_with_margin := size + Vector2(
@@ -52,9 +52,8 @@ func set_swatter_scale(swatter_scale: float) -> void:
 
 
 func swat(target_position: Vector2) -> void:
-	@warning_ignore("narrowing_conversion")
-	var offset := Vector2i(($Beam as NinePatchRect).size.x / TARGET_OFFSET,
-			($Beam as NinePatchRect).size.y / TARGET_OFFSET)
+	var offset: Vector2i =\
+			($CanvasGroup/Beam as NinePatchRect).size / TARGET_OFFSET
 	position = target_position + Vector2(randi_range(-offset.x, offset.x),
 			randi_range(-offset.y, offset.y))
 

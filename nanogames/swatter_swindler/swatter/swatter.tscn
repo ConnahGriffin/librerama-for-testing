@@ -38,7 +38,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Beam:scale")
+tracks/1/path = NodePath("CanvasGroup:scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -50,7 +50,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Beam:modulate")
+tracks/2/path = NodePath("CanvasGroup:self_modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -90,7 +90,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Beam:scale")
+tracks/1/path = NodePath("CanvasGroup:scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -102,7 +102,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Beam:modulate")
+tracks/2/path = NodePath("CanvasGroup:self_modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -148,12 +148,14 @@ _data = {
 script = ExtResource("1_8aqwu")
 metadata/_edit_group_ = true
 
-[node name="Beam" type="NinePatchRect" parent="."]
-modulate = Color(0, 0, 0, 0)
-custom_minimum_size = Vector2(200, 200)
-offset_right = 80.0
-offset_bottom = 80.0
+[node name="CanvasGroup" type="CanvasGroup" parent="."]
+self_modulate = Color(0, 0, 0, 0)
 scale = Vector2(1.5, 1.5)
+
+[node name="Beam" type="NinePatchRect" parent="CanvasGroup"]
+custom_minimum_size = Vector2(200, 200)
+offset_right = 200.0
+offset_bottom = 200.0
 texture = ExtResource("2_eneo6")
 draw_center = false
 region_rect = Rect2(0, 0, 80, 80)
@@ -162,7 +164,7 @@ patch_margin_top = 40
 patch_margin_right = 40
 patch_margin_bottom = 40
 
-[node name="Net" type="TextureRect" parent="Beam"]
+[node name="Net" type="TextureRect" parent="CanvasGroup/Beam"]
 show_behind_parent = true
 layout_mode = 1
 anchors_preset = 15
@@ -171,14 +173,14 @@ anchor_bottom = 1.0
 offset_left = 35.0
 offset_top = 35.0
 offset_right = -35.0
-offset_bottom = -35.0
+offset_bottom = -34.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_kwerv")
 expand_mode = 1
 stretch_mode = 1
 
-[node name="Handle" type="TextureRect" parent="Beam/Net"]
+[node name="Handle" type="TextureRect" parent="CanvasGroup/Beam/Net"]
 custom_minimum_size = Vector2(55, 0)
 layout_mode = 1
 anchors_preset = 7
@@ -187,9 +189,9 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -27.5
-offset_top = 29.0
+offset_top = 28.0
 offset_right = 27.5
-offset_bottom = 229.0
+offset_bottom = 228.0
 grow_horizontal = 2
 grow_vertical = 0
 texture = SubResource("GradientTexture2D_8fcuw")
