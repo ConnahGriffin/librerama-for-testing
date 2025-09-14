@@ -21,15 +21,25 @@
 @tool
 extends EditorPlugin
 
+const NANOGAME_DEBUGGER_PATH =\
+		"res://tools/nanogame_debugger/nanogame_debugger.tscn"
 
 const ExportHandler = preload("export_handler/export_handler.gd")
 const TranslationParser = preload("translation_parser.gd")
 
+var _nanogame_debugger: Button
 var _export_handler: EditorExportPlugin
 var _translation_parser: EditorTranslationParserPlugin
 
 
 func _enter_tree() -> void:
+	_nanogame_debugger = Button.new()
+	_nanogame_debugger.text = "Nanogame Debugger"
+	_nanogame_debugger.pressed.connect(
+			EditorInterface.play_custom_scene.bind(NANOGAME_DEBUGGER_PATH))
+	add_control_to_container(
+			EditorPlugin.CONTAINER_TOOLBAR, _nanogame_debugger)
+
 	_export_handler = ExportHandler.new()
 	add_export_plugin(_export_handler)
 
@@ -40,6 +50,10 @@ func _enter_tree() -> void:
 
 
 func _exit_tree() -> void:
+	remove_control_from_container(
+			EditorPlugin.CONTAINER_TOOLBAR, _nanogame_debugger)
+	_nanogame_debugger.queue_free()
+
 	remove_export_plugin(_export_handler)
 	_export_handler = null
 
