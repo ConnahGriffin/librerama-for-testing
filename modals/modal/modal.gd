@@ -126,10 +126,7 @@ func _input(event: InputEvent) -> void:
 				next_focus.grab_focus()
 				return
 
-		if confirmation_mode:
-			(%Cancel as Button).grab_focus()
-		else:
-			(%CloseOK as Button).grab_focus()
+		give_close_focus()
 	elif event.is_action_pressed(&"ui_up"):
 		var focused: Control = gui_get_focus_owner()
 		if focused != (%Cancel as Button) and focused != (%CloseOK as Button):
@@ -137,11 +134,9 @@ func _input(event: InputEvent) -> void:
 
 		set_input_as_handled()
 
-		var internal_limit: int = ($Buttons as HBoxContainer).get_index()
-		for i: int in range(get_child_count() - 1, internal_limit, -1):
-			var node: Node = get_child(i)
-			if node is Control and _find_valid_focus(node as Control, true):
-				break
+		var previous_focus: Control = focused.find_prev_valid_focus()
+		if previous_focus != null:
+			previous_focus.grab_focus()
 	elif event.is_action_pressed(&"menu_back"):
 		hide()
 
@@ -151,13 +146,11 @@ func update_focused_control() -> void:
 			call("override_focused_control"):
 		return
 
-	for i: int in range(($Buttons as HBoxContainer).get_index() + 1,
-			get_child_count()):
-		var node: Node = get_child(i)
-		if node is Control and _find_valid_focus(node as Control):
-			return
-
-	give_close_focus()
+	var control: Control = (%CloseOK as Button).find_next_valid_focus()
+	if control != null:
+		control.grab_focus()
+	else:
+		give_close_focus()
 
 
 func sort_children() -> void:
@@ -195,23 +188,6 @@ func set_ok_enabled(is_enabled: bool) -> void:
 
 	if confirmation_mode:
 		(%CloseOK as Button).disabled = not is_enabled
-
-
-func _find_valid_focus(control: Control, should_try_previous:=false) -> bool:
-	if control.top_level or not control.is_visible_in_tree():
-		return false
-
-	if control.focus_mode == Control.FOCUS_ALL:
-		control.grab_focus()
-		return true
-
-	control = control.find_prev_valid_focus() if should_try_previous\
-			else control.find_next_valid_focus()
-	if control != null:
-		control.grab_focus()
-		return true
-
-	return false
 
 
 func _update_panel() -> void:
