@@ -52,6 +52,7 @@
 # res://places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
 # res://modals/settings_modal/translation_extract.json
 # res://nanogame_player/translation_extract.json
+# res://places/lobby/about_modal/translation_extract.json
 #
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
@@ -1145,6 +1146,7 @@ msgid "Quit"
 msgstr ""
 
 #: places/lobby/lobby.tscn
+#: places/lobby/about_modal/translation_extract.json
 msgid "About"
 msgstr ""
 
@@ -1201,11 +1203,27 @@ msgid "Esperanto"
 msgstr ""
 
 #: places/lobby/about_modal/about_modal.gd
+msgid "French"
+msgstr ""
+
+#: places/lobby/about_modal/about_modal.gd
 msgid "German"
 msgstr ""
 
 #: places/lobby/about_modal/about_modal.gd
+msgid "Polish"
+msgstr ""
+
+#: places/lobby/about_modal/about_modal.gd
+msgid "Portuguese"
+msgstr ""
+
+#: places/lobby/about_modal/about_modal.gd
 msgid "Portuguese, Brazil"
+msgstr ""
+
+#: places/lobby/about_modal/about_modal.gd
+msgid "Russian"
 msgstr ""
 
 #: places/lobby/about_modal/about_modal.gd
@@ -1475,6 +1493,18 @@ msgid "Survival"
 msgstr ""
 
 #: modals/settings_modal/translation_extract.json
+msgid "General"
+msgstr ""
+
+#: modals/settings_modal/translation_extract.json
+msgid "Controls"
+msgstr ""
+
+#: modals/settings_modal/translation_extract.json
+msgid "Volume"
+msgstr ""
+
+#: modals/settings_modal/translation_extract.json
 msgid "Bottom Action"
 msgstr ""
 
@@ -1532,4 +1562,16 @@ msgstr ""
 
 #: nanogame_player/translation_extract.json
 msgid "Unknown"
+msgstr ""
+
+#: places/lobby/about_modal/translation_extract.json
+msgid "Donate"
+msgstr ""
+
+#: places/lobby/about_modal/translation_extract.json
+msgid "Contributors"
+msgstr ""
+
+#: places/lobby/about_modal/translation_extract.json
+msgid "Thirdparty"
 msgstr ""

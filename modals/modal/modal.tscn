@@ -4,6 +4,7 @@
 
 [node name="Modal" type="Window"]
 transparent_bg = true
+oversampling_override = 1.0
 size = Vector2i(848, 608)
 unresizable = true
 borderless = true

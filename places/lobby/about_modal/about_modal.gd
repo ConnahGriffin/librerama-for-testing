@@ -214,20 +214,45 @@ func _update_texts() -> void:
 	_contributors.newline()
 
 	_contributors.push_bold()
+	_contributors.add_text(bullet_point_colon % tr(&"French"))
+	_contributors.pop()
+	_contributors.add_text("FlutterTal")
+	_contributors.newline()
+
+	_contributors.push_bold()
 	_contributors.add_text(bullet_point_colon % tr(&"German"))
 	_contributors.pop()
-	_contributors.add_text("fnetX, HaSa, Wuzzy")
+	_contributors.add_text("Frederik Zorn, UltraBlackLinux, Wuzzy, fnetX")
+	_contributors.newline()
+
+	_contributors.push_bold()
+	_contributors.add_text(bullet_point_colon % tr(&"Polish"))
+	_contributors.pop()
+	_contributors.add_text("tranzystorekk")
+	_contributors.newline()
+
+	_contributors.push_bold()
+	_contributors.add_text(bullet_point_colon % tr(&"Portuguese"))
+	_contributors.pop()
+	_contributors.add_text("N4ta")
 	_contributors.newline()
 
 	_contributors.push_bold()
 	_contributors.add_text(bullet_point_colon % tr(&"Portuguese, Brazil"))
 	_contributors.pop()
-	_contributors.add_text("Cavernosa")
+	_contributors.add_text("Barrette4138, Cavernosa")
+	_contributors.newline()
+
+	_contributors.push_bold()
+	_contributors.add_text(bullet_point_colon % tr(&"Russian"))
+	_contributors.pop()
+	_contributors.add_text("divergency, yurtpage")
+	_contributors.newline()
 
 	_contributors.push_bold()
 	_contributors.add_text(bullet_point_colon % tr(&"Spanish"))
 	_contributors.pop()
-	_contributors.add_text("jorgesumle")
+	_contributors.add_text("Operafluxo, gallegonovato, jorgesumle")
 	_contributors.newline()
 
 	_contributors.push_bold()

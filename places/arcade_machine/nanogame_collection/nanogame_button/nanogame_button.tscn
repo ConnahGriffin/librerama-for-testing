@@ -45,7 +45,6 @@ layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 1
 theme_type_variation = &"LabelBold"
-clip_text = true
 text_overrun_behavior = 3
 
 [node name="Kickoff" type="Label" parent="Contents/Information/Main/Text"]
@@ -53,7 +52,6 @@ layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 1
 theme_type_variation = &"LabelItalic"
-clip_text = true
 text_overrun_behavior = 3
 
 [node name="AboutNanogame" type="Button" parent="Contents/Information/Main"]
@@ -76,7 +74,6 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 1
-clip_text = true
 text_overrun_behavior = 3
 
 [node name="Input" type="TextureRect" parent="Contents/Information/Extra"]
