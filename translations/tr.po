@@ -57,8 +57,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Librerama\n"
 "PO-Revision-Date: 2024-10-12 19:51+0000\n"
-"Last-Translator: furkanunsalan <furkanunsalan@users.noreply.translate."
-"codeberg.org>\n"
+"Last-Translator: furkanunsalan "
+"<furkanunsalan@users.noreply.translate.codeberg.org>\n"
 "Language-Team: Turkish <https://translate.codeberg.org/projects/librerama/"
 "librerama/tr/>\n"
 "Language: tr\n"
@@ -72,13 +72,11 @@ msgstr ""
 msgid "Cancel"
 msgstr "İptal"
 
-#: modals/modal/modal.tscn
-#: modals/modal/modal.gd
+#: modals/modal/modal.tscn modals/modal/modal.gd
 msgid "Close"
 msgstr "Kapat"
 
-#: modals/modal/modal.gd
-#: places/intro/intro.tscn
+#: modals/modal/modal.gd places/intro/intro.tscn
 #: places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
 msgid "OK"
 msgstr "Tamam"
@@ -156,6 +154,16 @@ msgid "Action:"
 msgstr "Eylem:"
 
 #: modals/settings_modal/settings_modal.tscn
+msgid "Flipper Left:"
+msgstr ""
+
+#: modals/settings_modal/settings_modal.tscn
+#, fuzzy
+#| msgid "Right:"
+msgid "Flipper Right:"
+msgstr "Sağ:"
+
+#: modals/settings_modal/settings_modal.tscn
 msgid "Everything:"
 msgstr "Her Şey:"
 
@@ -210,7 +218,10 @@ msgid "ADJUST!"
 msgstr "AYARLA!"
 
 #: nanogames/anagogic_clock/nanogame.json
-msgid "This peculiar clock seems broken, but its center panel can help you put the hands where they should be, as long as you know how analog clocks work. You DO know, right?"
+msgid ""
+"This peculiar clock seems broken, but its center panel can help you put the "
+"hands where they should be, as long as you know how analog clocks work. You "
+"DO know, right?"
 msgstr ""
 "Bu tuhaf saat bozuk görünüyor ama merkezi paneli, kolları yerinde "
 "ayarlamanıza yardımcı olabilir; yeter ki analog saatlerin nasıl çalıştığını "
@@ -228,12 +239,15 @@ msgstr "Zaman"
 msgid "Ballkeep"
 msgstr "Top tutucu"
 
-#: nanogames/ballkeep/nanogame.json
+#: nanogames/ballkeep/nanogame.json nanogames/fliperama/nanogame.json
 msgid "KEEP IN!"
 msgstr "İÇERDE TUT!"
 
 #: nanogames/ballkeep/nanogame.json
-msgid "That metal ball really wants to get out this place. Why is that? I would worry more about keeping it within the paddle area until the timer runs out if I were you."
+msgid ""
+"That metal ball really wants to get out this place. Why is that? I would "
+"worry more about keeping it within the paddle area until the timer runs out "
+"if I were you."
 msgstr ""
 "O metal top gerçekten buradan çıkmak istiyor. Bunun sebebi ne? Eğer ben "
 "senin yerinde olsaydım, zaman dolana kadar onu vuruş alanı içinde tutmaya "
@@ -252,7 +266,10 @@ msgid "EAT!"
 msgstr "YE!"
 
 #: nanogames/buzzing_lunch/nanogame.json
-msgid "Did you know that large frogs, such as the Bullfrog, can eat small marsupials and even other frogs? This one is small however, so just worry about eating those tasty flies, and avoiding the more indigestible ones."
+msgid ""
+"Did you know that large frogs, such as the Bullfrog, can eat small "
+"marsupials and even other frogs? This one is small however, so just worry "
+"about eating those tasty flies, and avoiding the more indigestible ones."
 msgstr ""
 "Biliyor muydun büyük kurbağalar, örneğin Boğa Kurbağası, küçük marsupialar "
 "ve hatta diğer kurbağaları yiyebilir? Ancak bu küçük, bu yüzden sadece o "
@@ -280,7 +297,10 @@ msgid "HIT!"
 msgstr "VUR!"
 
 #: nanogames/carnival_shootout/nanogame.json
-msgid "The carnival has come to town, and with it, the skill and completely not rigged game of hitting the targets! Sharp your aim and go for the good ones, while avoiding the bad."
+msgid ""
+"The carnival has come to town, and with it, the skill and completely not "
+"rigged game of hitting the targets! Sharp your aim and go for the good ones, "
+"while avoiding the bad."
 msgstr ""
 "Karnaval şehre geldi ve beraberinde hedefleri vurma becerisi gerektiren "
 "tamamen hileli olmayan bir oyun getirdi! Nişanını keskinleştir ve iyi "
@@ -299,7 +319,10 @@ msgid "COUNT!"
 msgstr "SAY!"
 
 #: nanogames/countin_candy/nanogame.json
-msgid "Oh, the horror! Look at all those sweets being dumped right into the floor! HOW MANY DELICIOUS TREATS WERE MERCILESSLY WASTED?! Well, that's up to you to answer."
+msgid ""
+"Oh, the horror! Look at all those sweets being dumped right into the floor! "
+"HOW MANY DELICIOUS TREATS WERE MERCILESSLY WASTED?! Well, that's up to you "
+"to answer."
 msgstr ""
 "Ah, dehşet! Tüm o şekerlerin yere nasıl döküldüğüne bak! NE KADAR LEZZETLİ "
 "İKRAM KORKUNÇ BİR ŞEKİLDE ZİYAN OLDU?! Cevabı vermek tamamen sana kalmış."
@@ -325,7 +348,11 @@ msgid "EVADE!"
 msgstr "KAÇ!"
 
 #: nanogames/digital_warp/nanogame.json
-msgid "The digital world is a place without the limitations of the real one, but only represented in basic shapes for some reason. Circumvent the incoming obstacles (Corrupt data? Hackers?) approaching your vessel (Spaceship? Avatar? Whatever)."
+msgid ""
+"The digital world is a place without the limitations of the real one, but "
+"only represented in basic shapes for some reason. Circumvent the incoming "
+"obstacles (Corrupt data? Hackers?) approaching your vessel (Spaceship? "
+"Avatar? Whatever)."
 msgstr ""
 "Dijital dünya gerçek dünyanın sınırlarının olmadığı bir yer, ama nedense "
 "yalnızca basit şekillerle temsil ediliyor. Karşıdan gelen engelleri (Bozuk "
@@ -340,6 +367,52 @@ msgstr "Sentez"
 msgid "Virtual"
 msgstr "Sanal"
 
+#: nanogames/file_organizer/nanogame.json
+msgid "File Organizer"
+msgstr ""
+
+#: nanogames/file_organizer/nanogame.json
+msgid "ORGANIZE!"
+msgstr ""
+
+#: nanogames/file_organizer/nanogame.json
+msgid ""
+"Hard to be productive with a desktop this messy. Put those files in their "
+"respective folders, so you can at least stay organized while procrastinating."
+msgstr ""
+
+#: nanogames/file_organizer/nanogame.json
+msgid "Desktop"
+msgstr ""
+
+#: nanogames/file_organizer/nanogame.json
+msgid "Folder"
+msgstr ""
+
+#: nanogames/file_organizer/nanogame.json
+msgid "KDE"
+msgstr ""
+
+#: nanogames/file_organizer/nanogame.json
+msgid "OS"
+msgstr ""
+
+#: nanogames/fliperama/nanogame.json
+msgid "Fliperama"
+msgstr ""
+
+#: nanogames/fliperama/nanogame.json
+msgid ""
+"In Brazil, \"fliperama\" was an old term for arcade machines and their "
+"venues, with \"fliper\" coming from the flippers in pinball, the ones you "
+"will be using to keep that ball from falling into the pit."
+msgstr ""
+
+#: nanogames/fliperama/nanogame.json places/lobby/lobby.tscn
+#: places/lobby/lobby.gd
+msgid "Arcade"
+msgstr "Oyun Salonu"
+
 #: nanogames/gadget_inspection/nanogame.json
 msgid "Gadget Inspection"
 msgstr "Cihaz İncelemesi"
@@ -349,7 +422,10 @@ msgid "CALIBRATE!"
 msgstr "KALİBRE ET!"
 
 #: nanogames/gadget_inspection/nanogame.json
-msgid "Machinery needs calibration from time to time, and this one is no different. Stop the pointer on the mark enough times, so this hunk of metal can go back to do... Whatever it's supposed to be doing."
+msgid ""
+"Machinery needs calibration from time to time, and this one is no different. "
+"Stop the pointer on the mark enough times, so this hunk of metal can go back "
+"to do... Whatever it's supposed to be doing."
 msgstr ""
 "Makinelerin zamandan zamana kalibrasyona ihtiyacı vardır ve bu da farklı "
 "değil. Göstergeyi işaretin üzerine yeterince kez durdur, böylece bu metal "
@@ -372,7 +448,10 @@ msgid "WATER!"
 msgstr "SU!"
 
 #: nanogames/garden_thyme/nanogame.json
-msgid "What a beautiful day outside! Perfect timing to give those thirsty flowers some well deserved water. Just watch out for your, erm, dog(?)... He really does not like being wet."
+msgid ""
+"What a beautiful day outside! Perfect timing to give those thirsty flowers "
+"some well deserved water. Just watch out for your, erm, dog(?)... He really "
+"does not like being wet."
 msgstr ""
 "Ne kadar güzel bir gün! Susamış çiçeklere hak ettikleri suyu vermek için "
 "mükemmel bir zaman. Sadece, şey, köpeğine(?) dikkat et… Islanmayı gerçekten "
@@ -395,7 +474,9 @@ msgid "ENCHANT!"
 msgstr "BÜYÜLE!"
 
 #: nanogames/gem_enchantment/nanogame.json
-msgid "The gems of Katrak, follow the pattern to make them reveal their true magic power and- No, for the last time, grandpa, those are NOT demonic symbols!"
+msgid ""
+"The gems of Katrak, follow the pattern to make them reveal their true magic "
+"power and- No, for the last time, grandpa, those are NOT demonic symbols!"
 msgstr ""
 "Katrak’ın mücevherleri, gerçek sihir gücünü ortaya çıkarmaları için deseni "
 "takip et ve- Hayır, son kez söylüyorum, dede, bunlar ŞEYTANİ SİMGE DEĞİL!"
@@ -404,13 +485,11 @@ msgstr ""
 msgid "Magic"
 msgstr "Büyü"
 
-#: nanogames/gem_enchantment/nanogame.json
-#: nanogames/input_flow/nanogame.json
+#: nanogames/gem_enchantment/nanogame.json nanogames/input_flow/nanogame.json
 msgid "Match"
 msgstr "Eşleşme"
 
-#: nanogames/gem_enchantment/nanogame.json
-#: nanogames/input_flow/nanogame.json
+#: nanogames/gem_enchantment/nanogame.json nanogames/input_flow/nanogame.json
 #: nanogames/suitcase_by_case/nanogame.json
 msgid "Memory"
 msgstr "Hafıza"
@@ -424,7 +503,11 @@ msgid "SHIFT!"
 msgstr "HAREKET ET!"
 
 #: nanogames/gravity_shift/nanogame.json
-msgid "The law of gravity may dictate that objects with mass attract each other, unless you have the power of [insert technobabble here]! So make sure to use it to evade the lifting pillars, as the laws of motion are still very much in place."
+msgid ""
+"The law of gravity may dictate that objects with mass attract each other, "
+"unless you have the power of [insert technobabble here]! So make sure to use "
+"it to evade the lifting pillars, as the laws of motion are still very much "
+"in place."
 msgstr ""
 "Yerçekimi yasası, kütleye sahip nesnelerin birbirini çekmesini "
 "belirleyebilir, ama [buraya teknobabble ekleyin] gücüne sahipseniz durum "
@@ -445,7 +528,10 @@ msgid "CROSS!"
 msgstr "GEÇ!"
 
 #: nanogames/hop_for_love/nanogame.json
-msgid "Love can make you conquer anything, \"anything\" being a small stream of water in this case. Help this little rabbit hop across to unite these lovebunnies."
+msgid ""
+"Love can make you conquer anything, \"anything\" being a small stream of "
+"water in this case. Help this little rabbit hop across to unite these "
+"lovebunnies."
 msgstr ""
 "Aşk, seni her şeyi fethetmeye yönlendirebilir; bu durumda “her şey”, küçük "
 "bir su akıntısıdır. Bu küçük tavşana, bu aşk tavşanlarını birleştirmek için "
@@ -472,7 +558,9 @@ msgid "REPEAT!"
 msgstr "TEKRARLA!"
 
 #: nanogames/input_flow/nanogame.json
-msgid "Try to not get too distracted by the beat and pay attention to match the flow of inputs that appear in the screen."
+msgid ""
+"Try to not get too distracted by the beat and pay attention to match the "
+"flow of inputs that appear in the screen."
 msgstr ""
 "Ritme fazla kapılmamaya çalış ve ekranda beliren girişlerin akışını "
 "eşleştirmeye dikkat et."
@@ -481,13 +569,15 @@ msgstr ""
 msgid "Neo Highway"
 msgstr "Neo Otoyol"
 
-#: nanogames/neo_highway/nanogame.json
-#: nanogames/swatter_swindler/nanogame.json
+#: nanogames/neo_highway/nanogame.json nanogames/swatter_swindler/nanogame.json
 msgid "DODGE!"
 msgstr "SAVUŞTUR!"
 
 #: nanogames/neo_highway/nanogame.json
-msgid "The future is now, old man! Get in your hover car and drive away in the neo highway. Just be aware of your fellow drivers, which are so reckless that you could swear they are aiming at you."
+msgid ""
+"The future is now, old man! Get in your hover car and drive away in the neo "
+"highway. Just be aware of your fellow drivers, which are so reckless that "
+"you could swear they are aiming at you."
 msgstr ""
 "Gelecek şimdi, yaşlı adam! Hover aracına bin ve yeni otoyolda uzaklaş. "
 "Sadece diğer sürücülerine dikkat et, o kadar dikkatsizler ki onlara "
@@ -514,7 +604,10 @@ msgid "CUTOUT!"
 msgstr "KESTİR!"
 
 #: nanogames/papercuts/nanogame.json
-msgid "How about letting your inner child artist express themselves by cutting a piece of paper into something barely recognizable? So grab a pair of scissors and get crafty! Just try to avoid running with them, alright?"
+msgid ""
+"How about letting your inner child artist express themselves by cutting a "
+"piece of paper into something barely recognizable? So grab a pair of "
+"scissors and get crafty! Just try to avoid running with them, alright?"
 msgstr ""
 "İçindeki çocuk sanatçının, bir parça kağıdı neredeyse tanınmaz hale getirene "
 "kadar kesmesine izin vermeye ne dersin? O yüzden bir makas al ve "
@@ -537,7 +630,15 @@ msgid "PUNCH!"
 msgstr "YUMRUKLA!"
 
 #: nanogames/punchbag_wallop/nanogame.json
-msgid "Give those punching bags a good ol' pummeling by mashing the action button till they're torn apart! Careful though, some of them can swing in unexpected ways."
+#, fuzzy
+#| msgid ""
+#| "Give those punching bags a good ol' pummeling by mashing the action "
+#| "button till they're torn apart! Careful though, some of them can swing in "
+#| "unexpected ways."
+msgid ""
+"Give those punching bags a good ol' pummeling by pressing the action button "
+"till they're torn apart! Careful though, some of them can swing in "
+"unexpected ways."
 msgstr ""
 "O yumruk torbalarına iyi bir dayak atmak için aksiyon butonuna basarak "
 "onları parçalayana kadar sıkıştır! Ama dikkatli ol, bazıları beklenmedik "
@@ -560,7 +661,10 @@ msgid "JUMP!"
 msgstr "ZIPLA!"
 
 #: nanogames/rope_hop/nanogame.json
-msgid "What a better combination than rope jumping and the freestyle dancing of hip hop? Just worry about the rope first, but get ready for some challengers later."
+msgid ""
+"What a better combination than rope jumping and the freestyle dancing of hip "
+"hop? Just worry about the rope first, but get ready for some challengers "
+"later."
 msgstr ""
 "İp atlama ile hip hop’un serbest dansının daha iyi bir kombinasyonu ne "
 "olabilir ki? Öncelikle ipinle ilgilen, ama daha sonra bazı rakiplere "
@@ -583,7 +687,10 @@ msgid "PAY ATTENTION!"
 msgstr "DİKKATİNİ VER!"
 
 #: nanogames/shuffle_dance/nanogame.json
-msgid "Eyes on the prize, baby! Follow where the first flipped card goes, and select it when all the shuffling is done. The thrill of testing basic attention span without losing your money!"
+msgid ""
+"Eyes on the prize, baby! Follow where the first flipped card goes, and "
+"select it when all the shuffling is done. The thrill of testing basic "
+"attention span without losing your money!"
 msgstr ""
 "Ödülün üzerine odaklan, bebeğim! İlk çevrilen kartın nereye gittiğini takip "
 "et ve tüm karıştırma işlemi bittiğinde onu seç. Temel dikkat süresini test "
@@ -606,7 +713,10 @@ msgid "FIND!"
 msgstr "BUL!"
 
 #: nanogames/suitcase_by_case/nanogame.json
-msgid "Now, where is that baggage? It was certainly blue, or maybe red? It was a briefcase, or was it actually a backpack?! It seems that your memory looks as good as the chances that your luggage was treated carefully."
+msgid ""
+"Now, where is that baggage? It was certainly blue, or maybe red? It was a "
+"briefcase, or was it actually a backpack?! It seems that your memory looks "
+"as good as the chances that your luggage was treated carefully."
 msgstr ""
 "Şimdi, o bagaj nerede? Kesinlikle mavi, yoksa kırmızı mıydı? Bir evrak "
 "çantasıydı, yoksa aslında bir sırt çantası mıydı?! Görünüşe göre, hafızan "
@@ -621,6 +731,24 @@ msgstr "Dikkat"
 msgid "Baggage"
 msgstr "Bagaj"
 
+#: nanogames/swatter_swindler/nanogame.json
+msgid "Swatter Swindler"
+msgstr "Sinek Avcısı Dolandırıcı"
+
+#: nanogames/swatter_swindler/nanogame.json
+msgid ""
+"Finding difficult to hit the target when swatting flies? Then be the little "
+"nuisance for a change, and fly around to avoid the incoming swatter. Wait, "
+"this place feels kinda familiar."
+msgstr ""
+"Sinekleri avlarken hedefi tutturmakta zorlanıyor musun? O halde bir "
+"değişiklik yap ve sinek gibi etrafta uçarak yaklaşan sineklikten kaç. Dur, "
+"bu yer bir şekilde tanıdık geliyor."
+
+#: nanogames/swatter_swindler/nanogame.json
+msgid "Fly"
+msgstr "Sinek"
+
 #: nanogames/thing_factory/nanogame.json
 msgid "Thing Factory"
 msgstr "Şey Fabrikası"
@@ -630,7 +758,10 @@ msgid "VALIDATE!"
 msgstr "GEÇERLİ KIL!"
 
 #: nanogames/thing_factory/nanogame.json
-msgid "The thing is, things let's us do all sort of things. Our thing is to make things, so help eliminate the wrong things, because correctness is our kind of thing."
+msgid ""
+"The thing is, things let's us do all sort of things. Our thing is to make "
+"things, so help eliminate the wrong things, because correctness is our kind "
+"of thing."
 msgstr ""
 "Durum şu ki, şeyler bize her türlü şeyi yapma imkanı tanıyor. Bizim işimiz "
 "şeyler yapmak, bu yüzden yanlış şeyleri ortadan kaldırmaya yardımcı ol, "
@@ -649,7 +780,10 @@ msgid "AVOID!"
 msgstr "SAKIN!"
 
 #: nanogames/void_avoider/nanogame.json
-msgid "Space, the final frontier, and apparently filled with black holes that have no regard to the laws of physics. Make sure the spaceship stays out of their way!"
+msgid ""
+"Space, the final frontier, and apparently filled with black holes that have "
+"no regard to the laws of physics. Make sure the spaceship stays out of their "
+"way!"
 msgstr ""
 "Uzay, son sınır ve görünüşe göre fizik yasalarına aldırış etmeyen kara "
 "deliklerle dolu. Uzay gemisinin onların yolundan uzak durduğundan emin ol!"
@@ -675,7 +809,9 @@ msgid "CHOMP!"
 msgstr "ISIR!"
 
 #: nanogames/woozy_chomper/nanogame.json
-msgid "Woozy hungry. Help Woozy eat fruit, yummy! Help Woozy not eat Woozy, not yummy!"
+msgid ""
+"Woozy hungry. Help Woozy eat fruit, yummy! Help Woozy not eat Woozy, not "
+"yummy!"
 msgstr ""
 "Woozy aç. Woozy’ye meyve yemesinde yardımcı ol, lezzetli! Woozy’nin "
 "kendisini yemesine yardım etme, lezzetli değil!"
@@ -709,8 +845,7 @@ msgid "Statistics"
 msgstr "İstatistikler"
 
 #: places/arcade_machine/arcade_machine.tscn
-#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
-#: places/lobby/lobby.tscn
+#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn places/lobby/lobby.tscn
 msgid "Settings"
 msgstr "Ayarlar"
 
@@ -748,9 +883,12 @@ msgstr "Topluluk Modu"
 msgid ""
 "[center][b]ATTENTION![/b][/center]\n"
 "\n"
-"Community nanogames are not sandboxed, so a misconfigured nanogame can crash the whole game, and a maliciously programmed one can do bad things to your device.\n"
+"Community nanogames are not sandboxed, so a misconfigured nanogame can crash "
+"the whole game, and a maliciously programmed one can do bad things to your "
+"device.\n"
 "\n"
-"[b]Make sure that the community nanogames you play come from a trusted source.[/b]\n"
+"[b]Make sure that the community nanogames you play come from a trusted "
+"source.[/b]\n"
 "\n"
 "Tickets will also not be awarded when playing them."
 msgstr ""
@@ -769,7 +907,9 @@ msgstr ""
 msgid ""
 "[center][b]Need Some Help?[/b][/center]\n"
 "\n"
-"Looks like it's your first time playing, you should probably [b]take a look at the tutorial[/b] first. You can access it anytime by clicking the [b]\"?\"[/b] button on the bottom-left."
+"Looks like it's your first time playing, you should probably [b]take a look "
+"at the tutorial[/b] first. You can access it anytime by clicking the [b]\"?"
+"\"[/b] button on the bottom-left."
 msgstr ""
 "[center][b]Yardıma mı İhtiyacınız Var?[/b][/center]\n"
 "\n"
@@ -777,14 +917,15 @@ msgstr ""
 "atmalısınız[/b]. Eğitime, sol alt köşedeki [b]”?”[/b] butonuna tıklayarak "
 "istediğiniz zaman erişebilirsiniz."
 
-#: places/arcade_machine/arcade_machine.gd
-#: places/lobby/lobby.gd
+#: places/arcade_machine/arcade_machine.gd places/lobby/lobby.gd
 #: places/lobby/buy_menu/buy_menu.gd
 msgid "Coming Soon"
 msgstr "Yakında"
 
 #: places/arcade_machine/arcade_machine.gd
-msgid "An error occured while attempting to load the nanogame \"%s\", likely caused by it not being properly configured."
+msgid ""
+"An error occured while attempting to load the nanogame \"%s\", likely caused "
+"by it not being properly configured."
 msgstr ""
 "“%s” nano oyun'u yüklenirken bir hata oluştu, muhtemelen düzgün bir şekilde "
 "yapılandırılmadığı için."
@@ -803,7 +944,9 @@ msgstr ""
 msgid ""
 "\n"
 "\n"
-"[b]Do not open a bug report in the issue tracker[/b], this is a community nanogame, so the bug should be reported to its creator(s). Check the nanogame's \"About\" information."
+"[b]Do not open a bug report in the issue tracker[/b], this is a community "
+"nanogame, so the bug should be reported to its creator(s). Check the "
+"nanogame's \"About\" information."
 msgstr ""
 "\n"
 "\n"
@@ -911,18 +1054,22 @@ msgstr ""
 "rastgele olacaktır."
 
 #: places/arcade_machine/nanogame_collection/nanogame_collection.tscn
+#: places/lobby/buy_menu/submenus/nanogames/specific_modal/specific_modal.tscn
 msgid "Go to first page."
 msgstr "İlk sayfaya git."
 
 #: places/arcade_machine/nanogame_collection/nanogame_collection.tscn
+#: places/lobby/buy_menu/submenus/nanogames/specific_modal/specific_modal.tscn
 msgid "Go to previous page."
 msgstr "Önceki sayfaya git."
 
 #: places/arcade_machine/nanogame_collection/nanogame_collection.tscn
+#: places/lobby/buy_menu/submenus/nanogames/specific_modal/specific_modal.tscn
 msgid "Go to next page."
 msgstr "Sıradaki sayfaya git."
 
 #: places/arcade_machine/nanogame_collection/nanogame_collection.tscn
+#: places/lobby/buy_menu/submenus/nanogames/specific_modal/specific_modal.tscn
 msgid "Go to last page."
 msgstr "Son sayfaya git."
 
@@ -930,13 +1077,17 @@ msgstr "Son sayfaya git."
 msgid ""
 "[center][b]Search Help[/b][/center]\n"
 "\n"
-"[b]•[/b] Nanogames will be filtered from the keywords typed. A result is valid if the name, kickoff, tags, or author matches it.\n"
+"[b]•[/b] Nanogames will be filtered from the keywords typed. A result is "
+"valid if the name, kickoff, tags, or author matches it.\n"
 "\n"
-"[b]•[/b] Multiple keywords can be used by separating words with \"[b],[/b]\". Any result that contains at least one of them will be valid by default.\n"
+"[b]•[/b] Multiple keywords can be used by separating words with \"[b],[/b]"
+"\". Any result that contains at least one of them will be valid by default.\n"
 "\n"
-"[b]•[/b] Putting \"[b]-[/b]\" at the start of a keyword will make results containing it be ignored.\n"
+"[b]•[/b] Putting \"[b]-[/b]\" at the start of a keyword will make results "
+"containing it be ignored.\n"
 "\n"
-"[b]•[/b] Putting \"[b]*[/b]\" at the start of a keyword will make so that all results must contain it to be valid."
+"[b]•[/b] Putting \"[b]*[/b]\" at the start of a keyword will make so that "
+"all results must contain it to be valid."
 msgstr ""
 "[center][b]Arama Yardımı[/b][/center]\n"
 "\n"
@@ -981,7 +1132,8 @@ msgstr ""
 
 #: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.tscn
 msgid ""
-"The practice mode lets your sharpen your skills on a particular nanogame, without needing to worry about energy points.\n"
+"The practice mode lets your sharpen your skills on a particular nanogame, "
+"without needing to worry about energy points.\n"
 "\n"
 "Be aware that tickets will not be given, and statistics will not be updated."
 msgstr ""
@@ -1113,9 +1265,11 @@ msgstr "En İyi Kazanma Serisi:"
 
 #: places/arcade_machine/tutorial/tutorial.tscn
 msgid ""
-"[b]Welcome to Librerama![/b] This tutorial will show you the basics on how play your nanogames (our special nickname for \"mini-games\").\n"
+"[b]Welcome to Librerama![/b] This tutorial will show you the basics on how "
+"play your nanogames (our special nickname for \"mini-games\").\n"
 "\n"
-"[b]Use the buttons below to navigate between pages[/b], and let's get started!"
+"[b]Use the buttons below to navigate between pages[/b], and let's get "
+"started!"
 msgstr ""
 "[b]Librerama’ya Hoş Geldiniz![/b] Bu eğitim, nano oyunlarınızı (mini oyunlar "
 "için özel lakabımız) nasıl oynayacağınıza dair temel bilgileri gösterecek.\n"
@@ -1125,56 +1279,77 @@ msgstr ""
 
 #: places/arcade_machine/tutorial/tutorial.tscn
 msgid ""
-"When you press the [b]\"Play\"[/b] button, this screen will appear. Here you will [b]pick the nanogames you want to play[/b] (all boxes on the right need to be filled), then press the top-right button to begin.\n"
+"On the arcade menu, you have two ways to start playing:\n"
 "\n"
-"[center][img]res://places/arcade_machine/tutorial/_assets/selecting_nanogames.png[/img][/center]"
+"[ul]\n"
+" [b]Quickplay:[/b] Immediately start playing with whatever nanogames are "
+"available.\n"
+" [b]Collection:[/b] Will show you a menu with all nanogames that are "
+"currently available to you to choose manually.\n"
+"[/ul]\n"
+"\n"
+"[b]It's recommended to go with \"Quickplay\" at first[/b], but whichever "
+"option you prefer, will later take you to the game screen..."
 msgstr ""
-"[b]“Oyna”[/b] butonuna bastığınızda, bu ekran açılacaktır. Burada [b]oynamak "
-"istediğiniz nano oyunları seçeceksiniz[/b] (sağdaki tüm kutular "
-"doldurulmalıdır), ardından başlamak için sağ üstteki butona basın.\n"
-"\n"
-"[center][img]res://places/arcade_machine/tutorial/_assets/selecting_nanogames"
-".png[/img][/center]"
 
 #: places/arcade_machine/tutorial/tutorial.tscn
+#, fuzzy
+#| msgid ""
+#| "Now the game truly begins! Each time [b]you will be shown what nanogame "
+#| "is coming next and its objective[/b]. The nanogames only last for a few "
+#| "seconds, so you need to think on your feet!\n"
+#| "\n"
+#| "[center][img]res://places/arcade_machine/tutorial/_assets/kickoff.png[/"
+#| "img][/center]"
 msgid ""
-"Now the game truly begins! Each time [b]you will be shown what nanogame is coming next and its objective[/b]. The nanogames only last for a few seconds, so you need to think on your feet!\n"
+"...And now the game truly begins! Each time [b]you will be shown what "
+"nanogame is coming next and its objective[/b]. The nanogames only last for a "
+"few seconds, so you need to think on your feet!\n"
 "\n"
-"[center][img]res://places/arcade_machine/tutorial/_assets/kickoff.png[/img][/center]"
+"[center][img]res://places/arcade_machine/tutorial/_assets/kickoff.png[/img][/"
+"center]"
 msgstr ""
 "Artık oyun gerçekten başlıyor! Her seferinde [b]hangi nano oyunun geleceğini "
 "ve amacını göreceksiniz[/b]. Nano oyunlar sadece birkaç saniye sürer, bu "
 "yüzden hızlı düşünmeniz gerekiyor!\n"
 "\n"
-"[center][img]res://places/arcade_machine/tutorial/_assets/kickoff."
-"png[/img][/center]"
+"[center][img]res://places/arcade_machine/tutorial/_assets/kickoff.png[/img][/"
+"center]"
 
 #: places/arcade_machine/tutorial/tutorial.tscn
 msgid ""
-"After winning (or losing) a nanogame, keep an eye at those indicators on the top. They indicate respectively: the [b]difficulty[/b], [b]speed[/b], and [b]energy[/b].\n"
+"After winning (or losing) a nanogame, keep an eye at those indicators on the "
+"top. They indicate respectively: the [b]difficulty[/b], [b]speed[/b], and "
+"[b]energy[/b].\n"
 "\n"
-"Difficulty and speed increase as you win nanogames, and that means higher scores. Speed and energy decrease when you lose nanogames, and [b]if your energy reaches 0, the game is over[/b].\n"
+"Difficulty and speed increase as you win nanogames, and that means higher "
+"scores. Speed and energy decrease when you lose nanogames, and [b]if your "
+"energy reaches 0, the game is over[/b].\n"
 "\n"
-"[center][img]res://places/arcade_machine/tutorial/_assets/status_indicators.png[/img][/center]"
+"[center][img]res://places/arcade_machine/tutorial/_assets/"
+"status_indicators.png[/img][/center]"
 msgstr ""
 "Bir nano oyunu kazandıktan (ya da kaybettikten) sonra, üstteki göstergelere "
 "dikkat edin. Bu göstergeler sırasıyla: [b]zoruluk[/b], [b]hız[/b] ve "
 "[b]enerji[/b] durumunu gösterir.\n"
 "\n"
 "Zorluk ve hız, nano oyunları kazandıkça artar ve bu daha yüksek puanlar "
-"anlamına gelir. Hız ve enerji, nano oyunları kaybettiğinizde azalır ve [b]"
-"eğer enerjiniz 0’a ulaşırsa, oyun sona erer[/b].\n"
+"anlamına gelir. Hız ve enerji, nano oyunları kaybettiğinizde azalır ve "
+"[b]eğer enerjiniz 0’a ulaşırsa, oyun sona erer[/b].\n"
 "\n"
-"[center][img]res://places/arcade_machine/tutorial/_assets/status_indicators."
-"png[/img][/center]"
+"[center][img]res://places/arcade_machine/tutorial/_assets/"
+"status_indicators.png[/img][/center]"
 
 #: places/arcade_machine/tutorial/tutorial.tscn
 msgid ""
-"Once the inevitable happens and you get a game over (or just quit), [b]your score will be converted into tickets[/b]. They can be used to buy lots of stuff, including more nanogames for you to play!\n"
+"Once the inevitable happens and you get a game over (or just quit), [b]your "
+"score will be converted into tickets[/b]. They can be used to buy lots of "
+"stuff, including more nanogames for you to play!\n"
 "\n"
 "So what are you waiting for? [b]Go play some nanogames![/b]\n"
 "\n"
-"[center][img]res://places/arcade_machine/tutorial/_assets/ending.png[/img][/center]"
+"[center][img]res://places/arcade_machine/tutorial/_assets/ending.png[/img][/"
+"center]"
 msgstr ""
 "İşte kaçınılmaz olan gerçekleştiğinde ve bir oyun sona erdiğinde (ya da "
 "sadece çıktığınızda), [b]puanınız biletlerle değiştirilir[/b]. Bu biletler, "
@@ -1183,14 +1358,15 @@ msgstr ""
 "\n"
 "O halde neyi bekliyorsunuz? [b]Hadi birkaç nano oyunu oynayın![/b]\n"
 "\n"
-"[center][img]res://places/arcade_machine/tutorial/_assets/ending."
-"png[/img][/center]"
+"[center][img]res://places/arcade_machine/tutorial/_assets/ending.png[/img][/"
+"center]"
 
 #: places/intro/intro.gd
 msgid ""
 "[center][b]THIS IS A WORK IN PROGRESS![/b][/center]\n"
 "\n"
-"It's unfinished, has a very small catalog of nanogames, and it's rough around the edges. Please take this into consideration before judging it.\n"
+"It's unfinished, has a very small catalog of nanogames, and it's rough "
+"around the edges. Please take this into consideration before judging it.\n"
 "\n"
 "...\n"
 "You are going to ignore everything I just wrote, aren’t you?"
@@ -1208,7 +1384,8 @@ msgstr ""
 msgid ""
 "[center][b]Can't Access User Data Directory![/b][/center]\n"
 "\n"
-"The user data directory is non-persistent, this means that [b]saving data will not be possible[/b]."
+"The user data directory is non-persistent, this means that [b]saving data "
+"will not be possible[/b]."
 msgstr ""
 "[center][b]Kullanıcı Veri Dizinine Erişim Sağlanamıyor![/b][/center]\n"
 "\n"
@@ -1216,24 +1393,20 @@ msgstr ""
 "olmayacağı[/b] anlamına gelir."
 
 #: places/intro/intro.gd
-msgid "Make sure that you have third-party cookies enabled and that you're not in privacy mode."
+msgid ""
+"Make sure that you have third-party cookies enabled and that you're not in "
+"privacy mode."
 msgstr ""
 "Üçüncü taraf çerezlerinin etkin olduğundan ve gizlilik modunda "
 "olmadığınızdan emin olun."
 
-#: places/lobby/lobby.tscn
-#: places/lobby/buy_menu/buy_menu.tscn
+#: places/lobby/lobby.tscn places/lobby/buy_menu/buy_menu.tscn
 msgid "Buy"
 msgstr "Satın Al"
 
 #: places/lobby/lobby.tscn
 msgid "Talk"
 msgstr "Konuş"
-
-#: places/lobby/lobby.tscn
-#: places/lobby/lobby.gd
-msgid "Arcade"
-msgstr "Oyun Salonu"
 
 #: places/lobby/lobby.tscn
 msgid "Backpack"
@@ -1256,33 +1429,45 @@ msgid "A free/libre fast-paced arcade collection of mini-games."
 msgstr "Ücretsiz/özgür, hızlı tempolu bir mini oyunlar koleksiyonu."
 
 #: places/lobby/about_modal/about_modal.gd
-msgid "This program is [url=%s]free software[/url]: you can redistribute it and/or modify it under the terms of the [url=%s]GNU General Public License[/url] as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version."
+msgid ""
+"This program is [url=%s]free software[/url]: you can redistribute it and/or "
+"modify it under the terms of the [url=%s]GNU General Public License[/url] as "
+"published by the Free Software Foundation, either version 3 of the License, "
+"or (at your option) any later version."
 msgstr ""
 "Bu program [url=%s]ücretsiz yazılımdır[/url]: bunu, Free Software Foundation "
 "tarafından yayımlanan [url=%s]GNU Genel Kamu Lisansı[/url] şartları altında "
-"yeniden dağıtabilir ve/veya değiştirebilirsiniz; lisansın 3. sürümü veya ("
-"seçiminize bağlı olarak) herhangi bir sonraki sürüm."
+"yeniden dağıtabilir ve/veya değiştirebilirsiniz; lisansın 3. sürümü veya "
+"(seçiminize bağlı olarak) herhangi bir sonraki sürüm."
 
 #: places/lobby/about_modal/about_modal.gd
-msgid "The source code and assets can be found in its [url=%s]repository[/url]."
+msgid ""
+"The source code and assets can be found in its [url=%s]repository[/url]."
 msgstr "Kaynak kodu ve varlıklar [url=%s]depo[/url] içinde bulunabilir."
 
 #: places/lobby/about_modal/about_modal.gd
-msgid "Librerama is not just free as in [i]freedom[/i], but also free as in [i]free of charge[/i], so donations are very much welcomed!"
+msgid ""
+"Librerama is not just free as in [i]freedom[/i], but also free as in [i]free "
+"of charge[/i], so donations are very much welcomed!"
 msgstr ""
 "Librerama sadece [i]özgürlük[/i] anlamında değil, aynı zamanda [i]ücret "
 "talep etmeyen[/i] anlamında da ücretsizdir, bu yüzden bağışlarınız çok "
 "memnuniyetle karşılanır!"
 
 #: places/lobby/about_modal/about_modal.gd
-msgid "You can donate to me via [url=%s]Liberapay[/url]. The money will be used to help me put more work not just into this game, but also my general work in free/libre gaming."
+msgid ""
+"You can donate to me via [url=%s]Liberapay[/url]. The money will be used to "
+"help me put more work not just into this game, but also my general work in "
+"free/libre gaming."
 msgstr ""
 "Bana [url=%s]Liberapay[/url] aracılığıyla bağış yapabilirsiniz. Bu para, "
 "yalnızca bu oyuna değil, aynı zamanda ücretsiz/özgür oyun alanındaki genel "
 "çalışmalarımı desteklemek için kullanılacaktır."
 
 #: places/lobby/about_modal/about_modal.gd
-msgid "The wonderful people listed below offered sizable contributions to the game. Make sure to check them out."
+msgid ""
+"The wonderful people listed below offered sizable contributions to the game. "
+"Make sure to check them out."
 msgstr ""
 "Aşağıda listelenen harika insanlar, oyuna önemli katkılarda bulundular. "
 "Onları kontrol etmeyi unutmayın."
@@ -1324,11 +1509,17 @@ msgid "Spanish"
 msgstr "İspanyolca"
 
 #: places/lobby/about_modal/about_modal.gd
+msgid "Turkish"
+msgstr ""
+
+#: places/lobby/about_modal/about_modal.gd
 msgid "• %s"
 msgstr "• %s"
 
 #: places/lobby/about_modal/about_modal.gd
-msgid "For the licenses of the third-party components used by the nanogames themselves, check their respective \"About\" information."
+msgid ""
+"For the licenses of the third-party components used by the nanogames "
+"themselves, check their respective \"About\" information."
 msgstr ""
 "Nano oyunların kendilerinde kullanılan üçüncü taraf bileşenlerinin "
 "lisansları için, ilgili “Hakkında” bilgilerine bakın."
@@ -1343,11 +1534,23 @@ msgstr ""
 "Bu, size her zaman yardımcı olmaktan mutlu olacak şekilde programlanmıştır!"
 
 #: places/lobby/assistants/placeholder/dialog.json
-msgid "Remember to take breaks from time to time, about [color=#46323232][i]print(SUGGESTED_TIME)[/i][/color] [color=#c35e5e][shake rate=5 level=10]ERROR: Value is NaN.[/shake][/color] minutes is ideal."
+#, fuzzy
+#| msgid ""
+#| "Remember to take breaks from time to time, about [color=#46323232]"
+#| "[i]print(SUGGESTED_TIME)[/i][/color] [color=#c35e5e][shake rate=5 "
+#| "level=10]ERROR: Value is NaN.[/shake][/color] minutes is ideal."
+msgid ""
+"Remember to take breaks from time to time, about "
+"[comment]print(SUGGESTED_TIME)[/comment] [error]ERROR: Value is NaN.[/error] "
+"minutes is ideal."
 msgstr ""
 "Ara sıra, yaklaşık [color=#46323232][i]print(SUGGESTED_TIME)[/i][/color] "
 "[color=#c35e5e][shake rate=5 level=10]HATA: Değer NaN.[/shake][/color] "
 "dakika kadar mola vermeyi unutmayın; bu idealdir."
+
+#: places/lobby/assistants/placeholder/dialog.json
+msgid "You have been playing for [minutes] minutes."
+msgstr ""
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid "This also accepts rudeness as input for feedback. Thank you!"
@@ -1356,10 +1559,25 @@ msgstr ""
 "ederim!"
 
 #: places/lobby/assistants/placeholder/dialog.json
+msgid "[error]ERROR: Object \"client\" is Null.[/error]"
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+msgid "Such eagerness for [fun]F U N[/fun]..."
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+#, fuzzy
+#| msgid ""
+#| "[color=#46323232][i]if not clients.has(client_new):\n"
+#| "\twelcome_new()[/i][/color]\n"
+#| "Welcome to the Librerama arcade, new customer! This will be your "
+#| "attendant for today."
 msgid ""
-"[color=#46323232][i]if not clients.has(client_new):\n"
-"\twelcome_new()[/i][/color]\n"
-"Welcome to the Librerama arcade, new customer! This will be your attendant for today."
+"[comment]if not clients.has(client_new):\n"
+"\twelcome_new()[/comment]\n"
+"Welcome to the Librerama arcade, new customer! This will be your attendant "
+"for today."
 msgstr ""
 "[color=#46323232][i]if not clients.has(client_new):\n"
 "\twelcome_new()[/i][/color]\n"
@@ -1367,55 +1585,102 @@ msgstr ""
 "olacak olan budur."
 
 #: places/lobby/assistants/placeholder/dialog.json
-msgid "This is replacing our usual staff due to [color=#46323232][i]print(REPLACEMENT_REASON)[/i][/color] [color=#c35e5e][shake rate=5 level=10]ERROR: Value is Null.[/shake][/color]"
+#, fuzzy
+#| msgid ""
+#| "This is replacing our usual staff due to [color=#46323232]"
+#| "[i]print(REPLACEMENT_REASON)[/i][/color] [color=#c35e5e][shake rate=5 "
+#| "level=10]ERROR: Value is Null.[/shake][/color]"
+msgid ""
+"This is replacing our usual staff due to [comment]print(REPLACEMENT_REASON)[/"
+"comment] [error]ERROR: Value is Null.[/error]"
 msgstr ""
-"Bu, [color=#46323232][i]print(REPLACEMENT_REASON)[/i][/color] "
-"[color=#c35e5e][shake rate=5 level=10]HATA: Değer Null.[/shake][/color] "
-"nedeniyle mevcut personelimizi değiştirmektedir."
+"Bu, [color=#46323232][i]print(REPLACEMENT_REASON)[/i][/color] [color=#c35e5e]"
+"[shake rate=5 level=10]HATA: Değer Null.[/shake][/color] nedeniyle mevcut "
+"personelimizi değiştirmektedir."
 
 #: places/lobby/assistants/placeholder/dialog.json
-msgid "We have a selection of multiple nanogames (mini-games) for you to enjoy, each a challenge of their own."
+msgid ""
+"We have a selection of multiple nanogames (mini-games) for you to enjoy, "
+"each a challenge of their own."
 msgstr ""
 "Keyif almanız için birçok nano oyun (mini oyun) seçeneğimiz var; her biri "
 "kendi zorluğuna sahip."
 
 #: places/lobby/assistants/placeholder/dialog.json
-msgid "You'll be given completely free of charge [color=#46323232][i]print(nanogame_count)[/i][/color] [b]6[/b] nanogames to start with."
+#, fuzzy
+#| msgid ""
+#| "You'll be given completely free of charge [color=#46323232]"
+#| "[i]print(nanogame_count)[/i][/color] [b]6[/b] nanogames to start with."
+msgid ""
+"You'll be given completely free of charge [comment]print(nanogame_count)[/"
+"comment] [b]6[/b] nanogames to start with."
 msgstr ""
-"Size tamamen ücretsiz olarak "
-"[color=#46323232][i]print(nanogame_count)[/i][/color] [b]6[/b] nano oyun "
-"verilecektir."
+"Size tamamen ücretsiz olarak [color=#46323232][i]print(nanogame_count)[/i][/"
+"color] [b]6[/b] nano oyun verilecektir."
 
 #: places/lobby/assistants/placeholder/dialog.json
-msgid "More nanogames and other niceties can be acquired through this at any time (extra costs apply)."
+msgid ""
+"More nanogames and other niceties can be acquired through this at any time "
+"(extra costs apply)."
 msgstr ""
 "Daha fazla nano oyun ve diğer güzellikler, bunun aracılığıyla herhangi bir "
 "zamanda edinilebilir (ek ücretler uygulanır)."
 
 #: places/lobby/assistants/placeholder/dialog.json
-msgid "Please direct yourself to one of our arcade machines, so we can begin the [b][wave freq=3][rainbow freq=0.4]F U N[/rainbow][/wave][/b]!"
+#, fuzzy
+#| msgid ""
+#| "Please direct yourself to one of our arcade machines, so we can begin the "
+#| "[b][wave freq=3][rainbow freq=0.4]F U N[/rainbow][/wave][/b]!"
+msgid ""
+"Please direct yourself to one of our arcade machines, so we can begin the "
+"[fun]F U N[/fun]!"
 msgstr ""
-"Lütfen oyun makinelerimizden birine yönelin, böylece [b][wave freq=3]["
-"rainbow freq=0.4]E N J O Y[/rainbow][/wave][/b]’e başlayabiliriz!"
+"Lütfen oyun makinelerimizden birine yönelin, böylece [b][wave freq=3]"
+"[rainbow freq=0.4]E N J O Y[/rainbow][/wave][/b]’e başlayabiliriz!"
 
 #: places/lobby/assistants/placeholder/dialog.json
-msgid "Comeback whenever your [b][wave freq=3][rainbow freq=0.4]F U N[/rainbow][/wave][/b] needs a recharge!"
+#, fuzzy
+#| msgid ""
+#| "Comeback whenever your [b][wave freq=3][rainbow freq=0.4]F U N[/rainbow][/"
+#| "wave][/b] needs a recharge!"
+msgid "Comeback whenever your [fun]F U N[/fun] needs a recharge!"
 msgstr ""
-"İhtiyacın olduğunda [b][wave freq=3][rainbow freq=0.4]E N E R J "
-"İ[/rainbow][/wave][/b] yenilemek için geri dönebilirsin!"
+"İhtiyacın olduğunda [b][wave freq=3][rainbow freq=0.4]E N E R J İ[/rainbow][/"
+"wave][/b] yenilemek için geri dönebilirsin!"
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid "This hopes its service were of decent quality."
 msgstr "Bu, hizmetinin makul kalitede olduğunu umuyor."
 
 #: places/lobby/assistants/placeholder/dialog.json
-msgid "Let the [b][wave freq=3][rainbow freq=0.4]F U N[/rainbow][/wave][/b] procedure commence!"
+#, fuzzy
+#| msgid ""
+#| "Let the [b][wave freq=3][rainbow freq=0.4]F U N[/rainbow][/wave][/b] "
+#| "procedure commence!"
+msgid "Let the [fun]F U N[/fun] procedure commence!"
 msgstr ""
 "[b][wave freq=3][rainbow freq=0.4]E N E R J İ[/rainbow][/wave][/b] süreci "
 "başlasın!"
 
 #: places/lobby/assistants/placeholder/dialog.json
-msgid "This hopes you enjoy the new [color=#46323232][i]print(product_name)[/i][/color] [color=#c35e5e][shake rate=5 level=10]ERROR: Value is Int.[/shake][/color] you purchased!"
+msgid "This asks you to enjoy yourself, dear customer."
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+msgid ""
+"Our nanogame collection will keep you entertained for more than "
+"[comment]print(randi() % 100)[/comment] [randi=100] hours!"
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+#, fuzzy
+#| msgid ""
+#| "This hopes you enjoy the new [color=#46323232][i]print(product_name)[/i][/"
+#| "color] [color=#c35e5e][shake rate=5 level=10]ERROR: Value is Int.[/shake]"
+#| "[/color] you purchased!"
+msgid ""
+"This hopes you enjoy the new [comment]print(product_name)[/comment] "
+"[error]ERROR: Value is Int.[/error] you purchased!"
 msgstr ""
 "Bu, satın aldığın yeni [color=#46323232][i]print(product_name)[/i][/color] "
 "[color=#c35e5e][shake rate=5 level=10]HATA: Değer tam sayı.[/shake][/color] "
@@ -1423,8 +1688,23 @@ msgstr ""
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid ""
-"[color=#46323232][ [color=#98fb98]OK[/color] ] Started System.\n"
-"[ [color=#98fb98]OK[/color] ] Loaded Dialog.[/color]\n"
+"Remember that tickets do not expire, but don't let this stop you from "
+"frivolously spending them."
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+msgid "You're going to have so much [fun]F U N[/fun] with this!"
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+#, fuzzy
+#| msgid ""
+#| "[color=#46323232][ [color=#98fb98]OK[/color] ] Started System.\n"
+#| "[ [color=#98fb98]OK[/color] ] Loaded Dialog.[/color]\n"
+#| "Hello there, dear customer! This will be your attendant for today."
+msgid ""
+"[comment][ [color=#98fb98]OK[/color] ] Started System.\n"
+"[ [color=#98fb98]OK[/color] ] Loaded Dialog.[/comment]\n"
 "Hello there, dear customer! This will be your attendant for today."
 msgstr ""
 "[color=#46323232][ [color=#98fb98]TAMAM[/color] ] Sistemi Başlattı.\n"
@@ -1432,7 +1712,9 @@ msgstr ""
 "Merhaba, değerli müşteri! Bugün size yardımcı olacak olan benim."
 
 #: places/lobby/assistants/placeholder/dialog.json
-msgid "This is programmed to inform and remind you that [b]Librerama[/b] is [b]free software[/b]."
+msgid ""
+"This is programmed to inform and remind you that [b]Librerama[/b] is [b]free "
+"software[/b]."
 msgstr ""
 "Bu, size [b]Librerama[/b]’nın [b]ücretsiz bir yazılım[/b] olduğunu bildirmek "
 "ve hatırlatmak üzere programlanmıştır."
@@ -1452,21 +1734,98 @@ msgstr ""
 "[b]3.[/b] Daha da geliştirilebilir."
 
 #: places/lobby/assistants/placeholder/dialog.json
-msgid "Said code and assets can be viewed and acquired in its [url=https://codeberg.org/Librerama/librerama]online repository[/url]."
+msgid ""
+"Said code and assets can be viewed and acquired in its [url=https://"
+"codeberg.org/Librerama/librerama]online repository[/url]."
 msgstr ""
 "Bu kod ve varlıklar, [url=https://codeberg.org/Librerama/librerama]çevrimiçi "
 "deposunda[/url] görüntülenebilir ve edinilebilir."
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid ""
-"[color=#46323232]if clients.has(client_new):\n"
-"\twelcome()[/color]\n"
-"Welcome once again to the Librerama arcade, dear customer! This will be your attendant for today."
+"Identified a bug? If so, this cheers you on at your possible career path as "
+"an entomologist."
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+#, fuzzy
+#| msgid ""
+#| "Said code and assets can be viewed and acquired in its [url=https://"
+#| "codeberg.org/Librerama/librerama]online repository[/url]."
+msgid ""
+"But in case it was a [i]game[/i] bug, then please open a report in our "
+"[url=https://codeberg.org/Librerama/librerama/issues]issue tracker[/url]."
+msgstr ""
+"Bu kod ve varlıklar, [url=https://codeberg.org/Librerama/librerama]çevrimiçi "
+"deposunda[/url] görüntülenebilir ve edinilebilir."
+
+#: places/lobby/assistants/placeholder/dialog.json
+msgid ""
+"Please make the report detailed, and check first if the issue wasn't already "
+"reported or fixed."
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+msgid ""
+"But do not worry, Librerama prouds itself for it code quality, making bugs a "
+"rare occur[error]ERROR: String surpassed character limit.[/error]"
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+msgid ""
+"Did having [fun]F U N[/fun] with our nanogames sparked a flash of criativity "
+"within you? Then this asks why not create some of your own?"
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+msgid ""
+"Librerama supports [b]community nanogames[/b], allowing you to create and "
+"play nanogames by you and others that are not you!"
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+#, fuzzy
+#| msgid ""
+#| "Said code and assets can be viewed and acquired in its [url=https://"
+#| "codeberg.org/Librerama/librerama]online repository[/url]."
+msgid ""
+"You can find more about how to do so in our [url=https://codeberg.org/"
+"Librerama/librerama/wiki/?action=_pages]only repository's wiki[/url]."
+msgstr ""
+"Bu kod ve varlıklar, [url=https://codeberg.org/Librerama/librerama]çevrimiçi "
+"deposunda[/url] görüntülenebilir ve edinilebilir."
+
+#: places/lobby/assistants/placeholder/dialog.json
+msgid ""
+"[i]Disclaimer: knowledge of programming using the Godot Engine pre-required."
+"[/i]"
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+#, fuzzy
+#| msgid ""
+#| "[color=#46323232]if clients.has(client_new):\n"
+#| "\twelcome()[/color]\n"
+#| "Welcome once again to the Librerama arcade, dear customer! This will be "
+#| "your attendant for today."
+msgid ""
+"[comment]if clients.has(client_new):\n"
+"\twelcome()[/comment]\n"
+"Welcome once again to the Librerama arcade, dear customer! This will be your "
+"attendant for today."
 msgstr ""
 "[color=#46323232]if clients.has(client_new):\n"
 "\twelcome()[/color]\n"
 "Bir kez daha Librerama oyun salonuna hoş geldiniz, değerli müşteri! Bugün "
 "size yardımcı olacak olan benim."
+
+#: places/lobby/assistants/placeholder/dialog.json
+msgid ""
+"[comment]if clients.has(client_new):\n"
+"\twelcome()[/comment]\n"
+"Welcome back, [comment]print(client_new.name)[/comment] [PLACEHOLDER]! This "
+"is here to assist you."
+msgstr ""
 
 #: places/lobby/buy_menu/buy_menu.tscn
 msgid "Nanogames"
@@ -1484,7 +1843,8 @@ msgstr "Temalar"
 msgid ""
 "[center][b]Confirm Purchase[/b][/center]\n"
 "\n"
-"Do you want to buy [b]\"%s\"[/b] for the price of [b]%d[/b] tickets? This will leave you with [b]%s[/b] tickets to spare."
+"Do you want to buy [b]\"%s\"[/b] for the price of [b]%d[/b] tickets? This "
+"will leave you with [b]%s[/b] tickets to spare."
 msgstr ""
 "[center][b]Satın Alma Onayı[/b][/center]\n"
 "\n"
@@ -1552,6 +1912,10 @@ msgid "Drag and Drop"
 msgstr "Tut ve Bırak"
 
 #: places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
+msgid "Flippers"
+msgstr ""
+
+#: places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
 #: nanogame_player/translation_extract.json
 msgid "Objective"
 msgstr "Amaç"
@@ -1560,21 +1924,6 @@ msgstr "Amaç"
 #: nanogame_player/translation_extract.json
 msgid "Survival"
 msgstr "Hayatta Kalma"
-
-#: nanogames/swatter_swindler/nanogame.json
-msgid "Swatter Swindler"
-msgstr "Sinek Avcısı Dolandırıcı"
-
-#: nanogames/swatter_swindler/nanogame.json
-msgid "Finding difficult to hit the target when swatting flies? Then be the little nuisance for a change, and fly around to avoid the incoming swatter. Wait, this place feels kinda familiar."
-msgstr ""
-"Sinekleri avlarken hedefi tutturmakta zorlanıyor musun? O halde bir "
-"değişiklik yap ve sinek gibi etrafta uçarak yaklaşan sineklikten kaç. Dur, "
-"bu yer bir şekilde tanıdık geliyor."
-
-#: nanogames/swatter_swindler/nanogame.json
-msgid "Fly"
-msgstr "Sinek"
 
 #: modals/settings_modal/translation_extract.json
 msgid "Bottom Action"
@@ -1635,3 +1984,19 @@ msgstr "Halka Açık Alan Adı"
 #: nanogame_player/translation_extract.json
 msgid "Unknown"
 msgstr "Bilinmeyen"
+
+#~ msgid ""
+#~ "When you press the [b]\"Play\"[/b] button, this screen will appear. Here "
+#~ "you will [b]pick the nanogames you want to play[/b] (all boxes on the "
+#~ "right need to be filled), then press the top-right button to begin.\n"
+#~ "\n"
+#~ "[center][img]res://places/arcade_machine/tutorial/_assets/"
+#~ "selecting_nanogames.png[/img][/center]"
+#~ msgstr ""
+#~ "[b]“Oyna”[/b] butonuna bastığınızda, bu ekran açılacaktır. Burada "
+#~ "[b]oynamak istediğiniz nano oyunları seçeceksiniz[/b] (sağdaki tüm "
+#~ "kutular doldurulmalıdır), ardından başlamak için sağ üstteki butona "
+#~ "basın.\n"
+#~ "\n"
+#~ "[center][img]res://places/arcade_machine/tutorial/_assets/"
+#~ "selecting_nanogames.png[/img][/center]"

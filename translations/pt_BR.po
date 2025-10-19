@@ -2,8 +2,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Librerama\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2024-07-21 13:54+0000\n"
-"Last-Translator: Yeldham <Yeldham@users.noreply.translate.codeberg.org>\n"
+"PO-Revision-Date: 2024-11-14 01:07+0000\n"
+"Last-Translator: Barrette4138 "
+"<Barrette4138@users.noreply.translate.codeberg.org>\n"
 "Language-Team: Portuguese (Brazil) <https://translate.codeberg.org/projects/"
 "librerama/librerama/pt_BR/>\n"
 "Language: pt_BR\n"
@@ -11,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.6.2\n"
+"X-Generator: Weblate 5.8.1\n"
 
 #: modals/modal/modal.tscn
 msgid "Cancel"
@@ -99,6 +100,16 @@ msgid "Action:"
 msgstr "Ação:"
 
 #: modals/settings_modal/settings_modal.tscn
+msgid "Flipper Left:"
+msgstr ""
+
+#: modals/settings_modal/settings_modal.tscn
+#, fuzzy
+#| msgid "Right:"
+msgid "Flipper Right:"
+msgstr "Direita:"
+
+#: modals/settings_modal/settings_modal.tscn
 msgid "Everything:"
 msgstr "Tudo:"
 
@@ -134,7 +145,7 @@ msgstr "Pressione o novo controle desejado em seu teclado."
 
 #: modals/settings_modal/input_modal/input_modal.gd
 msgid "Is this the new desired input?"
-msgstr ""
+msgstr "Este é o novo input desejado?"
 
 #: modals/settings_modal/input_modal/input_modal.gd
 msgid "[Invalid Input]"
@@ -174,7 +185,7 @@ msgstr "Cronômetro"
 msgid "Ballkeep"
 msgstr "Guarda-Bola"
 
-#: nanogames/ballkeep/nanogame.json
+#: nanogames/ballkeep/nanogame.json nanogames/fliperama/nanogame.json
 msgid "KEEP IN!"
 msgstr "MANTENHA!"
 
@@ -301,6 +312,52 @@ msgstr "Synth"
 #: nanogames/digital_warp/nanogame.json
 msgid "Virtual"
 msgstr "Virtual"
+
+#: nanogames/file_organizer/nanogame.json
+msgid "File Organizer"
+msgstr ""
+
+#: nanogames/file_organizer/nanogame.json
+msgid "ORGANIZE!"
+msgstr ""
+
+#: nanogames/file_organizer/nanogame.json
+msgid ""
+"Hard to be productive with a desktop this messy. Put those files in their "
+"respective folders, so you can at least stay organized while procrastinating."
+msgstr ""
+
+#: nanogames/file_organizer/nanogame.json
+msgid "Desktop"
+msgstr ""
+
+#: nanogames/file_organizer/nanogame.json
+msgid "Folder"
+msgstr ""
+
+#: nanogames/file_organizer/nanogame.json
+msgid "KDE"
+msgstr ""
+
+#: nanogames/file_organizer/nanogame.json
+msgid "OS"
+msgstr ""
+
+#: nanogames/fliperama/nanogame.json
+msgid "Fliperama"
+msgstr ""
+
+#: nanogames/fliperama/nanogame.json
+msgid ""
+"In Brazil, \"fliperama\" was an old term for arcade machines and their "
+"venues, with \"fliper\" coming from the flippers in pinball, the ones you "
+"will be using to keep that ball from falling into the pit."
+msgstr ""
+
+#: nanogames/fliperama/nanogame.json places/lobby/lobby.tscn
+#: places/lobby/lobby.gd
+msgid "Arcade"
+msgstr "Fliperama"
 
 #: nanogames/gadget_inspection/nanogame.json
 msgid "Gadget Inspection"
@@ -518,8 +575,13 @@ msgid "PUNCH!"
 msgstr "SOQUE!"
 
 #: nanogames/punchbag_wallop/nanogame.json
+#, fuzzy
+#| msgid ""
+#| "Give those punching bags a good ol' pummeling by mashing the action "
+#| "button till they're torn apart! Careful though, some of them can swing in "
+#| "unexpected ways."
 msgid ""
-"Give those punching bags a good ol' pummeling by mashing the action button "
+"Give those punching bags a good ol' pummeling by pressing the action button "
 "till they're torn apart! Careful though, some of them can swing in "
 "unexpected ways."
 msgstr ""
@@ -613,6 +675,24 @@ msgstr "Atenção"
 #: nanogames/suitcase_by_case/nanogame.json
 msgid "Baggage"
 msgstr "Bagagem"
+
+#: nanogames/swatter_swindler/nanogame.json
+msgid "Swatter Swindler"
+msgstr "Golpista de Swatting"
+
+#: nanogames/swatter_swindler/nanogame.json
+msgid ""
+"Finding difficult to hit the target when swatting flies? Then be the little "
+"nuisance for a change, and fly around to avoid the incoming swatter. Wait, "
+"this place feels kinda familiar."
+msgstr ""
+"Está tendo dificuldade em acertar o alvo ao espantar moscas? Então, seja a "
+"pequena inconveniência por um tempo e voe ao redor para evitar o espanta-"
+"moscas que vem em sua direção. Espere, este lugar parece meio familiar."
+
+#: nanogames/swatter_swindler/nanogame.json
+msgid "Fly"
+msgstr "Mosca"
 
 #: nanogames/thing_factory/nanogame.json
 msgid "Thing Factory"
@@ -920,18 +1000,22 @@ msgstr ""
 "preenchido, tudo é randomizado."
 
 #: places/arcade_machine/nanogame_collection/nanogame_collection.tscn
+#: places/lobby/buy_menu/submenus/nanogames/specific_modal/specific_modal.tscn
 msgid "Go to first page."
 msgstr "Ir para a primeira página."
 
 #: places/arcade_machine/nanogame_collection/nanogame_collection.tscn
+#: places/lobby/buy_menu/submenus/nanogames/specific_modal/specific_modal.tscn
 msgid "Go to previous page."
 msgstr "Ir para a página anterior."
 
 #: places/arcade_machine/nanogame_collection/nanogame_collection.tscn
+#: places/lobby/buy_menu/submenus/nanogames/specific_modal/specific_modal.tscn
 msgid "Go to next page."
 msgstr "Ir para a próxima página."
 
 #: places/arcade_machine/nanogame_collection/nanogame_collection.tscn
+#: places/lobby/buy_menu/submenus/nanogames/specific_modal/specific_modal.tscn
 msgid "Go to last page."
 msgstr "Ir para a última página."
 
@@ -942,9 +1026,8 @@ msgid ""
 "[b]•[/b] Nanogames will be filtered from the keywords typed. A result is "
 "valid if the name, kickoff, tags, or author matches it.\n"
 "\n"
-"[b]•[/b] Multiple keywords can be used by separating words with \"[b],[/"
-"b]\". Any result that contains at least one of them will be valid by "
-"default.\n"
+"[b]•[/b] Multiple keywords can be used by separating words with \"[b],[/b]"
+"\". Any result that contains at least one of them will be valid by default.\n"
 "\n"
 "[b]•[/b] Putting \"[b]-[/b]\" at the start of a keyword will make results "
 "containing it be ignored.\n"
@@ -1142,26 +1225,32 @@ msgstr ""
 
 #: places/arcade_machine/tutorial/tutorial.tscn
 msgid ""
-"When you press the [b]\"Play\"[/b] button, this screen will appear. Here you "
-"will [b]pick the nanogames you want to play[/b] (all boxes on the right need "
-"to be filled), then press the top-right button to begin.\n"
+"On the arcade menu, you have two ways to start playing:\n"
 "\n"
-"[center][img]res://places/arcade_machine/tutorial/_assets/"
-"selecting_nanogames.png[/img][/center]"
+"[ul]\n"
+" [b]Quickplay:[/b] Immediately start playing with whatever nanogames are "
+"available.\n"
+" [b]Collection:[/b] Will show you a menu with all nanogames that are "
+"currently available to you to choose manually.\n"
+"[/ul]\n"
+"\n"
+"[b]It's recommended to go with \"Quickplay\" at first[/b], but whichever "
+"option you prefer, will later take you to the game screen..."
 msgstr ""
-"Quando você apertar o botão [b]\"Jogar\"[/b], esta tela aparecerá. Aqui você "
-"[b]escolherá os nanojogos que você quer jogar[/b] (todas as caixas na "
-"direita precisam ser preenchidas), e então pressione o botão no canto "
-"superior direito para começar.\n"
-"\n"
-"[center][img]res://places/arcade_machine/tutorial/_assets/"
-"selecting_nanogames.png[/img][/center]"
 
 #: places/arcade_machine/tutorial/tutorial.tscn
+#, fuzzy
+#| msgid ""
+#| "Now the game truly begins! Each time [b]you will be shown what nanogame "
+#| "is coming next and its objective[/b]. The nanogames only last for a few "
+#| "seconds, so you need to think on your feet!\n"
+#| "\n"
+#| "[center][img]res://places/arcade_machine/tutorial/_assets/kickoff.png[/"
+#| "img][/center]"
 msgid ""
-"Now the game truly begins! Each time [b]you will be shown what nanogame is "
-"coming next and its objective[/b]. The nanogames only last for a few "
-"seconds, so you need to think on your feet!\n"
+"...And now the game truly begins! Each time [b]you will be shown what "
+"nanogame is coming next and its objective[/b]. The nanogames only last for a "
+"few seconds, so you need to think on your feet!\n"
 "\n"
 "[center][img]res://places/arcade_machine/tutorial/_assets/kickoff.png[/img][/"
 "center]"
@@ -1183,8 +1272,8 @@ msgid ""
 "scores. Speed and energy decrease when you lose nanogames, and [b]if your "
 "energy reaches 0, the game is over[/b].\n"
 "\n"
-"[center][img]res://places/arcade_machine/tutorial/_assets/status_indicators."
-"png[/img][/center]"
+"[center][img]res://places/arcade_machine/tutorial/_assets/"
+"status_indicators.png[/img][/center]"
 msgstr ""
 "Depois de vencer (ou perder) um nanojogo, preste atenção aos indicadores no "
 "topo. Eles indicam, respectivamente: a [b]dificuldade[/b], [b]velocidade[/"
@@ -1194,8 +1283,8 @@ msgstr ""
 "significa pontuações mais altas. A velocidade e a energia diminui quando "
 "você perde nanojogos, e [b]se a sua energia chegar a 0, o jogo acaba[/b].\n"
 "\n"
-"[center][img]res://places/arcade_machine/tutorial/_assets/status_indicators."
-"png[/img][/center]"
+"[center][img]res://places/arcade_machine/tutorial/_assets/"
+"status_indicators.png[/img][/center]"
 
 #: places/arcade_machine/tutorial/tutorial.tscn
 msgid ""
@@ -1263,10 +1352,6 @@ msgstr "Comprar"
 #: places/lobby/lobby.tscn
 msgid "Talk"
 msgstr "Conversar"
-
-#: places/lobby/lobby.tscn places/lobby/lobby.gd
-msgid "Arcade"
-msgstr "Fliperama"
 
 #: places/lobby/lobby.tscn
 msgid "Backpack"
@@ -1370,6 +1455,10 @@ msgid "Spanish"
 msgstr "Espanhol"
 
 #: places/lobby/about_modal/about_modal.gd
+msgid "Turkish"
+msgstr ""
+
+#: places/lobby/about_modal/about_modal.gd
 msgid "• %s"
 msgstr "• %s"
 
@@ -1390,23 +1479,46 @@ msgid "This is programmed to be happy in helping you at any time!"
 msgstr "Isto é programado para ficar feliz em ajudar você a qualquer momento!"
 
 #: places/lobby/assistants/placeholder/dialog.json
+#, fuzzy
+#| msgid ""
+#| "Remember to take breaks from time to time, about [color=#46323232]"
+#| "[i]print(SUGGESTED_TIME)[/i][/color] [color=#c35e5e][shake rate=5 "
+#| "level=10]ERROR: Value is NaN.[/shake][/color] minutes is ideal."
 msgid ""
-"Remember to take breaks from time to time, about [color=#46323232]"
-"[i]print(SUGGESTED_TIME)[/i][/color] [color=#c35e5e][shake rate=5 "
-"level=10]ERROR: Value is NaN.[/shake][/color] minutes is ideal."
+"Remember to take breaks from time to time, about "
+"[comment]print(SUGGESTED_TIME)[/comment] [error]ERROR: Value is NaN.[/error] "
+"minutes is ideal."
 msgstr ""
 "Lembre-se de dar pausas de vez em quando, cerca de [color=#46323232]"
 "[i]print(SUGGESTED_TIME)[/i][/color] [color=#c35e5e][shake rate=5 "
 "level=10]ERROR: Value is NaN.[/shake][/color] minutos é o ideal."
 
 #: places/lobby/assistants/placeholder/dialog.json
+msgid "You have been playing for [minutes] minutes."
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
 msgid "This also accepts rudeness as input for feedback. Thank you!"
 msgstr "Isto também aceita grosseria como forma de feedback. Obrigado!"
 
 #: places/lobby/assistants/placeholder/dialog.json
+msgid "[error]ERROR: Object \"client\" is Null.[/error]"
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+msgid "Such eagerness for [fun]F U N[/fun]..."
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+#, fuzzy
+#| msgid ""
+#| "[color=#46323232][i]if not clients.has(client_new):\n"
+#| "\twelcome_new()[/i][/color]\n"
+#| "Welcome to the Librerama arcade, new customer! This will be your "
+#| "attendant for today."
 msgid ""
-"[color=#46323232][i]if not clients.has(client_new):\n"
-"\twelcome_new()[/i][/color]\n"
+"[comment]if not clients.has(client_new):\n"
+"\twelcome_new()[/comment]\n"
 "Welcome to the Librerama arcade, new customer! This will be your attendant "
 "for today."
 msgstr ""
@@ -1416,10 +1528,14 @@ msgstr ""
 "por hoje."
 
 #: places/lobby/assistants/placeholder/dialog.json
+#, fuzzy
+#| msgid ""
+#| "This is replacing our usual staff due to [color=#46323232]"
+#| "[i]print(REPLACEMENT_REASON)[/i][/color] [color=#c35e5e][shake rate=5 "
+#| "level=10]ERROR: Value is Null.[/shake][/color]"
 msgid ""
-"This is replacing our usual staff due to [color=#46323232]"
-"[i]print(REPLACEMENT_REASON)[/i][/color] [color=#c35e5e][shake rate=5 "
-"level=10]ERROR: Value is Null.[/shake][/color]"
+"This is replacing our usual staff due to [comment]print(REPLACEMENT_REASON)[/"
+"comment] [error]ERROR: Value is Null.[/error]"
 msgstr ""
 "Isto está substituindo nossa equipe habitual devido a [color=#46323232]"
 "[i]print(REPLACEMENT_REASON)[/i][/color] [color=#c35e5e][shake rate=5 "
@@ -1434,9 +1550,13 @@ msgstr ""
 "cada um com um desafio próprio."
 
 #: places/lobby/assistants/placeholder/dialog.json
+#, fuzzy
+#| msgid ""
+#| "You'll be given completely free of charge [color=#46323232]"
+#| "[i]print(nanogame_count)[/i][/color] [b]6[/b] nanogames to start with."
 msgid ""
-"You'll be given completely free of charge [color=#46323232]"
-"[i]print(nanogame_count)[/i][/color] [b]6[/b] nanogames to start with."
+"You'll be given completely free of charge [comment]print(nanogame_count)[/"
+"comment] [b]6[/b] nanogames to start with."
 msgstr ""
 "Você receberá, completamente livre de custos, [color=#46323232]"
 "[i]print(nanogame_count)[/i][/color] [b]6[/b] nanojogos para começar."
@@ -1450,18 +1570,24 @@ msgstr ""
 "momento (custos adicionais se aplicam)."
 
 #: places/lobby/assistants/placeholder/dialog.json
+#, fuzzy
+#| msgid ""
+#| "Please direct yourself to one of our arcade machines, so we can begin the "
+#| "[b][wave freq=3][rainbow freq=0.4]F U N[/rainbow][/wave][/b]!"
 msgid ""
-"Please direct yourself to one of our arcade machines, so we can begin the [b]"
-"[wave freq=3][rainbow freq=0.4]F U N[/rainbow][/wave][/b]!"
+"Please direct yourself to one of our arcade machines, so we can begin the "
+"[fun]F U N[/fun]!"
 msgstr ""
 "Por favor, dirija-se a uma de nossas máquinas de fliperama, para que "
 "possamos começar a [b][wave freq=3][rainbow freq=0.4]D I V E R S Ã O[/"
 "rainbow][/wave][/b]!"
 
 #: places/lobby/assistants/placeholder/dialog.json
-msgid ""
-"Comeback whenever your [b][wave freq=3][rainbow freq=0.4]F U N[/rainbow][/"
-"wave][/b] needs a recharge!"
+#, fuzzy
+#| msgid ""
+#| "Comeback whenever your [b][wave freq=3][rainbow freq=0.4]F U N[/rainbow][/"
+#| "wave][/b] needs a recharge!"
+msgid "Comeback whenever your [fun]F U N[/fun] needs a recharge!"
 msgstr ""
 "Volte sempre que sua [b][wave freq=3][rainbow freq=0.4]D I V E R S Ã O[/"
 "rainbow][/wave][/b] precisar de uma recarga!"
@@ -1471,18 +1597,34 @@ msgid "This hopes its service were of decent quality."
 msgstr "Isto espera que seu serviço foi de boa qualidade."
 
 #: places/lobby/assistants/placeholder/dialog.json
-msgid ""
-"Let the [b][wave freq=3][rainbow freq=0.4]F U N[/rainbow][/wave][/b] "
-"procedure commence!"
+#, fuzzy
+#| msgid ""
+#| "Let the [b][wave freq=3][rainbow freq=0.4]F U N[/rainbow][/wave][/b] "
+#| "procedure commence!"
+msgid "Let the [fun]F U N[/fun] procedure commence!"
 msgstr ""
 "Que o procedimento de [b][wave freq=3][rainbow freq=0.4]D I V E R S Ã O[/"
 "rainbow][/wave][/b] comece!"
 
 #: places/lobby/assistants/placeholder/dialog.json
+msgid "This asks you to enjoy yourself, dear customer."
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
 msgid ""
-"This hopes you enjoy the new [color=#46323232][i]print(product_name)[/i][/"
-"color] [color=#c35e5e][shake rate=5 level=10]ERROR: Value is Int.[/shake][/"
-"color] you purchased!"
+"Our nanogame collection will keep you entertained for more than "
+"[comment]print(randi() % 100)[/comment] [randi=100] hours!"
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+#, fuzzy
+#| msgid ""
+#| "This hopes you enjoy the new [color=#46323232][i]print(product_name)[/i][/"
+#| "color] [color=#c35e5e][shake rate=5 level=10]ERROR: Value is Int.[/shake]"
+#| "[/color] you purchased!"
+msgid ""
+"This hopes you enjoy the new [comment]print(product_name)[/comment] "
+"[error]ERROR: Value is Int.[/error] you purchased!"
 msgstr ""
 "Isto espera que você goste do novo [color=#46323232][i]print(product_name)[/"
 "i][/color] [color=#c35e5e][shake rate=5 level=10]ERROR: Value is Int.[/ "
@@ -1490,8 +1632,23 @@ msgstr ""
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid ""
-"[color=#46323232][ [color=#98fb98]OK[/color] ] Started System.\n"
-"[ [color=#98fb98]OK[/color] ] Loaded Dialog.[/color]\n"
+"Remember that tickets do not expire, but don't let this stop you from "
+"frivolously spending them."
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+msgid "You're going to have so much [fun]F U N[/fun] with this!"
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+#, fuzzy
+#| msgid ""
+#| "[color=#46323232][ [color=#98fb98]OK[/color] ] Started System.\n"
+#| "[ [color=#98fb98]OK[/color] ] Loaded Dialog.[/color]\n"
+#| "Hello there, dear customer! This will be your attendant for today."
+msgid ""
+"[comment][ [color=#98fb98]OK[/color] ] Started System.\n"
+"[ [color=#98fb98]OK[/color] ] Loaded Dialog.[/comment]\n"
 "Hello there, dear customer! This will be your attendant for today."
 msgstr ""
 "[color=#46323232][ [color=#98fb98]OK[/color] ] Sistema Iniciado.\n"
@@ -1522,16 +1679,82 @@ msgstr ""
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid ""
-"Said code and assets can be viewed and acquired in its [url=https://codeberg."
-"org/Librerama/librerama]online repository[/url]."
+"Said code and assets can be viewed and acquired in its [url=https://"
+"codeberg.org/Librerama/librerama]online repository[/url]."
 msgstr ""
 "Dito código e recursos podem ser visualizados e adquiridos em seu "
 "[url=https://codeberg.org/Librerama/librerama]repositório online[/url]."
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid ""
-"[color=#46323232]if clients.has(client_new):\n"
-"\twelcome()[/color]\n"
+"Identified a bug? If so, this cheers you on at your possible career path as "
+"an entomologist."
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+#, fuzzy
+#| msgid ""
+#| "Said code and assets can be viewed and acquired in its [url=https://"
+#| "codeberg.org/Librerama/librerama]online repository[/url]."
+msgid ""
+"But in case it was a [i]game[/i] bug, then please open a report in our "
+"[url=https://codeberg.org/Librerama/librerama/issues]issue tracker[/url]."
+msgstr ""
+"Dito código e recursos podem ser visualizados e adquiridos em seu "
+"[url=https://codeberg.org/Librerama/librerama]repositório online[/url]."
+
+#: places/lobby/assistants/placeholder/dialog.json
+msgid ""
+"Please make the report detailed, and check first if the issue wasn't already "
+"reported or fixed."
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+msgid ""
+"But do not worry, Librerama prouds itself for it code quality, making bugs a "
+"rare occur[error]ERROR: String surpassed character limit.[/error]"
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+msgid ""
+"Did having [fun]F U N[/fun] with our nanogames sparked a flash of criativity "
+"within you? Then this asks why not create some of your own?"
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+msgid ""
+"Librerama supports [b]community nanogames[/b], allowing you to create and "
+"play nanogames by you and others that are not you!"
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+#, fuzzy
+#| msgid ""
+#| "Said code and assets can be viewed and acquired in its [url=https://"
+#| "codeberg.org/Librerama/librerama]online repository[/url]."
+msgid ""
+"You can find more about how to do so in our [url=https://codeberg.org/"
+"Librerama/librerama/wiki/?action=_pages]only repository's wiki[/url]."
+msgstr ""
+"Dito código e recursos podem ser visualizados e adquiridos em seu "
+"[url=https://codeberg.org/Librerama/librerama]repositório online[/url]."
+
+#: places/lobby/assistants/placeholder/dialog.json
+msgid ""
+"[i]Disclaimer: knowledge of programming using the Godot Engine pre-required."
+"[/i]"
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+#, fuzzy
+#| msgid ""
+#| "[color=#46323232]if clients.has(client_new):\n"
+#| "\twelcome()[/color]\n"
+#| "Welcome once again to the Librerama arcade, dear customer! This will be "
+#| "your attendant for today."
+msgid ""
+"[comment]if clients.has(client_new):\n"
+"\twelcome()[/comment]\n"
 "Welcome once again to the Librerama arcade, dear customer! This will be your "
 "attendant for today."
 msgstr ""
@@ -1539,6 +1762,14 @@ msgstr ""
 "\twelcome()[/color]\n"
 "Boas-vindas novamente ao fliperama Librerama, caro cliente! Isto será seu "
 "atendente por hoje."
+
+#: places/lobby/assistants/placeholder/dialog.json
+msgid ""
+"[comment]if clients.has(client_new):\n"
+"\twelcome()[/comment]\n"
+"Welcome back, [comment]print(client_new.name)[/comment] [PLACEHOLDER]! This "
+"is here to assist you."
+msgstr ""
 
 #: places/lobby/buy_menu/buy_menu.tscn
 msgid "Nanogames"
@@ -1625,6 +1856,10 @@ msgid "Drag and Drop"
 msgstr "Arrastar e Soltar"
 
 #: places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
+msgid "Flippers"
+msgstr ""
+
+#: places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
 #: nanogame_player/translation_extract.json
 msgid "Objective"
 msgstr "Objetivo"
@@ -1634,52 +1869,29 @@ msgstr "Objetivo"
 msgid "Survival"
 msgstr "Sobrevivência"
 
-#: nanogames/swatter_swindler/nanogame.json
-msgid "Swatter Swindler"
-msgstr ""
-
-#: nanogames/swatter_swindler/nanogame.json
-msgid ""
-"Finding difficult to hit the target when swatting flies? Then be the little "
-"nuisance for a change, and fly around to avoid the incoming swatter. Wait, "
-"this place feels kinda familiar."
-msgstr ""
-
-#: nanogames/swatter_swindler/nanogame.json
-msgid "Fly"
-msgstr "Mosca"
-
 #: modals/settings_modal/translation_extract.json
-#, fuzzy
-#| msgid "Action"
 msgid "Bottom Action"
-msgstr "Ação"
+msgstr "Ação Inferior"
 
 #: modals/settings_modal/translation_extract.json
 msgid "Down"
 msgstr "Baixo"
 
 #: modals/settings_modal/translation_extract.json
-#, fuzzy
-#| msgid "DPAD Down"
 msgid "D-pad Down"
 msgstr "DPAD Baixo"
 
 #: modals/settings_modal/translation_extract.json
-#, fuzzy
-#| msgid "DPAD Left"
 msgid "D-pad Left"
 msgstr "DPAD Esquerda"
 
 #: modals/settings_modal/translation_extract.json
-#, fuzzy
-#| msgid "DPAD Right"
 msgid "D-pad Right"
 msgstr "DPAD Direita"
 
 #: modals/settings_modal/translation_extract.json
 msgid "D-pad Up"
-msgstr ""
+msgstr "DPAD Cima"
 
 #: modals/settings_modal/translation_extract.json
 msgid "Left"
@@ -1722,6 +1934,22 @@ msgstr "Domínio Público"
 #: nanogame_player/translation_extract.json
 msgid "Unknown"
 msgstr "Desconhecido"
+
+#~ msgid ""
+#~ "When you press the [b]\"Play\"[/b] button, this screen will appear. Here "
+#~ "you will [b]pick the nanogames you want to play[/b] (all boxes on the "
+#~ "right need to be filled), then press the top-right button to begin.\n"
+#~ "\n"
+#~ "[center][img]res://places/arcade_machine/tutorial/_assets/"
+#~ "selecting_nanogames.png[/img][/center]"
+#~ msgstr ""
+#~ "Quando você apertar o botão [b]\"Jogar\"[/b], esta tela aparecerá. Aqui "
+#~ "você [b]escolherá os nanojogos que você quer jogar[/b] (todas as caixas "
+#~ "na direita precisam ser preenchidas), e então pressione o botão no canto "
+#~ "superior direito para começar.\n"
+#~ "\n"
+#~ "[center][img]res://places/arcade_machine/tutorial/_assets/"
+#~ "selecting_nanogames.png[/img][/center]"
 
 #, fuzzy
 #~| msgid "Go to previous page."
@@ -1967,11 +2195,11 @@ msgstr "Desconhecido"
 #~ "Software Foundation, either version 3 of the License, or (at your option) "
 #~ "any later version."
 #~ msgstr ""
-#~ "Este programa é um [url=https://www.gnu.org/philosophy/free-sw."
-#~ "html]software livre[/url]: você pode redistribuí-lo e/ou modificá-lo sob "
-#~ "os termos da [url=%s]Licença Pública Geral GNU[/url], conforme publicado "
-#~ "pela Free Software Foundation, seja a versão 3 da Licença ou (a seu "
-#~ "critério) qualquer versão posterior."
+#~ "Este programa é um [url=https://www.gnu.org/philosophy/free-"
+#~ "sw.html]software livre[/url]: você pode redistribuí-lo e/ou modificá-lo "
+#~ "sob os termos da [url=%s]Licença Pública Geral GNU[/url], conforme "
+#~ "publicado pela Free Software Foundation, seja a versão 3 da Licença ou (a "
+#~ "seu critério) qualquer versão posterior."
 
 #, fuzzy
 #~ msgid ""
