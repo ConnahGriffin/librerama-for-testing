@@ -10,6 +10,8 @@
 # res://nanogames/carnival_shootout/nanogame.json
 # res://nanogames/countin_candy/nanogame.json
 # res://nanogames/digital_warp/nanogame.json
+# res://nanogames/file_organizer/nanogame.json
+# res://nanogames/fliperama/nanogame.json
 # res://nanogames/gadget_inspection/nanogame.json
 # res://nanogames/garden_thyme/nanogame.json
 # res://nanogames/gem_enchantment/nanogame.json
@@ -22,6 +24,7 @@
 # res://nanogames/rope_hop/nanogame.json
 # res://nanogames/shuffle_dance/nanogame.json
 # res://nanogames/suitcase_by_case/nanogame.json
+# res://nanogames/swatter_swindler/nanogame.json
 # res://nanogames/thing_factory/nanogame.json
 # res://nanogames/void_avoider/nanogame.json
 # res://nanogames/woozy_chomper/nanogame.json
@@ -47,7 +50,6 @@
 # res://places/lobby/buy_menu/submenus/nanogames/nanogames.gd
 # res://places/lobby/buy_menu/submenus/nanogames/specific_modal/specific_modal.tscn
 # res://places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
-# res://nanogames/swatter_swindler/nanogame.json
 # res://modals/settings_modal/translation_extract.json
 # res://nanogame_player/translation_extract.json
 #
@@ -149,6 +151,14 @@ msgid "Action:"
 msgstr ""
 
 #: modals/settings_modal/settings_modal.tscn
+msgid "Flipper Left:"
+msgstr ""
+
+#: modals/settings_modal/settings_modal.tscn
+msgid "Flipper Right:"
+msgstr ""
+
+#: modals/settings_modal/settings_modal.tscn
 msgid "Everything:"
 msgstr ""
 
@@ -219,6 +229,7 @@ msgid "Ballkeep"
 msgstr ""
 
 #: nanogames/ballkeep/nanogame.json
+#: nanogames/fliperama/nanogame.json
 msgid "KEEP IN!"
 msgstr ""
 
@@ -312,6 +323,48 @@ msgstr ""
 
 #: nanogames/digital_warp/nanogame.json
 msgid "Virtual"
+msgstr ""
+
+#: nanogames/file_organizer/nanogame.json
+msgid "File Organizer"
+msgstr ""
+
+#: nanogames/file_organizer/nanogame.json
+msgid "ORGANIZE!"
+msgstr ""
+
+#: nanogames/file_organizer/nanogame.json
+msgid "Hard to be productive with a desktop this messy. Put those files in their respective folders, so you can at least stay organized while procrastinating."
+msgstr ""
+
+#: nanogames/file_organizer/nanogame.json
+msgid "Desktop"
+msgstr ""
+
+#: nanogames/file_organizer/nanogame.json
+msgid "Folder"
+msgstr ""
+
+#: nanogames/file_organizer/nanogame.json
+msgid "KDE"
+msgstr ""
+
+#: nanogames/file_organizer/nanogame.json
+msgid "OS"
+msgstr ""
+
+#: nanogames/fliperama/nanogame.json
+msgid "Fliperama"
+msgstr ""
+
+#: nanogames/fliperama/nanogame.json
+msgid "In Brazil, \"fliperama\" was an old term for arcade machines and their venues, with \"fliper\" coming from the flippers in pinball, the ones you will be using to keep that ball from falling into the pit."
+msgstr ""
+
+#: nanogames/fliperama/nanogame.json
+#: places/lobby/lobby.tscn
+#: places/lobby/lobby.gd
+msgid "Arcade"
 msgstr ""
 
 #: nanogames/gadget_inspection/nanogame.json
@@ -557,6 +610,18 @@ msgstr ""
 
 #: nanogames/suitcase_by_case/nanogame.json
 msgid "Baggage"
+msgstr ""
+
+#: nanogames/swatter_swindler/nanogame.json
+msgid "Swatter Swindler"
+msgstr ""
+
+#: nanogames/swatter_swindler/nanogame.json
+msgid "Finding difficult to hit the target when swatting flies? Then be the little nuisance for a change, and fly around to avoid the incoming swatter. Wait, this place feels kinda familiar."
+msgstr ""
+
+#: nanogames/swatter_swindler/nanogame.json
+msgid "Fly"
 msgstr ""
 
 #: nanogames/thing_factory/nanogame.json
@@ -814,18 +879,22 @@ msgid ""
 msgstr ""
 
 #: places/arcade_machine/nanogame_collection/nanogame_collection.tscn
+#: places/lobby/buy_menu/submenus/nanogames/specific_modal/specific_modal.tscn
 msgid "Go to first page."
 msgstr ""
 
 #: places/arcade_machine/nanogame_collection/nanogame_collection.tscn
+#: places/lobby/buy_menu/submenus/nanogames/specific_modal/specific_modal.tscn
 msgid "Go to previous page."
 msgstr ""
 
 #: places/arcade_machine/nanogame_collection/nanogame_collection.tscn
+#: places/lobby/buy_menu/submenus/nanogames/specific_modal/specific_modal.tscn
 msgid "Go to next page."
 msgstr ""
 
 #: places/arcade_machine/nanogame_collection/nanogame_collection.tscn
+#: places/lobby/buy_menu/submenus/nanogames/specific_modal/specific_modal.tscn
 msgid "Go to last page."
 msgstr ""
 
@@ -1068,11 +1137,6 @@ msgid "Talk"
 msgstr ""
 
 #: places/lobby/lobby.tscn
-#: places/lobby/lobby.gd
-msgid "Arcade"
-msgstr ""
-
-#: places/lobby/lobby.tscn
 msgid "Backpack"
 msgstr ""
 
@@ -1169,7 +1233,11 @@ msgid "This is programmed to be happy in helping you at any time!"
 msgstr ""
 
 #: places/lobby/assistants/placeholder/dialog.json
-msgid "Remember to take breaks from time to time, about [color=#46323232][i]print(SUGGESTED_TIME)[/i][/color] [color=#c35e5e][shake rate=5 level=10]ERROR: Value is NaN.[/shake][/color] minutes is ideal."
+msgid "Remember to take breaks from time to time, about [comment]print(SUGGESTED_TIME)[/comment] [error]ERROR: Value is NaN.[/error] minutes is ideal."
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+msgid "You have been playing for [minutes] minutes."
 msgstr ""
 
 #: places/lobby/assistants/placeholder/dialog.json
@@ -1177,14 +1245,22 @@ msgid "This also accepts rudeness as input for feedback. Thank you!"
 msgstr ""
 
 #: places/lobby/assistants/placeholder/dialog.json
+msgid "[error]ERROR: Object \"client\" is Null.[/error]"
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+msgid "Such eagerness for [fun]F U N[/fun]..."
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
 msgid ""
-"[color=#46323232][i]if not clients.has(client_new):\n"
-"\twelcome_new()[/i][/color]\n"
+"[comment]if not clients.has(client_new):\n"
+"\twelcome_new()[/comment]\n"
 "Welcome to the Librerama arcade, new customer! This will be your attendant for today."
 msgstr ""
 
 #: places/lobby/assistants/placeholder/dialog.json
-msgid "This is replacing our usual staff due to [color=#46323232][i]print(REPLACEMENT_REASON)[/i][/color] [color=#c35e5e][shake rate=5 level=10]ERROR: Value is Null.[/shake][/color]"
+msgid "This is replacing our usual staff due to [comment]print(REPLACEMENT_REASON)[/comment] [error]ERROR: Value is Null.[/error]"
 msgstr ""
 
 #: places/lobby/assistants/placeholder/dialog.json
@@ -1192,7 +1268,7 @@ msgid "We have a selection of multiple nanogames (mini-games) for you to enjoy, 
 msgstr ""
 
 #: places/lobby/assistants/placeholder/dialog.json
-msgid "You'll be given completely free of charge [color=#46323232][i]print(nanogame_count)[/i][/color] [b]6[/b] nanogames to start with."
+msgid "You'll be given completely free of charge [comment]print(nanogame_count)[/comment] [b]6[/b] nanogames to start with."
 msgstr ""
 
 #: places/lobby/assistants/placeholder/dialog.json
@@ -1200,11 +1276,11 @@ msgid "More nanogames and other niceties can be acquired through this at any tim
 msgstr ""
 
 #: places/lobby/assistants/placeholder/dialog.json
-msgid "Please direct yourself to one of our arcade machines, so we can begin the [b][wave freq=3][rainbow freq=0.4]F U N[/rainbow][/wave][/b]!"
+msgid "Please direct yourself to one of our arcade machines, so we can begin the [fun]F U N[/fun]!"
 msgstr ""
 
 #: places/lobby/assistants/placeholder/dialog.json
-msgid "Comeback whenever your [b][wave freq=3][rainbow freq=0.4]F U N[/rainbow][/wave][/b] needs a recharge!"
+msgid "Comeback whenever your [fun]F U N[/fun] needs a recharge!"
 msgstr ""
 
 #: places/lobby/assistants/placeholder/dialog.json
@@ -1212,17 +1288,33 @@ msgid "This hopes its service were of decent quality."
 msgstr ""
 
 #: places/lobby/assistants/placeholder/dialog.json
-msgid "Let the [b][wave freq=3][rainbow freq=0.4]F U N[/rainbow][/wave][/b] procedure commence!"
+msgid "Let the [fun]F U N[/fun] procedure commence!"
 msgstr ""
 
 #: places/lobby/assistants/placeholder/dialog.json
-msgid "This hopes you enjoy the new [color=#46323232][i]print(product_name)[/i][/color] [color=#c35e5e][shake rate=5 level=10]ERROR: Value is Int.[/shake][/color] you purchased!"
+msgid "This asks you to enjoy yourself, dear customer."
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+msgid "Our nanogame collection will keep you entertained for more than [comment]print(randi() % 100)[/comment] [randi=100] hours!"
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+msgid "This hopes you enjoy the new [comment]print(product_name)[/comment] [error]ERROR: Value is Int.[/error] you purchased!"
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+msgid "Remember that tickets do not expire, but don't let this stop you from frivolously spending them."
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+msgid "You're going to have so much [fun]F U N[/fun] with this!"
 msgstr ""
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid ""
-"[color=#46323232][ [color=#98fb98]OK[/color] ] Started System.\n"
-"[ [color=#98fb98]OK[/color] ] Loaded Dialog.[/color]\n"
+"[comment][ [color=#98fb98]OK[/color] ] Started System.\n"
+"[ [color=#98fb98]OK[/color] ] Loaded Dialog.[/comment]\n"
 "Hello there, dear customer! This will be your attendant for today."
 msgstr ""
 
@@ -1244,10 +1336,49 @@ msgid "Said code and assets can be viewed and acquired in its [url=https://codeb
 msgstr ""
 
 #: places/lobby/assistants/placeholder/dialog.json
+msgid "Identified a bug? If so, this cheers you on at your possible career path as an entomologist."
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+msgid "But in case it was a [i]game[/i] bug, then please open a report in our [url=https://codeberg.org/Librerama/librerama/issues]issue tracker[/url]."
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+msgid "Please make the report detailed, and check first if the issue wasn't already reported or fixed."
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+msgid "But do not worry, Librerama prouds itself for it code quality, making bugs a rare occur[error]ERROR: String surpassed character limit.[/error]"
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+msgid "Did having [fun]F U N[/fun] with our nanogames sparked a flash of criativity within you? Then this asks why not create some of your own?"
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+msgid "Librerama supports [b]community nanogames[/b], allowing you to create and play nanogames by you and others that are not you!"
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+msgid "You can find more about how to do so in our [url=https://codeberg.org/Librerama/librerama/wiki/?action=_pages]only repository's wiki[/url]."
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+msgid "[i]Disclaimer: knowledge of programming using the Godot Engine pre-required.[/i]"
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
 msgid ""
-"[color=#46323232]if clients.has(client_new):\n"
-"\twelcome()[/color]\n"
+"[comment]if clients.has(client_new):\n"
+"\twelcome()[/comment]\n"
 "Welcome once again to the Librerama arcade, dear customer! This will be your attendant for today."
+msgstr ""
+
+#: places/lobby/assistants/placeholder/dialog.json
+msgid ""
+"[comment]if clients.has(client_new):\n"
+"\twelcome()[/comment]\n"
+"Welcome back, [comment]print(client_new.name)[/comment] [PLACEHOLDER]! This is here to assist you."
 msgstr ""
 
 #: places/lobby/buy_menu/buy_menu.tscn
@@ -1330,6 +1461,10 @@ msgid "Drag and Drop"
 msgstr ""
 
 #: places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
+msgid "Flippers"
+msgstr ""
+
+#: places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
 #: nanogame_player/translation_extract.json
 msgid "Objective"
 msgstr ""
@@ -1337,18 +1472,6 @@ msgstr ""
 #: places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
 #: nanogame_player/translation_extract.json
 msgid "Survival"
-msgstr ""
-
-#: nanogames/swatter_swindler/nanogame.json
-msgid "Swatter Swindler"
-msgstr ""
-
-#: nanogames/swatter_swindler/nanogame.json
-msgid "Finding difficult to hit the target when swatting flies? Then be the little nuisance for a change, and fly around to avoid the incoming swatter. Wait, this place feels kinda familiar."
-msgstr ""
-
-#: nanogames/swatter_swindler/nanogame.json
-msgid "Fly"
 msgstr ""
 
 #: modals/settings_modal/translation_extract.json
