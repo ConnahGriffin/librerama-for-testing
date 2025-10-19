@@ -23,8 +23,14 @@ button.
   execute the action there.
   - Slowdown near edges of nanogame elements that require precision.
 - Add joypad controls for paged UI sections.
-- Add Esperanto and Spanish translations (thanks to jorgesumle).
-- Add Turkish translation (thanks to furkanunsalan).
+- Add translations:
+  - Esperanto
+  - French
+  - Polish
+  - Portuguese
+  - Russian
+  - Spanish
+  - Turkish
 - Add a bouncing animation when lobby assistants are speaking.
 
 ### Changed
