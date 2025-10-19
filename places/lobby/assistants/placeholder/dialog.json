@@ -8,31 +8,46 @@
         ],
         [
             {
-                "text": "Remember to take breaks from time to time, about [color=#46323232][i]print(SUGGESTED_TIME)[/i][/color] [color=#c35e5e][shake rate=5 level=10]ERROR: Value is NaN.[/shake][/color] minutes is ideal.",
+                "text": "Remember to take breaks from time to time, about [comment]print(SUGGESTED_TIME)[/comment] [error]ERROR: Value is NaN.[/error] minutes is ideal.",
                 "sprite": "error"
             }
+        ],
+        [
+            "You have been playing for [minutes] minutes."
         ]
     ],
     "cutoffMidSpeech": [
         [
             "This also accepts rudeness as input for feedback. Thank you!"
+        ],
+        [
+            {
+                "text": "[error]ERROR: Object \"client\" is Null.[/error]",
+                "sprite": "error"
+            }
+        ],
+        [
+            {
+                "text": "Such eagerness for [fun]F U N[/fun]...",
+                "sprite": "fun"
+            }
         ]
     ],
     "firstTimePlaying": [
         [
-            "[color=#46323232][i]if not clients.has(client_new):\n\twelcome_new()[/i][/color]\nWelcome to the Librerama arcade, new customer! This will be your attendant for today.",
+            "[comment]if not clients.has(client_new):\n\twelcome_new()[/comment]\nWelcome to the Librerama arcade, new customer! This will be your attendant for today.",
             {
-                "text": "This is replacing our usual staff due to [color=#46323232][i]print(REPLACEMENT_REASON)[/i][/color] [color=#c35e5e][shake rate=5 level=10]ERROR: Value is Null.[/shake][/color]",
+                "text": "This is replacing our usual staff due to [comment]print(REPLACEMENT_REASON)[/comment] [error]ERROR: Value is Null.[/error]",
                 "sprite": "error"
             },
             {
                 "text": "We have a selection of multiple nanogames (mini-games) for you to enjoy, each a challenge of their own.",
                 "sprite": "idle"
             },
-            "You'll be given completely free of charge [color=#46323232][i]print(nanogame_count)[/i][/color] [b]6[/b] nanogames to start with.",
+            "You'll be given completely free of charge [comment]print(nanogame_count)[/comment] [b]6[/b] nanogames to start with.",
             "More nanogames and other niceties can be acquired through this at any time (extra costs apply).",
             {
-                "text": "Please direct yourself to one of our arcade machines, so we can begin the [b][wave freq=3][rainbow freq=0.4]F U N[/rainbow][/wave][/b]!",
+                "text": "Please direct yourself to one of our arcade machines, so we can begin the [fun]F U N[/fun]!",
                 "sprite": "fun"
             }
         ]
@@ -40,7 +55,7 @@
     "goodbye": [
         [
             {
-                "text": "Comeback whenever your [b][wave freq=3][rainbow freq=0.4]F U N[/rainbow][/wave][/b] needs a recharge!",
+                "text": "Comeback whenever your [fun]F U N[/fun] needs a recharge!",
                 "sprite": "fun"
             }
         ],
@@ -51,22 +66,37 @@
     "goingToPlay": [
         [
             {
-                "text": "Let the [b][wave freq=3][rainbow freq=0.4]F U N[/rainbow][/wave][/b] procedure commence!",
+                "text": "Let the [fun]F U N[/fun] procedure commence!",
                 "sprite": "fun"
             }
+        ],
+        [
+            "This asks you to enjoy yourself, dear customer."
+        ],
+        [
+            "Our nanogame collection will keep you entertained for more than [comment]print(randi() % 100)[/comment] [randi=100] hours!"
         ]
     ],
     "purchaseMade": [
         [
             {
-                "text": "This hopes you enjoy the new [color=#46323232][i]print(product_name)[/i][/color] [color=#c35e5e][shake rate=5 level=10]ERROR: Value is Int.[/shake][/color] you purchased!",
+                "text": "This hopes you enjoy the new [comment]print(product_name)[/comment] [error]ERROR: Value is Int.[/error] you purchased!",
                 "sprite": "error"
+            }
+        ],
+        [
+            "Remember that tickets do not expire, but don't let this stop you from frivolously spending them."
+        ],
+        [
+            {
+                "text": "You're going to have so much [fun]F U N[/fun] with this!",
+                "sprite": "fun"
             }
         ]
     ],
     "replacedAssistant": [
         [
-            "[color=#46323232][ [color=#98fb98]OK[/color] ] Started System.\n[ [color=#98fb98]OK[/color] ] Loaded Dialog.[/color]\nHello there, dear customer! This will be your attendant for today."
+            "[comment][ [color=#98fb98]OK[/color] ] Started System.\n[ [color=#98fb98]OK[/color] ] Loaded Dialog.[/comment]\nHello there, dear customer! This will be your attendant for today."
         ]
     ],
     "talkGeneric": [
@@ -74,11 +104,35 @@
             "This is programmed to inform and remind you that [b]Librerama[/b] is [b]free software[/b].",
             "This means that its code and assets can be:\n[b]0.[/b] Used for any purpose.\n[b]1.[/b] Studied and changed.\n[b]2.[/b] Copied and redistributed.\n[b]3.[/b] Further improved.",
             "Said code and assets can be viewed and acquired in its [url=https://codeberg.org/Librerama/librerama]online repository[/url]."
+        ],
+        [
+            "Identified a bug? If so, this cheers you on at your possible career path as an entomologist.",
+            "But in case it was a [i]game[/i] bug, then please open a report in our [url=https://codeberg.org/Librerama/librerama/issues]issue tracker[/url].",
+            "Please make the report detailed, and check first if the issue wasn't already reported or fixed.",
+            {
+                "text": "But do not worry, Librerama prouds itself for it code quality, making bugs a rare occur[error]ERROR: String surpassed character limit.[/error]",
+                "sprite": "error"
+            }
+        ],
+        [
+            {
+                "text": "Did having [fun]F U N[/fun] with our nanogames sparked a flash of criativity within you? Then this asks why not create some of your own?",
+                "sprite": "fun"
+            },
+            {
+                "text": "Librerama supports [b]community nanogames[/b], allowing you to create and play nanogames by you and others that are not you!",
+                "sprite": "idle"
+            },
+            "You can find more about how to do so in our [url=https://codeberg.org/Librerama/librerama/wiki/?action=_pages]only repository's wiki[/url].",
+            "[i]Disclaimer: knowledge of programming using the Godot Engine pre-required.[/i]"
         ]
     ],
     "welcomeGeneric": [
         [
-            "[color=#46323232]if clients.has(client_new):\n\twelcome()[/color]\nWelcome once again to the Librerama arcade, dear customer! This will be your attendant for today."
+            "[comment]if clients.has(client_new):\n\twelcome()[/comment]\nWelcome once again to the Librerama arcade, dear customer! This will be your attendant for today."
+        ],
+        [
+            "[comment]if clients.has(client_new):\n\twelcome()[/comment]\nWelcome back, [comment]print(client_new.name)[/comment] [PLACEHOLDER]! This is here to assist you."
         ]
     ]
 }

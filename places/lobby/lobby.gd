@@ -225,6 +225,38 @@ func _start_dialog(topic: String, is_leaving:=false) -> void:
 			assistant.texture = load(_assistant_path.path_join(
 					"_assets/poses/").path_join(element["sprite"] + ".png"))
 
+		### Custom BBCode Tags ###
+
+		text = text.replace("[comment]", "[color=#46323232][i]")
+		text = text.replace("[/comment]", "[/i][/color]")
+
+		text = text.replace("[fun]", "[b][wave freq=3][rainbow freq=0.4]")
+		text = text.replace("[/fun]", "[/rainbow][/wave][/b]")
+
+		text = text.replace(
+				"[error]", "[color=#c35e5e][shake rate=5 level=10]")
+		text = text.replace("[/error]", "[/shake][/color]")
+
+		if text.contains("[minutes]"):
+			@warning_ignore("integer_division")
+			text = text.replace(
+					"[minutes]", str(Time.get_ticks_msec() / 1_000))
+
+		if text.contains("[randi="):
+			var regex := RegEx.new()
+			regex.compile(r"\[randi=(\d+)\]")
+			for j: RegExMatch in regex.search_all(text):
+				var value := int(j.get_string())
+				if value == 0:
+					push_error('Dialog "' + text +
+							'" contains an invalid "[randi]" with value "0".')
+
+					continue
+
+				text = text.replace(
+						"[randi=%d]" % value, str(randi() % value))
+
+
 		if i < dialog_size - 1:
 			skip.show()
 			skip.grab_focus()
