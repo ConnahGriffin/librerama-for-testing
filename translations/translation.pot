@@ -368,6 +368,10 @@ msgstr ""
 msgid "Arcade"
 msgstr ""
 
+#: nanogames/fliperama/nanogame.json
+msgid "Pinball"
+msgstr ""
+
 #: nanogames/gadget_inspection/nanogame.json
 msgid "Gadget Inspection"
 msgstr ""
