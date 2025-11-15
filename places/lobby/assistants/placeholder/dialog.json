@@ -123,7 +123,7 @@
                 "text": "Librerama supports [b]community nanogames[/b], allowing you to create and play nanogames by you and others that are not you!",
                 "sprite": "idle"
             },
-            "You can find more about how to do so in our [url=https://codeberg.org/Librerama/librerama/wiki/?action=_pages]only repository's wiki[/url].",
+            "You can find more about how to do so in our [url=https://codeberg.org/Librerama/librerama/wiki/?action=_pages]online repository's wiki[/url].",
             "[i]Disclaimer: knowledge of programming using the Godot Engine pre-required.[/i]"
         ]
     ],

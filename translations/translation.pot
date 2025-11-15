@@ -1378,7 +1378,7 @@ msgid "Librerama supports [b]community nanogames[/b], allowing you to create and
 msgstr ""
 
 #: places/lobby/assistants/placeholder/dialog.json
-msgid "You can find more about how to do so in our [url=https://codeberg.org/Librerama/librerama/wiki/?action=_pages]only repository's wiki[/url]."
+msgid "You can find more about how to do so in our [url=https://codeberg.org/Librerama/librerama/wiki/?action=_pages]online repository's wiki[/url]."
 msgstr ""
 
 #: places/lobby/assistants/placeholder/dialog.json
