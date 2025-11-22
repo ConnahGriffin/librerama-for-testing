@@ -358,6 +358,10 @@ msgstr ""
 msgid "Arcade"
 msgstr "Recreativa"
 
+#: nanogames/fliperama/nanogame.json
+msgid "Pinball"
+msgstr ""
+
 #: nanogames/gadget_inspection/nanogame.json
 msgid "Gadget Inspection"
 msgstr "Inspector de artilugios"
@@ -1222,9 +1226,9 @@ msgid ""
 "On the arcade menu, you have two ways to start playing:\n"
 "\n"
 "[ul]\n"
-" [b]Quickplay:[/b] Immediately start playing with whatever nanogames are "
+"[b]Quickplay:[/b] Immediately start playing with whatever nanogames are "
 "available.\n"
-" [b]Collection:[/b] Will show you a menu with all nanogames that are "
+"[b]Collection:[/b] Will show you a menu with all nanogames that are "
 "currently available to you to choose manually.\n"
 "[/ul]\n"
 "\n"
@@ -1355,7 +1359,7 @@ msgstr "Mochila"
 msgid "Quit"
 msgstr "Abandonar"
 
-#: places/lobby/lobby.tscn
+#: places/lobby/lobby.tscn places/lobby/about_modal/translation_extract.json
 msgid "About"
 msgstr "Sobre"
 
@@ -1437,12 +1441,32 @@ msgid "Esperanto"
 msgstr "Esperanto"
 
 #: places/lobby/about_modal/about_modal.gd
+msgid "French"
+msgstr ""
+
+#: places/lobby/about_modal/about_modal.gd
 msgid "German"
 msgstr "Alemán"
 
 #: places/lobby/about_modal/about_modal.gd
+#, fuzzy
+#| msgid "English"
+msgid "Polish"
+msgstr "Inglés"
+
+#: places/lobby/about_modal/about_modal.gd
+#, fuzzy
+#| msgid "Portuguese, Brazil"
+msgid "Portuguese"
+msgstr "Portugués, Brasil"
+
+#: places/lobby/about_modal/about_modal.gd
 msgid "Portuguese, Brazil"
 msgstr "Portugués, Brasil"
+
+#: places/lobby/about_modal/about_modal.gd
+msgid "Russian"
+msgstr ""
 
 #: places/lobby/about_modal/about_modal.gd
 msgid "Spanish"
@@ -1712,7 +1736,7 @@ msgstr ""
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid ""
-"Did having [fun]F U N[/fun] with our nanogames sparked a flash of criativity "
+"Did having [fun]F U N[/fun] with our nanogames sparked a flash of creativity "
 "within you? Then this asks why not create some of your own?"
 msgstr ""
 
@@ -1729,7 +1753,7 @@ msgstr ""
 #| "codeberg.org/Librerama/librerama]online repository[/url]."
 msgid ""
 "You can find more about how to do so in our [url=https://codeberg.org/"
-"Librerama/librerama/wiki/?action=_pages]only repository's wiki[/url]."
+"Librerama/librerama/wiki/?action=_pages]online repository's wiki[/url]."
 msgstr ""
 "El código y los recursos mencionados pueden verse y obtenerse en su "
 "[url=https://codeberg.org/Librerama/librerama]repositorio en línea[/url]."
@@ -1865,6 +1889,18 @@ msgid "Survival"
 msgstr "Supervivencia"
 
 #: modals/settings_modal/translation_extract.json
+msgid "General"
+msgstr "General"
+
+#: modals/settings_modal/translation_extract.json
+msgid "Controls"
+msgstr "Controles"
+
+#: modals/settings_modal/translation_extract.json
+msgid "Volume"
+msgstr "Volumen"
+
+#: modals/settings_modal/translation_extract.json
 msgid "Bottom Action"
 msgstr "Acción de fondo"
 
@@ -1923,6 +1959,20 @@ msgstr "Dominio público"
 #: nanogame_player/translation_extract.json
 msgid "Unknown"
 msgstr "Desconocido"
+
+#: places/lobby/about_modal/translation_extract.json
+msgid "Donate"
+msgstr "Donar"
+
+#: places/lobby/about_modal/translation_extract.json
+msgid "Contributors"
+msgstr "Contribuidores"
+
+#: places/lobby/about_modal/translation_extract.json
+#, fuzzy
+#| msgid "Third-party"
+msgid "Thirdparty"
+msgstr "Terceros"
 
 #~ msgid ""
 #~ "When you press the [b]\"Play\"[/b] button, this screen will appear. Here "
@@ -1991,15 +2041,6 @@ msgstr "Desconocido"
 
 #~ msgid "-"
 #~ msgstr "-"
-
-#~ msgid "General"
-#~ msgstr "General"
-
-#~ msgid "Controls"
-#~ msgstr "Controles"
-
-#~ msgid "Volume"
-#~ msgstr "Volumen"
 
 #~ msgid "Spacebar"
 #~ msgstr "Barra espaciadora"
@@ -2151,9 +2192,6 @@ msgstr "Desconocido"
 #~ msgid "That's all, folks!"
 #~ msgstr "¡Eso es todo, amigos!"
 
-#~ msgid "Third-party"
-#~ msgstr "Terceros"
-
 #~ msgid "Difficulty %d"
 #~ msgstr "Dificultad %d"
 
@@ -2164,18 +2202,9 @@ msgstr "Desconocido"
 #~ "Mostrar más información sobre el nanojuego.\n"
 #~ "También se puede acceder al Modo de Práctica desde aquí."
 
-#~ msgid "Donate"
-#~ msgstr "Donar"
-
-#~ msgid "Contributors"
-#~ msgstr "Contribuidores"
-
 #~ msgid ""
 #~ "Congratulations! You have all nanogames (currently) available! If you "
 #~ "want more, go check out some community nanogames."
 #~ msgstr ""
 #~ "¡Enhorabuena! ¡Tienes todos los nanojuegos (actualmente) disponibles! Si "
 #~ "quieres más, echa un vistazo a algunos nanojuegos de la comunidad."
-
-#~ msgid "English"
-#~ msgstr "Inglés"

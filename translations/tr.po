@@ -413,6 +413,10 @@ msgstr ""
 msgid "Arcade"
 msgstr "Oyun Salonu"
 
+#: nanogames/fliperama/nanogame.json
+msgid "Pinball"
+msgstr ""
+
 #: nanogames/gadget_inspection/nanogame.json
 msgid "Gadget Inspection"
 msgstr "Cihaz İncelemesi"
@@ -1282,9 +1286,9 @@ msgid ""
 "On the arcade menu, you have two ways to start playing:\n"
 "\n"
 "[ul]\n"
-" [b]Quickplay:[/b] Immediately start playing with whatever nanogames are "
+"[b]Quickplay:[/b] Immediately start playing with whatever nanogames are "
 "available.\n"
-" [b]Collection:[/b] Will show you a menu with all nanogames that are "
+"[b]Collection:[/b] Will show you a menu with all nanogames that are "
 "currently available to you to choose manually.\n"
 "[/ul]\n"
 "\n"
@@ -1416,7 +1420,7 @@ msgstr "Sırt Çantası"
 msgid "Quit"
 msgstr "Çıkış Yap"
 
-#: places/lobby/lobby.tscn
+#: places/lobby/lobby.tscn places/lobby/about_modal/translation_extract.json
 msgid "About"
 msgstr "Hakkında"
 
@@ -1497,12 +1501,30 @@ msgid "Esperanto"
 msgstr "Esperanto"
 
 #: places/lobby/about_modal/about_modal.gd
+msgid "French"
+msgstr ""
+
+#: places/lobby/about_modal/about_modal.gd
 msgid "German"
 msgstr "Alman"
 
 #: places/lobby/about_modal/about_modal.gd
+msgid "Polish"
+msgstr ""
+
+#: places/lobby/about_modal/about_modal.gd
+#, fuzzy
+#| msgid "Portuguese, Brazil"
+msgid "Portuguese"
+msgstr "Portekiz, Brezilya"
+
+#: places/lobby/about_modal/about_modal.gd
 msgid "Portuguese, Brazil"
 msgstr "Portekiz, Brezilya"
+
+#: places/lobby/about_modal/about_modal.gd
+msgid "Russian"
+msgstr ""
 
 #: places/lobby/about_modal/about_modal.gd
 msgid "Spanish"
@@ -1773,7 +1795,7 @@ msgstr ""
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid ""
-"Did having [fun]F U N[/fun] with our nanogames sparked a flash of criativity "
+"Did having [fun]F U N[/fun] with our nanogames sparked a flash of creativity "
 "within you? Then this asks why not create some of your own?"
 msgstr ""
 
@@ -1790,7 +1812,7 @@ msgstr ""
 #| "codeberg.org/Librerama/librerama]online repository[/url]."
 msgid ""
 "You can find more about how to do so in our [url=https://codeberg.org/"
-"Librerama/librerama/wiki/?action=_pages]only repository's wiki[/url]."
+"Librerama/librerama/wiki/?action=_pages]online repository's wiki[/url]."
 msgstr ""
 "Bu kod ve varlıklar, [url=https://codeberg.org/Librerama/librerama]çevrimiçi "
 "deposunda[/url] görüntülenebilir ve edinilebilir."
@@ -1926,6 +1948,20 @@ msgid "Survival"
 msgstr "Hayatta Kalma"
 
 #: modals/settings_modal/translation_extract.json
+msgid "General"
+msgstr ""
+
+#: modals/settings_modal/translation_extract.json
+#, fuzzy
+#| msgid "Main Control:"
+msgid "Controls"
+msgstr "Ana Kontrol:"
+
+#: modals/settings_modal/translation_extract.json
+msgid "Volume"
+msgstr ""
+
+#: modals/settings_modal/translation_extract.json
 msgid "Bottom Action"
 msgstr "Alt Eylem"
 
@@ -1984,6 +2020,20 @@ msgstr "Halka Açık Alan Adı"
 #: nanogame_player/translation_extract.json
 msgid "Unknown"
 msgstr "Bilinmeyen"
+
+#: places/lobby/about_modal/translation_extract.json
+msgid "Donate"
+msgstr ""
+
+#: places/lobby/about_modal/translation_extract.json
+#, fuzzy
+#| msgid "Continue"
+msgid "Contributors"
+msgstr "Devam"
+
+#: places/lobby/about_modal/translation_extract.json
+msgid "Thirdparty"
+msgstr ""
 
 #~ msgid ""
 #~ "When you press the [b]\"Play\"[/b] button, this screen will appear. Here "

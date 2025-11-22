@@ -414,6 +414,10 @@ msgstr ""
 msgid "Arcade"
 msgstr "Аркады"
 
+#: nanogames/fliperama/nanogame.json
+msgid "Pinball"
+msgstr ""
+
 #: nanogames/gadget_inspection/nanogame.json
 msgid "Gadget Inspection"
 msgstr "Инспекция Гаджета"
@@ -1277,9 +1281,9 @@ msgid ""
 "On the arcade menu, you have two ways to start playing:\n"
 "\n"
 "[ul]\n"
-" [b]Quickplay:[/b] Immediately start playing with whatever nanogames are "
+"[b]Quickplay:[/b] Immediately start playing with whatever nanogames are "
 "available.\n"
-" [b]Collection:[/b] Will show you a menu with all nanogames that are "
+"[b]Collection:[/b] Will show you a menu with all nanogames that are "
 "currently available to you to choose manually.\n"
 "[/ul]\n"
 "\n"
@@ -1374,7 +1378,7 @@ msgstr "Рюкзак"
 msgid "Quit"
 msgstr "Выйти"
 
-#: places/lobby/lobby.tscn
+#: places/lobby/lobby.tscn places/lobby/about_modal/translation_extract.json
 msgid "About"
 msgstr "О игре"
 
@@ -1446,12 +1450,30 @@ msgid "Esperanto"
 msgstr "Эсперанто"
 
 #: places/lobby/about_modal/about_modal.gd
+msgid "French"
+msgstr ""
+
+#: places/lobby/about_modal/about_modal.gd
 msgid "German"
 msgstr "Немецкий"
 
 #: places/lobby/about_modal/about_modal.gd
+msgid "Polish"
+msgstr ""
+
+#: places/lobby/about_modal/about_modal.gd
+#, fuzzy
+#| msgid "Portuguese, Brazil"
+msgid "Portuguese"
+msgstr "Португальский бразильский"
+
+#: places/lobby/about_modal/about_modal.gd
 msgid "Portuguese, Brazil"
 msgstr "Португальский бразильский"
+
+#: places/lobby/about_modal/about_modal.gd
+msgid "Russian"
+msgstr ""
 
 #: places/lobby/about_modal/about_modal.gd
 msgid "Spanish"
@@ -1634,7 +1656,7 @@ msgstr ""
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid ""
-"Did having [fun]F U N[/fun] with our nanogames sparked a flash of criativity "
+"Did having [fun]F U N[/fun] with our nanogames sparked a flash of creativity "
 "within you? Then this asks why not create some of your own?"
 msgstr ""
 
@@ -1647,7 +1669,7 @@ msgstr ""
 #: places/lobby/assistants/placeholder/dialog.json
 msgid ""
 "You can find more about how to do so in our [url=https://codeberg.org/"
-"Librerama/librerama/wiki/?action=_pages]only repository's wiki[/url]."
+"Librerama/librerama/wiki/?action=_pages]online repository's wiki[/url]."
 msgstr ""
 
 #: places/lobby/assistants/placeholder/dialog.json
@@ -1771,6 +1793,20 @@ msgid "Survival"
 msgstr "Выживание"
 
 #: modals/settings_modal/translation_extract.json
+msgid "General"
+msgstr ""
+
+#: modals/settings_modal/translation_extract.json
+#, fuzzy
+#| msgid "Main Control:"
+msgid "Controls"
+msgstr "Основное Управление:"
+
+#: modals/settings_modal/translation_extract.json
+msgid "Volume"
+msgstr ""
+
+#: modals/settings_modal/translation_extract.json
 msgid "Bottom Action"
 msgstr "Нижнее действие"
 
@@ -1829,3 +1865,17 @@ msgstr "Общественное достояние"
 #: nanogame_player/translation_extract.json
 msgid "Unknown"
 msgstr "Неизвестно"
+
+#: places/lobby/about_modal/translation_extract.json
+msgid "Donate"
+msgstr ""
+
+#: places/lobby/about_modal/translation_extract.json
+#, fuzzy
+#| msgid "Continue"
+msgid "Contributors"
+msgstr "Продолжить"
+
+#: places/lobby/about_modal/translation_extract.json
+msgid "Thirdparty"
+msgstr ""

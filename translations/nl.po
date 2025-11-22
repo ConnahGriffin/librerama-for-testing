@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Librerama\n"
-"PO-Revision-Date: 2024-12-27 20:27+0000\n"
-"Last-Translator: Vistaus <vistaus@users.noreply.translate.codeberg.org>\n"
+"PO-Revision-Date: 2025-11-22 20:42+0000\n"
+"Last-Translator: Yeldham <yeldham@noreply.codeberg.org>\n"
 "Language-Team: Dutch <https://translate.codeberg.org/projects/librerama/"
 "librerama/nl/>\n"
 "Language: nl\n"
@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.9.2\n"
+"X-Generator: Weblate 5.14\n"
 
 #: modals/modal/modal.tscn
 msgid "Cancel"
@@ -99,13 +99,11 @@ msgstr "Actie:"
 
 #: modals/settings_modal/settings_modal.tscn
 msgid "Flipper Left:"
-msgstr ""
+msgstr "Flipper links:"
 
 #: modals/settings_modal/settings_modal.tscn
-#, fuzzy
-#| msgid "Right:"
 msgid "Flipper Right:"
-msgstr "Rechts:"
+msgstr "Flipper rechts:"
 
 #: modals/settings_modal/settings_modal.tscn
 msgid "Everything:"
@@ -312,37 +310,40 @@ msgstr "Virtueel"
 
 #: nanogames/file_organizer/nanogame.json
 msgid "File Organizer"
-msgstr ""
+msgstr "Bestandsordening"
 
 #: nanogames/file_organizer/nanogame.json
 msgid "ORGANIZE!"
-msgstr ""
+msgstr "BRENG ORDE AAN!"
 
 #: nanogames/file_organizer/nanogame.json
 msgid ""
 "Hard to be productive with a desktop this messy. Put those files in their "
 "respective folders, so you can at least stay organized while procrastinating."
 msgstr ""
+"Het is moeilijk om productief te zijn als je bureaublad een zooitje is. Stop "
+"bestanden in de mappen waarin ze thuishoren, zodat je alles mooi geordend "
+"houdt."
 
 #: nanogames/file_organizer/nanogame.json
 msgid "Desktop"
-msgstr ""
+msgstr "Bureaublad"
 
 #: nanogames/file_organizer/nanogame.json
 msgid "Folder"
-msgstr ""
+msgstr "Map"
 
 #: nanogames/file_organizer/nanogame.json
 msgid "KDE"
-msgstr ""
+msgstr "KDE"
 
 #: nanogames/file_organizer/nanogame.json
 msgid "OS"
-msgstr ""
+msgstr "OS"
 
 #: nanogames/fliperama/nanogame.json
 msgid "Fliperama"
-msgstr ""
+msgstr "Fliperama"
 
 #: nanogames/fliperama/nanogame.json
 msgid ""
@@ -350,11 +351,18 @@ msgid ""
 "venues, with \"fliper\" coming from the flippers in pinball, the ones you "
 "will be using to keep that ball from falling into the pit."
 msgstr ""
+"In Brazilië is ‘fliperama’ een verouderde benaming voor arcadekasten en de "
+"bijbehorende panden. ‘fliper’ verwijst daarbij naar de flippers in pinball, "
+"die je gebruikt om te voorkomen dat de bal in de bak eronder belandt."
 
 #: nanogames/fliperama/nanogame.json places/lobby/lobby.tscn
 #: places/lobby/lobby.gd
 msgid "Arcade"
 msgstr "Vermaak"
+
+#: nanogames/fliperama/nanogame.json
+msgid "Pinball"
+msgstr "Flipperkast"
 
 #: nanogames/gadget_inspection/nanogame.json
 msgid "Gadget Inspection"
@@ -1217,9 +1225,9 @@ msgid ""
 "On the arcade menu, you have two ways to start playing:\n"
 "\n"
 "[ul]\n"
-" [b]Quickplay:[/b] Immediately start playing with whatever nanogames are "
+"[b]Quickplay:[/b] Immediately start playing with whatever nanogames are "
 "available.\n"
-" [b]Collection:[/b] Will show you a menu with all nanogames that are "
+"[b]Collection:[/b] Will show you a menu with all nanogames that are "
 "currently available to you to choose manually.\n"
 "[/ul]\n"
 "\n"
@@ -1230,9 +1238,9 @@ msgstr ""
 "spelen:\n"
 "\n"
 "[ul]\n"
-" [b]Snel spel:[/b] Begin direct met het spelen van een van de beschikbare "
+"[b]Snel spel:[/b] Begin direct met het spelen van een van de beschikbare "
 "minispellen.\n"
-" [b]Verzameling:[/b] Toont een menu met alle beschikbare minispellen om uit "
+"[b]Verzameling:[/b] Toont een menu met alle beschikbare minispellen om uit "
 "te kiezen.\n"
 "[/ul]\n"
 "\n"
@@ -1353,7 +1361,7 @@ msgstr "Rugzak"
 msgid "Quit"
 msgstr "Afsluiten"
 
-#: places/lobby/lobby.tscn
+#: places/lobby/lobby.tscn places/lobby/about_modal/translation_extract.json
 msgid "About"
 msgstr "Over"
 
@@ -1434,12 +1442,28 @@ msgid "Esperanto"
 msgstr "Esperanto"
 
 #: places/lobby/about_modal/about_modal.gd
+msgid "French"
+msgstr "Frans"
+
+#: places/lobby/about_modal/about_modal.gd
 msgid "German"
 msgstr "Duits"
 
 #: places/lobby/about_modal/about_modal.gd
+msgid "Polish"
+msgstr "Pools"
+
+#: places/lobby/about_modal/about_modal.gd
+msgid "Portuguese"
+msgstr "Portugees"
+
+#: places/lobby/about_modal/about_modal.gd
 msgid "Portuguese, Brazil"
 msgstr "Portugees (Brazilië)"
+
+#: places/lobby/about_modal/about_modal.gd
+msgid "Russian"
+msgstr "Russisch"
 
 #: places/lobby/about_modal/about_modal.gd
 msgid "Spanish"
@@ -1471,24 +1495,18 @@ msgstr ""
 "Het programma is gemaakt om je op ieder moment van de dag blij te maken!"
 
 #: places/lobby/assistants/placeholder/dialog.json
-#, fuzzy
-#| msgid ""
-#| "Remember to take breaks from time to time, about [color=#46323232]"
-#| "[i]print(SUGGESTED_TIME)[/i][/color] [color=#c35e5e][shake rate=5 "
-#| "level=10]ERROR: Value is NaN.[/shake][/color] minutes is ideal."
 msgid ""
 "Remember to take breaks from time to time, about "
 "[comment]print(SUGGESTED_TIME)[/comment] [error]ERROR: Value is NaN.[/error] "
 "minutes is ideal."
 msgstr ""
 "Vergeet niet om zo nu en dan een pauze in te lassen, gedurende ongeveer "
-"[color=#46323232][i]print(SUGGESTED_TIME)[/i][/color] [color=#c35e5e][shake "
-"rate=5 level=10]FOUTMELDING: de waarde is geen getal.[/shake][/color] "
-"minuten."
+"[comment][i]print(SUGGESTED_TIME)[/i][/comment] [comment][error]FOUTMELDING: "
+"de waarde is geen getal.[/error][/comment] minuten."
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid "You have been playing for [minutes] minutes."
-msgstr ""
+msgstr "Je bent [minutes] minuten aan het spelen."
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid "This also accepts rudeness as input for feedback. Thank you!"
@@ -1496,42 +1514,31 @@ msgstr "Ook onbeschoftheid is feedback. Dank!"
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid "[error]ERROR: Object \"client\" is Null.[/error]"
-msgstr ""
+msgstr "[error]FOUTMELDING: object ‘client’ is nul.[/error]"
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid "Such eagerness for [fun]F U N[/fun]..."
-msgstr ""
+msgstr "Zo veel zin om [fun]P L E Z I E R[/fun] te maken…"
 
 #: places/lobby/assistants/placeholder/dialog.json
-#, fuzzy
-#| msgid ""
-#| "[color=#46323232][i]if not clients.has(client_new):\n"
-#| "\twelcome_new()[/i][/color]\n"
-#| "Welcome to the Librerama arcade, new customer! This will be your "
-#| "attendant for today."
 msgid ""
 "[comment]if not clients.has(client_new):\n"
 "\twelcome_new()[/comment]\n"
 "Welcome to the Librerama arcade, new customer! This will be your attendant "
 "for today."
 msgstr ""
-"[color=#46323232][i]if not clients.has(client_new):\n"
-"\twelcome_new()[/i][/color]\n"
+"[cmment][i]if not clients.has(client_new):\n"
+"\twelcome_new()[/i][/comment]\n"
 "Welkom in Librerama als nieuwe klant! Vandaag is dit je gids."
 
 #: places/lobby/assistants/placeholder/dialog.json
-#, fuzzy
-#| msgid ""
-#| "This is replacing our usual staff due to [color=#46323232]"
-#| "[i]print(REPLACEMENT_REASON)[/i][/color] [color=#c35e5e][shake rate=5 "
-#| "level=10]ERROR: Value is Null.[/shake][/color]"
 msgid ""
 "This is replacing our usual staff due to [comment]print(REPLACEMENT_REASON)[/"
 "comment] [error]ERROR: Value is Null.[/error]"
 msgstr ""
 "Dit ter vervanging van onze gebruikelijke medewerkers wegens "
-"[color=#46323232][i]print(REPLACEMENT_REASON)[/i][/color] [color=#c35e5e]"
-"[shake rate=5 level=10]FOUTMELDING: de waarde is nul.[/shake][/color]"
+"[comment]print(REPLACEMENT_REASON)[/comment] [error]FOUTMELDING: de waarde "
+"is nul.[/error]"
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid ""
@@ -1542,16 +1549,12 @@ msgstr ""
 "spel is een uitdaging apart."
 
 #: places/lobby/assistants/placeholder/dialog.json
-#, fuzzy
-#| msgid ""
-#| "You'll be given completely free of charge [color=#46323232]"
-#| "[i]print(nanogame_count)[/i][/color] [b]6[/b] nanogames to start with."
 msgid ""
 "You'll be given completely free of charge [comment]print(nanogame_count)[/"
 "comment] [b]6[/b] nanogames to start with."
 msgstr ""
-"Je krijgt van ons [color=#46323232][i]print(nanogame_count)[/i][/color] "
-"[b]6[/b] gratis minispellen om mee te beginnen."
+"Je krijgt van ons [comment]print(nanogame_count)[/comment] [b]6[/b] gratis "
+"minispellen om mee te beginnen."
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid ""
@@ -1562,88 +1565,66 @@ msgstr ""
 "aangeschaft (tegen een kostprijs)."
 
 #: places/lobby/assistants/placeholder/dialog.json
-#, fuzzy
-#| msgid ""
-#| "Please direct yourself to one of our arcade machines, so we can begin the "
-#| "[b][wave freq=3][rainbow freq=0.4]F U N[/rainbow][/wave][/b]!"
 msgid ""
 "Please direct yourself to one of our arcade machines, so we can begin the "
 "[fun]F U N[/fun]!"
 msgstr ""
-"Loop mee naar een van onze speelkasten zodat we kunnen beginnen met [b][wave "
-"freq=3][rainbow freq=0.4]L O L[/rainbow][/wave][/b] te maken!"
+"Loop mee naar een van onze speelkasten zodat het [fun]P L E Z I E R[/fun] "
+"kan beginnen!"
 
 #: places/lobby/assistants/placeholder/dialog.json
-#, fuzzy
-#| msgid ""
-#| "Comeback whenever your [b][wave freq=3][rainbow freq=0.4]F U N[/rainbow][/"
-#| "wave][/b] needs a recharge!"
 msgid "Comeback whenever your [fun]F U N[/fun] needs a recharge!"
 msgstr ""
-"Kom terug zodra je [b][wave freq=3][rainbow freq=0.4]L O L[/rainbow][/wave][/"
-"b]-niveau op is geraakt!"
+"Kom terug zodra je opnieuw [fun]P L E Z I E R[/fun] plezier in je leven wilt!"
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid "This hopes its service were of decent quality."
 msgstr "We hopen dat je dankbaar gebruik hebt gemaakt van onze diensten."
 
 #: places/lobby/assistants/placeholder/dialog.json
-#, fuzzy
-#| msgid ""
-#| "Let the [b][wave freq=3][rainbow freq=0.4]F U N[/rainbow][/wave][/b] "
-#| "procedure commence!"
 msgid "Let the [fun]F U N[/fun] procedure commence!"
-msgstr ""
-"Laat de [b][wave freq=3][rainbow freq=0.4]L O L[/rainbow][/wave][/b] maar "
-"beginnen!"
+msgstr "Laat het [fun]P L E Z I E R[/fun] beginnen!"
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid "This asks you to enjoy yourself, dear customer."
-msgstr ""
+msgstr "Geachte klant, geniet van jezelf."
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid ""
 "Our nanogame collection will keep you entertained for more than "
 "[comment]print(randi() % 100)[/comment] [randi=100] hours!"
 msgstr ""
+"Onze minispellen houden je gegarandeerd meer dan [comment]print(randi() % "
+"100)[/comment] [randi=100] uur zoet!"
 
 #: places/lobby/assistants/placeholder/dialog.json
-#, fuzzy
-#| msgid ""
-#| "This hopes you enjoy the new [color=#46323232][i]print(product_name)[/i][/"
-#| "color] [color=#c35e5e][shake rate=5 level=10]ERROR: Value is Int.[/shake]"
-#| "[/color] you purchased!"
 msgid ""
 "This hopes you enjoy the new [comment]print(product_name)[/comment] "
 "[error]ERROR: Value is Int.[/error] you purchased!"
 msgstr ""
-"We hopen dat je veel plezier hebt van je nieuwe [color=#46323232]"
-"[i]print(product_name)[/i][/color] [color=#c35e5e][shake rate=5 "
-"level=10]FOUTMELDING: de waarde is een geheel getal.[/shake][/color]!"
+"We hopen dat je veel plezier hebt van je nieuwe [comment]print(product_name)"
+"[/comment] [error]FOUTMELDING: de waarde is een geheel getal.[/error]!"
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid ""
 "Remember that tickets do not expire, but don't let this stop you from "
 "frivolously spending them."
 msgstr ""
+"Let op: kaartjes hebben geen einddatum, maar je mag ze wel gewoon lekker "
+"uitgeven."
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid "You're going to have so much [fun]F U N[/fun] with this!"
-msgstr ""
+msgstr "Je gaat hier zó veel [fun]P L E Z I E R[/fun] aan beleven!"
 
 #: places/lobby/assistants/placeholder/dialog.json
-#, fuzzy
-#| msgid ""
-#| "[color=#46323232][ [color=#98fb98]OK[/color] ] Started System.\n"
-#| "[ [color=#98fb98]OK[/color] ] Loaded Dialog.[/color]\n"
-#| "Hello there, dear customer! This will be your attendant for today."
 msgid ""
 "[comment][ [color=#98fb98]OK[/color] ] Started System.\n"
 "[ [color=#98fb98]OK[/color] ] Loaded Dialog.[/comment]\n"
 "Hello there, dear customer! This will be your attendant for today."
 msgstr ""
-"[color=#46323232][ [color=#98fb98]OKÉ[/color] ] Het systeem is gestart.\n"
-"[ [color=#98fb98]OKÉ[/color] ] Het welkomstvenster is geopend.[/color]\n"
+"[comment][ [color=#98fb98]OKÉ[/color] ] Het systeem is gestart.\n"
+"[ [color=#98fb98]OKÉ[/color] ] Het welkomstvenster is geopend.[/comment]\n"
 "Welkom, beste klant! Vandaag is dit je gids."
 
 #: places/lobby/assistants/placeholder/dialog.json
@@ -1680,77 +1661,74 @@ msgstr ""
 msgid ""
 "Identified a bug? If so, this cheers you on at your possible career path as "
 "an entomologist."
-msgstr ""
+msgstr "Heb je een bug gevonden? Dat kan de basis zijn van een carrièreswitch."
 
 #: places/lobby/assistants/placeholder/dialog.json
-#, fuzzy
-#| msgid ""
-#| "Said code and assets can be viewed and acquired in its [url=https://"
-#| "codeberg.org/Librerama/librerama]online repository[/url]."
 msgid ""
 "But in case it was a [i]game[/i] bug, then please open a report in our "
 "[url=https://codeberg.org/Librerama/librerama/issues]issue tracker[/url]."
 msgstr ""
-"Alle code en inhoud is beschikbaar in de [url=https://codeberg.org/Librerama/"
-"librerama]online-repo[/url]."
+"Als het een [i]spel[/i]bug is, maak er dan melding van op onze [url=https://"
+"codeberg.org/Librerama/librerama/issues]probleemtracker[/url]."
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid ""
 "Please make the report detailed, and check first if the issue wasn't already "
 "reported or fixed."
 msgstr ""
+"Voeg zo veel mogelijk informatie toe en controleer ook of het niet al gemeld "
+"was of reeds opgelost is in recente code."
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid ""
 "But do not worry, Librerama prouds itself for it code quality, making bugs a "
 "rare occur[error]ERROR: String surpassed character limit.[/error]"
 msgstr ""
+"Maar geen zorgen: Librerama kent een ongewoon hoge codekwaliteit, dus bugs "
+"komen slechts zelder voor [error]FOUTMELDING: de tekenreeks gaat over het "
+"tekenlimiet.[/error]"
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid ""
-"Did having [fun]F U N[/fun] with our nanogames sparked a flash of criativity "
+"Did having [fun]F U N[/fun] with our nanogames sparked a flash of creativity "
 "within you? Then this asks why not create some of your own?"
 msgstr ""
+"Heb je door alle [fun]P L E Z I E R[/fun] creativiteit opgedaan? Waarom maak "
+"je dan niet wat eigen spellen?"
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid ""
 "Librerama supports [b]community nanogames[/b], allowing you to create and "
 "play nanogames by you and others that are not you!"
 msgstr ""
+"Librerama ondersteunt [b]minispellen uit de gemeenschap[/b], zodat je "
+"spellen van jou of van anderen kan spelen!"
 
 #: places/lobby/assistants/placeholder/dialog.json
-#, fuzzy
-#| msgid ""
-#| "Said code and assets can be viewed and acquired in its [url=https://"
-#| "codeberg.org/Librerama/librerama]online repository[/url]."
 msgid ""
 "You can find more about how to do so in our [url=https://codeberg.org/"
-"Librerama/librerama/wiki/?action=_pages]only repository's wiki[/url]."
+"Librerama/librerama/wiki/?action=_pages]online repository's wiki[/url]."
 msgstr ""
-"Alle code en inhoud is beschikbaar in de [url=https://codeberg.org/Librerama/"
-"librerama]online-repo[/url]."
+"Meer informatie is te vinden op de [url=https://codeberg.org/Librerama/"
+"librerama/wiki/?action=_pages]wiki[/url]."
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid ""
 "[i]Disclaimer: knowledge of programming using the Godot Engine pre-required."
 "[/i]"
 msgstr ""
+"[i]Let op: hiervoor is programmeerkennis en kennis van de Godot Engine "
+"vereist.[/i]"
 
 #: places/lobby/assistants/placeholder/dialog.json
-#, fuzzy
-#| msgid ""
-#| "[color=#46323232]if clients.has(client_new):\n"
-#| "\twelcome()[/color]\n"
-#| "Welcome once again to the Librerama arcade, dear customer! This will be "
-#| "your attendant for today."
 msgid ""
 "[comment]if clients.has(client_new):\n"
 "\twelcome()[/comment]\n"
 "Welcome once again to the Librerama arcade, dear customer! This will be your "
 "attendant for today."
 msgstr ""
-"[color=#46323232]if clients.has(client_new):\n"
-"\twelcome()[/color]\n"
+"[comment]if clients.has(client_new):\n"
+"\twelcome()[/comment]\n"
 "Wederom van harte welkom in Librerama, beste klant! Vandaag is dit je gids."
 
 #: places/lobby/assistants/placeholder/dialog.json
@@ -1760,6 +1738,10 @@ msgid ""
 "Welcome back, [comment]print(client_new.name)[/comment] [PLACEHOLDER]! This "
 "is here to assist you."
 msgstr ""
+"[comment]if clients.has(client_new):\n"
+"\twelcome()[/comment]\n"
+"Welkom terug, [comment]print(client_new.name)[/comment] [PLACEHOLDER]! Hier "
+"word je begeleid."
 
 #: places/lobby/buy_menu/buy_menu.tscn
 msgid "Nanogames"
@@ -1847,7 +1829,7 @@ msgstr "Slepen-en-neerzetten"
 
 #: places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
 msgid "Flippers"
-msgstr ""
+msgstr "Flippers"
 
 #: places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
 #: nanogame_player/translation_extract.json
@@ -1858,6 +1840,18 @@ msgstr "Doel"
 #: nanogame_player/translation_extract.json
 msgid "Survival"
 msgstr "Overleven"
+
+#: modals/settings_modal/translation_extract.json
+msgid "General"
+msgstr "Algemeen"
+
+#: modals/settings_modal/translation_extract.json
+msgid "Controls"
+msgstr "Bediening"
+
+#: modals/settings_modal/translation_extract.json
+msgid "Volume"
+msgstr "Volume"
 
 #: modals/settings_modal/translation_extract.json
 msgid "Bottom Action"
@@ -1918,6 +1912,18 @@ msgstr "Publiek domein"
 #: nanogame_player/translation_extract.json
 msgid "Unknown"
 msgstr "Onbekend"
+
+#: places/lobby/about_modal/translation_extract.json
+msgid "Donate"
+msgstr "Doneren"
+
+#: places/lobby/about_modal/translation_extract.json
+msgid "Contributors"
+msgstr "Bijdragers"
+
+#: places/lobby/about_modal/translation_extract.json
+msgid "Thirdparty"
+msgstr "Extern"
 
 #~ msgid ""
 #~ "When you press the [b]\"Play\"[/b] button, this screen will appear. Here "
@@ -1986,15 +1992,6 @@ msgstr "Onbekend"
 
 #~ msgid "-"
 #~ msgstr "-"
-
-#~ msgid "General"
-#~ msgstr "Algemeen"
-
-#~ msgid "Controls"
-#~ msgstr "Bediening"
-
-#~ msgid "Volume"
-#~ msgstr "Volume"
 
 #~ msgid "Spacebar"
 #~ msgstr "Spatiebalk"
@@ -2146,9 +2143,6 @@ msgstr "Onbekend"
 #~ msgid "That's all, folks!"
 #~ msgstr "Dat was het, mensen!"
 
-#~ msgid "Third-party"
-#~ msgstr "Extern"
-
 #~ msgid "Difficulty %d"
 #~ msgstr "Moeilijkheidsgraad %d"
 
@@ -2159,12 +2153,6 @@ msgstr "Onbekend"
 #~ "Toon meer informatie over het minispel.\n"
 #~ "Ook kun je vanuit hier de oefenmodus starten."
 
-#~ msgid "Donate"
-#~ msgstr "Doneren"
-
-#~ msgid "Contributors"
-#~ msgstr "Bijdragers"
-
 #~ msgid ""
 #~ "Congratulations! You have all nanogames (currently) available! If you "
 #~ "want more, go check out some community nanogames."
@@ -2172,6 +2160,3 @@ msgstr "Onbekend"
 #~ "Gefeliciteerd! Je beschikt momenteel over alle beschikbare minispellen! "
 #~ "Als je meer spellen wilt spelen, bekijk dan de door onze gemeenschap "
 #~ "gemaakte."
-
-#~ msgid "English"
-#~ msgstr "Engels"
