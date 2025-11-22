@@ -1374,7 +1374,7 @@ msgid "But do not worry, Librerama prouds itself for it code quality, making bug
 msgstr ""
 
 #: places/lobby/assistants/placeholder/dialog.json
-msgid "Did having [fun]F U N[/fun] with our nanogames sparked a flash of criativity within you? Then this asks why not create some of your own?"
+msgid "Did having [fun]F U N[/fun] with our nanogames sparked a flash of creativity within you? Then this asks why not create some of your own?"
 msgstr ""
 
 #: places/lobby/assistants/placeholder/dialog.json
