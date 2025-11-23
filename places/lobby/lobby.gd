@@ -42,7 +42,7 @@ var _can_talk := true
 
 var _was_purchase_made := false
 
-var _dialog_text_current := ""
+var _dialog_text_raw := ""
 
 var _yielder := GameManager.Yielder.new()
 var _dialog_tree: Dictionary
@@ -95,7 +95,8 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_TRANSLATION_CHANGED:
-			(%Text as RichTextLabel).text = tr(_dialog_text_current)
+			(%Text as RichTextLabel).text =\
+					_format_dialog(tr(_dialog_text_raw))
 		NOTIFICATION_LAYOUT_DIRECTION_CHANGED:
 			(%Assistant as Sprite2D).flip_h = is_layout_rtl()
 
@@ -181,6 +182,39 @@ func _update_day_state() -> void:
 #	tween.tween_callback(($Speech as VBoxContainer).show)
 
 
+func _format_dialog(text: String) -> String:
+	text = text.replace("[comment]", "[color=#46323232][i]")
+	text = text.replace("[/comment]", "[/i][/color]")
+
+	text = text.replace("[fun]", "[b][wave freq=3][rainbow freq=0.4]")
+	text = text.replace("[/fun]", "[/rainbow][/wave][/b]")
+
+	text = text.replace(
+			"[error]", "[color=#c35e5e][shake rate=5 level=10]")
+	text = text.replace("[/error]", "[/shake][/color]")
+
+	if text.contains("[minutes]"):
+		@warning_ignore("integer_division")
+		text = text.replace(
+				"[minutes]", str(Time.get_ticks_msec() / 1_000))
+
+	if text.contains("[randi="):
+		var regex := RegEx.new()
+		regex.compile(r"\[randi=(\d+)\]")
+		for j: RegExMatch in regex.search_all(text):
+			var value := int(j.get_string())
+			if value == 0:
+				push_error('Dialog "' + text +
+						'" contains an invalid "[randi]" with value "0".')
+
+				continue
+
+			text = text.replace(
+					"[randi=%d]" % value, str(randi() % value))
+
+	return text
+
+
 func _start_dialog(topic: String, is_leaving:=false) -> void:
 	var next := $Speech/Next as Button
 
@@ -225,37 +259,8 @@ func _start_dialog(topic: String, is_leaving:=false) -> void:
 			assistant.texture = load(_assistant_path.path_join(
 					"_assets/poses/").path_join(element["sprite"] + ".png"))
 
-		### Custom BBCode Tags ###
-
-		text = text.replace("[comment]", "[color=#46323232][i]")
-		text = text.replace("[/comment]", "[/i][/color]")
-
-		text = text.replace("[fun]", "[b][wave freq=3][rainbow freq=0.4]")
-		text = text.replace("[/fun]", "[/rainbow][/wave][/b]")
-
-		text = text.replace(
-				"[error]", "[color=#c35e5e][shake rate=5 level=10]")
-		text = text.replace("[/error]", "[/shake][/color]")
-
-		if text.contains("[minutes]"):
-			@warning_ignore("integer_division")
-			text = text.replace(
-					"[minutes]", str(Time.get_ticks_msec() / 1_000))
-
-		if text.contains("[randi="):
-			var regex := RegEx.new()
-			regex.compile(r"\[randi=(\d+)\]")
-			for j: RegExMatch in regex.search_all(text):
-				var value := int(j.get_string())
-				if value == 0:
-					push_error('Dialog "' + text +
-							'" contains an invalid "[randi]" with value "0".')
-
-					continue
-
-				text = text.replace(
-						"[randi=%d]" % value, str(randi() % value))
-
+		_dialog_text_raw = text
+		text = _format_dialog(tr(text))
 
 		if i < dialog_size - 1:
 			skip.show()
@@ -293,8 +298,6 @@ func _start_dialog(topic: String, is_leaving:=false) -> void:
 func _speak_dialog_text(text: String) -> void:
 	if _yielder.is_active():
 		_yielder.resume()
-
-	_dialog_text_current = text
 
 	var text_node := %Text as RichTextLabel
 	text_node.text = tr(text)
