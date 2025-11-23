@@ -94,7 +94,7 @@ var _author := ""
 var _input: int = Inputs.NAVIGATION
 var _input_modifier: int = InputModifiers.NONE
 var _timer: int = Timers.OBJECTIVE
-var _tags := ""
+var _tags: PackedStringArray = []
 var _license_code: int = Licenses.UNKNOWN
 var _license_assets: int = Licenses.UNKNOWN
 var _source := ""
@@ -185,7 +185,7 @@ func load_data(path: String, is_nanogame_official:=false) -> int:
 	_input = Inputs.get(json.data["input"])
 	_input_modifier = InputModifiers.get(json.data["inputModifier"])
 	_timer = Timers.get(json.data["timer"])
-	_tags = json.data["tags"]
+	_tags = json.data["tags"].split(",", false)
 	_license_code = Licenses.get(json.data["licenseCode"])
 	_license_assets = Licenses.get(json.data["licenseAssets"])
 	_source = json.data["source"]
@@ -373,12 +373,9 @@ func get_timer() -> int:
 	return _timer
 
 
-func get_tags(is_translated:=false) -> String:
+func get_tags(is_translated:=false) -> PackedStringArray:
 	if not is_translated:
 		return _tags
-
-	var tags: PackedStringArray = _tags.split(",")
-	var tags_translated := []
 
 	var is_translation_internal: bool =\
 			is_official() or get_current_translation() == null
@@ -386,7 +383,8 @@ func get_tags(is_translated:=false) -> String:
 	if not is_translation_internal:
 		current_translation = get_current_translation()
 
-	for i: String in tags:
+	var tags_translated := PackedStringArray()
+	for i: String in _tags:
 		var tag: String = tr(i) if is_translation_internal\
 				else str(current_translation.get_message(i))
 		# Check for repeats, as different tags can have the same translation
@@ -395,14 +393,7 @@ func get_tags(is_translated:=false) -> String:
 			tags_translated.append(tag)
 
 	tags_translated.sort()
-
-	var position: String =\
-			str(tags_translated).replace(", ", tr(&"%s, %s").replace("%s", ""))
-
-	position = position.erase(0)
-	position = position.erase(position.length() - 1)
-
-	return position
+	return tags_translated
 
 
 func get_license_code() -> int:

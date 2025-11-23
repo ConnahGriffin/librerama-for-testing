@@ -156,10 +156,13 @@ func update_filtered_nanogames() -> void:
 							nanogame.get_nanogame_name(true).to_lower()
 					var kickoff_lower: String =\
 							nanogame.get_kickoff(true).to_lower()
-					var tags_lower: String = nanogame.get_tags(
-							ArcadeManager.community_mode or TranslationServer.\
-							get_locale() != "en_US").to_lower()
 					var author_lower: String = nanogame.get_author().to_lower()
+
+					var tags_lower: PackedStringArray = nanogame.get_tags(
+							ArcadeManager.community_mode or
+							TranslationServer.get_locale() != "en_US")
+					for i: int in tags_lower.size():
+						tags_lower[i] = tags_lower[i].to_lower()
 
 					for i: String in search_list:
 						var is_filter_negative: bool = i.begins_with("-")

@@ -130,11 +130,21 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 			tr(Nanogame.get_timer_name(nanogame.get_timer())))
 	about.newline()
 
-	about.append_text(tr(&"[b]Tags:[/b] %s") %
-			(nanogame.get_tags(ArcadeManager.community_mode or
-							TranslationServer.get_locale() != "en_US")
-					if not nanogame.get_tags().is_empty() else
-					"[color=silver]%s[/color]" % tr(&"[None]")))
+	about.append_text(tr(&"[b]Tags:[/b] "))
+
+	var tags: PackedStringArray = nanogame.get_tags(ArcadeManager.
+			community_mode or TranslationServer.get_locale() != "en_US")
+	if tags.is_empty():
+		about.append_text("[color=silver]%s[/color]" % tr(&"[None]"))
+	else:
+		var tag_quantity: int = tags.size()
+		for i: int in tag_quantity:
+			var tag: String = tags[i]
+			if i < tag_quantity - 1:
+				tag += ", "
+
+			about.append_text(tag)
+
 	about.newline()
 
 	about.append_text(tr(&"[b]Code License:[/b] %s") % ("[url=%s]%s[/url]" %
