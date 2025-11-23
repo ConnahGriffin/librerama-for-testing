@@ -87,8 +87,6 @@ func set_tab_title(index: int, tab_title: String) -> void:
 
 		return
 
-	_tab_bar.set_tab_title(index, tab_title)
-
 	# Wait for the children to be settled first, as this method will be called
 	# mostly when the modal just finished being ready.
 	await get_tree().process_frame
@@ -99,6 +97,8 @@ func set_tab_title(index: int, tab_title: String) -> void:
 			child.remove_meta(&"tab_title")
 	else:
 		child.set_meta(&"tab_title", tab_title)
+
+	_tab_bar.set_tab_title(index, tab_title)
 
 
 func _sort_children_custom(children: Array[Node], control_rect: Rect2) -> void:
