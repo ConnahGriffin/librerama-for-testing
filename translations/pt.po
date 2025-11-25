@@ -53,7 +53,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Librerama\n"
-"PO-Revision-Date: 2025-11-22 08:10+0000\n"
+"PO-Revision-Date: 2025-11-25 09:10+0000\n"
 "Last-Translator: N4ta <codeberg@n4ta.anonaddy.me>\n"
 "Language-Team: Portuguese <https://translate.codeberg.org/projects/librerama/"
 "librerama/pt/>\n"
@@ -1273,19 +1273,6 @@ msgstr ""
 "[b]Use os botões em baixo para navegar pelas páginas[/b], e vamos a isto!"
 
 #: places/arcade_machine/tutorial/tutorial.tscn
-#, fuzzy
-#| msgid ""
-#| "On the arcade menu, you have two ways to start playing:\n"
-#| "\n"
-#| "[ul]\n"
-#| " [b]Quickplay:[/b] Immediately start playing with whatever nanogames are "
-#| "available.\n"
-#| " [b]Collection:[/b] Will show you a menu with all nanogames that are "
-#| "currently available to you to choose manually.\n"
-#| "[/ul]\n"
-#| "\n"
-#| "[b]It's recommended to go with \"Quickplay\" at first[/b], but whichever "
-#| "option you prefer, will later take you to the game screen..."
 msgid ""
 "On the arcade menu, you have two ways to start playing:\n"
 "\n"
@@ -1302,9 +1289,9 @@ msgstr ""
 "No modo de arcada existem duas maneiras de começar a jogar:\n"
 "\n"
 "[ul]\n"
-" [b]Quickplay:[/b] Começa imediatamente a jogar com quais queres nanojogos "
+"[b]Quickplay:[/b] Começa imediatamente a jogar com quais queres nanojogos "
 "disponíveis.\n"
-" [b]Coleção:[/b] Irá mostrar um menu com todos os nanojogos que estão "
+"[b]Coleção:[/b] Irá mostrar um menu com todos os nanojogos que estão "
 "disponíveis de momento para se escolher manualmente.\n"
 "[/ul]\n"
 "\n"
@@ -1652,51 +1639,44 @@ msgstr "Que o procedimento de [fun]D I V E R S Ã O[/fun] comece!"
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid "This asks you to enjoy yourself, dear customer."
-msgstr ""
+msgstr "Isto pede que se divirta, caro cliente."
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid ""
 "Our nanogame collection will keep you entertained for more than "
 "[comment]print(randi() % 100)[/comment] [randi=100] hours!"
 msgstr ""
+"A nossa coleção de nanojogos ir-lhe-á entreter por mais de [comment]print"
+"(randi() % 100)[/comment] [randi=100] horas!"
 
 #: places/lobby/assistants/placeholder/dialog.json
-#, fuzzy
-#| msgid ""
-#| "This hopes you enjoy the new [color=#46323232][i]print(product_name)[/i][/"
-#| "color] [color=#c35e5e][shake rate=5 level=10]ERROR: Value is Int.[/shake]"
-#| "[/color] you purchased!"
 msgid ""
 "This hopes you enjoy the new [comment]print(product_name)[/comment] "
 "[error]ERROR: Value is Int.[/error] you purchased!"
 msgstr ""
-"Isto espera que gostes do teu novo [color=#46323232][i]print(product_name)[/"
-"i][/color] [color=#c35e5e][shake rate=5 level=10]ERROR: Value is Int.[/shake]"
-"[/color] que compraste!"
+"Isto espera que gostes do teu novo [comment]print(product_name)[/comment] "
+"[error]ERROR: Value is Int.[/error] que compraste!"
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid ""
 "Remember that tickets do not expire, but don't let this stop you from "
 "frivolously spending them."
 msgstr ""
+"Lembre-se que os bilhetes não expiram, mas não deixe isso impedir-lhe de "
+"gastá-los irresponsavelmente."
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid "You're going to have so much [fun]F U N[/fun] with this!"
-msgstr ""
+msgstr "Você vai se [fun]D I V E R T I R[/fun] tanto!"
 
 #: places/lobby/assistants/placeholder/dialog.json
-#, fuzzy
-#| msgid ""
-#| "[color=#46323232][ [color=#98fb98]OK[/color] ] Started System.\n"
-#| "[ [color=#98fb98]OK[/color] ] Loaded Dialog.[/color]\n"
-#| "Hello there, dear customer! This will be your attendant for today."
 msgid ""
 "[comment][ [color=#98fb98]OK[/color] ] Started System.\n"
 "[ [color=#98fb98]OK[/color] ] Loaded Dialog.[/comment]\n"
 "Hello there, dear customer! This will be your attendant for today."
 msgstr ""
-"[color=#46323232][ [color=#98fb98]OK[/color] ] Sistema Inicializado.\n"
-"[ [color=#98fb98]OK[/color] ] Diálogo Carregado.[/color]\n"
+"[comment][ [color=#98fb98]OK[/color] ] Sistema Inicializado.\n"
+"[ [color=#98fb98]OK[/color] ] Diálogo Carregado.[/comment]\n"
 "Olá, caro cliente! Isto será o seu rececionista hoje."
 
 #: places/lobby/assistants/placeholder/dialog.json
@@ -1734,76 +1714,74 @@ msgid ""
 "Identified a bug? If so, this cheers you on at your possible career path as "
 "an entomologist."
 msgstr ""
+"Encontrou um \"bug\"? Se sim, parabéns na possível carreira como entomólogo."
 
 #: places/lobby/assistants/placeholder/dialog.json
-#, fuzzy
-#| msgid ""
-#| "Said code and assets can be viewed and acquired in its [url=https://"
-#| "codeberg.org/Librerama/librerama]online repository[/url]."
 msgid ""
 "But in case it was a [i]game[/i] bug, then please open a report in our "
 "[url=https://codeberg.org/Librerama/librerama/issues]issue tracker[/url]."
 msgstr ""
-"Dito código e recursos podem ser vistos e adquiridos no [url=https://"
-"codeberg.org/Librerama/librerama]repositório online[/url]."
+"Mas caso seja um bug no [i]jogo[/i], por favor abra um relatório no nosso "
+"[url=https://codeberg.org/Librerama/librerama]issue tracker[/url]."
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid ""
 "Please make the report detailed, and check first if the issue wasn't already "
 "reported or fixed."
 msgstr ""
+"Por favor, faça o relatório detalhado, e verifique se o problema já não foi "
+"relatado ou resolvido."
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid ""
 "But do not worry, Librerama prouds itself for it code quality, making bugs a "
 "rare occur[error]ERROR: String surpassed character limit.[/error]"
 msgstr ""
+"Mas não se preocupe, Librerama orgulha-se pela sua qualidade de código, "
+"fazendo os bugs raros[error]ERROR: String surpassed character limit.[/error]"
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid ""
 "Did having [fun]F U N[/fun] with our nanogames sparked a flash of creativity "
 "within you? Then this asks why not create some of your own?"
 msgstr ""
+"Será que [fun]D I V E R T I R - S E[/fun] com os nossos nanojogos despertou-"
+"lhe uma faísca de criatividade? Porque não criar os seus próprios?"
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid ""
 "Librerama supports [b]community nanogames[/b], allowing you to create and "
 "play nanogames by you and others that are not you!"
 msgstr ""
+"Librerama suporta [b]nanojogos da comunidade[/b], permitindo-lhe criar e "
+"jogar nanojogos criados por si e por outros (que não são você)!"
 
 #: places/lobby/assistants/placeholder/dialog.json
-#, fuzzy
-#| msgid ""
-#| "Said code and assets can be viewed and acquired in its [url=https://"
-#| "codeberg.org/Librerama/librerama]online repository[/url]."
 msgid ""
 "You can find more about how to do so in our [url=https://codeberg.org/"
 "Librerama/librerama/wiki/?action=_pages]online repository's wiki[/url]."
 msgstr ""
-"Dito código e recursos podem ser vistos e adquiridos no [url=https://"
-"codeberg.org/Librerama/librerama]repositório online[/url]."
+"Pode encontrar como fazer isso na "
+"[url=https://codeberg.org/Librerama/librerama]wiki do nosso repositório "
+"online[/url]."
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid ""
 "[i]Disclaimer: knowledge of programming using the Godot Engine pre-required."
 "[/i]"
 msgstr ""
+"[i]Aviso: conhecimento prévio de programação usando o Godot Engine "
+"requerido.[/i]"
 
 #: places/lobby/assistants/placeholder/dialog.json
-#, fuzzy
-#| msgid ""
-#| "[color=#46323232]if clients.has(client_new):\n"
-#| "\twelcome()[/color]\n"
-#| "Welcome once again to the Librerama arcade, dear customer! This will be "
-#| "your attendant for today."
 msgid ""
 "[comment]if clients.has(client_new):\n"
 "\twelcome()[/comment]\n"
 "Welcome once again to the Librerama arcade, dear customer! This will be your "
 "attendant for today."
 msgstr ""
-"[color=#46323232]if clients.has(client_new):\n"
-"\twelcome()[/color]\n"
+"[comment]if clients.has(client_new):\n"
+"\twelcome()[/comment]\n"
 "Bem-vindo de novo à arcada Librerama, caro cliente! Isto será o teu "
 "rececionista de hoje."
 
@@ -1814,6 +1792,10 @@ msgid ""
 "Welcome back, [comment]print(client_new.name)[/comment] [PLACEHOLDER]! This "
 "is here to assist you."
 msgstr ""
+"[comment]if clients.has(client_new):\n"
+"\twelcome()[/comment]\n"
+"Boas-vindas novamente, [comment]print(client_new.name)[/comment] "
+"[PLACEHOLDER]! Isto está aqui para o assistir."
 
 #: places/lobby/buy_menu/buy_menu.tscn
 msgid "Nanogames"
