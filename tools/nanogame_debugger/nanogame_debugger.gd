@@ -51,10 +51,10 @@ func _ready() -> void:
 
 	# Re-use existing icons.
 	(%OpenNanogameButton as Button).icon =\
-			get_theme_icon("folder", "FileDialog")
-	(%ReloadNanogame as Button).icon = get_theme_icon("reload", "FileDialog")
+			get_theme_icon(&"folder", &"FileDialog")
+	(%ReloadNanogame as Button).icon = get_theme_icon(&"reload", &"FileDialog")
 	(%ToggleAutoHide as Button).icon =\
-			get_theme_icon("toggle_hidden", "FileDialog")
+			get_theme_icon(&"toggle_hidden", &"FileDialog")
 
 	_is_saving_blocked = true
 
