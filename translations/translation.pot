@@ -84,6 +84,10 @@ msgid "Language:"
 msgstr ""
 
 #: modals/settings_modal/settings_modal.tscn
+msgid "Shows how complete is the current translation."
+msgstr ""
+
+#: modals/settings_modal/settings_modal.tscn
 msgid "System Default"
 msgstr ""
 
@@ -812,6 +816,7 @@ msgid "Paused"
 msgstr ""
 
 #: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
+#: places/intro/intro.tscn
 msgid "Continue"
 msgstr ""
 
@@ -1000,7 +1005,7 @@ msgid "[b]Timer:[/b] %s"
 msgstr ""
 
 #: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
-msgid "[b]Tags:[/b] %s"
+msgid "[b]Tags:[/b] "
 msgstr ""
 
 #: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
@@ -1111,7 +1116,11 @@ msgid ""
 "[center][img]res://places/arcade_machine/tutorial/_assets/ending.png[/img][/center]"
 msgstr ""
 
-#: places/intro/intro.gd
+#: places/intro/intro.tscn
+msgid "Use English"
+msgstr ""
+
+#: places/intro/intro.tscn
 msgid ""
 "[center][b]THIS IS A WORK IN PROGRESS![/b][/center]\n"
 "\n"
@@ -1119,6 +1128,10 @@ msgid ""
 "\n"
 "...\n"
 "You are going to ignore everything I just wrote, aren’t you?"
+msgstr ""
+
+#: places/intro/intro.gd
+msgid "There is a translation available for your language ({0}), but it is incomplete, at {1}%. Do you want to choose it anyways, or fallback to English?"
 msgstr ""
 
 #: places/intro/intro.gd

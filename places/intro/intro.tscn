@@ -1,7 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://7lwlyogg8nef"]
+[gd_scene load_steps=4 format=3 uid="uid://7lwlyogg8nef"]
 
 [ext_resource type="Script" uid="uid://cbevxsu1eg3c4" path="res://places/intro/intro.gd" id="1"]
 [ext_resource type="Theme" uid="uid://bhgiqje5djp63" path="res://themes/theme_lobby.tres" id="2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eluji"]
 
 [node name="Intro" type="Control"]
 layout_mode = 3
@@ -21,7 +23,8 @@ anchor_bottom = 1.0
 color = Color(0.101961, 0.101961, 0.101961, 1)
 metadata/_edit_lock_ = true
 
-[node name="Contents" type="VBoxContainer" parent="."]
+[node name="Messages" type="TabContainer" parent="."]
+auto_translate_mode = 2
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -34,19 +37,85 @@ offset_right = 350.0
 offset_bottom = 300.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_eluji")
+current_tab = 0
+tabs_visible = false
 metadata/_edit_group_ = true
 
-[node name="Warning" type="RichTextLabel" parent="Contents"]
+[node name="TranslationIncomplete" type="VBoxContainer" parent="Messages"]
+auto_translate_mode = 1
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Message" type="RichTextLabel" parent="Messages/TranslationIncomplete"]
 layout_mode = 2
 size_flags_vertical = 3
 focus_mode = 2
 bbcode_enabled = true
+vertical_alignment = 1
 
-[node name="OK" type="Button" parent="Contents"]
+[node name="Continue" type="Button" parent="Messages/TranslationIncomplete"]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"ButtonPositive"
+text = "Continue"
+
+[node name="UseEnglish" type="Button" parent="Messages/TranslationIncomplete"]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"ButtonPositive"
+text = "Use English"
+
+[node name="WorkInProgress" type="VBoxContainer" parent="Messages"]
+auto_translate_mode = 1
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Message" type="RichTextLabel" parent="Messages/WorkInProgress"]
+layout_mode = 2
+size_flags_vertical = 3
+focus_mode = 2
+bbcode_enabled = true
+text = "[center][b]THIS IS A WORK IN PROGRESS![/b][/center]
+
+It's unfinished, has a very small catalog of nanogames, and it's rough around the edges. Please take this into consideration before judging it.
+
+...
+You are going to ignore everything I just wrote, aren’t you?"
+vertical_alignment = 1
+
+[node name="OK" type="Button" parent="Messages/WorkInProgress"]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_type_variation = &"ButtonPositive"
 text = "OK"
 
-[connection signal="pressed" from="Contents/OK" to="." method="_on_ok_pressed"]
+[node name="NoUserData" type="VBoxContainer" parent="Messages"]
+auto_translate_mode = 1
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="Message" type="RichTextLabel" parent="Messages/NoUserData"]
+layout_mode = 2
+size_flags_vertical = 3
+focus_mode = 2
+bbcode_enabled = true
+vertical_alignment = 1
+
+[node name="OK" type="Button" parent="Messages/NoUserData"]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"ButtonPositive"
+text = "OK"
+
+[connection signal="tab_selected" from="Messages" to="." method="_on_messages_tab_selected"]
+[connection signal="pressed" from="Messages/TranslationIncomplete/Continue" to="Messages" method="set_current_tab" binds= [1]]
+[connection signal="pressed" from="Messages/TranslationIncomplete/UseEnglish" to="." method="_on_use_english_pressed"]
+[connection signal="pressed" from="Messages/WorkInProgress/OK" to="." method="_on_work_in_progress_ok_pressed"]
+[connection signal="pressed" from="Messages/NoUserData/OK" to="." method="_on_no_user_data_ok_pressed"]

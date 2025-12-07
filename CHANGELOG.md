@@ -31,6 +31,8 @@ button.
   - Russian
   - Spanish
   - Turkish
+- Add a translation completeness percentage in the settings, and in the intro
+when playing for the first time.
 - Add a bouncing animation when lobby assistants are speaking.
 
 ### Changed

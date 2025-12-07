@@ -60,6 +60,7 @@ func _ready() -> void:
 
 		if i == TranslationServer.get_locale():
 			locales.selected = selected_id
+			_update_translation_completion()
 		else:
 			selected_id += 1
 	if is_locale_system_default:
@@ -141,6 +142,21 @@ func _notification(what: int) -> void:
 		_update_inputs_section()
 
 
+func _update_translation_completion() -> void:
+	var is_translation_incomplete := false
+	var locale: String = TranslationServer.get_locale()
+	if locale != "en_US":
+		var translation_completion: int =\
+				GameManager.get_translation_completion(locale)
+		if translation_completion < 100:
+			($General/Language/Completion as Label).text =\
+					("%" + str(translation_completion)) if is_layout_rtl()\
+					else (str(translation_completion) + "%")
+			is_translation_incomplete = true
+
+	($General/Language/Completion as Label).visible = is_translation_incomplete
+
+
 func _update_inputs_section() -> void:
 	var control_type: int = GameManager.get_control_type()
 
@@ -194,6 +210,8 @@ func _on_languages_item_selected(index: int) -> void:
 		# Change ID to ignore the "System Default" and separator items.
 		TranslationServer.set_locale(
 				(%Locales as OptionButton).get_item_metadata(index))
+
+	_update_translation_completion()
 
 	GameManager.save_settings()
 

@@ -429,6 +429,11 @@ func get_locales() -> PackedStringArray:
 	return locales
 
 
+func get_translation_completion(locale: String) -> int:
+	var json := load("res://translations/translation_completion.json") as JSON
+	return json.data[locale] if json.data.has(locale) else -1
+
+
 func _update_volume_fade(volume: float) -> void:
 	AudioServer.set_bus_volume_db(0, linear_to_db(volume))
 

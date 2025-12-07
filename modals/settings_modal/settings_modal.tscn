@@ -35,7 +35,14 @@ theme_type_variation = &"LabelBold"
 text = "Language:"
 text_overrun_behavior = 3
 
-[node name="Locales" type="OptionButton" parent="General/Language" index="1"]
+[node name="Completion" type="Label" parent="General/Language" index="1"]
+visible = false
+layout_mode = 2
+tooltip_text = "Shows how complete is the current translation."
+mouse_filter = 0
+theme_type_variation = &"LabelSecondary"
+
+[node name="Locales" type="OptionButton" parent="General/Language" index="2"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
