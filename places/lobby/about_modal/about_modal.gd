@@ -180,7 +180,7 @@ func _update_texts() -> void:
 	_contributors.pop()
 	_contributors.newline()
 
-	var bullet_point_colon := tr(&"• %s: ")
+	var bullet_point_colon := &" :%s •" if is_layout_rtl() else &"• %s: "
 
 	_contributors.push_bold()
 	_contributors.add_text(
@@ -265,7 +265,7 @@ func _update_texts() -> void:
 
 	_thirdparty.clear()
 
-	var bullet_point := tr(&"• %s")
+	var bullet_point := &"%s •" if is_layout_rtl() else &"• %s"
 
 	for i: Array[String] in _thirdparty_elements:
 		_thirdparty.push_bold()

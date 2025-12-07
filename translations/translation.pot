@@ -1200,10 +1200,6 @@ msgid "Music"
 msgstr ""
 
 #: places/lobby/about_modal/about_modal.gd
-msgid "• %s: "
-msgstr ""
-
-#: places/lobby/about_modal/about_modal.gd
 msgid "Arcade Menu Theme and Jingles"
 msgstr ""
 
@@ -1249,10 +1245,6 @@ msgstr ""
 
 #: places/lobby/about_modal/about_modal.gd
 msgid "Turkish"
-msgstr ""
-
-#: places/lobby/about_modal/about_modal.gd
-msgid "• %s"
 msgstr ""
 
 #: places/lobby/about_modal/about_modal.gd
