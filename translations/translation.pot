@@ -1005,11 +1005,11 @@ msgid "[b]Timer:[/b] %s"
 msgstr ""
 
 #: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
-msgid "[b]Tags:[/b] "
+msgid "[None]"
 msgstr ""
 
 #: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
-msgid "[None]"
+msgid "[b]Tags:[/b] %s"
 msgstr ""
 
 #: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
