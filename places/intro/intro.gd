@@ -68,8 +68,8 @@ func _update_current_message() -> void:
 					tr(&"There is a translation available for your language " +
 							&"({0}), but it is incomplete, at {1}%. Do you " +
 							&"want to choose it anyways, or fallback to " +
-							&"English?").format([
-									TranslationServer.get_locale_name(locale),
+							&"English?").format([tr(
+									TranslationServer.get_locale_name(locale)),
 									GameManager.get_translation_completion(
 											locale)])
 		Messages.NO_USER_DATA:
