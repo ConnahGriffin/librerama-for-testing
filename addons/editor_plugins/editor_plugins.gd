@@ -79,9 +79,10 @@ func _update_translation_completion() -> void:
 	# as Godot can only load those.
 	dir.copy(TRANSLATIONS_PATH.path_join("translation.pot"), po_path)
 
-	# Make it a `float` to keep the remainder when dividing.
+	# Make it a `float` to keep the remainder when dividing, and ignore the
+	# first empty message used for metadata.
 	var total_messages: float =\
-			(load(po_path) as Translation).get_message_count()
+			(load(po_path) as Translation).get_message_count() - 1
 	var percentages: Dictionary[String, int] = {}
 	for i: String in DirAccess.get_files_at(TRANSLATIONS_PATH):
 		var path: String = TRANSLATIONS_PATH.path_join(i)
