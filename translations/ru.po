@@ -86,6 +86,10 @@ msgid "Language:"
 msgstr "Язык:"
 
 #: modals/settings_modal/settings_modal.tscn
+msgid "Shows how complete is the current translation."
+msgstr ""
+
+#: modals/settings_modal/settings_modal.tscn
 msgid "System Default"
 msgstr "Системные Настройки по Умолчанию"
 
@@ -978,7 +982,7 @@ msgstr "Приостановить наноигру."
 msgid "Paused"
 msgstr "Приостановлено"
 
-#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
+#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn places/intro/intro.tscn
 msgid "Continue"
 msgstr "Продолжить"
 
@@ -1196,12 +1200,14 @@ msgid "[b]Timer:[/b] %s"
 msgstr "[b]Таймер:[/b] %s"
 
 #: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
-msgid "[b]Tags:[/b] %s"
-msgstr "[b]Метки:[/b] %s"
-
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
 msgid "[None]"
 msgstr "[Нету]"
+
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
+#, fuzzy
+#| msgid "[b]Tags:[/b] %s"
+msgid "[b]Tags:[/b] %s"
+msgstr "[b]Метки:[/b] %s"
 
 #: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
 msgid "[b]Code License:[/b] %s"
@@ -1335,7 +1341,11 @@ msgstr ""
 "[center][img]res://places/arcade_machine/tutorial/_assets/ending.png[/img][/"
 "center]"
 
-#: places/intro/intro.gd
+#: places/intro/intro.tscn
+msgid "Use English"
+msgstr ""
+
+#: places/intro/intro.tscn
 msgid ""
 "[center][b]THIS IS A WORK IN PROGRESS![/b][/center]\n"
 "\n"
@@ -1344,6 +1354,13 @@ msgid ""
 "\n"
 "...\n"
 "You are going to ignore everything I just wrote, aren’t you?"
+msgstr ""
+
+#: places/intro/intro.gd
+msgid ""
+"There is a translation available for your language ({0}), but it is "
+"incomplete, at {1}%. Do you want to choose it anyways, or fallback to "
+"English?"
 msgstr ""
 
 #: places/intro/intro.gd
@@ -1430,10 +1447,6 @@ msgid "Music"
 msgstr "Музыка"
 
 #: places/lobby/about_modal/about_modal.gd
-msgid "• %s: "
-msgstr "• %s: "
-
-#: places/lobby/about_modal/about_modal.gd
 msgid "Arcade Menu Theme and Jingles"
 msgstr "Музыка в игровом меню аркад и мелодии"
 
@@ -1482,10 +1495,6 @@ msgstr ""
 #: places/lobby/about_modal/about_modal.gd
 msgid "Turkish"
 msgstr ""
-
-#: places/lobby/about_modal/about_modal.gd
-msgid "• %s"
-msgstr "• %s"
 
 #: places/lobby/about_modal/about_modal.gd
 msgid ""
@@ -1879,3 +1888,9 @@ msgstr "Продолжить"
 #: places/lobby/about_modal/translation_extract.json
 msgid "Thirdparty"
 msgstr ""
+
+#~ msgid "• %s: "
+#~ msgstr "• %s: "
+
+#~ msgid "• %s"
+#~ msgstr "• %s"

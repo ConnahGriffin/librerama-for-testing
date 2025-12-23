@@ -48,12 +48,11 @@
 # res://places/lobby/buy_menu/submenus/nanogames/specific_modal/specific_modal.tscn
 # res://places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
 #
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
+# N4ta <codeberg@n4ta.anonaddy.me>, 2025.
 msgid ""
 msgstr ""
 "Project-Id-Version: Librerama\n"
-"PO-Revision-Date: 2025-11-25 09:10+0000\n"
+"PO-Revision-Date: 2025-12-09 01:10+0000\n"
 "Last-Translator: N4ta <codeberg@n4ta.anonaddy.me>\n"
 "Language-Team: Portuguese <https://translate.codeberg.org/projects/librerama/"
 "librerama/pt/>\n"
@@ -62,7 +61,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8-bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.14\n"
+"X-Generator: Weblate 5.14.3\n"
 
 #: modals/modal/modal.tscn
 msgid "Cancel"
@@ -80,6 +79,10 @@ msgstr "OK"
 #: modals/settings_modal/settings_modal.tscn
 msgid "Language:"
 msgstr "Língua:"
+
+#: modals/settings_modal/settings_modal.tscn
+msgid "Shows how complete is the current translation."
+msgstr "Mostra quão completa a tradução atual é."
 
 #: modals/settings_modal/settings_modal.tscn
 msgid "System Default"
@@ -974,7 +977,7 @@ msgstr "Pausar o nanojogo."
 msgid "Paused"
 msgstr "Pausado"
 
-#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
+#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn places/intro/intro.tscn
 msgid "Continue"
 msgstr "Continuar"
 
@@ -1192,12 +1195,12 @@ msgid "[b]Timer:[/b] %s"
 msgstr "[b]Cronómetro:[/b] %s"
 
 #: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
-msgid "[b]Tags:[/b] %s"
-msgstr "[b]Etiquetas:[/b] %s"
-
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
 msgid "[None]"
 msgstr "[Nenhuma]"
+
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
+msgid "[b]Tags:[/b] %s"
+msgstr "[b]Etiquetas:[/b] %s"
 
 #: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
 msgid "[b]Code License:[/b] %s"
@@ -1358,7 +1361,11 @@ msgstr ""
 "[center][img]res://places/arcade_machine/tutorial/_assets/ending.png[/img][/"
 "center]"
 
-#: places/intro/intro.gd
+#: places/intro/intro.tscn
+msgid "Use English"
+msgstr "Usar Inglês"
+
+#: places/intro/intro.tscn
 msgid ""
 "[center][b]THIS IS A WORK IN PROGRESS![/b][/center]\n"
 "\n"
@@ -1375,6 +1382,15 @@ msgstr ""
 "\n"
 "...\n"
 "Vais ignorar tudo o que eu escrevi, não vais?"
+
+#: places/intro/intro.gd
+msgid ""
+"There is a translation available for your language ({0}), but it is "
+"incomplete, at {1}%. Do you want to choose it anyways, or fallback to "
+"English?"
+msgstr ""
+"Existe uma tradução disponível para o seu idioma ({0}), mas está incompleta, "
+"a {1}%. Deseja escolhê-la ainda assim, ou prefere mudar para inglês?"
 
 #: places/intro/intro.gd
 msgid ""
@@ -1474,10 +1490,6 @@ msgid "Music"
 msgstr "Música"
 
 #: places/lobby/about_modal/about_modal.gd
-msgid "• %s: "
-msgstr "• %s: "
-
-#: places/lobby/about_modal/about_modal.gd
 msgid "Arcade Menu Theme and Jingles"
 msgstr "Tema do Menu da Arcada e Jingles"
 
@@ -1524,10 +1536,6 @@ msgstr "Espanhol"
 #: places/lobby/about_modal/about_modal.gd
 msgid "Turkish"
 msgstr "Turco"
-
-#: places/lobby/about_modal/about_modal.gd
-msgid "• %s"
-msgstr "• %s"
 
 #: places/lobby/about_modal/about_modal.gd
 msgid ""
@@ -1646,8 +1654,8 @@ msgid ""
 "Our nanogame collection will keep you entertained for more than "
 "[comment]print(randi() % 100)[/comment] [randi=100] hours!"
 msgstr ""
-"A nossa coleção de nanojogos ir-lhe-á entreter por mais de [comment]print"
-"(randi() % 100)[/comment] [randi=100] horas!"
+"A nossa coleção de nanojogos ir-lhe-á entreter por mais de "
+"[comment]print(randi() % 100)[/comment] [randi=100] horas!"
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid ""
@@ -1761,17 +1769,16 @@ msgid ""
 "You can find more about how to do so in our [url=https://codeberg.org/"
 "Librerama/librerama/wiki/?action=_pages]online repository's wiki[/url]."
 msgstr ""
-"Pode encontrar como fazer isso na "
-"[url=https://codeberg.org/Librerama/librerama]wiki do nosso repositório "
-"online[/url]."
+"Pode encontrar como fazer isso na [url=https://codeberg.org/Librerama/"
+"librerama]wiki do nosso repositório online[/url]."
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid ""
 "[i]Disclaimer: knowledge of programming using the Godot Engine pre-required."
 "[/i]"
 msgstr ""
-"[i]Aviso: conhecimento prévio de programação usando o Godot Engine "
-"requerido.[/i]"
+"[i]Aviso: conhecimento prévio de programação usando o Godot Engine requerido."
+"[/i]"
 
 #: places/lobby/assistants/placeholder/dialog.json
 msgid ""
@@ -1978,3 +1985,9 @@ msgstr "Contribuidores"
 #: places/lobby/about_modal/translation_extract.json
 msgid "Thirdparty"
 msgstr "Terceiros"
+
+#~ msgid "• %s: "
+#~ msgstr "• %s: "
+
+#~ msgid "• %s"
+#~ msgstr "• %s"

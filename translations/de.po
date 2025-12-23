@@ -1,9 +1,10 @@
+# Wuzzy <wuzzy@disroot.org>, 2025.
 msgid ""
 msgstr ""
 "Project-Id-Version: Librerama\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2025-11-22 20:42+0000\n"
-"Last-Translator: Yeldham <yeldham@noreply.codeberg.org>\n"
+"PO-Revision-Date: 2025-12-23 03:35+0000\n"
+"Last-Translator: Wuzzy <wuzzy@disroot.org>\n"
 "Language-Team: German <https://translate.codeberg.org/projects/librerama/"
 "librerama/de/>\n"
 "Language: de\n"
@@ -11,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.14\n"
+"X-Generator: Weblate 5.15.1\n"
 
 #: modals/modal/modal.tscn
 msgid "Cancel"
@@ -29,6 +30,10 @@ msgstr "OK"
 #: modals/settings_modal/settings_modal.tscn
 msgid "Language:"
 msgstr "Sprache:"
+
+#: modals/settings_modal/settings_modal.tscn
+msgid "Shows how complete is the current translation."
+msgstr "Zeigt an, wie vollständig die aktuelle Übersetzung ist."
 
 #: modals/settings_modal/settings_modal.tscn
 msgid "System Default"
@@ -931,7 +936,7 @@ msgstr "Das Nanospiel pausieren."
 msgid "Paused"
 msgstr "Pausiert"
 
-#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
+#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn places/intro/intro.tscn
 msgid "Continue"
 msgstr "Weiter"
 
@@ -1149,12 +1154,12 @@ msgid "[b]Timer:[/b] %s"
 msgstr "[b]Zeit:[/b] %s"
 
 #: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
-msgid "[b]Tags:[/b] %s"
-msgstr "[b]Etiketten:[/b] %s"
-
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
 msgid "[None]"
 msgstr "[Keine]"
+
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
+msgid "[b]Tags:[/b] %s"
+msgstr "[b]Etiketten:[/b] %s"
 
 #: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
 msgid "[b]Code License:[/b] %s"
@@ -1318,7 +1323,11 @@ msgstr ""
 "[center][img]res://places/arcade_machine/tutorial/_assets/ending.png[/img][/"
 "center]"
 
-#: places/intro/intro.gd
+#: places/intro/intro.tscn
+msgid "Use English"
+msgstr "Englisch benutzen"
+
+#: places/intro/intro.tscn
 msgid ""
 "[center][b]THIS IS A WORK IN PROGRESS![/b][/center]\n"
 "\n"
@@ -1335,6 +1344,16 @@ msgstr ""
 "\n"
 "...\n"
 "Du wirst alles ignorieren, was ich gerade geschrieben habe, nicht wahr?"
+
+#: places/intro/intro.gd
+msgid ""
+"There is a translation available for your language ({0}), but it is "
+"incomplete, at {1}%. Do you want to choose it anyways, or fallback to "
+"English?"
+msgstr ""
+"Für deine Sprache ({0}) ist eine Übersetzung verfügbar, aber sie ist "
+"unvollständig (bei {1}%). Möchtest du sie trotzdem benutzen oder Englisch "
+"benutzen?"
 
 #: places/intro/intro.gd
 msgid ""
@@ -1435,10 +1454,6 @@ msgid "Music"
 msgstr "Musik"
 
 #: places/lobby/about_modal/about_modal.gd
-msgid "• %s: "
-msgstr "• %s: "
-
-#: places/lobby/about_modal/about_modal.gd
 msgid "Arcade Menu Theme and Jingles"
 msgstr "Arkademenümusik und Jingles"
 
@@ -1485,10 +1500,6 @@ msgstr "Spanisch"
 #: places/lobby/about_modal/about_modal.gd
 msgid "Turkish"
 msgstr "Türkisch"
-
-#: places/lobby/about_modal/about_modal.gd
-msgid "• %s"
-msgstr "• %s"
 
 #: places/lobby/about_modal/about_modal.gd
 msgid ""
@@ -1943,6 +1954,12 @@ msgstr "Mitwirkende"
 #: places/lobby/about_modal/translation_extract.json
 msgid "Thirdparty"
 msgstr "Von Dritten"
+
+#~ msgid "• %s: "
+#~ msgstr "• %s: "
+
+#~ msgid "• %s"
+#~ msgstr "• %s"
 
 #~ msgid ""
 #~ "When you press the [b]\"Play\"[/b] button, this screen will appear. Here "

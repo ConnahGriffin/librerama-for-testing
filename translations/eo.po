@@ -31,6 +31,10 @@ msgid "Language:"
 msgstr "Lingvo:"
 
 #: modals/settings_modal/settings_modal.tscn
+msgid "Shows how complete is the current translation."
+msgstr ""
+
+#: modals/settings_modal/settings_modal.tscn
 msgid "System Default"
 msgstr "Sisteme implicita"
 
@@ -920,7 +924,7 @@ msgstr "Paŭzigi la ludeteton."
 msgid "Paused"
 msgstr "Paŭzigita"
 
-#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn
+#: places/arcade_machine/nanogame_hud/nanogame_hud.tscn places/intro/intro.tscn
 msgid "Continue"
 msgstr "Daŭrigi"
 
@@ -1136,12 +1140,14 @@ msgid "[b]Timer:[/b] %s"
 msgstr "[b]Kronometro:[/b] %s"
 
 #: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
-msgid "[b]Tags:[/b] %s"
-msgstr "[b]Etikedoj:[/b] %s"
-
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
 msgid "[None]"
 msgstr "[Neniu]"
+
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
+#, fuzzy
+#| msgid "[b]Tags:[/b] %s"
+msgid "[b]Tags:[/b] %s"
+msgstr "[b]Etikedoj:[/b] %s"
 
 #: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
 msgid "[b]Code License:[/b] %s"
@@ -1300,7 +1306,11 @@ msgstr ""
 "[center][img]res://places/arcade_machine/tutorial/_assets/ending.png[/img][/"
 "center]"
 
-#: places/intro/intro.gd
+#: places/intro/intro.tscn
+msgid "Use English"
+msgstr ""
+
+#: places/intro/intro.tscn
 msgid ""
 "[center][b]THIS IS A WORK IN PROGRESS![/b][/center]\n"
 "\n"
@@ -1317,6 +1327,13 @@ msgstr ""
 "\n"
 "...\n"
 "Vi ignoros ĉion, kion mi skribis, ĉu ne?"
+
+#: places/intro/intro.gd
+msgid ""
+"There is a translation available for your language ({0}), but it is "
+"incomplete, at {1}%. Do you want to choose it anyways, or fallback to "
+"English?"
+msgstr ""
 
 #: places/intro/intro.gd
 msgid ""
@@ -1414,10 +1431,6 @@ msgid "Music"
 msgstr "Muziko"
 
 #: places/lobby/about_modal/about_modal.gd
-msgid "• %s: "
-msgstr "• %s: "
-
-#: places/lobby/about_modal/about_modal.gd
 msgid "Arcade Menu Theme and Jingles"
 msgstr "Etoso de la ludmaŝina menuo kaj ĵingloj"
 
@@ -1468,10 +1481,6 @@ msgstr "Hispana"
 #: places/lobby/about_modal/about_modal.gd
 msgid "Turkish"
 msgstr ""
-
-#: places/lobby/about_modal/about_modal.gd
-msgid "• %s"
-msgstr "• %s"
 
 #: places/lobby/about_modal/about_modal.gd
 msgid ""
@@ -1964,6 +1973,12 @@ msgstr "Kontribuintoj"
 #| msgid "Third-party"
 msgid "Thirdparty"
 msgstr "De eksteraj liverantoj"
+
+#~ msgid "• %s: "
+#~ msgstr "• %s: "
+
+#~ msgid "• %s"
+#~ msgstr "• %s"
 
 #~ msgid ""
 #~ "When you press the [b]\"Play\"[/b] button, this screen will appear. Here "
