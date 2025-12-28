@@ -103,7 +103,7 @@ var _translations := {}
 
 
 func _to_string() -> String:
-	return "[Nanogame: %d]" % (_name if not _name.is_empty() else "(Empty)")
+	return "[Nanogame: %s]" % (_name if not _name.is_empty() else "(Empty)")
 
 
 func load_data(path: String, is_nanogame_official:=false) -> int:
