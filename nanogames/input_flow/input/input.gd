@@ -24,31 +24,31 @@ extends TextureRect
 signal animation_show_finished
 signal animation_pick_finished
 
-var _action := ""
+var _action := &""
 
 
 func show_input() -> void:
 	match randi() % 5:
 		0:
-			_action = "nanogame_up"
+			_action = &"nanogame_up"
 			texture = load("res://nanogames/input_flow/input/_assets/" +
 					"direction_vertical.svg") as CompressedTexture2D
 		1:
-			_action = "nanogame_down"
+			_action = &"nanogame_down"
 			texture = load("res://nanogames/input_flow/input/_assets/" +
 					"direction_vertical.svg") as CompressedTexture2D
 			flip_v = true
 		2:
-			_action = "nanogame_left"
+			_action = &"nanogame_left"
 			texture = load("res://nanogames/input_flow/input/_assets/" +
 					"direction_horizontal.svg") as CompressedTexture2D
 		3:
-			_action = "nanogame_right"
+			_action = &"nanogame_right"
 			texture = load("res://nanogames/input_flow/input/_assets/" +
 					"direction_horizontal.svg") as CompressedTexture2D
 			flip_h = true
 		4:
-			_action = "nanogame_action"
+			_action = &"nanogame_action"
 			texture = load("res://nanogames/input_flow/input/_assets/" +
 					"action.svg") as CompressedTexture2D
 
