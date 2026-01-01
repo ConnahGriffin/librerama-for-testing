@@ -698,7 +698,7 @@ func _on_expand_touch_released() -> void:
 	(($TouchNavigation/ExpandTouch as TouchScreenButton).
 			shape as CircleShape2D).radius = TOUCH_NAVIGATION_RADIUS
 
-	# .
+	# Trigger the `released` signal for the buttons that are being pressed.
 	($TouchNavigation/ExpandTouch as TouchScreenButton).hide()
 	($TouchNavigation/ExpandTouch as TouchScreenButton).show()
 
