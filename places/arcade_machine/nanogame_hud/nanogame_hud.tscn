@@ -764,39 +764,31 @@ offset_right = 416.0
 texture = ExtResource("14")
 
 [node name="Up" type="TouchScreenButton" parent="TouchNavigation"]
-visible = false
 position = Vector2(152, 64)
 shape = SubResource("ConvexPolygonShape2D_pa1dj")
 shape_centered = false
 passby_press = true
-action = "nanogame_up"
 
 [node name="Left" type="TouchScreenButton" parent="TouchNavigation"]
-visible = false
 position = Vector2(66, 150)
 rotation = -1.5708
 shape = SubResource("ConvexPolygonShape2D_pa1dj")
 shape_centered = false
 passby_press = true
-action = "nanogame_left"
 
 [node name="Right" type="TouchScreenButton" parent="TouchNavigation"]
-visible = false
 position = Vector2(238, 150)
 rotation = 1.5708
 shape = SubResource("ConvexPolygonShape2D_pa1dj")
 shape_centered = false
 passby_press = true
-action = "nanogame_right"
 
 [node name="Down" type="TouchScreenButton" parent="TouchNavigation"]
-visible = false
 position = Vector2(152, 236)
 rotation = 3.14159
 shape = SubResource("ConvexPolygonShape2D_pa1dj")
 shape_centered = false
 passby_press = true
-action = "nanogame_down"
 
 [node name="ExpandTouch" type="TouchScreenButton" parent="TouchNavigation"]
 position = Vector2(152, 150)
@@ -1249,6 +1241,14 @@ libraries = {
 &"": SubResource("AnimationLibrary_stadp")
 }
 
+[connection signal="pressed" from="TouchNavigation/Up" to="." method="_on_touch_navigation_button_pressed" binds= [&"nanogame_up"]]
+[connection signal="released" from="TouchNavigation/Up" to="." method="_on_touch_navigation_button_released" binds= [&"nanogame_up"]]
+[connection signal="pressed" from="TouchNavigation/Left" to="." method="_on_touch_navigation_button_pressed" binds= [&"nanogame_left"]]
+[connection signal="released" from="TouchNavigation/Left" to="." method="_on_touch_navigation_button_released" binds= [&"nanogame_left"]]
+[connection signal="pressed" from="TouchNavigation/Right" to="." method="_on_touch_navigation_button_pressed" binds= [&"nanogame_right"]]
+[connection signal="released" from="TouchNavigation/Right" to="." method="_on_touch_navigation_button_released" binds= [&"nanogame_right"]]
+[connection signal="pressed" from="TouchNavigation/Down" to="." method="_on_touch_navigation_button_pressed" binds= [&"nanogame_down"]]
+[connection signal="released" from="TouchNavigation/Down" to="." method="_on_touch_navigation_button_released" binds= [&"nanogame_down"]]
 [connection signal="pressed" from="TouchNavigation/ExpandTouch" to="." method="_on_expand_touch_pressed"]
 [connection signal="released" from="TouchNavigation/ExpandTouch" to="." method="_on_expand_touch_released"]
 [connection signal="pressed" from="Pause" to="." method="_on_pause_changed" binds= [true]]

@@ -667,24 +667,40 @@ func _set_score_label(value: int) -> void:
 	(%ScoreValue as Label).text = "%06d" % value
 
 
-func _on_expand_touch_pressed() -> void:
-	($TouchNavigation/Up as TouchScreenButton).show()
-	($TouchNavigation/Left as TouchScreenButton).show()
-	($TouchNavigation/Right as TouchScreenButton).show()
-	($TouchNavigation/Down as TouchScreenButton).show()
+# Reimplementation of the way `TouchScreenButton` pushes the input, but with
+# the addition of only allowing it if the touch is inside the expansion area.
+func _on_touch_navigation_button_pressed(action: StringName) -> void:
+	if not ($TouchNavigation/ExpandTouch as TouchScreenButton).is_pressed():
+		return
 
+	Input.action_press(action)
+	var input := InputEventAction.new()
+	input.action = action
+	input.pressed = true
+	get_viewport().push_input(input, true)
+
+
+# Reimplementation of the way `TouchScreenButton` releases the input, but due
+# to the input pushing being overriden, this one needs to be as well.
+func _on_touch_navigation_button_released(action: StringName) -> void:
+	Input.action_release(action)
+	var input := InputEventAction.new()
+	input.action = action
+	get_viewport().push_input(input, true)
+
+
+func _on_expand_touch_pressed() -> void:
 	(($TouchNavigation/ExpandTouch as TouchScreenButton).
 			shape as CircleShape2D).radius = TOUCH_NAVIGATION_RADIUS_PRESSED
 
 
 func _on_expand_touch_released() -> void:
-	($TouchNavigation/Up as TouchScreenButton).hide()
-	($TouchNavigation/Left as TouchScreenButton).hide()
-	($TouchNavigation/Right as TouchScreenButton).hide()
-	($TouchNavigation/Down as TouchScreenButton).hide()
-
 	(($TouchNavigation/ExpandTouch as TouchScreenButton).
 			shape as CircleShape2D).radius = TOUCH_NAVIGATION_RADIUS
+
+	# .
+	($TouchNavigation/ExpandTouch as TouchScreenButton).hide()
+	($TouchNavigation/ExpandTouch as TouchScreenButton).show()
 
 
 func _on_pause_changed(is_paused: bool) -> void:
