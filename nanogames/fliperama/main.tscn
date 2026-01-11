@@ -128,7 +128,7 @@ metadata/_edit_group_ = true
 position = Vector2(224, 192)
 
 [node name="Bumper2" parent="." instance=ExtResource("4_lmhbf")]
-position = Vector2(480, 336)
+position = Vector2(480, 300)
 
 [node name="Bumper3" parent="." instance=ExtResource("4_lmhbf")]
 position = Vector2(736, 192)
