@@ -1,4 +1,4 @@
-[gd_scene load_steps=36 format=3 uid="uid://dvn0ccbgksfbn"]
+[gd_scene load_steps=37 format=3 uid="uid://dvn0ccbgksfbn"]
 
 [ext_resource type="AudioStream" uid="uid://bc86t80mxpk4b" path="res://places/arcade_machine/nanogame_hud/_assets/gate_noise.wav" id="2"]
 [ext_resource type="Shader" uid="uid://ssqs6hgihrcf" path="res://shaders/texture_scroll.gdshader" id="3"]
@@ -14,7 +14,10 @@
 [ext_resource type="Texture2D" uid="uid://b8qkoovev6ig4" path="res://places/arcade_machine/nanogame_hud/_assets/input_elements/navigation_full.svg" id="14"]
 
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_pa1dj"]
-points = PackedVector2Array(-173, -15, -143, -55, -101, -87, -52, -107, 0, -114, 52, -107, 101, -87, 143, -55, 173, -15, 24, 72, 24, 72, 24, 110, -24, 110, -24, 72, -24, 72)
+points = PackedVector2Array(-173, -15, -143, -55, -101, -87, -52, -107, 0, -114, 52, -107, 101, -87, 143, -55, 173, -15, 0, 86)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hd8oh"]
+radius = 28.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_sab5a"]
 radius = 140.0
@@ -790,6 +793,11 @@ shape = SubResource("ConvexPolygonShape2D_pa1dj")
 shape_centered = false
 passby_press = true
 
+[node name="Center" type="TouchScreenButton" parent="TouchNavigation"]
+position = Vector2(152, 150)
+shape = SubResource("CircleShape2D_hd8oh")
+passby_press = true
+
 [node name="ExpandTouch" type="TouchScreenButton" parent="TouchNavigation"]
 position = Vector2(152, 150)
 shape = SubResource("CircleShape2D_sab5a")
@@ -1249,6 +1257,8 @@ libraries = {
 [connection signal="released" from="TouchNavigation/Right" to="." method="_on_touch_navigation_button_released" binds= [&"nanogame_right"]]
 [connection signal="pressed" from="TouchNavigation/Down" to="." method="_on_touch_navigation_button_pressed" binds= [&"nanogame_down"]]
 [connection signal="released" from="TouchNavigation/Down" to="." method="_on_touch_navigation_button_released" binds= [&"nanogame_down"]]
+[connection signal="pressed" from="TouchNavigation/Center" to="." method="_reset_navigation_pressed_state"]
+[connection signal="released" from="TouchNavigation/Center" to="." method="_reset_navigation_pressed_state"]
 [connection signal="pressed" from="TouchNavigation/ExpandTouch" to="." method="_on_expand_touch_pressed"]
 [connection signal="released" from="TouchNavigation/ExpandTouch" to="." method="_on_expand_touch_released"]
 [connection signal="pressed" from="Pause" to="." method="_on_pause_changed" binds= [true]]

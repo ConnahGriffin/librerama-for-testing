@@ -651,6 +651,17 @@ func _prepare_player_stop() -> void:
 	($Music as AudioStreamPlayer).play()
 
 
+func _reset_navigation_pressed_state() -> void:
+	for i: TouchScreenButton in [$TouchNavigation/Up as TouchScreenButton,
+			$TouchNavigation/Left as TouchScreenButton,
+			$TouchNavigation/Right as TouchScreenButton,
+			$TouchNavigation/Down as TouchScreenButton]\
+				as Array[TouchScreenButton]:
+		# Trigger the `released` signal for any button still pressed.
+		i.hide()
+		i.show()
+
+
 func _set_speed_label(value: int) -> void:
 	($GateTop/Status/Speed as Label).text = str(value)
 
@@ -668,9 +679,10 @@ func _set_score_label(value: int) -> void:
 
 
 # Reimplementation of the way `TouchScreenButton` pushes the input, but with
-# the addition of only allowing it if the touch is inside the expansion area.
+# extra checks before commiting the push.
 func _on_touch_navigation_button_pressed(action: StringName) -> void:
-	if not ($TouchNavigation/ExpandTouch as TouchScreenButton).is_pressed():
+	if not ($TouchNavigation/ExpandTouch as TouchScreenButton).is_pressed() or\
+			($TouchNavigation/Center as TouchScreenButton).is_pressed():
 		return
 
 	Input.action_press(action)
@@ -680,9 +692,12 @@ func _on_touch_navigation_button_pressed(action: StringName) -> void:
 	get_viewport().push_input(input, true)
 
 
-# Reimplementation of the way `TouchScreenButton` releases the input, but due
-# to the input pushing being overriden, this one needs to be as well.
+# Reimplementation of the way `TouchScreenButton` releases the input, due to
+# the input pushing being overriden, this one needs to be as well.
 func _on_touch_navigation_button_released(action: StringName) -> void:
+	if not Input.is_action_pressed(action):
+		return
+
 	Input.action_release(action)
 	var input := InputEventAction.new()
 	input.action = action
@@ -698,9 +713,7 @@ func _on_expand_touch_released() -> void:
 	(($TouchNavigation/ExpandTouch as TouchScreenButton).
 			shape as CircleShape2D).radius = TOUCH_NAVIGATION_RADIUS
 
-	# Trigger the `released` signal for the buttons that are being pressed.
-	($TouchNavigation/ExpandTouch as TouchScreenButton).hide()
-	($TouchNavigation/ExpandTouch as TouchScreenButton).show()
+	_reset_navigation_pressed_state()
 
 
 func _on_pause_changed(is_paused: bool) -> void:
