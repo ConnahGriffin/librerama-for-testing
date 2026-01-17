@@ -833,9 +833,9 @@ func _on_kickoff_timeout() -> void:
 	_is_receiving_inputs = true
 
 	# Allow to buffer the direction which the joycursor will move at the start.
-	for i: int in [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y]:
+	for i: JoyAxis in [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y] as Array[JoyAxis]:
 		var input := InputEventJoypadMotion.new()
-		input.axis = i as JoyAxis
+		input.axis = i
 		input.axis_value = Input.get_joy_axis(0, i)
 		_propagate_input_event(input)
 
