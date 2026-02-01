@@ -35,8 +35,8 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 
-	var practice_popup :=\
-			($PracticeMode/Practice as MenuButton).get_popup() as PopupMenu
+	var practice_popup := (%Practice as MenuButton).get_popup() as PopupMenu
+	practice_popup.shrink_width = false
 	practice_popup.theme_type_variation = &"PopupMenuPositive"
 	practice_popup.visibility_changed.connect(
 			_on_practice_menu_visibility_changed)
@@ -48,6 +48,11 @@ func _notification(what: int) -> void:
 		return
 
 	match what:
+		NOTIFICATION_THEME_CHANGED:
+			@warning_ignore("narrowing_conversion")
+			(%Practice as MenuButton).get_popup().size.x =\
+					(%Practice as MenuButton).size.x
+
 		NOTIFICATION_VISIBILITY_CHANGED:
 			if not visible:
 				_nanogame = null
@@ -66,7 +71,7 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 
 	_nanogame = nanogame
 
-	### About ##
+	### About ###
 
 	var about := $About as RichTextLabel
 	about.scroll_to_line(0)
