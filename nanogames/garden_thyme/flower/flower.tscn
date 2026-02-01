@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://bpphwme37y10q"]
+[gd_scene format=3 uid="uid://bpphwme37y10q"]
 
 [ext_resource type="Script" uid="uid://nfiagqhgiclt" path="res://nanogames/garden_thyme/flower/flower.gd" id="1"]
 [ext_resource type="Shader" uid="uid://diibp64jakhtf" path="res://shaders/texture_wave.gdshader" id="2"]
@@ -76,26 +76,24 @@ _data = {
 &"blossom": SubResource("3")
 }
 
-[node name="Flower" type="Area2D"]
+[node name="Flower" type="Area2D" unique_id=944980689]
 input_pickable = false
 monitorable = false
 script = ExtResource("1")
 metadata/_edit_group_ = true
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2021259911]
 material = SubResource("ShaderMaterial_n6yqe")
 texture = ExtResource("3")
 hframes = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1814673936]
 shape = SubResource("2")
 
-[node name="Blossom" type="AudioStreamPlayer2D" parent="."]
+[node name="Blossom" type="AudioStreamPlayer2D" parent="." unique_id=1106153303]
 stream = ExtResource("4")
 volume_db = 8.0
 bus = &"Effects"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_csobh")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1384304558]
+libraries/ = SubResource("AnimationLibrary_csobh")

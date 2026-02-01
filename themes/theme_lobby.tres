@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=63 format=3 uid="uid://bhgiqje5djp63"]
+[gd_resource type="Theme" format=3 uid="uid://bhgiqje5djp63"]
 
 [ext_resource type="StyleBox" path="res://themes/_resources/focus/style_focus_round.tres" id="3"]
 [ext_resource type="StyleBox" path="res://themes/_resources/focus/style_focus_round_joypad.tres" id="4"]

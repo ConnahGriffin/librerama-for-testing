@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://nndxdgduk1cb"]
+[gd_scene format=3 uid="uid://nndxdgduk1cb"]
 
 [ext_resource type="Script" uid="uid://bevlih8uub5w3" path="res://nanogames/shuffle_dance/main.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://b8uc7507jed3d" path="res://nanogames/shuffle_dance/card/card.tscn" id="2"]
@@ -6,47 +6,47 @@
 [ext_resource type="AudioStream" uid="uid://duawgcslkx40r" path="res://nanogames/shuffle_dance/_assets/move.wav" id="4"]
 [ext_resource type="AudioStream" uid="uid://bokeqcw35u63m" path="res://nanogames/shuffle_dance/_assets/music.ogg" id="5"]
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" unique_id=52361436]
 script = ExtResource("1")
 metadata/_edit_lock_ = true
 
-[node name="Cards" type="Node2D" parent="."]
+[node name="Cards" type="Node2D" parent="." unique_id=62819465]
 metadata/_edit_lock_ = true
 
-[node name="Card" parent="Cards" instance=ExtResource("2")]
+[node name="Card" parent="Cards" unique_id=1733710967 instance=ExtResource("2")]
 position = Vector2(150, 180)
 
-[node name="Card2" parent="Cards" instance=ExtResource("2")]
+[node name="Card2" parent="Cards" unique_id=91416900 instance=ExtResource("2")]
 position = Vector2(480, 180)
 
-[node name="Card3" parent="Cards" instance=ExtResource("2")]
+[node name="Card3" parent="Cards" unique_id=1592287716 instance=ExtResource("2")]
 position = Vector2(810, 180)
 
-[node name="Card4" parent="Cards" instance=ExtResource("2")]
+[node name="Card4" parent="Cards" unique_id=638877289 instance=ExtResource("2")]
 position = Vector2(150, 540)
 
-[node name="Card5" parent="Cards" instance=ExtResource("2")]
+[node name="Card5" parent="Cards" unique_id=673577731 instance=ExtResource("2")]
 position = Vector2(480, 540)
 
-[node name="Card6" parent="Cards" instance=ExtResource("2")]
+[node name="Card6" parent="Cards" unique_id=243605043 instance=ExtResource("2")]
 position = Vector2(810, 540)
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=808333176]
 position = Vector2(480, 360)
 
-[node name="Music" type="AudioStreamPlayer" parent="."]
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1602705510]
 stream = ExtResource("5")
 autoplay = true
 bus = &"Music"
 
-[node name="Effects" type="AudioStreamPlayer" parent="."]
+[node name="Effects" type="AudioStreamPlayer" parent="." unique_id=785149905]
 stream = ExtResource("4")
 bus = &"Effects"
 
-[node name="Background" type="CanvasLayer" parent="."]
+[node name="Background" type="CanvasLayer" parent="." unique_id=1983719685]
 layer = -1
 
-[node name="TextureRect" type="TextureRect" parent="Background"]
+[node name="TextureRect" type="TextureRect" parent="Background" unique_id=854687072]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

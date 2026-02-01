@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://dj00fd70djsmd"]
+[gd_scene format=3 uid="uid://dj00fd70djsmd"]
 
 [ext_resource type="Script" uid="uid://m8gsx3h46lmd" path="res://nanogames/carnival_shootout/target/target.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://c4i2pnbi55uwx" path="res://nanogames/carnival_shootout/target/_assets/target.png" id="2"]
@@ -350,20 +350,20 @@ _data = {
 &"hit_right": SubResource("5")
 }
 
-[node name="Target" type="Node2D"]
+[node name="Target" type="Node2D" unique_id=828877790]
 script = ExtResource("1")
 
-[node name="Base" type="Sprite2D" parent="."]
+[node name="Base" type="Sprite2D" parent="." unique_id=1317839333]
 position = Vector2(0, 100)
 texture = ExtResource("2")
 region_enabled = true
 region_rect = Rect2(512, 0, 48, 128)
 
-[node name="Hitbox" type="Area2D" parent="Base"]
+[node name="Hitbox" type="Area2D" parent="Base" unique_id=1923330258]
 position = Vector2(0, -34)
 monitorable = false
 
-[node name="Target" type="Sprite2D" parent="Base/Hitbox"]
+[node name="Target" type="Sprite2D" parent="Base/Hitbox" unique_id=1119516939]
 unique_name_in_owner = true
 position = Vector2(-8, 0)
 scale = Vector2(1e-05, 1)
@@ -371,22 +371,18 @@ texture = ExtResource("2")
 region_enabled = true
 region_rect = Rect2(0, 0, 128, 128)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Base/Hitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Base/Hitbox" unique_id=687234511]
 shape = SubResource("1")
 disabled = true
 
-[node name="Effects" type="AudioStreamPlayer2D" parent="."]
+[node name="Effects" type="AudioStreamPlayer2D" parent="." unique_id=507072287]
 stream = ExtResource("3")
 bus = &"Effects"
 
-[node name="Renew" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_p73ee")
-}
+[node name="Renew" type="AnimationPlayer" parent="." unique_id=1232023964]
+libraries/ = SubResource("AnimationLibrary_p73ee")
 
-[node name="Hit" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_fbmyn")
-}
+[node name="Hit" type="AnimationPlayer" parent="." unique_id=1573334390]
+libraries/ = SubResource("AnimationLibrary_fbmyn")
 
 [connection signal="input_event" from="Base/Hitbox" to="." method="_on_hitbox_input_event" unbinds=1]

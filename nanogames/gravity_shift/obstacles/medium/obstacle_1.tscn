@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://c85fp2wqw2yif"]
+[gd_scene format=3 uid="uid://c85fp2wqw2yif"]
 
 [ext_resource type="Script" uid="uid://urguq7af8xrt" path="res://nanogames/gravity_shift/obstacles/obstacle.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://bea0jmyu7vsw1" path="res://nanogames/gravity_shift/obstacles/_assets/obstacle.png" id="2"]
@@ -45,17 +45,17 @@ _data = {
 &"activate": SubResource("2")
 }
 
-[node name="Obstacle1" type="Area2D"]
+[node name="Obstacle1" type="Area2D" unique_id=1293264871]
 texture_filter = 1
 input_pickable = false
 monitoring = false
 script = ExtResource("1")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1752455344]
 position = Vector2(0, 135)
 shape = SubResource("1")
 
-[node name="NinePatchRect" type="NinePatchRect" parent="CollisionShape2D"]
+[node name="NinePatchRect" type="NinePatchRect" parent="CollisionShape2D" unique_id=412103218]
 show_behind_parent = true
 offset_left = -100.0
 offset_top = 225.0
@@ -68,17 +68,15 @@ patch_margin_top = 4
 patch_margin_right = 4
 axis_stretch_vertical = 1
 
-[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="CollisionShape2D"]
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="CollisionShape2D" unique_id=606275889]
 show_behind_parent = true
 rect = Rect2(-100, -225, 200, 450)
 
-[node name="Lift" type="AudioStreamPlayer2D" parent="."]
+[node name="Lift" type="AudioStreamPlayer2D" parent="." unique_id=164783909]
 stream = ExtResource("3")
 bus = &"Effects"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_pwuki")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1531640352]
+libraries/ = SubResource("AnimationLibrary_pwuki")
 
 [connection signal="screen_exited" from="CollisionShape2D/VisibleOnScreenNotifier2D" to="." method="queue_free"]

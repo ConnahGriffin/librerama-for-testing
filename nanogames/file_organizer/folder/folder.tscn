@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://cgvgab4pxui0e"]
+[gd_scene format=3 uid="uid://cgvgab4pxui0e"]
 
 [ext_resource type="Script" uid="uid://bf4lwbr4yuhlo" path="res://nanogames/file_organizer/folder/folder.gd" id="2_ail5m"]
 [ext_resource type="Texture2D" uid="uid://b6c2x80gymxno" path="res://nanogames/file_organizer/folder/_assets/folder.svg" id="2_m66tx"]
@@ -8,26 +8,26 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rjskw"]
 size = Vector2(160, 160)
 
-[node name="Folder" type="Area2D"]
+[node name="Folder" type="Area2D" unique_id=150993640]
 collision_layer = 2
 monitoring = false
 script = ExtResource("2_ail5m")
 
-[node name="Shadow" type="Sprite2D" parent="."]
+[node name="Shadow" type="Sprite2D" parent="." unique_id=2051311367]
 self_modulate = Color(0, 0, 0, 0.588235)
 material = ExtResource("2_ww8k8")
 texture = ExtResource("2_m66tx")
 hframes = 2
 
-[node name="Icon" type="Sprite2D" parent="."]
+[node name="Icon" type="Sprite2D" parent="." unique_id=1221138121]
 texture = ExtResource("2_m66tx")
 hframes = 2
 
-[node name="Symbol" type="Sprite2D" parent="Icon"]
+[node name="Symbol" type="Sprite2D" parent="Icon" unique_id=445156362]
 position = Vector2(0, 44)
 offset = Vector2(0, -32)
 
-[node name="Name" type="Label" parent="."]
+[node name="Name" type="Label" parent="." unique_id=743883737]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -40,5 +40,5 @@ label_settings = ExtResource("4_ue70r")
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1760080036]
 shape = SubResource("RectangleShape2D_rjskw")

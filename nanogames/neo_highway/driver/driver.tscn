@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://0wlarpvgohpd"]
+[gd_scene format=3 uid="uid://0wlarpvgohpd"]
 
 [ext_resource type="Script" uid="uid://c0er7qbef0ar7" path="res://nanogames/neo_highway/driver/driver.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://85dxtj66hfy6" path="res://nanogames/neo_highway/driver/_assets/driver.png" id="2"]
@@ -25,22 +25,22 @@ color_ramp = SubResource("GradientTexture1D_lpthy")
 a = Vector2(0, -50)
 b = Vector2(0, 50)
 
-[node name="Driver" type="Area2D"]
+[node name="Driver" type="Area2D" unique_id=305421813]
 texture_filter = 1
 script = ExtResource("1")
 metadata/_edit_group_ = true
 
-[node name="Trail" type="GPUParticles2D" parent="."]
+[node name="Trail" type="GPUParticles2D" parent="." unique_id=1861391365]
 amount = 4
-process_material = SubResource("3")
 texture = ExtResource("2")
 lifetime = 0.5
 preprocess = 1.0
 local_coords = true
+process_material = SubResource("3")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1968774148]
 scale = Vector2(4, 4)
 texture = ExtResource("2")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1498323863]
 shape = SubResource("4")

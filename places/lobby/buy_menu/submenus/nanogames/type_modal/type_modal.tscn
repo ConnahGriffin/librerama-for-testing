@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://bjhsg04wig6lm"]
+[gd_scene format=3 uid="uid://bjhsg04wig6lm"]
 
 [ext_resource type="PackedScene" uid="uid://b5frslx0xhpxc" path="res://modals/modal/modal.tscn" id="1_4cqsg"]
 [ext_resource type="Script" uid="uid://d07kw70rnm402" path="res://places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.gd" id="2_sd0iw"]
@@ -10,33 +10,33 @@
 [ext_resource type="Texture2D" uid="uid://6v0b8ldob8pp" path="res://places/_assets/timer_objective.svg" id="7_r0wbn"]
 [ext_resource type="Texture2D" uid="uid://dxg1j853d6n" path="res://places/_assets/timer_survival.svg" id="8_3li1i"]
 
-[node name="TypeModal" instance=ExtResource("1_4cqsg")]
+[node name="TypeModal" unique_id=290407937 instance=ExtResource("1_4cqsg")]
 script = ExtResource("2_sd0iw")
 confirmation_mode = true
 
-[node name="Cancel" parent="Buttons" index="0"]
+[node name="Cancel" parent="Buttons" parent_id_path=PackedInt32Array(1405729830) index="0" unique_id=178422464]
 visible = true
 
-[node name="Space" parent="Buttons" index="1"]
+[node name="Space" parent="Buttons" parent_id_path=PackedInt32Array(1405729830) index="1" unique_id=1597464025]
 visible = true
 
-[node name="CloseOK" parent="Buttons" index="2"]
+[node name="CloseOK" parent="Buttons" parent_id_path=PackedInt32Array(1405729830) index="2" unique_id=1974271470]
 text = "OK"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." index="2"]
+[node name="VBoxContainer" type="VBoxContainer" parent="." index="2" unique_id=1223012188]
 offset_left = 4.0
 offset_top = 4.0
 offset_right = 844.0
 offset_bottom = 569.0
 alignment = 1
 
-[node name="Label" type="Label" parent="VBoxContainer" index="0"]
+[node name="Label" type="Label" parent="VBoxContainer" index="0" unique_id=1130180771]
 layout_mode = 2
 theme_type_variation = &"LabelBold"
 text = "Input:"
 horizontal_alignment = 1
 
-[node name="Inputs" type="OptionButton" parent="VBoxContainer" index="1"]
+[node name="Inputs" type="OptionButton" parent="VBoxContainer" index="1" unique_id=1780084508]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
@@ -59,13 +59,13 @@ popup/item_4/text = "Flippers"
 popup/item_4/icon = ExtResource("7_fqo2u")
 popup/item_4/id = 4
 
-[node name="Label2" type="Label" parent="VBoxContainer" index="2"]
+[node name="Label2" type="Label" parent="VBoxContainer" index="2" unique_id=2003080772]
 layout_mode = 2
 theme_type_variation = &"LabelBold"
 text = "Timer:"
 horizontal_alignment = 1
 
-[node name="Timers" type="OptionButton" parent="VBoxContainer" index="3"]
+[node name="Timers" type="OptionButton" parent="VBoxContainer" index="3" unique_id=2109843782]
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 size_flags_horizontal = 4

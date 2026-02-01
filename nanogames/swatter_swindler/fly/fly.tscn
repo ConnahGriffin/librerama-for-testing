@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://ctpiv7pgkrx3q"]
+[gd_scene format=3 uid="uid://ctpiv7pgkrx3q"]
 
 [ext_resource type="Script" uid="uid://dg7yddktxquo1" path="res://nanogames/swatter_swindler/fly/fly.gd" id="1_m2cn7"]
 [ext_resource type="Texture2D" uid="uid://c1031xjdey28p" path="res://nanogames/swatter_swindler/fly/_assets/fly.svg" id="2_ujlxm"]
@@ -178,24 +178,22 @@ _data = {
 &"land": SubResource("Animation_qg1ev")
 }
 
-[node name="Fly" type="Area2D"]
+[node name="Fly" type="Area2D" unique_id=1314893113]
 script = ExtResource("1_m2cn7")
 metadata/_edit_group_ = true
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1022543919]
 sprite_frames = SubResource("SpriteFrames_al0ci")
 animation = &"fly"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1393330439]
 shape = SubResource("CircleShape2D_ntsuo")
 
-[node name="Buzz" type="AudioStreamPlayer2D" parent="."]
+[node name="Buzz" type="AudioStreamPlayer2D" parent="." unique_id=1933805074]
 stream = ExtResource("3_mhewc")
 volume_db = -80.0
 autoplay = true
 bus = &"Effects"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_5t2mn")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=727181511]
+libraries/ = SubResource("AnimationLibrary_5t2mn")

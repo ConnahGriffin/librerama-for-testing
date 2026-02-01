@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://d2y8gu4p6tqvi"]
+[gd_scene format=3 uid="uid://d2y8gu4p6tqvi"]
 
 [ext_resource type="Script" uid="uid://clml0wfjxfvgl" path="res://nanogames/file_organizer/main.gd" id="1_wcekt"]
 [ext_resource type="AudioStream" uid="uid://cwjso5h1ggbhj" path="res://nanogames/file_organizer/_assets/victory.wav" id="2_4yxpx"]
@@ -105,38 +105,38 @@ _data = {
 &"win": SubResource("Animation_wcekt")
 }
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" unique_id=2048494740]
 script = ExtResource("1_wcekt")
 metadata/_edit_lock_ = true
 
-[node name="Konqi" type="Sprite2D" parent="."]
+[node name="Konqi" type="Sprite2D" parent="." unique_id=922011223]
 z_index = 5
 position = Vector2(480, 910)
 scale = Vector2(0.9, 1.1)
 texture = ExtResource("2_bbhw3")
 offset = Vector2(0, -16)
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=707401125]
 position = Vector2(480, 360)
 metadata/_edit_lock_ = true
 
-[node name="Music" type="AudioStreamPlayer" parent="."]
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=804903614]
 stream = ExtResource("2_w803c")
 autoplay = true
 bus = &"Music"
 
-[node name="FileResult" type="AudioStreamPlayer" parent="."]
+[node name="FileResult" type="AudioStreamPlayer" parent="." unique_id=1946435780]
 volume_db = 2.0
 bus = &"Effects"
 
-[node name="Victory" type="AudioStreamPlayer" parent="."]
+[node name="Victory" type="AudioStreamPlayer" parent="." unique_id=905762887]
 stream = ExtResource("2_4yxpx")
 bus = &"Effects"
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=623476622]
 layer = -1
 
-[node name="Wallpaper" type="TextureRect" parent="CanvasLayer"]
+[node name="Wallpaper" type="TextureRect" parent="CanvasLayer" unique_id=448371599]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -146,7 +146,5 @@ texture = ExtResource("4_ilhoh")
 stretch_mode = 1
 metadata/_edit_lock_ = true
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_4yxpx")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1630049077]
+libraries/ = SubResource("AnimationLibrary_4yxpx")

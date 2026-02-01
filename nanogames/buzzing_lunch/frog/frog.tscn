@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://b01up4l05d8a5"]
+[gd_scene format=3 uid="uid://b01up4l05d8a5"]
 
 [ext_resource type="Script" uid="uid://bdsxqexrr1qe0" path="res://nanogames/buzzing_lunch/frog/frog.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://dyo46cn3b47fl" path="res://nanogames/buzzing_lunch/frog/_assets/tongue.png" id="2"]
@@ -362,14 +362,14 @@ _data = {
 &"fade_out": SubResource("9")
 }
 
-[node name="Frog" type="Node2D"]
+[node name="Frog" type="Node2D" unique_id=2062141018]
 script = ExtResource("1")
 
-[node name="Body" type="Sprite2D" parent="."]
+[node name="Body" type="Sprite2D" parent="." unique_id=2107746182]
 position = Vector2(0, 240)
 texture = ExtResource("3")
 
-[node name="Tongue" type="NinePatchRect" parent="."]
+[node name="Tongue" type="NinePatchRect" parent="." unique_id=937758751]
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -389,7 +389,7 @@ patch_margin_top = 17
 patch_margin_bottom = 168
 axis_stretch_vertical = 1
 
-[node name="TipFade" type="NinePatchRect" parent="Tongue"]
+[node name="TipFade" type="NinePatchRect" parent="Tongue" unique_id=1417560805]
 clip_children = 1
 layout_mode = 1
 anchors_preset = 5
@@ -405,7 +405,7 @@ texture = SubResource("GradientTexture2D_c4o1l")
 patch_margin_bottom = 128
 metadata/_edit_group_ = true
 
-[node name="TongueIndicator" type="TextureRect" parent="Tongue/TipFade"]
+[node name="TongueIndicator" type="TextureRect" parent="Tongue/TipFade" unique_id=2007375444]
 self_modulate = Color(1, 1, 1, 0)
 material = SubResource("1")
 layout_mode = 1
@@ -417,7 +417,7 @@ grow_vertical = 2
 texture = ExtResource("4")
 stretch_mode = 1
 
-[node name="Anchor" type="Control" parent="Tongue"]
+[node name="Anchor" type="Control" parent="Tongue" unique_id=1795205013]
 anchors_preset = 0
 anchor_left = 0.5
 anchor_top = 1.0
@@ -426,33 +426,29 @@ anchor_bottom = 1.0
 offset_top = -79.0
 offset_bottom = -79.0
 
-[node name="FlyHitbox" type="Area2D" parent="Tongue/Anchor"]
+[node name="FlyHitbox" type="Area2D" parent="Tongue/Anchor" unique_id=155040266]
 input_pickable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Tongue/Anchor/FlyHitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tongue/Anchor/FlyHitbox" unique_id=139428708]
 shape = SubResource("2")
 
-[node name="FlyFollow" type="RemoteTransform2D" parent="Tongue/Anchor/FlyHitbox"]
+[node name="FlyFollow" type="RemoteTransform2D" parent="Tongue/Anchor/FlyHitbox" unique_id=114939566]
 update_rotation = false
 update_scale = false
 
-[node name="Slurp" type="AudioStreamPlayer2D" parent="Tongue/Anchor/FlyHitbox"]
+[node name="Slurp" type="AudioStreamPlayer2D" parent="Tongue/Anchor/FlyHitbox" unique_id=1364506444]
 stream = SubResource("3")
 bus = &"Effects"
 
-[node name="Noises" type="AudioStreamPlayer2D" parent="."]
+[node name="Noises" type="AudioStreamPlayer2D" parent="." unique_id=1275047167]
 bus = &"Effects"
 
-[node name="FrogAnimation" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_vcyfb")
-}
-autoplay = "appear"
+[node name="FrogAnimation" type="AnimationPlayer" parent="." unique_id=2115458468]
+libraries/ = SubResource("AnimationLibrary_vcyfb")
+autoplay = &"appear"
 
-[node name="IndicatorAnimation" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_sjlyd")
-}
+[node name="IndicatorAnimation" type="AnimationPlayer" parent="." unique_id=1069516067]
+libraries/ = SubResource("AnimationLibrary_sjlyd")
 
 [connection signal="body_entered" from="Tongue/Anchor/FlyHitbox" to="." method="_on_fly_hitbox_body_entered"]
 [connection signal="animation_finished" from="FrogAnimation" to="." method="_on_frog_animation_animation_finished"]

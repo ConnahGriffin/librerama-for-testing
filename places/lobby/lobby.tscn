@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://cxr5icpsn7k6w"]
+[gd_scene format=3 uid="uid://cxr5icpsn7k6w"]
 
 [ext_resource type="Script" uid="uid://dl7uq5aacxm7w" path="res://places/lobby/lobby.gd" id="1"]
 [ext_resource type="Theme" uid="uid://bhgiqje5djp63" path="res://themes/theme_lobby.tres" id="6"]
@@ -101,7 +101,7 @@ _data = {
 &"speak_end": SubResource("Animation_y8s4v")
 }
 
-[node name="Lobby" type="Control"]
+[node name="Lobby" type="Control" unique_id=1304793776]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -112,14 +112,14 @@ theme = ExtResource("6")
 script = ExtResource("1")
 metadata/_edit_lock_ = true
 
-[node name="Background" type="TextureRect" parent="."]
+[node name="Background" type="TextureRect" parent="." unique_id=97920916]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 texture = SubResource("8")
 expand_mode = 1
 
-[node name="Balcony" type="TextureRect" parent="."]
+[node name="Balcony" type="TextureRect" parent="." unique_id=1233113824]
 layout_mode = 0
 anchor_left = 0.5
 anchor_top = 1.0
@@ -132,18 +132,18 @@ grow_horizontal = 2
 grow_vertical = 0
 texture = ExtResource("9")
 
-[node name="Assistant" type="Sprite2D" parent="Balcony"]
+[node name="Assistant" type="Sprite2D" parent="Balcony" unique_id=560423930]
 unique_name_in_owner = true
 position = Vector2(704, 12)
 
-[node name="DayColor" type="ColorRect" parent="."]
+[node name="DayColor" type="ColorRect" parent="." unique_id=999434386]
 material = SubResource("1")
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 
-[node name="Speech" type="VBoxContainer" parent="."]
+[node name="Speech" type="VBoxContainer" parent="." unique_id=322146889]
 visible = false
 layout_mode = 0
 anchor_left = 0.5
@@ -155,12 +155,12 @@ offset_top = -334.0
 offset_right = 454.0
 offset_bottom = 104.0
 
-[node name="Bubble" type="PanelContainer" parent="Speech"]
+[node name="Bubble" type="PanelContainer" parent="Speech" unique_id=1748772600]
 custom_minimum_size = Vector2(0, 300)
 layout_mode = 2
 theme_override_styles/panel = SubResource("2")
 
-[node name="Text" type="RichTextLabel" parent="Speech/Bubble"]
+[node name="Text" type="RichTextLabel" parent="Speech/Bubble" unique_id=144424675]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
@@ -171,7 +171,7 @@ bbcode_enabled = true
 visible_characters = 0
 visible_characters_behavior = 1
 
-[node name="Skip" type="Button" parent="Speech"]
+[node name="Skip" type="Button" parent="Speech" unique_id=1842614832]
 visible = false
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
@@ -180,7 +180,7 @@ focus_neighbor_left = NodePath("../../Menu/Play/Arcade")
 icon = ExtResource("10")
 icon_alignment = 1
 
-[node name="Next" type="Button" parent="Speech"]
+[node name="Next" type="Button" parent="Speech" unique_id=1842124799]
 visible = false
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
@@ -190,7 +190,7 @@ theme_type_variation = &"ButtonPositive"
 icon = ExtResource("7")
 icon_alignment = 1
 
-[node name="Buy" type="Button" parent="Speech"]
+[node name="Buy" type="Button" parent="Speech" unique_id=1798345834]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
@@ -198,7 +198,7 @@ focus_neighbor_left = NodePath("../Talk")
 theme_type_variation = &"ButtonPositive"
 text = "Buy"
 
-[node name="Talk" type="Button" parent="Speech"]
+[node name="Talk" type="Button" parent="Speech" unique_id=51987132]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
@@ -206,7 +206,7 @@ focus_neighbor_left = NodePath("../../Menu/Play/Arcade")
 focus_neighbor_bottom = NodePath("../../Menu/Play/Arcade")
 text = "Talk"
 
-[node name="Menu" type="HBoxContainer" parent="."]
+[node name="Menu" type="HBoxContainer" parent="." unique_id=1035354488]
 layout_mode = 0
 anchor_top = 1.0
 anchor_right = 1.0
@@ -217,85 +217,83 @@ offset_right = -76.0
 offset_bottom = -27.0
 grow_vertical = 0
 
-[node name="Play" type="VBoxContainer" parent="Menu"]
+[node name="Play" type="VBoxContainer" parent="Menu" unique_id=820488788]
 layout_mode = 2
 
-[node name="Arcade" type="Button" parent="Menu/Play"]
+[node name="Arcade" type="Button" parent="Menu/Play" unique_id=1353799114]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 theme_type_variation = &"ButtonPositive"
 text = "Arcade"
 
-[node name="Backpack" type="Button" parent="Menu/Play"]
+[node name="Backpack" type="Button" parent="Menu/Play" unique_id=614191417]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 theme_type_variation = &"ButtonPositive"
 text = "Backpack"
 
-[node name="Space" type="Control" parent="Menu"]
+[node name="Space" type="Control" parent="Menu" unique_id=580778929]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Quit" type="Button" parent="Menu"]
+[node name="Quit" type="Button" parent="Menu" unique_id=1276614736]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 size_flags_vertical = 8
 theme_type_variation = &"ButtonNegative"
 text = "Quit"
 
-[node name="Space2" type="Control" parent="Menu"]
+[node name="Space2" type="Control" parent="Menu" unique_id=199064351]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Misc" type="VBoxContainer" parent="Menu"]
+[node name="Misc" type="VBoxContainer" parent="Menu" unique_id=87653340]
 layout_mode = 2
 
-[node name="Settings" type="Button" parent="Menu/Misc"]
+[node name="Settings" type="Button" parent="Menu/Misc" unique_id=313187239]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 focus_neighbor_left = NodePath("../../Quit")
 text = "Settings"
 
-[node name="About" type="Button" parent="Menu/Misc"]
+[node name="About" type="Button" parent="Menu/Misc" unique_id=433152822]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 text = "About"
 
-[node name="BuyMenu" parent="." instance=ExtResource("8")]
+[node name="BuyMenu" parent="." unique_id=2070455984 instance=ExtResource("8")]
 visible = false
 layout_mode = 1
 
-[node name="SettingsModal" parent="." instance=ExtResource("8_b8rf0")]
+[node name="SettingsModal" parent="." unique_id=239694598 instance=ExtResource("8_b8rf0")]
 visible = false
 
-[node name="AboutModal" parent="." instance=ExtResource("9_5wryb")]
+[node name="AboutModal" parent="." unique_id=1835143834 instance=ExtResource("9_5wryb")]
 visible = false
 
-[node name="Music" type="AudioStreamPlayer" parent="."]
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=577272747]
 bus = &"Music"
 
-[node name="MenuNoise" type="AudioStreamPlayer" parent="."]
+[node name="MenuNoise" type="AudioStreamPlayer" parent="." unique_id=329017843]
 stream = ExtResource("12")
 bus = &"Effects"
 
-[node name="AssistantNoise" type="AudioStreamPlayer" parent="."]
+[node name="AssistantNoise" type="AudioStreamPlayer" parent="." unique_id=1251838903]
 stream = SubResource("6")
 bus = &"Effects"
 
-[node name="Door" type="AudioStreamPlayer" parent="."]
+[node name="Door" type="AudioStreamPlayer" parent="." unique_id=63782081]
 stream = ExtResource("13")
 bus = &"Effects"
 
-[node name="DayStateUpdate" type="Timer" parent="."]
+[node name="DayStateUpdate" type="Timer" parent="." unique_id=864231542]
 wait_time = 60.0
 autostart = true
 
-[node name="AssistantPlayer" type="AnimationPlayer" parent="."]
+[node name="AssistantPlayer" type="AnimationPlayer" parent="." unique_id=663523120]
 root_node = NodePath("../Balcony/Assistant")
-libraries = {
-&"": SubResource("AnimationLibrary_57fnd")
-}
+libraries/ = SubResource("AnimationLibrary_57fnd")
 
 [connection signal="meta_clicked" from="Speech/Bubble/Text" to="." method="_on_text_meta_clicked"]
 [connection signal="pressed" from="Speech/Skip" to="." method="_on_skip_pressed"]

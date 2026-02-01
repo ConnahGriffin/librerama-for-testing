@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://bioqbu4ur7xgc"]
+[gd_scene format=3 uid="uid://bioqbu4ur7xgc"]
 
 [ext_resource type="Script" uid="uid://br3qjhkr4fmep" path="res://nanogames/gravity_shift/robot/robot.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://cmla0mnkbh48w" path="res://nanogames/gravity_shift/robot/_assets/robot.png" id="2"]
@@ -357,28 +357,28 @@ _data = {
 &"shift": SubResource("9")
 }
 
-[node name="Robot" type="Area2D"]
+[node name="Robot" type="Area2D" unique_id=1453571404]
 texture_filter = 1
 input_pickable = false
 monitorable = false
 script = ExtResource("1")
 metadata/_edit_group_ = true
 
-[node name="ShiftScaler" type="Node2D" parent="."]
+[node name="ShiftScaler" type="Node2D" parent="." unique_id=473310463]
 
-[node name="Body" type="Sprite2D" parent="ShiftScaler"]
+[node name="Body" type="Sprite2D" parent="ShiftScaler" unique_id=1395923211]
 scale = Vector2(3, 3)
 texture = ExtResource("2")
 hframes = 3
 
-[node name="Spark" type="Sprite2D" parent="ShiftScaler"]
+[node name="Spark" type="Sprite2D" parent="ShiftScaler" unique_id=508716736]
 scale = Vector2(3, 3)
 texture = ExtResource("2")
 offset = Vector2(0, 27)
 hframes = 3
 frame = 2
 
-[node name="Explosion" type="GPUParticles2D" parent="ShiftScaler"]
+[node name="Explosion" type="GPUParticles2D" parent="ShiftScaler" unique_id=1785884121]
 emitting = false
 amount = 3
 sub_emitter = NodePath("Smoke")
@@ -388,7 +388,7 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("5")
 
-[node name="Smoke" type="GPUParticles2D" parent="ShiftScaler/Explosion"]
+[node name="Smoke" type="GPUParticles2D" parent="ShiftScaler/Explosion" unique_id=2034910256]
 show_behind_parent = true
 emitting = false
 amount = 64
@@ -396,15 +396,13 @@ texture = ExtResource("4_iw38t")
 lifetime = 0.4
 process_material = SubResource("ParticleProcessMaterial_24ewf")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1883166497]
 shape = SubResource("6")
 
-[node name="Noises" type="AudioStreamPlayer2D" parent="."]
+[node name="Noises" type="AudioStreamPlayer2D" parent="." unique_id=2069412175]
 stream = ExtResource("4")
 bus = &"Effects"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_h3dxj")
-}
-autoplay = "idle"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=484079231]
+libraries/ = SubResource("AnimationLibrary_h3dxj")
+autoplay = &"idle"

@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://dhw0p5o4kjvfm"]
+[gd_scene format=3 uid="uid://dhw0p5o4kjvfm"]
 
 [ext_resource type="Texture2D" uid="uid://bvbpoo82ptuei" path="res://places/_assets/pagination/last_page.svg" id="2"]
 [ext_resource type="Texture2D" uid="uid://bu7lp4s66p63a" path="res://places/_assets/pagination/previous_page.svg" id="3"]
@@ -37,7 +37,7 @@ action = &"menu_page_last"
 [sub_resource type="Shortcut" id="Shortcut_q4p4b"]
 events = [SubResource("InputEventAction_qx5bf")]
 
-[node name="NanogameCollection" type="Control"]
+[node name="NanogameCollection" type="Control" unique_id=506436157]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -46,23 +46,23 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("5")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=786343928]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 
-[node name="NanogameSelector" type="PanelContainer" parent="HBoxContainer"]
+[node name="NanogameSelector" type="PanelContainer" parent="HBoxContainer" unique_id=882105659]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/NanogameSelector"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/NanogameSelector" unique_id=100799604]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="TopBar" type="HBoxContainer" parent="HBoxContainer/NanogameSelector/VBoxContainer"]
+[node name="TopBar" type="HBoxContainer" parent="HBoxContainer/NanogameSelector/VBoxContainer" unique_id=163759885]
 layout_mode = 2
 
-[node name="Search" type="LineEdit" parent="HBoxContainer/NanogameSelector/VBoxContainer/TopBar"]
+[node name="Search" type="LineEdit" parent="HBoxContainer/NanogameSelector/VBoxContainer/TopBar" unique_id=72103097]
 layout_mode = 2
 size_flags_horizontal = 3
 focus_neighbor_right = NodePath("Help")
@@ -71,7 +71,7 @@ context_menu_enabled = false
 clear_button_enabled = true
 caret_blink = true
 
-[node name="Help" type="Button" parent="HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Search"]
+[node name="Help" type="Button" parent="HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Search" unique_id=1771881998]
 layout_mode = 0
 anchor_left = 1.0
 anchor_right = 1.0
@@ -79,13 +79,13 @@ anchor_bottom = 1.0
 offset_left = -12.0
 grow_horizontal = 0
 focus_neighbor_left = NodePath("..")
-theme_override_styles/hover = SubResource("1")
-theme_override_styles/pressed = SubResource("1")
 theme_override_styles/normal = SubResource("1")
+theme_override_styles/pressed = SubResource("1")
+theme_override_styles/hover = SubResource("1")
 icon = ExtResource("10")
 flat = true
 
-[node name="Filter" type="MenuButton" parent="HBoxContainer/NanogameSelector/VBoxContainer/TopBar"]
+[node name="Filter" type="MenuButton" parent="HBoxContainer/NanogameSelector/VBoxContainer/TopBar" unique_id=1165079042]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
@@ -95,18 +95,18 @@ text = "Filter"
 flat = false
 clip_text = true
 
-[node name="Randomize" type="Button" parent="HBoxContainer/NanogameSelector/VBoxContainer/TopBar"]
+[node name="Randomize" type="Button" parent="HBoxContainer/NanogameSelector/VBoxContainer/TopBar" unique_id=1925443924]
 layout_mode = 2
 tooltip_text = "Select random nanogames based on filtered results.
 Available spots will be taken, but if it's full, everything
 is randomized."
 icon = ExtResource("9")
 
-[node name="Panel" type="Panel" parent="HBoxContainer/NanogameSelector/VBoxContainer"]
+[node name="Panel" type="Panel" parent="HBoxContainer/NanogameSelector/VBoxContainer" unique_id=1729579649]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="NanogamesAvailable" type="GridContainer" parent="HBoxContainer/NanogameSelector/VBoxContainer/Panel"]
+[node name="NanogamesAvailable" type="GridContainer" parent="HBoxContainer/NanogameSelector/VBoxContainer/Panel" unique_id=144016118]
 unique_name_in_owner = true
 layout_mode = 0
 anchor_right = 1.0
@@ -116,7 +116,7 @@ offset_bottom = -8.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="EmptyMessage" type="RichTextLabel" parent="HBoxContainer/NanogameSelector/VBoxContainer/Panel"]
+[node name="EmptyMessage" type="RichTextLabel" parent="HBoxContainer/NanogameSelector/VBoxContainer/Panel" unique_id=1797451908]
 visible = false
 layout_mode = 0
 anchor_top = 0.5
@@ -126,10 +126,10 @@ grow_vertical = 2
 bbcode_enabled = true
 fit_content = true
 
-[node name="PageButtons" type="HBoxContainer" parent="HBoxContainer/NanogameSelector/VBoxContainer"]
+[node name="PageButtons" type="HBoxContainer" parent="HBoxContainer/NanogameSelector/VBoxContainer" unique_id=1891626861]
 layout_mode = 2
 
-[node name="First" type="Button" parent="HBoxContainer/NanogameSelector/VBoxContainer/PageButtons"]
+[node name="First" type="Button" parent="HBoxContainer/NanogameSelector/VBoxContainer/PageButtons" unique_id=886497795]
 layout_mode = 2
 tooltip_text = "Go to first page."
 disabled = true
@@ -137,7 +137,7 @@ shortcut = SubResource("Shortcut_wa2js")
 shortcut_in_tooltip = false
 icon = ExtResource("7")
 
-[node name="Previous" type="Button" parent="HBoxContainer/NanogameSelector/VBoxContainer/PageButtons"]
+[node name="Previous" type="Button" parent="HBoxContainer/NanogameSelector/VBoxContainer/PageButtons" unique_id=1619305244]
 layout_mode = 2
 tooltip_text = "Go to previous page."
 focus_neighbor_right = NodePath("../Next")
@@ -146,7 +146,7 @@ shortcut = SubResource("Shortcut_up2we")
 shortcut_in_tooltip = false
 icon = ExtResource("3")
 
-[node name="Pages" type="Label" parent="HBoxContainer/NanogameSelector/VBoxContainer/PageButtons"]
+[node name="Pages" type="Label" parent="HBoxContainer/NanogameSelector/VBoxContainer/PageButtons" unique_id=1142498306]
 auto_translate_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
@@ -155,7 +155,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 
-[node name="Next" type="Button" parent="HBoxContainer/NanogameSelector/VBoxContainer/PageButtons"]
+[node name="Next" type="Button" parent="HBoxContainer/NanogameSelector/VBoxContainer/PageButtons" unique_id=1478194874]
 layout_mode = 2
 tooltip_text = "Go to next page."
 focus_neighbor_left = NodePath("../Previous")
@@ -164,7 +164,7 @@ shortcut = SubResource("Shortcut_moe85")
 shortcut_in_tooltip = false
 icon = ExtResource("8")
 
-[node name="Last" type="Button" parent="HBoxContainer/NanogameSelector/VBoxContainer/PageButtons"]
+[node name="Last" type="Button" parent="HBoxContainer/NanogameSelector/VBoxContainer/PageButtons" unique_id=648434702]
 layout_mode = 2
 tooltip_text = "Go to last page."
 disabled = true
@@ -172,16 +172,16 @@ shortcut = SubResource("Shortcut_q4p4b")
 shortcut_in_tooltip = false
 icon = ExtResource("2")
 
-[node name="NanogamesSelected" type="PanelContainer" parent="HBoxContainer"]
+[node name="NanogamesSelected" type="PanelContainer" parent="HBoxContainer" unique_id=1715926430]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="HBoxContainer/NanogamesSelected"]
+[node name="Panel" type="Panel" parent="HBoxContainer/NanogamesSelected" unique_id=1153775672]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="NanogamesActive" type="VBoxContainer" parent="HBoxContainer/NanogamesSelected/Panel"]
+[node name="NanogamesActive" type="VBoxContainer" parent="HBoxContainer/NanogamesSelected/Panel" unique_id=318874132]
 unique_name_in_owner = true
 layout_mode = 0
 anchor_right = 1.0
@@ -190,7 +190,7 @@ offset_left = 4.0
 offset_right = -4.0
 theme_override_constants/separation = 0
 
-[node name="NanogameSpots" type="TextureRect" parent="HBoxContainer/NanogamesSelected/Panel"]
+[node name="NanogameSpots" type="TextureRect" parent="HBoxContainer/NanogamesSelected/Panel" unique_id=1915980391]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -202,10 +202,10 @@ grow_horizontal = 2
 texture = ExtResource("4")
 stretch_mode = 1
 
-[node name="SearchHelp" parent="." instance=ExtResource("11")]
+[node name="SearchHelp" parent="." unique_id=1213151445 instance=ExtResource("11")]
 visible = false
 
-[node name="RichTextLabel" type="RichTextLabel" parent="SearchHelp"]
+[node name="RichTextLabel" type="RichTextLabel" parent="SearchHelp" unique_id=63778705]
 offset_left = 4.0
 offset_top = 4.0
 offset_right = 844.0
@@ -222,7 +222,7 @@ text = "[center][b]Search Help[/b][/center]
 
 [b]•[/b] Putting \"[b]*[/b]\" at the start of a keyword will make so that all results must contain it to be valid."
 
-[node name="AboutNanogameModal" parent="." instance=ExtResource("10_4vyvs")]
+[node name="AboutNanogameModal" parent="." unique_id=1193732302 instance=ExtResource("10_4vyvs")]
 visible = false
 
 [connection signal="text_changed" from="HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Search" to="." method="_on_search_text_changed"]

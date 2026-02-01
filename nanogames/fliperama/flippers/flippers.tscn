@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://bgnuqio0btses"]
+[gd_scene format=3 uid="uid://bgnuqio0btses"]
 
 [ext_resource type="Script" uid="uid://da3qthq627xpb" path="res://nanogames/fliperama/flippers/flippers.gd" id="1_2c06q"]
 [ext_resource type="Texture2D" uid="uid://duo3n02v4rx3o" path="res://nanogames/fliperama/flippers/_assets/flipper.png" id="2_l5j1j"]
@@ -82,56 +82,52 @@ _data = {
 &"move": SubResource("Animation_l5j1j")
 }
 
-[node name="Flippers" type="Node2D"]
+[node name="Flippers" type="Node2D" unique_id=1106573595]
 z_index = 5
 script = ExtResource("1_2c06q")
 metadata/_edit_vertical_guides_ = [-48.0]
 metadata/_edit_horizontal_guides_ = [62.0]
 
-[node name="Left" type="AnimatableBody2D" parent="."]
+[node name="Left" type="AnimatableBody2D" parent="." unique_id=1655644154]
 position = Vector2(-190, -1)
 rotation = 1.91986
 metadata/_edit_group_ = true
 
-[node name="Sprite2D" type="Sprite2D" parent="Left"]
+[node name="Sprite2D" type="Sprite2D" parent="Left" unique_id=2096244568]
 position = Vector2(0, -65)
 rotation = -1.5708
 texture = ExtResource("2_l5j1j")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Left"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Left" unique_id=878905483]
 position = Vector2(0, -65)
 shape = SubResource("CapsuleShape2D_70dwq")
 
-[node name="Noise" type="AudioStreamPlayer2D" parent="Left"]
+[node name="Noise" type="AudioStreamPlayer2D" parent="Left" unique_id=882065799]
 stream = ExtResource("2_vnfx0")
 bus = &"Effects"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Left"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Left" unique_id=1552766790]
 callback_mode_process = 0
-libraries = {
-&"": SubResource("AnimationLibrary_l5j1j")
-}
+libraries/ = SubResource("AnimationLibrary_l5j1j")
 
-[node name="Right" type="AnimatableBody2D" parent="."]
+[node name="Right" type="AnimatableBody2D" parent="." unique_id=46948936]
 position = Vector2(190, 0)
 rotation = -1.91986
 metadata/_edit_group_ = true
 
-[node name="Sprite2D" type="Sprite2D" parent="Right"]
+[node name="Sprite2D" type="Sprite2D" parent="Right" unique_id=405874299]
 position = Vector2(0, -65)
 rotation = -1.5708
 texture = ExtResource("2_l5j1j")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Right"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Right" unique_id=283371648]
 position = Vector2(0, -65)
 shape = SubResource("CapsuleShape2D_70dwq")
 
-[node name="Noise" type="AudioStreamPlayer2D" parent="Right"]
+[node name="Noise" type="AudioStreamPlayer2D" parent="Right" unique_id=1795793832]
 stream = ExtResource("2_vnfx0")
 bus = &"Effects"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Right"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Right" unique_id=1692153567]
 callback_mode_process = 0
-libraries = {
-&"": SubResource("AnimationLibrary_vpkyn")
-}
+libraries/ = SubResource("AnimationLibrary_vpkyn")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://qexohkl4bnhi"]
+[gd_scene format=3 uid="uid://qexohkl4bnhi"]
 
 [ext_resource type="Script" uid="uid://d4abug6ulf4i7" path="res://places/lobby/buy_menu/buy_menu.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://5et01c4w7eab" path="res://themes/_assets/back.svg" id="3"]
@@ -45,7 +45,7 @@ _data = {
 &"tickets_spent": SubResource("1")
 }
 
-[node name="BuyMenu" type="Control"]
+[node name="BuyMenu" type="Control" unique_id=595174182]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -56,7 +56,7 @@ script = ExtResource("1")
 metadata/_edit_lock_ = true
 metadata/_edit_group_ = true
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1278637549]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -65,25 +65,25 @@ offset_top = 16.0
 offset_right = -16.0
 offset_bottom = -16.0
 
-[node name="TopBar" type="HBoxContainer" parent="VBoxContainer"]
+[node name="TopBar" type="HBoxContainer" parent="VBoxContainer" unique_id=1166164197]
 layout_mode = 2
 
-[node name="Back" type="Button" parent="VBoxContainer/TopBar"]
+[node name="Back" type="Button" parent="VBoxContainer/TopBar" unique_id=1099694680]
 layout_mode = 2
 tooltip_text = "Go back."
 icon = ExtResource("3")
 
-[node name="Title" type="Label" parent="VBoxContainer/TopBar"]
+[node name="Title" type="Label" parent="VBoxContainer/TopBar" unique_id=2076909990]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"LabelTitle"
 text = "Buy"
 horizontal_alignment = 1
 
-[node name="Space" type="Control" parent="VBoxContainer/TopBar"]
+[node name="Space" type="Control" parent="VBoxContainer/TopBar" unique_id=1183359527]
 layout_mode = 2
 
-[node name="Tickets" type="HBoxContainer" parent="VBoxContainer/TopBar/Space"]
+[node name="Tickets" type="HBoxContainer" parent="VBoxContainer/TopBar/Space" unique_id=132801948]
 layout_mode = 0
 anchor_left = 1.0
 anchor_right = 1.0
@@ -92,63 +92,61 @@ offset_left = -132.0
 grow_horizontal = 0
 tooltip_text = "Ticket quantity."
 
-[node name="Icon" type="TextureRect" parent="VBoxContainer/TopBar/Space/Tickets"]
+[node name="Icon" type="TextureRect" parent="VBoxContainer/TopBar/Space/Tickets" unique_id=75151090]
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("4")
 stretch_mode = 5
 
-[node name="Quantity" type="Label" parent="VBoxContainer/TopBar/Space/Tickets"]
+[node name="Quantity" type="Label" parent="VBoxContainer/TopBar/Space/Tickets" unique_id=205470993]
 layout_mode = 2
 size_flags_vertical = 5
 theme_type_variation = &"LabelBold"
 vertical_alignment = 1
 
-[node name="Shadow" type="PanelContainer" parent="VBoxContainer"]
+[node name="Shadow" type="PanelContainer" parent="VBoxContainer" unique_id=697489851]
 layout_mode = 2
 size_flags_vertical = 3
 theme_type_variation = &"DropShadow"
 
-[node name="TabContainer" type="TabContainer" parent="VBoxContainer/Shadow"]
+[node name="TabContainer" type="TabContainer" parent="VBoxContainer/Shadow" unique_id=158640502]
 layout_mode = 2
 tab_alignment = 1
 current_tab = 0
 all_tabs_in_front = true
 tab_focus_mode = 0
 
-[node name="Nanogames" parent="VBoxContainer/Shadow/TabContainer" instance=ExtResource("6")]
+[node name="Nanogames" parent="VBoxContainer/Shadow/TabContainer" unique_id=177848848 instance=ExtResource("6")]
 layout_mode = 2
 metadata/_tab_index = 0
 
-[node name="Prizes" type="VBoxContainer" parent="VBoxContainer/Shadow/TabContainer"]
+[node name="Prizes" type="VBoxContainer" parent="VBoxContainer/Shadow/TabContainer" unique_id=618646378]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
-[node name="Themes" type="VBoxContainer" parent="VBoxContainer/Shadow/TabContainer"]
+[node name="Themes" type="VBoxContainer" parent="VBoxContainer/Shadow/TabContainer" unique_id=1203525453]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 
-[node name="ConfirmPurchase" parent="." instance=ExtResource("7")]
+[node name="ConfirmPurchase" parent="." unique_id=2028261578 instance=ExtResource("7")]
 visible = false
 confirmation_mode = true
 
-[node name="RichTextLabel" type="RichTextLabel" parent="ConfirmPurchase"]
+[node name="RichTextLabel" type="RichTextLabel" parent="ConfirmPurchase" unique_id=1034194380]
 offset_left = 4.0
 offset_top = 4.0
 offset_right = 844.0
 offset_bottom = 569.0
 bbcode_enabled = true
 
-[node name="BuyNoise" type="AudioStreamPlayer" parent="."]
+[node name="BuyNoise" type="AudioStreamPlayer" parent="." unique_id=690300448]
 stream = ExtResource("9")
 bus = &"Effects"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_6dpyf")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=581928574]
+libraries/ = SubResource("AnimationLibrary_6dpyf")
 
 [connection signal="pressed" from="VBoxContainer/TopBar/Back" to="." method="hide"]
 [connection signal="purchase_requested" from="VBoxContainer/Shadow/TabContainer/Nanogames" to="." method="_on_purchase_requested"]

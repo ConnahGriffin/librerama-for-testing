@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://b5frslx0xhpxc"]
+[gd_scene format=3 uid="uid://b5frslx0xhpxc"]
 
 [ext_resource type="Script" uid="uid://df56gxv08yqrp" path="res://modals/modal/modal.gd" id="1_dtcqs"]
 
-[node name="Modal" type="Window"]
+[node name="Modal" type="Window" unique_id=1449504261]
 transparent_bg = true
 oversampling_override = 1.0
 size = Vector2i(848, 608)
@@ -12,33 +12,33 @@ transparent = true
 unfocusable = true
 script = ExtResource("1_dtcqs")
 
-[node name="Panel" type="Panel" parent="."]
+[node name="Panel" type="Panel" parent="." unique_id=970723737]
 offset_right = 848.0
 offset_bottom = 608.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_type_variation = &"Modal"
 
-[node name="Buttons" type="HBoxContainer" parent="."]
+[node name="Buttons" type="HBoxContainer" parent="." unique_id=1405729830]
 offset_left = 4.0
 offset_top = 573.0
 offset_right = 844.0
 offset_bottom = 604.0
 alignment = 1
 
-[node name="Cancel" type="Button" parent="Buttons"]
+[node name="Cancel" type="Button" parent="Buttons" unique_id=178422464]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 text = "Cancel"
 
-[node name="Space" type="Control" parent="Buttons"]
+[node name="Space" type="Control" parent="Buttons" unique_id=1597464025]
 visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="CloseOK" type="Button" parent="Buttons"]
+[node name="CloseOK" type="Button" parent="Buttons" unique_id=1974271470]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2

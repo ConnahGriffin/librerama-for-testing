@@ -1,11 +1,11 @@
-[gd_scene load_steps=4 format=3 uid="uid://7lwlyogg8nef"]
+[gd_scene format=3 uid="uid://7lwlyogg8nef"]
 
 [ext_resource type="Script" uid="uid://cbevxsu1eg3c4" path="res://places/intro/intro.gd" id="1"]
 [ext_resource type="Theme" uid="uid://bhgiqje5djp63" path="res://themes/theme_lobby.tres" id="2"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eluji"]
 
-[node name="Intro" type="Control"]
+[node name="Intro" type="Control" unique_id=1231731283]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,14 +16,14 @@ theme = ExtResource("2")
 script = ExtResource("1")
 metadata/_edit_lock_ = true
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=575077251]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 color = Color(0.101961, 0.101961, 0.101961, 1)
 metadata/_edit_lock_ = true
 
-[node name="Messages" type="TabContainer" parent="."]
+[node name="Messages" type="TabContainer" parent="." unique_id=1971759246]
 auto_translate_mode = 2
 layout_mode = 1
 anchors_preset = 8
@@ -42,39 +42,39 @@ current_tab = 0
 tabs_visible = false
 metadata/_edit_group_ = true
 
-[node name="TranslationIncomplete" type="VBoxContainer" parent="Messages"]
+[node name="TranslationIncomplete" type="VBoxContainer" parent="Messages" unique_id=1097640698]
 auto_translate_mode = 1
 layout_mode = 2
 metadata/_tab_index = 0
 
-[node name="Message" type="RichTextLabel" parent="Messages/TranslationIncomplete"]
+[node name="Message" type="RichTextLabel" parent="Messages/TranslationIncomplete" unique_id=640666128]
 layout_mode = 2
 size_flags_vertical = 3
 focus_mode = 2
 bbcode_enabled = true
 vertical_alignment = 1
 
-[node name="Continue" type="Button" parent="Messages/TranslationIncomplete"]
+[node name="Continue" type="Button" parent="Messages/TranslationIncomplete" unique_id=1283063426]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_type_variation = &"ButtonPositive"
 text = "Continue"
 
-[node name="UseEnglish" type="Button" parent="Messages/TranslationIncomplete"]
+[node name="UseEnglish" type="Button" parent="Messages/TranslationIncomplete" unique_id=1981023496]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_type_variation = &"ButtonPositive"
 text = "Use English"
 
-[node name="WorkInProgress" type="VBoxContainer" parent="Messages"]
+[node name="WorkInProgress" type="VBoxContainer" parent="Messages" unique_id=872793019]
 auto_translate_mode = 1
 visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
-[node name="Message" type="RichTextLabel" parent="Messages/WorkInProgress"]
+[node name="Message" type="RichTextLabel" parent="Messages/WorkInProgress" unique_id=1652255439]
 layout_mode = 2
 size_flags_vertical = 3
 focus_mode = 2
@@ -87,27 +87,27 @@ It's unfinished, has a very small catalog of nanogames, and it's rough around th
 You are going to ignore everything I just wrote, aren’t you?"
 vertical_alignment = 1
 
-[node name="OK" type="Button" parent="Messages/WorkInProgress"]
+[node name="OK" type="Button" parent="Messages/WorkInProgress" unique_id=1764148772]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_type_variation = &"ButtonPositive"
 text = "OK"
 
-[node name="NoUserData" type="VBoxContainer" parent="Messages"]
+[node name="NoUserData" type="VBoxContainer" parent="Messages" unique_id=1301635680]
 auto_translate_mode = 1
 visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 
-[node name="Message" type="RichTextLabel" parent="Messages/NoUserData"]
+[node name="Message" type="RichTextLabel" parent="Messages/NoUserData" unique_id=1489939735]
 layout_mode = 2
 size_flags_vertical = 3
 focus_mode = 2
 bbcode_enabled = true
 vertical_alignment = 1
 
-[node name="OK" type="Button" parent="Messages/NoUserData"]
+[node name="OK" type="Button" parent="Messages/NoUserData" unique_id=192976498]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 size_flags_horizontal = 4

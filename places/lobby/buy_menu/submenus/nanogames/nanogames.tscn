@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://c1p06mkdldnyj"]
+[gd_scene format=3 uid="uid://c1p06mkdldnyj"]
 
 [ext_resource type="Texture2D" uid="uid://bme5pp1fy6bay" path="res://places/_assets/unknown.svg" id="1"]
 [ext_resource type="Script" uid="uid://5q5gv0mpbpn7" path="res://places/lobby/buy_menu/submenus/nanogames/nanogames.gd" id="2"]
@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dcemrtgwt5l3i" path="res://places/lobby/buy_menu/submenus/nanogames/specific_modal/specific_modal.tscn" id="6_e3i70"]
 [ext_resource type="Texture2D" uid="uid://bgufbkuya4424" path="res://places/lobby/buy_menu/submenus/nanogames/_assets/type_nanogame.svg" id="7"]
 
-[node name="Nanogames" type="Control"]
+[node name="Nanogames" type="Control" unique_id=498204177]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -18,19 +18,19 @@ script = ExtResource("2")
 metadata/_edit_lock_ = true
 metadata/_edit_group_ = true
 
-[node name="Buttons" type="VBoxContainer" parent="."]
+[node name="Buttons" type="VBoxContainer" parent="." unique_id=1841801807]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 alignment = 1
 
-[node name="BuyRandom" type="Button" parent="Buttons"]
+[node name="BuyRandom" type="Button" parent="Buttons" unique_id=1145624011]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(860, 150)
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Buttons/BuyRandom"]
+[node name="HBoxContainer" type="HBoxContainer" parent="Buttons/BuyRandom" unique_id=1150540033]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -39,13 +39,13 @@ offset_top = 8.0
 offset_right = -8.0
 offset_bottom = -8.0
 
-[node name="Icon" type="TextureRect" parent="Buttons/BuyRandom/HBoxContainer"]
+[node name="Icon" type="TextureRect" parent="Buttons/BuyRandom/HBoxContainer" unique_id=1928798733]
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("1")
 stretch_mode = 4
 
-[node name="Info" type="RichTextLabel" parent="Buttons/BuyRandom/HBoxContainer"]
+[node name="Info" type="RichTextLabel" parent="Buttons/BuyRandom/HBoxContainer" unique_id=1137010678]
 auto_translate_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
@@ -53,12 +53,12 @@ mouse_filter = 2
 bbcode_enabled = true
 scroll_active = false
 
-[node name="BuyType" type="Button" parent="Buttons"]
+[node name="BuyType" type="Button" parent="Buttons" unique_id=1727291921]
 custom_minimum_size = Vector2(860, 150)
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Buttons/BuyType"]
+[node name="HBoxContainer" type="HBoxContainer" parent="Buttons/BuyType" unique_id=1225440725]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -67,13 +67,13 @@ offset_top = 8.0
 offset_right = -8.0
 offset_bottom = -8.0
 
-[node name="Icon" type="TextureRect" parent="Buttons/BuyType/HBoxContainer"]
+[node name="Icon" type="TextureRect" parent="Buttons/BuyType/HBoxContainer" unique_id=729188560]
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("7")
 stretch_mode = 4
 
-[node name="Info" type="RichTextLabel" parent="Buttons/BuyType/HBoxContainer"]
+[node name="Info" type="RichTextLabel" parent="Buttons/BuyType/HBoxContainer" unique_id=122374984]
 auto_translate_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
@@ -81,12 +81,12 @@ mouse_filter = 2
 bbcode_enabled = true
 scroll_active = false
 
-[node name="BuySpecific" type="Button" parent="Buttons"]
+[node name="BuySpecific" type="Button" parent="Buttons" unique_id=597881317]
 custom_minimum_size = Vector2(860, 150)
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Buttons/BuySpecific"]
+[node name="HBoxContainer" type="HBoxContainer" parent="Buttons/BuySpecific" unique_id=1408564257]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -95,13 +95,13 @@ offset_top = 8.0
 offset_right = -8.0
 offset_bottom = -8.0
 
-[node name="Icon" type="TextureRect" parent="Buttons/BuySpecific/HBoxContainer"]
+[node name="Icon" type="TextureRect" parent="Buttons/BuySpecific/HBoxContainer" unique_id=1388754924]
 layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("6")
 stretch_mode = 4
 
-[node name="Info" type="RichTextLabel" parent="Buttons/BuySpecific/HBoxContainer"]
+[node name="Info" type="RichTextLabel" parent="Buttons/BuySpecific/HBoxContainer" unique_id=639233187]
 auto_translate_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
@@ -109,7 +109,7 @@ mouse_filter = 2
 bbcode_enabled = true
 scroll_active = false
 
-[node name="AllNanogamesBought" type="Label" parent="Buttons"]
+[node name="AllNanogamesBought" type="Label" parent="Buttons" unique_id=1219003124]
 visible = false
 custom_minimum_size = Vector2(860, 0)
 layout_mode = 2
@@ -118,10 +118,10 @@ text = "Congratulations! You have all nanogames (currently) available! If you wa
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="TypeModal" parent="." instance=ExtResource("5_7ys08")]
+[node name="TypeModal" parent="." unique_id=521277880 instance=ExtResource("5_7ys08")]
 visible = false
 
-[node name="SpecificModal" parent="." instance=ExtResource("6_e3i70")]
+[node name="SpecificModal" parent="." unique_id=1591074036 instance=ExtResource("6_e3i70")]
 visible = false
 
 [connection signal="pressed" from="Buttons/BuyRandom" to="." method="_on_buy_random_pressed"]

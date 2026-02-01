@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://dq03f453yuaxu"]
+[gd_scene format=3 uid="uid://dq03f453yuaxu"]
 
 [ext_resource type="Script" uid="uid://g1eiaeitlsf" path="res://nanogames/file_organizer/file/file.gd" id="2_k3icd"]
 [ext_resource type="Texture2D" uid="uid://dbah0s4dchrgh" path="res://nanogames/file_organizer/file/_assets/file.svg" id="2_mu0xo"]
@@ -76,12 +76,12 @@ _data = {
 &"shrink": SubResource("Animation_qoy1k")
 }
 
-[node name="File" type="Area2D"]
+[node name="File" type="Area2D" unique_id=2057500631]
 collision_mask = 2
 monitorable = false
 script = ExtResource("2_k3icd")
 
-[node name="Selection" type="PanelContainer" parent="."]
+[node name="Selection" type="PanelContainer" parent="." unique_id=1497538427]
 offset_left = -64.0
 offset_top = -64.0
 offset_right = 64.0
@@ -91,27 +91,27 @@ size_flags_horizontal = 4
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_yfi5k")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Selection"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Selection" unique_id=717543962]
 layout_mode = 2
 
-[node name="Icon" type="TextureRect" parent="Selection/VBoxContainer"]
+[node name="Icon" type="TextureRect" parent="Selection/VBoxContainer" unique_id=1194828975]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 texture = ExtResource("2_mu0xo")
 
-[node name="Shadow" type="Sprite2D" parent="Selection/VBoxContainer/Icon"]
+[node name="Shadow" type="Sprite2D" parent="Selection/VBoxContainer/Icon" unique_id=1568557680]
 self_modulate = Color(0, 0, 0, 0.588235)
 show_behind_parent = true
 material = ExtResource("2_yfi5k")
 position = Vector2(56, 64)
 texture = ExtResource("2_mu0xo")
 
-[node name="Symbol" type="Sprite2D" parent="Selection/VBoxContainer/Icon"]
+[node name="Symbol" type="Sprite2D" parent="Selection/VBoxContainer/Icon" unique_id=342662056]
 unique_name_in_owner = true
 position = Vector2(56, 64)
 
-[node name="Name" type="Label" parent="Selection/VBoxContainer"]
+[node name="Name" type="Label" parent="Selection/VBoxContainer" unique_id=256752571]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
@@ -119,10 +119,8 @@ focus_mode = 2
 label_settings = ExtResource("4_yfi5k")
 horizontal_alignment = 1
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1856512456]
 shape = SubResource("RectangleShape2D_kqutd")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_k2uri")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1616659379]
+libraries/ = SubResource("AnimationLibrary_k2uri")

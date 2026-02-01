@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://6iy3u53ssy04"]
+[gd_scene format=3 uid="uid://6iy3u53ssy04"]
 
 [ext_resource type="Script" uid="uid://d1hkwrwnj11ck" path="res://nanogames/neo_highway/main.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://0wlarpvgohpd" path="res://nanogames/neo_highway/driver/driver.tscn" id="2"]
@@ -146,41 +146,41 @@ _data = {
 &"enemy_move": SubResource("5")
 }
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" unique_id=3982859]
 texture_filter = 1
 script = ExtResource("1")
 metadata/_edit_lock_ = true
 
-[node name="Driver" parent="." instance=ExtResource("2")]
+[node name="Driver" parent="." unique_id=1742794825 instance=ExtResource("2")]
 position = Vector2(480, 360)
 
-[node name="CrashHitbox" type="Area2D" parent="."]
+[node name="CrashHitbox" type="Area2D" parent="." unique_id=1480948452]
 position = Vector2(480, 0)
 input_pickable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CrashHitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CrashHitbox" unique_id=1450973556]
 shape = SubResource("1")
 disabled = true
 
-[node name="Vroom" type="AudioStreamPlayer2D" parent="CrashHitbox"]
+[node name="Vroom" type="AudioStreamPlayer2D" parent="CrashHitbox" unique_id=136134240]
 bus = &"Effects"
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2038139272]
 position = Vector2(480, 360)
 
-[node name="Music" type="AudioStreamPlayer" parent="."]
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=416387912]
 stream = ExtResource("8")
 autoplay = true
 bus = &"Music"
 
-[node name="CrashNoise" type="AudioStreamPlayer" parent="."]
+[node name="CrashNoise" type="AudioStreamPlayer" parent="." unique_id=1019555664]
 stream = ExtResource("9")
 bus = &"Effects"
 
-[node name="Scenery" type="CanvasLayer" parent="."]
+[node name="Scenery" type="CanvasLayer" parent="." unique_id=944707850]
 layer = -1
 
-[node name="Background" type="TextureRect" parent="Scenery"]
+[node name="Background" type="TextureRect" parent="Scenery" unique_id=463493325]
 texture_filter = 1
 material = SubResource("2")
 anchors_preset = 15
@@ -193,7 +193,7 @@ texture = ExtResource("6")
 stretch_mode = 1
 metadata/_edit_lock_ = true
 
-[node name="TopObstacle" type="TextureRect" parent="Scenery"]
+[node name="TopObstacle" type="TextureRect" parent="Scenery" unique_id=1799037871]
 visible = false
 texture_filter = 1
 material = SubResource("3")
@@ -205,7 +205,7 @@ scale = Vector2(4, 4)
 texture = ExtResource("3")
 stretch_mode = 1
 
-[node name="BottomObstacle" type="TextureRect" parent="Scenery"]
+[node name="BottomObstacle" type="TextureRect" parent="Scenery" unique_id=785973636]
 visible = false
 texture_filter = 1
 material = SubResource("3")
@@ -221,9 +221,9 @@ texture = ExtResource("3")
 stretch_mode = 1
 flip_v = true
 
-[node name="Foreground" type="CanvasLayer" parent="."]
+[node name="Foreground" type="CanvasLayer" parent="." unique_id=2032338483]
 
-[node name="Enemy" type="TextureRect" parent="Foreground"]
+[node name="Enemy" type="TextureRect" parent="Foreground" unique_id=192796392]
 self_modulate = Color(1, 1, 1, 0)
 texture_filter = 1
 anchors_preset = 14
@@ -238,12 +238,12 @@ pivot_offset = Vector2(0, 17)
 texture = ExtResource("5")
 stretch_mode = 1
 
-[node name="WarningAnchor" type="Control" parent="Foreground"]
+[node name="WarningAnchor" type="Control" parent="Foreground" unique_id=81880052]
 unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 0
 
-[node name="WarningTexture" type="TextureRect" parent="Foreground/WarningAnchor"]
+[node name="WarningTexture" type="TextureRect" parent="Foreground/WarningAnchor" unique_id=1436093725]
 unique_name_in_owner = true
 visible = false
 texture_filter = 1
@@ -255,27 +255,25 @@ pivot_offset = Vector2(0, 16)
 texture = ExtResource("4")
 flip_h = true
 
-[node name="Alarm" type="AudioStreamPlayer2D" parent="Foreground/WarningAnchor"]
+[node name="Alarm" type="AudioStreamPlayer2D" parent="Foreground/WarningAnchor" unique_id=402115567]
 scale = Vector2(4, 4)
 stream = ExtResource("11")
 bus = &"Effects"
 
-[node name="CrashVisual" type="ColorRect" parent="Foreground"]
+[node name="CrashVisual" type="ColorRect" parent="Foreground" unique_id=325106051]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 color = Color(1, 1, 1, 0)
 metadata/_edit_lock_ = true
 
-[node name="EnemySpawn" type="Timer" parent="."]
+[node name="EnemySpawn" type="Timer" parent="." unique_id=1882802081]
 wait_time = 0.8
 one_shot = true
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1179939478]
 callback_mode_process = 0
-libraries = {
-&"": SubResource("AnimationLibrary_1b5gd")
-}
+libraries/ = SubResource("AnimationLibrary_1b5gd")
 
 [connection signal="hit" from="Driver" to="." method="_on_driver_hit"]
 [connection signal="timeout" from="EnemySpawn" to="." method="_on_enemy_spawn_timeout"]

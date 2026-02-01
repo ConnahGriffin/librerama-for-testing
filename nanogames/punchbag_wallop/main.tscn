@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://eb3xksjh53io"]
+[gd_scene format=3 uid="uid://eb3xksjh53io"]
 
 [ext_resource type="Script" uid="uid://iv1k433vx6b5" path="res://nanogames/punchbag_wallop/main.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://bgnbw4f1o2iib" path="res://nanogames/punchbag_wallop/boxer/boxer.tscn" id="2"]
@@ -22,32 +22,32 @@ fill_from = Vector2(0.5, 0.5)
 [sub_resource type="ShaderMaterial" id="1"]
 shader = ExtResource("8")
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" unique_id=957552662]
 script = ExtResource("1")
 metadata/_edit_lock_ = true
 
-[node name="BagPosition" type="Marker2D" parent="."]
+[node name="BagPosition" type="Marker2D" parent="." unique_id=1379721861]
 position = Vector2(770, -20)
 
-[node name="Boxer" parent="." instance=ExtResource("2")]
+[node name="Boxer" parent="." unique_id=10911053 instance=ExtResource("2")]
 position = Vector2(200, 700)
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1213469093]
 position = Vector2(480, 360)
 
-[node name="Music" type="AudioStreamPlayer" parent="."]
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=2058658325]
 stream = ExtResource("3")
 autoplay = true
 bus = &"Music"
 
-[node name="Effects" type="AudioStreamPlayer" parent="."]
+[node name="Effects" type="AudioStreamPlayer" parent="." unique_id=1140580467]
 stream = ExtResource("5")
 bus = &"Effects"
 
-[node name="Background" type="CanvasLayer" parent="."]
+[node name="Background" type="CanvasLayer" parent="." unique_id=1597912844]
 layer = -1
 
-[node name="TextureRect" type="TextureRect" parent="Background"]
+[node name="TextureRect" type="TextureRect" parent="Background" unique_id=235660524]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -55,9 +55,9 @@ texture = ExtResource("6")
 stretch_mode = 1
 metadata/_edit_lock_ = true
 
-[node name="Foreground" type="CanvasLayer" parent="."]
+[node name="Foreground" type="CanvasLayer" parent="." unique_id=2030760579]
 
-[node name="Vignette" type="NinePatchRect" parent="Foreground"]
+[node name="Vignette" type="NinePatchRect" parent="Foreground" unique_id=464798691]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -72,7 +72,7 @@ patch_margin_right = 180
 patch_margin_bottom = 200
 metadata/_edit_lock_ = true
 
-[node name="Hits" type="HBoxContainer" parent="Foreground"]
+[node name="Hits" type="HBoxContainer" parent="Foreground" unique_id=1199858731]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0.588235)
 anchors_preset = 5
@@ -85,31 +85,31 @@ offset_bottom = 96.0
 grow_horizontal = 2
 theme_override_constants/separation = 0
 
-[node name="1" type="TextureRect" parent="Foreground/Hits"]
+[node name="1" type="TextureRect" parent="Foreground/Hits" unique_id=1505221676]
 layout_mode = 2
 texture = ExtResource("6_t8mt0")
 
-[node name="2" type="TextureRect" parent="Foreground/Hits"]
+[node name="2" type="TextureRect" parent="Foreground/Hits" unique_id=998485383]
 layout_mode = 2
 texture = ExtResource("6_t8mt0")
 
-[node name="3" type="TextureRect" parent="Foreground/Hits"]
+[node name="3" type="TextureRect" parent="Foreground/Hits" unique_id=483179213]
 layout_mode = 2
 texture = ExtResource("6_t8mt0")
 
-[node name="4" type="TextureRect" parent="Foreground/Hits"]
+[node name="4" type="TextureRect" parent="Foreground/Hits" unique_id=1066615563]
 layout_mode = 2
 texture = ExtResource("6_t8mt0")
 
-[node name="5" type="TextureRect" parent="Foreground/Hits"]
+[node name="5" type="TextureRect" parent="Foreground/Hits" unique_id=1634699531]
 layout_mode = 2
 texture = ExtResource("6_t8mt0")
 
-[node name="6" type="TextureRect" parent="Foreground/Hits"]
+[node name="6" type="TextureRect" parent="Foreground/Hits" unique_id=414355982]
 layout_mode = 2
 texture = ExtResource("6_t8mt0")
 
-[node name="Grain" type="ColorRect" parent="Foreground"]
+[node name="Grain" type="ColorRect" parent="Foreground" unique_id=164425107]
 self_modulate = Color(0.54902, 0.352941, 0.235294, 0.294118)
 material = SubResource("1")
 anchors_preset = 15

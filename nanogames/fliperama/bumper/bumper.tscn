@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://cjxy77qgblx4w"]
+[gd_scene format=3 uid="uid://cjxy77qgblx4w"]
 
 [ext_resource type="Script" uid="uid://b60gb6jgx0fpo" path="res://nanogames/fliperama/bumper/bumper.gd" id="1_ckbbu"]
 [ext_resource type="AudioStream" uid="uid://c68m7nrvtyee7" path="res://nanogames/fliperama/bumper/_assets/hit.wav" id="2_bmn0q"]
@@ -61,34 +61,32 @@ _data = {
 &"switch_color": SubResource("Animation_bmn0q")
 }
 
-[node name="Bumper" type="Area2D"]
+[node name="Bumper" type="Area2D" unique_id=679098309]
 z_index = 5
 input_pickable = false
 monitorable = false
 script = ExtResource("1_ckbbu")
 metadata/_edit_group_ = true
 
-[node name="Bump" type="Sprite2D" parent="."]
+[node name="Bump" type="Sprite2D" parent="." unique_id=1347205779]
 texture = ExtResource("2_iw5bq")
 
-[node name="Light" type="Sprite2D" parent="."]
+[node name="Light" type="Sprite2D" parent="." unique_id=339471451]
 self_modulate = Color(0, 1, 1, 1)
 material = ExtResource("3_rxqob")
 texture = SubResource("GradientTexture2D_iw5bq")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=679882140]
 shape = SubResource("CircleShape2D_1rskf")
 
-[node name="Base" type="StaticBody2D" parent="."]
+[node name="Base" type="StaticBody2D" parent="." unique_id=799456131]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Base"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Base" unique_id=1885068680]
 shape = SubResource("CircleShape2D_lmhbf")
 
-[node name="Noise" type="AudioStreamPlayer2D" parent="."]
+[node name="Noise" type="AudioStreamPlayer2D" parent="." unique_id=1051791170]
 stream = ExtResource("2_bmn0q")
 bus = &"Effects"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_rxqob")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2043808569]
+libraries/ = SubResource("AnimationLibrary_rxqob")

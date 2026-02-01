@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://nqjl5erodhjp"]
+[gd_scene format=3 uid="uid://nqjl5erodhjp"]
 
 [ext_resource type="Script" uid="uid://bq51ycq1rm8uy" path="res://nanogames/swatter_swindler/swatter/swatter.gd" id="1_8aqwu"]
 [ext_resource type="Texture2D" uid="uid://d24gql7bcvlr5" path="res://nanogames/swatter_swindler/swatter/_assets/beam.svg" id="2_eneo6"]
@@ -144,15 +144,15 @@ _data = {
 &"swat": SubResource("Animation_424vf")
 }
 
-[node name="Swatter" type="Area2D"]
+[node name="Swatter" type="Area2D" unique_id=171981600]
 script = ExtResource("1_8aqwu")
 metadata/_edit_group_ = true
 
-[node name="CanvasGroup" type="CanvasGroup" parent="."]
+[node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=1908440454]
 self_modulate = Color(0, 0, 0, 0)
 scale = Vector2(1.5, 1.5)
 
-[node name="Beam" type="NinePatchRect" parent="CanvasGroup"]
+[node name="Beam" type="NinePatchRect" parent="CanvasGroup" unique_id=967669294]
 custom_minimum_size = Vector2(200, 200)
 offset_right = 200.0
 offset_bottom = 200.0
@@ -164,7 +164,7 @@ patch_margin_top = 40
 patch_margin_right = 40
 patch_margin_bottom = 40
 
-[node name="Net" type="TextureRect" parent="CanvasGroup/Beam"]
+[node name="Net" type="TextureRect" parent="CanvasGroup/Beam" unique_id=791330197]
 show_behind_parent = true
 layout_mode = 1
 anchors_preset = 15
@@ -180,7 +180,7 @@ texture = ExtResource("2_kwerv")
 expand_mode = 1
 stretch_mode = 1
 
-[node name="Handle" type="TextureRect" parent="CanvasGroup/Beam/Net"]
+[node name="Handle" type="TextureRect" parent="CanvasGroup/Beam/Net" unique_id=352135878]
 custom_minimum_size = Vector2(55, 0)
 layout_mode = 1
 anchors_preset = 7
@@ -196,18 +196,16 @@ grow_horizontal = 2
 grow_vertical = 0
 texture = SubResource("GradientTexture2D_8fcuw")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1479522393]
 shape = SubResource("RectangleShape2D_nou8k")
 disabled = true
 
-[node name="Swat" type="AudioStreamPlayer2D" parent="."]
+[node name="Swat" type="AudioStreamPlayer2D" parent="." unique_id=1674136293]
 stream = ExtResource("4_3o840")
 bus = &"Effects"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=15293569]
 callback_mode_process = 0
-libraries = {
-&"": SubResource("AnimationLibrary_gjxay")
-}
+libraries/ = SubResource("AnimationLibrary_gjxay")
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

@@ -1,13 +1,13 @@
-[gd_scene load_steps=2 format=3 uid="uid://cdefamk8oiv45"]
+[gd_scene format=3 uid="uid://cdefamk8oiv45"]
 
 [ext_resource type="Script" uid="uid://ds6r6b516xp2p" path="res://nanogame_player/nanogame_player.gd" id="1"]
 
-[node name="NanogamePlayer" type="SubViewportContainer"]
+[node name="NanogamePlayer" type="SubViewportContainer" unique_id=456282887]
 process_mode = 1
 stretch = true
 script = ExtResource("1")
 
-[node name="NanogameViewport" type="SubViewport" parent="."]
+[node name="NanogameViewport" type="SubViewport" parent="." unique_id=148880469]
 handle_input_locally = false
 audio_listener_enable_2d = true
 audio_listener_enable_3d = true
@@ -15,20 +15,20 @@ size = Vector2i(2, 2)
 size_2d_override_stretch = true
 render_target_update_mode = 4
 
-[node name="Kickoff" type="Timer" parent="."]
+[node name="Kickoff" type="Timer" parent="." unique_id=1313099339]
 process_mode = 1
 one_shot = true
 
-[node name="Goal" type="Timer" parent="."]
+[node name="Goal" type="Timer" parent="." unique_id=1739419859]
 process_mode = 1
 wait_time = 6.0
 one_shot = true
 
-[node name="Victory" type="Timer" parent="."]
+[node name="Victory" type="Timer" parent="." unique_id=682712420]
 process_mode = 1
 one_shot = true
 
-[node name="Failure" type="Timer" parent="."]
+[node name="Failure" type="Timer" parent="." unique_id=100997836]
 one_shot = true
 
 [connection signal="timeout" from="Kickoff" to="." method="_on_kickoff_timeout"]

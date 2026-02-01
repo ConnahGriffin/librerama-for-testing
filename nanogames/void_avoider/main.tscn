@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://b2o1g4ja6sw2a"]
+[gd_scene format=3 uid="uid://b2o1g4ja6sw2a"]
 
 [ext_resource type="Script" uid="uid://c2846mk1sxtap" path="res://nanogames/void_avoider/main.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://celcmdbaejijn" path="res://nanogames/void_avoider/spaceship/spaceship.tscn" id="2"]
@@ -66,46 +66,46 @@ shader_parameter/waves = Vector2(0, 10)
 shader_parameter/strength = Vector2(0, 5)
 shader_parameter/interval = 0.0
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" unique_id=396494548]
 script = ExtResource("1")
 metadata/_edit_lock_ = true
 
-[node name="Space" type="TextureRect" parent="."]
+[node name="Space" type="TextureRect" parent="." unique_id=1608497719]
 offset_left = -30.0
 offset_right = 990.0
 offset_bottom = 720.0
 texture = ExtResource("4")
 stretch_mode = 1
 
-[node name="Stars" type="GPUParticles2D" parent="."]
+[node name="Stars" type="GPUParticles2D" parent="." unique_id=1599522251]
 position = Vector2(480, 360)
 amount = 5
-process_material = SubResource("3")
 texture = ExtResource("3")
 preprocess = 1.0
+process_material = SubResource("3")
 
-[node name="SmokeLeft" type="GPUParticles2D" parent="."]
+[node name="SmokeLeft" type="GPUParticles2D" parent="." unique_id=1136434985]
 position = Vector2(-30, 360)
 amount = 10
-process_material = SubResource("ParticleProcessMaterial_os38d")
 texture = ExtResource("7_ds22n")
 lifetime = 1.5
 preprocess = 1.0
+process_material = SubResource("ParticleProcessMaterial_os38d")
 
-[node name="SmokeRight" type="GPUParticles2D" parent="."]
+[node name="SmokeRight" type="GPUParticles2D" parent="." unique_id=585314292]
 position = Vector2(990, 360)
 rotation = 3.14159
 amount = 10
-process_material = SubResource("ParticleProcessMaterial_os38d")
 texture = ExtResource("7_ds22n")
 lifetime = 1.5
 preprocess = 1.0
+process_material = SubResource("ParticleProcessMaterial_os38d")
 
-[node name="Spaceship" parent="." instance=ExtResource("2")]
+[node name="Spaceship" parent="." unique_id=590683505 instance=ExtResource("2")]
 z_index = 2
 position = Vector2(480, 360)
 
-[node name="VoidLeft" type="NinePatchRect" parent="."]
+[node name="VoidLeft" type="NinePatchRect" parent="." unique_id=230262475]
 z_index = 3
 material = SubResource("ShaderMaterial_k67ca")
 offset_left = -300.0
@@ -116,7 +116,7 @@ region_rect = Rect2(52, 0, 88, 16)
 patch_margin_left = 32
 patch_margin_right = 88
 
-[node name="VoidRight" type="NinePatchRect" parent="."]
+[node name="VoidRight" type="NinePatchRect" parent="." unique_id=254669186]
 z_index = 3
 material = SubResource("ShaderMaterial_sw2yt")
 offset_left = 920.0
@@ -126,21 +126,21 @@ texture = ExtResource("8_kb83j")
 region_rect = Rect2(-8, 0, 88, 16)
 patch_margin_left = 56
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=310875286]
 offset = Vector2(480, 360)
 
-[node name="BlackHoleSpawn" type="Timer" parent="."]
+[node name="BlackHoleSpawn" type="Timer" parent="." unique_id=1355851417]
 wait_time = 1.5
 
-[node name="Music" type="AudioStreamPlayer" parent="."]
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=895964610]
 stream = ExtResource("5")
 autoplay = true
 bus = &"Music"
 
-[node name="Background" type="CanvasLayer" parent="."]
+[node name="Background" type="CanvasLayer" parent="." unique_id=2072310952]
 layer = -1
 
-[node name="ColorRect" type="ColorRect" parent="Background"]
+[node name="ColorRect" type="ColorRect" parent="Background" unique_id=628921294]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

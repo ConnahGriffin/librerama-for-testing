@@ -1,123 +1,123 @@
-[gd_scene load_steps=2 format=3 uid="uid://bsk3gcmo2ybty"]
+[gd_scene format=3 uid="uid://bsk3gcmo2ybty"]
 
 [ext_resource type="Script" uid="uid://c7lsa864cvdyt" path="res://places/arcade_machine/statistics/statistics.gd" id="2"]
 
-[node name="Statistics" type="PanelContainer"]
+[node name="Statistics" type="PanelContainer" unique_id=959454198]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("2")
 
-[node name="Contents" type="VBoxContainer" parent="."]
+[node name="Contents" type="VBoxContainer" parent="." unique_id=717147765]
 custom_minimum_size = Vector2(860, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 32
 
-[node name="BestScores" type="Label" parent="Contents"]
+[node name="BestScores" type="Label" parent="Contents" unique_id=249571655]
 layout_mode = 2
 theme_type_variation = &"LabelBold"
 text = "Best Scores"
 horizontal_alignment = 1
 
-[node name="Scores" type="HBoxContainer" parent="Contents"]
+[node name="Scores" type="HBoxContainer" parent="Contents" unique_id=1995826850]
 layout_mode = 2
 
-[node name="Labels" type="VBoxContainer" parent="Contents/Scores"]
+[node name="Labels" type="VBoxContainer" parent="Contents/Scores" unique_id=2127930654]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="First" type="Label" parent="Contents/Scores/Labels"]
+[node name="First" type="Label" parent="Contents/Scores/Labels" unique_id=982516451]
 layout_mode = 2
 theme_type_variation = &"LabelBold"
 text = "1º:"
 
-[node name="Second" type="Label" parent="Contents/Scores/Labels"]
+[node name="Second" type="Label" parent="Contents/Scores/Labels" unique_id=529789045]
 layout_mode = 2
 theme_type_variation = &"LabelBold"
 text = "2º:"
 
-[node name="Third" type="Label" parent="Contents/Scores/Labels"]
+[node name="Third" type="Label" parent="Contents/Scores/Labels" unique_id=230003301]
 layout_mode = 2
 theme_type_variation = &"LabelBold"
 text = "3º:"
 
-[node name="Values" type="VBoxContainer" parent="Contents/Scores"]
+[node name="Values" type="VBoxContainer" parent="Contents/Scores" unique_id=2096094159]
 auto_translate_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="First" type="Label" parent="Contents/Scores/Values"]
+[node name="First" type="Label" parent="Contents/Scores/Values" unique_id=1481885011]
 layout_mode = 2
 text = "-"
 horizontal_alignment = 2
 clip_text = true
 text_overrun_behavior = 1
 
-[node name="Second" type="Label" parent="Contents/Scores/Values"]
+[node name="Second" type="Label" parent="Contents/Scores/Values" unique_id=1113496904]
 layout_mode = 2
 text = "-"
 horizontal_alignment = 2
 clip_text = true
 text_overrun_behavior = 1
 
-[node name="Third" type="Label" parent="Contents/Scores/Values"]
+[node name="Third" type="Label" parent="Contents/Scores/Values" unique_id=1508686169]
 layout_mode = 2
 text = "-"
 horizontal_alignment = 2
 clip_text = true
 text_overrun_behavior = 1
 
-[node name="Space" type="Control" parent="Contents/Scores"]
+[node name="Space" type="Control" parent="Contents/Scores" unique_id=1427863739]
 custom_minimum_size = Vector2(56, 0)
 layout_mode = 2
 
-[node name="Labels2" type="VBoxContainer" parent="Contents/Scores"]
+[node name="Labels2" type="VBoxContainer" parent="Contents/Scores" unique_id=2075926018]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Fourth" type="Label" parent="Contents/Scores/Labels2"]
+[node name="Fourth" type="Label" parent="Contents/Scores/Labels2" unique_id=1052970736]
 layout_mode = 2
 theme_type_variation = &"LabelBold"
 text = "4º:"
 
-[node name="Fifth" type="Label" parent="Contents/Scores/Labels2"]
+[node name="Fifth" type="Label" parent="Contents/Scores/Labels2" unique_id=2110615183]
 layout_mode = 2
 theme_type_variation = &"LabelBold"
 text = "5º:"
 
-[node name="Sixth" type="Label" parent="Contents/Scores/Labels2"]
+[node name="Sixth" type="Label" parent="Contents/Scores/Labels2" unique_id=601150364]
 layout_mode = 2
 theme_type_variation = &"LabelBold"
 text = "6º:"
 
-[node name="Values2" type="VBoxContainer" parent="Contents/Scores"]
+[node name="Values2" type="VBoxContainer" parent="Contents/Scores" unique_id=1777543996]
 auto_translate_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Fourth" type="Label" parent="Contents/Scores/Values2"]
+[node name="Fourth" type="Label" parent="Contents/Scores/Values2" unique_id=1633972555]
 layout_mode = 2
 text = "-"
 horizontal_alignment = 2
 clip_text = true
 text_overrun_behavior = 1
 
-[node name="Fifth" type="Label" parent="Contents/Scores/Values2"]
+[node name="Fifth" type="Label" parent="Contents/Scores/Values2" unique_id=1739416393]
 layout_mode = 2
 text = "-"
 horizontal_alignment = 2
 clip_text = true
 text_overrun_behavior = 1
 
-[node name="Sixth" type="Label" parent="Contents/Scores/Values2"]
+[node name="Sixth" type="Label" parent="Contents/Scores/Values2" unique_id=1605612189]
 layout_mode = 2
 text = "-"
 horizontal_alignment = 2
 clip_text = true
 text_overrun_behavior = 1
 
-[node name="NanogamesPlayed" type="Label" parent="Contents"]
+[node name="NanogamesPlayed" type="Label" parent="Contents" unique_id=149772334]
 layout_mode = 2
 size_flags_horizontal = 5
 theme_type_variation = &"LabelBold"
@@ -125,45 +125,45 @@ text = "Nanogames Played"
 horizontal_alignment = 1
 clip_text = true
 
-[node name="Nanogames" type="HBoxContainer" parent="Contents"]
+[node name="Nanogames" type="HBoxContainer" parent="Contents" unique_id=1560154817]
 layout_mode = 2
 
-[node name="Labels" type="VBoxContainer" parent="Contents/Nanogames"]
+[node name="Labels" type="VBoxContainer" parent="Contents/Nanogames" unique_id=1991980752]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Total" type="Label" parent="Contents/Nanogames/Labels"]
+[node name="Total" type="Label" parent="Contents/Nanogames/Labels" unique_id=792202220]
 layout_mode = 2
 theme_type_variation = &"LabelBold"
 text = "Total:"
 
-[node name="WonLost" type="Label" parent="Contents/Nanogames/Labels"]
+[node name="WonLost" type="Label" parent="Contents/Nanogames/Labels" unique_id=1022342307]
 layout_mode = 2
 theme_type_variation = &"LabelBold"
 text = "Won / Lost:"
 
-[node name="BestWinStreak" type="Label" parent="Contents/Nanogames/Labels"]
+[node name="BestWinStreak" type="Label" parent="Contents/Nanogames/Labels" unique_id=604958940]
 layout_mode = 2
 theme_type_variation = &"LabelBold"
 text = "Best Win Streak:"
 
-[node name="Values" type="VBoxContainer" parent="Contents/Nanogames"]
+[node name="Values" type="VBoxContainer" parent="Contents/Nanogames" unique_id=1475648241]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Total" type="Label" parent="Contents/Nanogames/Values"]
+[node name="Total" type="Label" parent="Contents/Nanogames/Values" unique_id=708718700]
 layout_mode = 2
 horizontal_alignment = 2
 clip_text = true
 text_overrun_behavior = 1
 
-[node name="WonLost" type="Label" parent="Contents/Nanogames/Values"]
+[node name="WonLost" type="Label" parent="Contents/Nanogames/Values" unique_id=1525653612]
 layout_mode = 2
 horizontal_alignment = 2
 clip_text = true
 text_overrun_behavior = 1
 
-[node name="BestWinStreak" type="Label" parent="Contents/Nanogames/Values"]
+[node name="BestWinStreak" type="Label" parent="Contents/Nanogames/Values" unique_id=593595068]
 layout_mode = 2
 horizontal_alignment = 2
 clip_text = true

@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://celcmdbaejijn"]
+[gd_scene format=3 uid="uid://celcmdbaejijn"]
 
 [ext_resource type="Script" uid="uid://k4a8ievy3dw6" path="res://nanogames/void_avoider/spaceship/spaceship.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://cpts4i7o84o10" path="res://nanogames/void_avoider/_assets/particle.svg" id="2"]
@@ -132,31 +132,29 @@ _data = {
 &"idle": SubResource("8")
 }
 
-[node name="Spaceship" type="Area2D"]
+[node name="Spaceship" type="Area2D" unique_id=1297779562]
 input_pickable = false
 monitorable = false
 script = ExtResource("1")
 metadata/_edit_group_ = true
 
-[node name="Trail" type="GPUParticles2D" parent="."]
+[node name="Trail" type="GPUParticles2D" parent="." unique_id=216200932]
 emitting = false
 amount = 4
 texture = ExtResource("2")
 lifetime = 0.25
 process_material = SubResource("5")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=458155367]
 texture = ExtResource("3")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1646728583]
 shape = SubResource("6")
 
-[node name="Die" type="AudioStreamPlayer2D" parent="."]
+[node name="Die" type="AudioStreamPlayer2D" parent="." unique_id=210607967]
 stream = ExtResource("4")
 bus = &"Effects"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_jng35")
-}
-autoplay = "idle"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1674847889]
+libraries/ = SubResource("AnimationLibrary_jng35")
+autoplay = &"idle"

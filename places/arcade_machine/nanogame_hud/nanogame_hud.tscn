@@ -1,4 +1,4 @@
-[gd_scene load_steps=37 format=3 uid="uid://dvn0ccbgksfbn"]
+[gd_scene format=3 uid="uid://dvn0ccbgksfbn"]
 
 [ext_resource type="AudioStream" uid="uid://bc86t80mxpk4b" path="res://places/arcade_machine/nanogame_hud/_assets/gate_noise.wav" id="2"]
 [ext_resource type="Shader" uid="uid://ssqs6hgihrcf" path="res://shaders/texture_scroll.gdshader" id="3"]
@@ -743,7 +743,7 @@ _data = {
 &"stop": SubResource("12")
 }
 
-[node name="NanogameHUD" type="Control"]
+[node name="NanogameHUD" type="Control" unique_id=1875647465]
 process_mode = 1
 layout_mode = 3
 anchors_preset = 15
@@ -755,7 +755,7 @@ mouse_filter = 2
 script = ExtResource("8")
 metadata/_edit_lock_ = true
 
-[node name="TouchNavigation" type="TextureRect" parent="."]
+[node name="TouchNavigation" type="TextureRect" parent="." unique_id=142686222]
 visible = false
 modulate = Color(1, 1, 1, 0.490196)
 layout_mode = 0
@@ -766,44 +766,44 @@ offset_top = -304.0
 offset_right = 416.0
 texture = ExtResource("14")
 
-[node name="Up" type="TouchScreenButton" parent="TouchNavigation"]
+[node name="Up" type="TouchScreenButton" parent="TouchNavigation" unique_id=1631584771]
 position = Vector2(152, 64)
 shape = SubResource("ConvexPolygonShape2D_pa1dj")
 shape_centered = false
 passby_press = true
 
-[node name="Left" type="TouchScreenButton" parent="TouchNavigation"]
+[node name="Left" type="TouchScreenButton" parent="TouchNavigation" unique_id=1325345323]
 position = Vector2(66, 150)
 rotation = -1.5708
 shape = SubResource("ConvexPolygonShape2D_pa1dj")
 shape_centered = false
 passby_press = true
 
-[node name="Right" type="TouchScreenButton" parent="TouchNavigation"]
+[node name="Right" type="TouchScreenButton" parent="TouchNavigation" unique_id=298466318]
 position = Vector2(238, 150)
 rotation = 1.5708
 shape = SubResource("ConvexPolygonShape2D_pa1dj")
 shape_centered = false
 passby_press = true
 
-[node name="Down" type="TouchScreenButton" parent="TouchNavigation"]
+[node name="Down" type="TouchScreenButton" parent="TouchNavigation" unique_id=1823250325]
 position = Vector2(152, 236)
 rotation = 3.14159
 shape = SubResource("ConvexPolygonShape2D_pa1dj")
 shape_centered = false
 passby_press = true
 
-[node name="Center" type="TouchScreenButton" parent="TouchNavigation"]
+[node name="Center" type="TouchScreenButton" parent="TouchNavigation" unique_id=20471438]
 position = Vector2(152, 150)
 shape = SubResource("CircleShape2D_hd8oh")
 passby_press = true
 
-[node name="ExpandTouch" type="TouchScreenButton" parent="TouchNavigation"]
+[node name="ExpandTouch" type="TouchScreenButton" parent="TouchNavigation" unique_id=244965575]
 position = Vector2(152, 150)
 shape = SubResource("CircleShape2D_sab5a")
 passby_press = true
 
-[node name="TouchFlipperLeft" type="Control" parent="."]
+[node name="TouchFlipperLeft" type="Control" parent="." unique_id=235296112]
 visible = false
 modulate = Color(1, 1, 1, 0.490196)
 layout_mode = 1
@@ -816,12 +816,12 @@ offset_right = 152.0
 offset_bottom = -206.0
 grow_vertical = 0
 
-[node name="Action" type="TouchScreenButton" parent="TouchFlipperLeft"]
+[node name="Action" type="TouchScreenButton" parent="TouchFlipperLeft" unique_id=1123981427]
 texture_normal = ExtResource("3_3tny8")
 passby_press = true
 action = "nanogame_flipper_left"
 
-[node name="TouchActionFlipperRight" type="Control" parent="."]
+[node name="TouchActionFlipperRight" type="Control" parent="." unique_id=834564838]
 visible = false
 modulate = Color(1, 1, 1, 0.490196)
 anchors_preset = 0
@@ -834,20 +834,20 @@ offset_top = -246.0
 offset_right = -252.0
 offset_bottom = -206.0
 
-[node name="Action" type="TouchScreenButton" parent="TouchActionFlipperRight"]
+[node name="Action" type="TouchScreenButton" parent="TouchActionFlipperRight" unique_id=920865411]
 texture_normal = ExtResource("3_3tny8")
 passby_press = true
 
-[node name="Joycursor" type="Sprite2D" parent="."]
+[node name="Joycursor" type="Sprite2D" parent="." unique_id=1843086789]
 visible = false
 self_modulate = Color(1, 1, 1, 0)
 texture = ExtResource("5")
 
-[node name="CanvasGroup" type="CanvasGroup" parent="Joycursor"]
+[node name="CanvasGroup" type="CanvasGroup" parent="Joycursor" unique_id=2138605078]
 modulate = Color(1, 1, 1, 0.745098)
 show_behind_parent = true
 
-[node name="SnapLine" type="Line2D" parent="Joycursor/CanvasGroup"]
+[node name="SnapLine" type="Line2D" parent="Joycursor/CanvasGroup" unique_id=1242984018]
 points = PackedVector2Array(0, 0, 0.001, 0)
 width = 31.0
 default_color = Color(0.2, 0.2, 0.2, 1)
@@ -855,11 +855,11 @@ begin_cap_mode = 2
 end_cap_mode = 2
 round_precision = 12
 
-[node name="JoycursorSnapped" type="Sprite2D" parent="Joycursor/CanvasGroup"]
+[node name="JoycursorSnapped" type="Sprite2D" parent="Joycursor/CanvasGroup" unique_id=611082806]
 visible = false
 texture = ExtResource("5")
 
-[node name="KickoffScreen" type="ColorRect" parent="."]
+[node name="KickoffScreen" type="ColorRect" parent="." unique_id=1946950632]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 anchor_right = 1.0
@@ -867,7 +867,7 @@ anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0.2, 0.184314, 0.184314, 0.607843)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="KickoffScreen"]
+[node name="VBoxContainer" type="VBoxContainer" parent="KickoffScreen" unique_id=1876939192]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.5
@@ -878,20 +878,20 @@ offset_bottom = 9.0
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Input" type="TextureRect" parent="KickoffScreen/VBoxContainer"]
+[node name="Input" type="TextureRect" parent="KickoffScreen/VBoxContainer" unique_id=690163490]
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_filter = 2
 stretch_mode = 4
 
-[node name="Kickoff" type="Label" parent="KickoffScreen/VBoxContainer"]
+[node name="Kickoff" type="Label" parent="KickoffScreen/VBoxContainer" unique_id=1229190850]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"LabelBold"
 horizontal_alignment = 1
 clip_text = true
 
-[node name="Timer" type="PanelContainer" parent="."]
+[node name="Timer" type="PanelContainer" parent="." unique_id=947899604]
 visible = false
 layout_mode = 0
 offset_left = 16.0
@@ -899,20 +899,20 @@ offset_top = 16.0
 offset_right = 38.0
 offset_bottom = 44.0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Timer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="Timer" unique_id=708196154]
 layout_mode = 2
 
-[node name="Type" type="TextureRect" parent="Timer/HBoxContainer"]
+[node name="Type" type="TextureRect" parent="Timer/HBoxContainer" unique_id=162866937]
 layout_mode = 2
 
-[node name="Time" type="Label" parent="Timer/HBoxContainer"]
+[node name="Time" type="Label" parent="Timer/HBoxContainer" unique_id=300846191]
 layout_mode = 2
 theme_type_variation = &"LabelBold"
 
-[node name="Margin" type="Control" parent="Timer/HBoxContainer"]
+[node name="Margin" type="Control" parent="Timer/HBoxContainer" unique_id=819448976]
 layout_mode = 2
 
-[node name="GateTop" type="TextureRect" parent="."]
+[node name="GateTop" type="TextureRect" parent="." unique_id=1038699990]
 material = SubResource("2")
 layout_mode = 1
 anchors_preset = 10
@@ -923,54 +923,54 @@ texture = ExtResource("9")
 stretch_mode = 1
 metadata/_edit_lock_ = true
 
-[node name="Status" type="HBoxContainer" parent="GateTop"]
+[node name="Status" type="HBoxContainer" parent="GateTop" unique_id=766293258]
 layout_mode = 0
 anchor_right = 1.0
 offset_top = 16.0
 offset_bottom = 80.0
 alignment = 1
 
-[node name="DifficultyIcon" type="TextureRect" parent="GateTop/Status"]
+[node name="DifficultyIcon" type="TextureRect" parent="GateTop/Status" unique_id=2144463997]
 unique_name_in_owner = true
 layout_mode = 2
 tooltip_text = "Difficulty"
 texture = ExtResource("10")
 
-[node name="Difficulty" type="Label" parent="GateTop/Status"]
+[node name="Difficulty" type="Label" parent="GateTop/Status" unique_id=1631018884]
 custom_minimum_size = Vector2(46, 0)
 layout_mode = 2
 tooltip_text = "Difficulty"
 mouse_filter = 1
 theme_type_variation = &"LabelBold"
 
-[node name="Space" type="Control" parent="GateTop/Status"]
+[node name="Space" type="Control" parent="GateTop/Status" unique_id=773991504]
 custom_minimum_size = Vector2(30, 0)
 layout_mode = 2
 
-[node name="SpeedIcon" type="TextureRect" parent="GateTop/Status"]
+[node name="SpeedIcon" type="TextureRect" parent="GateTop/Status" unique_id=1717983378]
 unique_name_in_owner = true
 layout_mode = 2
 tooltip_text = "Speed"
 texture = ExtResource("11")
 
-[node name="Speed" type="Label" parent="GateTop/Status"]
+[node name="Speed" type="Label" parent="GateTop/Status" unique_id=1814875936]
 custom_minimum_size = Vector2(46, 0)
 layout_mode = 2
 tooltip_text = "Speed"
 mouse_filter = 1
 theme_type_variation = &"LabelBold"
 
-[node name="Space2" type="Control" parent="GateTop/Status"]
+[node name="Space2" type="Control" parent="GateTop/Status" unique_id=960839301]
 custom_minimum_size = Vector2(30, 0)
 layout_mode = 2
 
-[node name="EnergyIcon" type="TextureRect" parent="GateTop/Status"]
+[node name="EnergyIcon" type="TextureRect" parent="GateTop/Status" unique_id=1908460240]
 unique_name_in_owner = true
 layout_mode = 2
 tooltip_text = "Energy"
 texture = ExtResource("13")
 
-[node name="Energy" type="Label" parent="GateTop/Status"]
+[node name="Energy" type="Label" parent="GateTop/Status" unique_id=1997275015]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(46, 0)
 layout_mode = 2
@@ -978,7 +978,7 @@ tooltip_text = "Energy"
 mouse_filter = 1
 theme_type_variation = &"LabelBold"
 
-[node name="Icon" type="TextureRect" parent="GateTop"]
+[node name="Icon" type="TextureRect" parent="GateTop" unique_id=166296740]
 unique_name_in_owner = true
 layout_mode = 0
 anchor_left = 0.5
@@ -990,7 +990,7 @@ offset_top = -136.0
 offset_right = 64.0
 offset_bottom = -8.0
 
-[node name="GateBottom" type="TextureRect" parent="."]
+[node name="GateBottom" type="TextureRect" parent="." unique_id=671357704]
 material = SubResource("3")
 layout_mode = 1
 anchors_preset = 12
@@ -1004,7 +1004,7 @@ texture = ExtResource("9")
 stretch_mode = 1
 metadata/_edit_lock_ = true
 
-[node name="VBoxContainer" type="VBoxContainer" parent="GateBottom"]
+[node name="VBoxContainer" type="VBoxContainer" parent="GateBottom" unique_id=339040470]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -1012,24 +1012,24 @@ offset_top = 8.0
 offset_right = -6.10352e-05
 offset_bottom = -16.0
 
-[node name="State" type="Label" parent="GateBottom/VBoxContainer"]
+[node name="State" type="Label" parent="GateBottom/VBoxContainer" unique_id=1178579287]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"LabelBold"
 horizontal_alignment = 1
 clip_text = true
 
-[node name="Message" type="Label" parent="GateBottom/VBoxContainer"]
+[node name="Message" type="Label" parent="GateBottom/VBoxContainer" unique_id=2042254781]
 unique_name_in_owner = true
 layout_mode = 2
 horizontal_alignment = 1
 clip_text = true
 
-[node name="Space" type="Control" parent="GateBottom/VBoxContainer"]
+[node name="Space" type="Control" parent="GateBottom/VBoxContainer" unique_id=391833711]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="ScoreGain" type="Label" parent="GateBottom/VBoxContainer"]
+[node name="ScoreGain" type="Label" parent="GateBottom/VBoxContainer" unique_id=1008286928]
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 theme_type_variation = &"LabelBold"
@@ -1037,20 +1037,20 @@ theme_override_colors/font_color = Color(0.2, 0.8, 0.2, 1)
 horizontal_alignment = 1
 clip_text = true
 
-[node name="ScoreLabel" type="Label" parent="GateBottom/VBoxContainer"]
+[node name="ScoreLabel" type="Label" parent="GateBottom/VBoxContainer" unique_id=843727374]
 layout_mode = 2
 theme_type_variation = &"LabelBold"
 text = "Score:"
 horizontal_alignment = 1
 clip_text = true
 
-[node name="ScoreValue" type="Label" parent="GateBottom/VBoxContainer"]
+[node name="ScoreValue" type="Label" parent="GateBottom/VBoxContainer" unique_id=21467161]
 unique_name_in_owner = true
 layout_mode = 2
 horizontal_alignment = 1
 clip_text = true
 
-[node name="Pause" type="Button" parent="."]
+[node name="Pause" type="Button" parent="." unique_id=344585634]
 visible = false
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 0
@@ -1065,7 +1065,7 @@ tooltip_text = "Pause the nanogame."
 focus_mode = 0
 icon = ExtResource("12")
 
-[node name="PauseScreen" type="ColorRect" parent="."]
+[node name="PauseScreen" type="ColorRect" parent="." unique_id=203922828]
 process_mode = 2
 visible = false
 layout_mode = 0
@@ -1074,7 +1074,7 @@ anchor_bottom = 1.0
 color = Color(0.0627451, 0.0627451, 0.0627451, 1)
 metadata/_edit_lock_ = true
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PauseScreen"]
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseScreen" unique_id=1320101183]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 0
 anchor_left = 0.5
@@ -1089,165 +1089,161 @@ grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 
-[node name="Status" type="HBoxContainer" parent="PauseScreen/VBoxContainer"]
+[node name="Status" type="HBoxContainer" parent="PauseScreen/VBoxContainer" unique_id=1841764625]
 layout_mode = 2
 alignment = 1
 
-[node name="DifficultyIconPause" type="TextureRect" parent="PauseScreen/VBoxContainer/Status"]
+[node name="DifficultyIconPause" type="TextureRect" parent="PauseScreen/VBoxContainer/Status" unique_id=2134127273]
 unique_name_in_owner = true
 layout_mode = 2
 tooltip_text = "Difficulty"
 texture = ExtResource("10")
 
-[node name="Difficulty" type="Label" parent="PauseScreen/VBoxContainer/Status"]
+[node name="Difficulty" type="Label" parent="PauseScreen/VBoxContainer/Status" unique_id=1920054299]
 custom_minimum_size = Vector2(46, 0)
 layout_mode = 2
 tooltip_text = "Difficulty"
 mouse_filter = 1
 theme_type_variation = &"LabelBold"
 
-[node name="Space" type="Control" parent="PauseScreen/VBoxContainer/Status"]
+[node name="Space" type="Control" parent="PauseScreen/VBoxContainer/Status" unique_id=2142121728]
 custom_minimum_size = Vector2(30, 0)
 layout_mode = 2
 
-[node name="SpeedIcon" type="TextureRect" parent="PauseScreen/VBoxContainer/Status"]
+[node name="SpeedIcon" type="TextureRect" parent="PauseScreen/VBoxContainer/Status" unique_id=1039964083]
 layout_mode = 2
 tooltip_text = "Speed"
 texture = ExtResource("11")
 
-[node name="Speed" type="Label" parent="PauseScreen/VBoxContainer/Status"]
+[node name="Speed" type="Label" parent="PauseScreen/VBoxContainer/Status" unique_id=855873847]
 custom_minimum_size = Vector2(46, 0)
 layout_mode = 2
 tooltip_text = "Speed"
 mouse_filter = 1
 theme_type_variation = &"LabelBold"
 
-[node name="Space2" type="Control" parent="PauseScreen/VBoxContainer/Status"]
+[node name="Space2" type="Control" parent="PauseScreen/VBoxContainer/Status" unique_id=119924375]
 custom_minimum_size = Vector2(30, 0)
 layout_mode = 2
 
-[node name="EnergyIconPause" type="TextureRect" parent="PauseScreen/VBoxContainer/Status"]
+[node name="EnergyIconPause" type="TextureRect" parent="PauseScreen/VBoxContainer/Status" unique_id=1111280976]
 unique_name_in_owner = true
 layout_mode = 2
 tooltip_text = "Energy"
 texture = ExtResource("13")
 
-[node name="Energy" type="Label" parent="PauseScreen/VBoxContainer/Status"]
+[node name="Energy" type="Label" parent="PauseScreen/VBoxContainer/Status" unique_id=6403469]
 custom_minimum_size = Vector2(46, 0)
 layout_mode = 2
 tooltip_text = "Energy"
 mouse_filter = 1
 theme_type_variation = &"LabelBold"
 
-[node name="Space" type="Control" parent="PauseScreen/VBoxContainer"]
+[node name="Space" type="Control" parent="PauseScreen/VBoxContainer" unique_id=88775995]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Label" type="Label" parent="PauseScreen/VBoxContainer"]
+[node name="Label" type="Label" parent="PauseScreen/VBoxContainer" unique_id=479326042]
 layout_mode = 2
 theme_type_variation = &"LabelTitle"
 text = "Paused"
 horizontal_alignment = 1
 clip_text = true
 
-[node name="Menu" type="HBoxContainer" parent="PauseScreen/VBoxContainer"]
+[node name="Menu" type="HBoxContainer" parent="PauseScreen/VBoxContainer" unique_id=1100812881]
 layout_mode = 2
 theme_override_constants/separation = 40
 alignment = 1
 
-[node name="Settings" type="Button" parent="PauseScreen/VBoxContainer/Menu"]
+[node name="Settings" type="Button" parent="PauseScreen/VBoxContainer/Menu" unique_id=1689523706]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 text = "Settings"
 
-[node name="Continue" type="Button" parent="PauseScreen/VBoxContainer/Menu"]
+[node name="Continue" type="Button" parent="PauseScreen/VBoxContainer/Menu" unique_id=472379032]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 theme_type_variation = &"ButtonPositive"
 text = "Continue"
 expand_icon = true
 
-[node name="Stop" type="Button" parent="PauseScreen/VBoxContainer/Menu"]
+[node name="Stop" type="Button" parent="PauseScreen/VBoxContainer/Menu" unique_id=155419815]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 theme_type_variation = &"ButtonNegative"
 text = "Stop"
 expand_icon = true
 
-[node name="Space2" type="Control" parent="PauseScreen/VBoxContainer"]
+[node name="Space2" type="Control" parent="PauseScreen/VBoxContainer" unique_id=66177977]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="NanogameInfo" type="HBoxContainer" parent="PauseScreen/VBoxContainer"]
+[node name="NanogameInfo" type="HBoxContainer" parent="PauseScreen/VBoxContainer" unique_id=1738886195]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Icon" type="TextureRect" parent="PauseScreen/VBoxContainer/NanogameInfo"]
+[node name="Icon" type="TextureRect" parent="PauseScreen/VBoxContainer/NanogameInfo" unique_id=468451706]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Name" type="Label" parent="PauseScreen/VBoxContainer/NanogameInfo"]
+[node name="Name" type="Label" parent="PauseScreen/VBoxContainer/NanogameInfo" unique_id=757507430]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"LabelBold"
 clip_text = true
 
-[node name="Kickoff" type="Label" parent="PauseScreen/VBoxContainer/NanogameInfo"]
+[node name="Kickoff" type="Label" parent="PauseScreen/VBoxContainer/NanogameInfo" unique_id=1761129197]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"LabelBold"
 horizontal_alignment = 2
 clip_text = true
 
-[node name="Input" type="TextureRect" parent="PauseScreen/VBoxContainer/NanogameInfo"]
+[node name="Input" type="TextureRect" parent="PauseScreen/VBoxContainer/NanogameInfo" unique_id=741152442]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="NanogameDescription" type="RichTextLabel" parent="PauseScreen/VBoxContainer"]
+[node name="NanogameDescription" type="RichTextLabel" parent="PauseScreen/VBoxContainer" unique_id=756966986]
 custom_minimum_size = Vector2(0, 140)
 layout_mode = 2
 focus_mode = 2
 theme = SubResource("17")
 
-[node name="Space3" type="Control" parent="PauseScreen/VBoxContainer"]
+[node name="Space3" type="Control" parent="PauseScreen/VBoxContainer" unique_id=358186329]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Score" type="VBoxContainer" parent="PauseScreen/VBoxContainer"]
+[node name="Score" type="VBoxContainer" parent="PauseScreen/VBoxContainer" unique_id=1716451632]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="PauseScreen/VBoxContainer/Score"]
+[node name="Label" type="Label" parent="PauseScreen/VBoxContainer/Score" unique_id=145236528]
 layout_mode = 2
 theme_type_variation = &"LabelBold"
 text = "Score:"
 horizontal_alignment = 1
 clip_text = true
 
-[node name="Value" type="Label" parent="PauseScreen/VBoxContainer/Score"]
+[node name="Value" type="Label" parent="PauseScreen/VBoxContainer/Score" unique_id=1189305756]
 layout_mode = 2
 horizontal_alignment = 1
 clip_text = true
 
-[node name="Music" type="AudioStreamPlayer" parent="."]
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=351481180]
 bus = &"Music"
 
-[node name="GateNoise" type="AudioStreamPlayer" parent="."]
+[node name="GateNoise" type="AudioStreamPlayer" parent="." unique_id=1561037413]
 stream = ExtResource("2")
 bus = &"Effects"
 
-[node name="HUDAnimations" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_13fax")
-}
+[node name="HUDAnimations" type="AnimationPlayer" parent="." unique_id=1869255541]
+libraries/ = SubResource("AnimationLibrary_13fax")
 
-[node name="JoycursorBlink" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_stadp")
-}
+[node name="JoycursorBlink" type="AnimationPlayer" parent="." unique_id=2047903090]
+libraries/ = SubResource("AnimationLibrary_stadp")
 
 [connection signal="pressed" from="TouchNavigation/Up" to="." method="_on_touch_navigation_button_pressed" binds= [&"nanogame_up"]]
 [connection signal="released" from="TouchNavigation/Up" to="." method="_on_touch_navigation_button_released" binds= [&"nanogame_up"]]

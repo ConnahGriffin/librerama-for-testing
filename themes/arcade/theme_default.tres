@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=63 format=3 uid="uid://bo8hqd7sq8q2o"]
+[gd_resource type="Theme" format=3 uid="uid://bo8hqd7sq8q2o"]
 
 [ext_resource type="Texture2D" uid="uid://dv8sampi4u6uh" path="res://themes/_assets/switch_off.svg" id="1"]
 [ext_resource type="FontFile" uid="uid://kimyjbsdhjdf" path="res://fonts/noto_sans_bold.ttf" id="1_rw73u"]

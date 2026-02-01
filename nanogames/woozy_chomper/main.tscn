@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://bktjltisohtfg"]
+[gd_scene format=3 uid="uid://bktjltisohtfg"]
 
 [ext_resource type="Script" uid="uid://etdi2kibhci" path="res://nanogames/woozy_chomper/main.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://b67p4o108lnqn" path="res://nanogames/woozy_chomper/woozy/woozy.tscn" id="2"]
@@ -12,43 +12,43 @@
 [sub_resource type="CanvasItemMaterial" id="1"]
 blend_mode = 2
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" unique_id=1077869605]
 script = ExtResource("1")
 metadata/_edit_lock_ = true
 
-[node name="Ground" type="TextureRect" parent="."]
+[node name="Ground" type="TextureRect" parent="." unique_id=400721146]
 offset_right = 960.0
 offset_bottom = 720.0
 texture = ExtResource("3")
 stretch_mode = 1
 
-[node name="ArrowUp" type="Sprite2D" parent="."]
+[node name="ArrowUp" type="Sprite2D" parent="." unique_id=1840826588]
 material = SubResource("1")
 position = Vector2(480, 60)
 rotation = 1.57079
 texture = ExtResource("6")
 
-[node name="ArrowDown" type="Sprite2D" parent="."]
+[node name="ArrowDown" type="Sprite2D" parent="." unique_id=825623232]
 material = SubResource("1")
 position = Vector2(480, 660)
 rotation = -1.5708
 texture = ExtResource("6")
 
-[node name="ArrowLeft" type="Sprite2D" parent="."]
+[node name="ArrowLeft" type="Sprite2D" parent="." unique_id=419201015]
 material = SubResource("1")
 position = Vector2(64, 360)
 texture = ExtResource("6")
 
-[node name="ArrowRight" type="Sprite2D" parent="."]
+[node name="ArrowRight" type="Sprite2D" parent="." unique_id=700466153]
 material = SubResource("1")
 position = Vector2(896, 360)
 texture = ExtResource("6")
 flip_h = true
 
-[node name="Woozy" parent="." instance=ExtResource("2")]
+[node name="Woozy" parent="." unique_id=1823269426 instance=ExtResource("2")]
 position = Vector2(480, 600)
 
-[node name="EdgeLeft" type="TextureRect" parent="."]
+[node name="EdgeLeft" type="TextureRect" parent="." unique_id=297858217]
 z_index = 2
 offset_left = -260.0
 offset_right = 82.0
@@ -56,7 +56,7 @@ offset_bottom = 720.0
 texture = ExtResource("4")
 stretch_mode = 1
 
-[node name="EdgeRight" type="TextureRect" parent="."]
+[node name="EdgeRight" type="TextureRect" parent="." unique_id=23379276]
 z_index = 2
 offset_left = 876.0
 offset_right = 1218.0
@@ -66,7 +66,7 @@ stretch_mode = 1
 flip_h = true
 flip_v = true
 
-[node name="WallUp" type="TextureRect" parent="."]
+[node name="WallUp" type="TextureRect" parent="." unique_id=1415432382]
 visible = false
 z_index = 2
 offset_top = 16.0
@@ -77,7 +77,7 @@ texture = ExtResource("7")
 stretch_mode = 1
 flip_h = true
 
-[node name="WallDown" type="TextureRect" parent="."]
+[node name="WallDown" type="TextureRect" parent="." unique_id=301169084]
 visible = false
 z_index = 2
 offset_top = 830.0
@@ -87,7 +87,7 @@ rotation = 4.71239
 texture = ExtResource("7")
 stretch_mode = 1
 
-[node name="WallLeft" type="TextureRect" parent="."]
+[node name="WallLeft" type="TextureRect" parent="." unique_id=1113565891]
 visible = false
 z_index = 2
 offset_left = -100.0
@@ -96,7 +96,7 @@ offset_bottom = 720.0
 texture = ExtResource("7")
 stretch_mode = 1
 
-[node name="WallRight" type="TextureRect" parent="."]
+[node name="WallRight" type="TextureRect" parent="." unique_id=223399739]
 visible = false
 z_index = 2
 offset_left = 934.0
@@ -106,18 +106,18 @@ texture = ExtResource("7")
 stretch_mode = 1
 flip_h = true
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1249283216]
 position = Vector2(480, 360)
 
-[node name="Music" type="AudioStreamPlayer" parent="."]
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=592250078]
 stream = ExtResource("8")
 autoplay = true
 bus = &"Music"
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1059959421]
 layer = -1
 
-[node name="Dirt" type="TextureRect" parent="CanvasLayer"]
+[node name="Dirt" type="TextureRect" parent="CanvasLayer" unique_id=1338352884]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

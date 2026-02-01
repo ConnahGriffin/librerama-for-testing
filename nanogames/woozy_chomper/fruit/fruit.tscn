@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://d1bypqktp6l3s"]
+[gd_scene format=3 uid="uid://d1bypqktp6l3s"]
 
 [ext_resource type="Script" uid="uid://b0vijyv24crel" path="res://nanogames/woozy_chomper/fruit/fruit.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://ds4kox6tfavbj" path="res://nanogames/woozy_chomper/fruit/_assets/fruit.png" id="2"]
@@ -128,19 +128,19 @@ _data = {
 &"remove": SubResource("5")
 }
 
-[node name="Fruit" type="Area2D"]
+[node name="Fruit" type="Area2D" unique_id=102326176]
 z_index = 1
 input_pickable = false
 script = ExtResource("1")
 metadata/_edit_group_ = true
 
-[node name="Hint" type="GPUParticles2D" parent="."]
+[node name="Hint" type="GPUParticles2D" parent="." unique_id=199379340]
 amount = 4
 texture = ExtResource("3")
 lifetime = 0.3
 process_material = SubResource("1")
 
-[node name="Burst" type="GPUParticles2D" parent="."]
+[node name="Burst" type="GPUParticles2D" parent="." unique_id=1323311525]
 emitting = false
 amount = 12
 texture = ExtResource("3")
@@ -149,19 +149,17 @@ one_shot = true
 explosiveness = 0.6
 process_material = SubResource("1")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2069373671]
 scale = Vector2(1e-05, 1e-05)
 texture = ExtResource("2")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=292996602]
 shape = SubResource("2")
 disabled = true
 
-[node name="Emerge" type="AudioStreamPlayer2D" parent="."]
+[node name="Emerge" type="AudioStreamPlayer2D" parent="." unique_id=544051468]
 stream = ExtResource("4")
 bus = &"Effects"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_ds3n2")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=50290725]
+libraries/ = SubResource("AnimationLibrary_ds3n2")

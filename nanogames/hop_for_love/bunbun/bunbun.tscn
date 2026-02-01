@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://cplrph58googo"]
+[gd_scene format=3 uid="uid://cplrph58googo"]
 
 [ext_resource type="Texture2D" uid="uid://bf47siwnqo6yl" path="res://nanogames/hop_for_love/bunbun/_assets/bunbun.png" id="1"]
 [ext_resource type="Script" uid="uid://bye16wri6ty0f" path="res://nanogames/hop_for_love/bunbun/bunbun.gd" id="2"]
@@ -173,38 +173,36 @@ _data = {
 &"laugh": SubResource("6")
 }
 
-[node name="Bunbun" type="Area2D"]
+[node name="Bunbun" type="Area2D" unique_id=384822949]
 input_pickable = false
 monitoring = false
 script = ExtResource("2")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1418188035]
 position = Vector2(0, -52)
 texture = ExtResource("1")
 hframes = 2
 
-[node name="Blush" type="Sprite2D" parent="Sprite2D"]
+[node name="Blush" type="Sprite2D" parent="Sprite2D" unique_id=1745845379]
 self_modulate = Color(1, 1, 1, 0)
 position = Vector2(-38, -16)
 texture = ExtResource("3")
 flip_h = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=322872442]
 position = Vector2(25, 0)
 shape = SubResource("1")
 
-[node name="Hearts" type="GPUParticles2D" parent="."]
+[node name="Hearts" type="GPUParticles2D" parent="." unique_id=613212460]
 position = Vector2(-65, -110)
 emitting = false
 amount = 3
 texture = ExtResource("4")
 process_material = SubResource("4")
 
-[node name="Flourish" type="AudioStreamPlayer2D" parent="."]
+[node name="Flourish" type="AudioStreamPlayer2D" parent="." unique_id=927628604]
 stream = ExtResource("5")
 bus = &"Effects"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_qv7km")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1305939798]
+libraries/ = SubResource("AnimationLibrary_qv7km")

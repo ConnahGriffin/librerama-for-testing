@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://daocc88vbvjag"]
+[gd_scene format=3 uid="uid://daocc88vbvjag"]
 
 [ext_resource type="Script" uid="uid://ws0nat5ef7f" path="res://nanogames/ballkeep/ball/ball.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://beo4w51xbmmb2" path="res://nanogames/ballkeep/ball/_assets/ball.png" id="2"]
@@ -21,25 +21,25 @@ random_pitch = 1.2
 streams_count = 1
 stream_0/stream = ExtResource("4")
 
-[node name="Ball" type="CharacterBody2D"]
+[node name="Ball" type="CharacterBody2D" unique_id=816347118]
 script = ExtResource("1")
 metadata/_edit_group_ = true
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=911423456]
 texture = ExtResource("2")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=21857376]
 shape = SubResource("1")
 
-[node name="Spark" type="GPUParticles2D" parent="."]
+[node name="Spark" type="GPUParticles2D" parent="." unique_id=986825024]
 emitting = false
 amount = 6
-process_material = SubResource("2")
 texture = ExtResource("3")
 lifetime = 0.1
 one_shot = true
 explosiveness = 1.0
+process_material = SubResource("2")
 
-[node name="Bounce" type="AudioStreamPlayer2D" parent="."]
+[node name="Bounce" type="AudioStreamPlayer2D" parent="." unique_id=1587934865]
 stream = SubResource("3")
 bus = &"Effects"

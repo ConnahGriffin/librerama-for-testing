@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://bu5mdikepevo"]
+[gd_scene format=3 uid="uid://bu5mdikepevo"]
 
 [ext_resource type="Script" uid="uid://dapthc6dpqb25" path="res://nanogames/gem_enchantment/main.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://b2gkeuwyjqgkl" path="res://nanogames/gem_enchantment/gem/gem.tscn" id="2"]
@@ -32,68 +32,68 @@ gravity = Vector3(0, 0, 0)
 scale_curve = SubResource("4")
 color_ramp = SubResource("2")
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" unique_id=734844943]
 script = ExtResource("1")
 metadata/_edit_lock_ = true
 
-[node name="Slate" type="Sprite2D" parent="."]
+[node name="Slate" type="Sprite2D" parent="." unique_id=406470002]
 position = Vector2(480, 360)
 texture = ExtResource("3")
 
-[node name="Gems" type="Node2D" parent="."]
+[node name="Gems" type="Node2D" parent="." unique_id=1856748438]
 position = Vector2(480, 360)
 
-[node name="Gem" parent="Gems" instance=ExtResource("2")]
+[node name="Gem" parent="Gems" unique_id=106989180 instance=ExtResource("2")]
 
-[node name="Gem2" parent="Gems" instance=ExtResource("2")]
+[node name="Gem2" parent="Gems" unique_id=491415811 instance=ExtResource("2")]
 
-[node name="Gem3" parent="Gems" instance=ExtResource("2")]
+[node name="Gem3" parent="Gems" unique_id=287229745 instance=ExtResource("2")]
 
-[node name="Gem4" parent="Gems" instance=ExtResource("2")]
+[node name="Gem4" parent="Gems" unique_id=2088206161 instance=ExtResource("2")]
 
-[node name="Gem5" parent="Gems" instance_placeholder="res://nanogames/gem_enchantment/gem/gem.tscn"]
+[node name="Gem5" parent="Gems" unique_id=1346479427 instance_placeholder="res://nanogames/gem_enchantment/gem/gem.tscn"]
 
-[node name="Gem6" parent="Gems" instance_placeholder="res://nanogames/gem_enchantment/gem/gem.tscn"]
+[node name="Gem6" parent="Gems" unique_id=532738030 instance_placeholder="res://nanogames/gem_enchantment/gem/gem.tscn"]
 
-[node name="Trajectory" type="Line2D" parent="."]
+[node name="Trajectory" type="Line2D" parent="." unique_id=420088955]
 width = 16.0
 texture = ExtResource("7")
 texture_mode = 1
 antialiased = true
 
-[node name="Trail" type="Line2D" parent="."]
+[node name="Trail" type="Line2D" parent="." unique_id=1850762003]
 width = 16.0
 texture = ExtResource("5")
 texture_mode = 1
 
-[node name="TrailEnd" type="GPUParticles2D" parent="."]
+[node name="TrailEnd" type="GPUParticles2D" parent="." unique_id=1462109603]
 z_index = 2
 emitting = false
 amount = 12
-process_material = SubResource("5")
 texture = ExtResource("8")
 lifetime = 0.5
+process_material = SubResource("5")
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1916951551]
 position = Vector2(480, 360)
 
-[node name="TrajectoryNoise" type="AudioStreamPlayer2D" parent="."]
+[node name="TrajectoryNoise" type="AudioStreamPlayer2D" parent="." unique_id=1006202288]
 stream = ExtResource("9")
 bus = &"Effects"
 
-[node name="Music" type="AudioStreamPlayer" parent="."]
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=764188246]
 stream = ExtResource("6")
 autoplay = true
 bus = &"Music"
 
-[node name="Victory" type="AudioStreamPlayer" parent="."]
+[node name="Victory" type="AudioStreamPlayer" parent="." unique_id=1769311757]
 stream = ExtResource("10")
 bus = &"Effects"
 
-[node name="Background" type="CanvasLayer" parent="."]
+[node name="Background" type="CanvasLayer" parent="." unique_id=1839290873]
 layer = -1
 
-[node name="TextureRect" type="TextureRect" parent="Background"]
+[node name="TextureRect" type="TextureRect" parent="Background" unique_id=1722264508]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

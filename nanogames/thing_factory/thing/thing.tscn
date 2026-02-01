@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://bqsajlwwyx7bi"]
+[gd_scene format=3 uid="uid://bqsajlwwyx7bi"]
 
 [ext_resource type="Script" uid="uid://bvb1qwyswewkp" path="res://nanogames/thing_factory/thing/thing.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://derpy1h1k358o" path="res://nanogames/thing_factory/thing/_assets/things.svg" id="2"]
@@ -32,28 +32,28 @@ random_pitch = 1.2
 streams_count = 1
 stream_0/stream = ExtResource("4_86oty")
 
-[node name="Thing" type="Area2D"]
+[node name="Thing" type="Area2D" unique_id=1479162233]
 monitoring = false
 monitorable = false
 script = ExtResource("1")
 metadata/_edit_group_ = true
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1947352759]
 texture = ExtResource("2")
 hframes = 3
 
-[node name="Explosion" type="GPUParticles2D" parent="."]
+[node name="Explosion" type="GPUParticles2D" parent="." unique_id=86101405]
 emitting = false
 amount = 4
-process_material = SubResource("3")
 texture = ExtResource("3")
 lifetime = 0.3
 one_shot = true
 explosiveness = 1.0
+process_material = SubResource("3")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1332765776]
 shape = SubResource("4")
 
-[node name="Destroy" type="AudioStreamPlayer2D" parent="."]
+[node name="Destroy" type="AudioStreamPlayer2D" parent="." unique_id=1988256381]
 stream = SubResource("5")
 bus = &"Effects"

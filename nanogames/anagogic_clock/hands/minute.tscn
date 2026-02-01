@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://e4x77212s6nc"]
+[gd_scene format=3 uid="uid://e4x77212s6nc"]
 
 [ext_resource type="Texture2D" uid="uid://h4h15kjderdl" path="res://nanogames/anagogic_clock/_assets/clock.png" id="1"]
 [ext_resource type="Script" uid="uid://cah8fovdac8pl" path="res://nanogames/anagogic_clock/hands/hand.gd" id="2"]
@@ -8,36 +8,36 @@
 [sub_resource type="CircleShape2D" id="1"]
 radius = 35.0
 
-[node name="Minute" type="Area2D"]
+[node name="Minute" type="Area2D" unique_id=977974084]
 monitoring = false
 monitorable = false
 script = ExtResource("2")
 
-[node name="Hand" type="Sprite2D" parent="."]
+[node name="Hand" type="Sprite2D" parent="." unique_id=1747652641]
 texture = ExtResource("1")
 offset = Vector2(0, -140)
 region_enabled = true
 region_rect = Rect2(1165, 370, 110, 300)
 
-[node name="Handle" type="CollisionShape2D" parent="."]
+[node name="Handle" type="CollisionShape2D" parent="." unique_id=325579122]
 position = Vector2(0, -247)
 shape = SubResource("1")
 
-[node name="Glow" type="Sprite2D" parent="Handle"]
+[node name="Glow" type="Sprite2D" parent="Handle" unique_id=1705482341]
 self_modulate = Color(1, 1, 1, 0)
 texture = ExtResource("1")
 region_enabled = true
 region_rect = Rect2(1307, 360, 120, 104)
 
-[node name="Grab" type="AudioStreamPlayer2D" parent="Handle"]
+[node name="Grab" type="AudioStreamPlayer2D" parent="Handle" unique_id=1327771109]
 stream = ExtResource("4")
 bus = &"Effects"
 
-[node name="Turn" type="AudioStreamPlayer" parent="."]
+[node name="Turn" type="AudioStreamPlayer" parent="." unique_id=93310730]
 stream = ExtResource("3")
 bus = &"Effects"
 
-[node name="TurnStop" type="Timer" parent="."]
+[node name="TurnStop" type="Timer" parent="." unique_id=842008167]
 wait_time = 0.1
 one_shot = true
 

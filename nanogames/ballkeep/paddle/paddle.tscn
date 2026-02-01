@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://vals7uoo71n5"]
+[gd_scene format=3 uid="uid://vals7uoo71n5"]
 
 [ext_resource type="Script" uid="uid://j77lns3gdowr" path="res://nanogames/ballkeep/paddle/paddle.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://ddrpv3uk8k6vy" path="res://nanogames/ballkeep/paddle/_assets/paddle.png" id="2"]
@@ -66,40 +66,38 @@ _data = {
 &"hide_arrows": SubResource("1")
 }
 
-[node name="Paddle" type="StaticBody2D"]
+[node name="Paddle" type="StaticBody2D" unique_id=8552024]
 script = ExtResource("1")
 
-[node name="ArrowLeft" type="Sprite2D" parent="."]
+[node name="ArrowLeft" type="Sprite2D" parent="." unique_id=494156512]
 rotation = -0.698132
 texture = ExtResource("3")
 offset = Vector2(0, -300)
 
-[node name="ArrowRight" type="Sprite2D" parent="."]
+[node name="ArrowRight" type="Sprite2D" parent="." unique_id=114781098]
 rotation = 0.698132
 texture = ExtResource("3")
 offset = Vector2(0, -300)
 flip_h = true
 
-[node name="Top" type="CollisionPolygon2D" parent="."]
+[node name="Top" type="CollisionPolygon2D" parent="." unique_id=1256046000]
 position = Vector2(0, -300)
 rotation = 3.14159
 polygon = PackedVector2Array(-76, -20, -6.99383e-07, -8, 76, -20, 148, -52, 156, -32, 80, 0, 0, 12, -80, 0, -156, -32, -148, -52)
 
-[node name="Sprite2D" type="Sprite2D" parent="Top"]
+[node name="Sprite2D" type="Sprite2D" parent="Top" unique_id=353031995]
 texture = ExtResource("2")
 offset = Vector2(0, -21)
 vframes = 2
 
-[node name="Bottom" type="CollisionPolygon2D" parent="."]
+[node name="Bottom" type="CollisionPolygon2D" parent="." unique_id=1016531918]
 position = Vector2(0, 300)
 polygon = PackedVector2Array(-76, -20, 0, -8, 76, -20, 148, -52, 156, -32, 80, 0, 0, 12, -80, 0, -156, -32, -148, -52)
 
-[node name="Sprite2D" type="Sprite2D" parent="Bottom"]
+[node name="Sprite2D" type="Sprite2D" parent="Bottom" unique_id=2083909874]
 texture = ExtResource("2")
 offset = Vector2(0, -21)
 vframes = 2
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_i48s8")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=947027391]
+libraries/ = SubResource("AnimationLibrary_i48s8")

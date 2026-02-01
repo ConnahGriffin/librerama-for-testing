@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://1llpp7ge5h1k"]
+[gd_scene format=3 uid="uid://1llpp7ge5h1k"]
 
 [ext_resource type="Script" uid="uid://doeis6x2kr7hy" path="res://nanogames/suitcase_by_case/baggage/baggage.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://cybhovpw3db77" path="res://nanogames/suitcase_by_case/baggage/_assets/decorations.png" id="2"]
@@ -7,21 +7,21 @@
 [sub_resource type="RectangleShape2D" id="1"]
 size = Vector2(220, 220)
 
-[node name="Baggage" type="Area2D"]
+[node name="Baggage" type="Area2D" unique_id=935033153]
 monitoring = false
 monitorable = false
 script = ExtResource("1")
 
-[node name="Base" type="Sprite2D" parent="."]
+[node name="Base" type="Sprite2D" parent="." unique_id=736324646]
 texture = ExtResource("3")
 hframes = 3
 metadata/_edit_lock_ = true
 
-[node name="Mask" type="Sprite2D" parent="."]
+[node name="Mask" type="Sprite2D" parent="." unique_id=302305158]
 clip_children = 2
 metadata/_edit_lock_ = true
 
-[node name="Pattern" type="TextureRect" parent="Mask"]
+[node name="Pattern" type="TextureRect" parent="Mask" unique_id=304201223]
 unique_name_in_owner = true
 offset_left = -104.0
 offset_top = -105.0
@@ -29,7 +29,7 @@ offset_right = 104.0
 offset_bottom = 51.0
 stretch_mode = 1
 
-[node name="ColorblindHelper" type="ColorRect" parent="Mask"]
+[node name="ColorblindHelper" type="ColorRect" parent="Mask" unique_id=518629859]
 visible = false
 offset_left = 16.0
 offset_top = -105.0
@@ -37,7 +37,7 @@ offset_right = 28.0
 offset_bottom = 51.0
 color = Color(0.12549, 0.12549, 0.12549, 1)
 
-[node name="StripSecond" type="ColorRect" parent="Mask/ColorblindHelper"]
+[node name="StripSecond" type="ColorRect" parent="Mask/ColorblindHelper" unique_id=743210104]
 visible = false
 layout_mode = 0
 anchor_left = 1.0
@@ -47,11 +47,11 @@ offset_left = 12.0
 offset_right = 24.0
 color = Color(0.12549, 0.12549, 0.12549, 1)
 
-[node name="Decoration" type="Sprite2D" parent="Mask"]
+[node name="Decoration" type="Sprite2D" parent="Mask" unique_id=1726243793]
 position = Vector2(0, -26)
 texture = ExtResource("2")
 hframes = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=891079431]
 shape = SubResource("1")
 metadata/_edit_lock_ = true

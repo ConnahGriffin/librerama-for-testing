@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://b302om51yx1wv"]
+[gd_scene format=3 uid="uid://b302om51yx1wv"]
 
 [ext_resource type="Script" uid="uid://bwfwf8pbwk5ma" path="res://nanogames/gravity_shift/main.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://bioqbu4ur7xgc" path="res://nanogames/gravity_shift/robot/robot.tscn" id="2"]
@@ -20,32 +20,32 @@ shader_parameter/direction_speed = Vector2(-2.5, 0)
 shader_parameter/offset_x = 0.0
 shader_parameter/offset_y = 0.0
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" unique_id=659032822]
 texture_filter = 1
 script = ExtResource("1")
 metadata/_edit_lock_ = true
 
-[node name="Robot" parent="." instance=ExtResource("2")]
+[node name="Robot" parent="." unique_id=1766003719 instance=ExtResource("2")]
 position = Vector2(42, 562)
 
-[node name="ObstaclePosition" type="Marker2D" parent="."]
+[node name="ObstaclePosition" type="Marker2D" parent="." unique_id=42991597]
 position = Vector2(1100, 360)
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1051782022]
 position = Vector2(480, 360)
 
-[node name="ObstacleSpawn" type="Timer" parent="."]
+[node name="ObstacleSpawn" type="Timer" parent="." unique_id=423771732]
 wait_time = 1.9
 
-[node name="Music" type="AudioStreamPlayer" parent="."]
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=2106033451]
 stream = ExtResource("7")
 autoplay = true
 bus = &"Music"
 
-[node name="Background" type="CanvasLayer" parent="."]
+[node name="Background" type="CanvasLayer" parent="." unique_id=1913158356]
 layer = -1
 
-[node name="Full" type="TextureRect" parent="Background"]
+[node name="Full" type="TextureRect" parent="Background" unique_id=2112136976]
 texture_filter = 1
 material = SubResource("1")
 anchors_preset = 15
@@ -58,7 +58,7 @@ texture = ExtResource("4")
 stretch_mode = 1
 metadata/_edit_lock_ = true
 
-[node name="Center" type="NinePatchRect" parent="Background"]
+[node name="Center" type="NinePatchRect" parent="Background" unique_id=2133294165]
 texture_filter = 1
 anchors_preset = 14
 anchor_top = 0.5
@@ -73,7 +73,7 @@ region_rect = Rect2(4, 0, 72, 60)
 patch_margin_top = 2
 patch_margin_bottom = 2
 
-[node name="Cables" type="TextureRect" parent="Background"]
+[node name="Cables" type="TextureRect" parent="Background" unique_id=1877176649]
 texture_filter = 1
 material = SubResource("1")
 anchors_preset = 14
@@ -87,9 +87,9 @@ scale = Vector2(3, 3)
 texture = ExtResource("6")
 stretch_mode = 1
 
-[node name="Foreground" type="CanvasLayer" parent="."]
+[node name="Foreground" type="CanvasLayer" parent="." unique_id=1895608089]
 
-[node name="Floor" type="TextureRect" parent="Foreground"]
+[node name="Floor" type="TextureRect" parent="Foreground" unique_id=1186934501]
 texture_filter = 1
 material = SubResource("2")
 anchors_preset = 12
@@ -103,7 +103,7 @@ scale = Vector2(3, 3)
 texture = ExtResource("5")
 stretch_mode = 1
 
-[node name="Ceiling" type="TextureRect" parent="Foreground"]
+[node name="Ceiling" type="TextureRect" parent="Foreground" unique_id=1807371611]
 texture_filter = 1
 material = SubResource("2")
 anchors_preset = 10
@@ -115,7 +115,7 @@ texture = ExtResource("5")
 stretch_mode = 1
 flip_v = true
 
-[node name="RobotPivot" type="Control" parent="Foreground"]
+[node name="RobotPivot" type="Control" parent="Foreground" unique_id=1428826357]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5

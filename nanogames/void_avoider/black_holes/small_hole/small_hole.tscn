@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://dmfnkrrgdidos"]
+[gd_scene format=3 uid="uid://dmfnkrrgdidos"]
 
 [ext_resource type="Texture2D" uid="uid://cpts4i7o84o10" path="res://nanogames/void_avoider/_assets/particle.svg" id="2"]
 [ext_resource type="Script" uid="uid://byubprqqiton8" path="res://nanogames/void_avoider/black_holes/small_hole/small_hole.gd" id="3"]
@@ -120,51 +120,49 @@ _data = {
 &"start": SubResource("9")
 }
 
-[node name="SmallHole" type="Area2D"]
+[node name="SmallHole" type="Area2D" unique_id=1806936201]
 z_index = 1
 script = ExtResource("3")
 metadata/_edit_group_ = true
 
-[node name="Aura" type="Sprite2D" parent="."]
+[node name="Aura" type="Sprite2D" parent="." unique_id=1824098249]
 self_modulate = Color(1, 1, 1, 0)
 texture = SubResource("GradientTexture2D_iqeef")
 
-[node name="Center" type="Sprite2D" parent="."]
+[node name="Center" type="Sprite2D" parent="." unique_id=219062965]
 self_modulate = Color(0.341176, 0.0784314, 0.0784314, 1)
 scale = Vector2(1e-05, 1e-05)
 texture = ExtResource("2")
 
-[node name="Waves" type="GPUParticles2D" parent="."]
+[node name="Waves" type="GPUParticles2D" parent="." unique_id=351916204]
 amount = 2
 texture = ExtResource("4")
 visibility_rect = Rect2(-64, -64, 128, 128)
 local_coords = true
 process_material = SubResource("3")
 
-[node name="Particles" type="GPUParticles2D" parent="."]
+[node name="Particles" type="GPUParticles2D" parent="." unique_id=577075910]
 amount = 12
 texture = ExtResource("2")
 visibility_rect = Rect2(-64, -64, 128, 128)
 local_coords = true
 process_material = SubResource("6")
 
-[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=8698780]
 rect = Rect2(-64, -64, 128, 128)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=386466748]
 shape = SubResource("7")
 disabled = true
 
-[node name="Spawn" type="AudioStreamPlayer2D" parent="."]
+[node name="Spawn" type="AudioStreamPlayer2D" parent="." unique_id=1309414591]
 stream = ExtResource("7")
 autoplay = true
 bus = &"Effects"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_x22bu")
-}
-autoplay = "start"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1631372021]
+libraries/ = SubResource("AnimationLibrary_x22bu")
+autoplay = &"start"
 
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="queue_free"]
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished" flags=6 unbinds=1]

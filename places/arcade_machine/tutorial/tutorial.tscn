@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://c7bsjh2hispi1"]
+[gd_scene format=3 uid="uid://c7bsjh2hispi1"]
 
 [ext_resource type="Script" uid="uid://6oobjc8goxhg" path="res://places/arcade_machine/tutorial/tutorial.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://bu7lp4s66p63a" path="res://places/_assets/pagination/previous_page.svg" id="2"]
@@ -18,19 +18,19 @@ action = &"menu_page_next"
 [sub_resource type="Shortcut" id="Shortcut_u3txf"]
 events = [SubResource("InputEventAction_ttst0")]
 
-[node name="Tutorial" type="PanelContainer"]
+[node name="Tutorial" type="PanelContainer" unique_id=1050455555]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 script = ExtResource("1")
 
-[node name="Contents" type="VBoxContainer" parent="."]
+[node name="Contents" type="VBoxContainer" parent="." unique_id=168364087]
 custom_minimum_size = Vector2(860, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="Pages" type="TabContainer" parent="Contents"]
+[node name="Pages" type="TabContainer" parent="Contents" unique_id=1792845061]
 auto_translate_mode = 2
 layout_mode = 2
 size_flags_vertical = 3
@@ -38,7 +38,7 @@ theme_override_styles/panel = SubResource("1")
 current_tab = 0
 tabs_visible = false
 
-[node name="Introduction" type="RichTextLabel" parent="Contents/Pages"]
+[node name="Introduction" type="RichTextLabel" parent="Contents/Pages" unique_id=798077212]
 auto_translate_mode = 1
 layout_mode = 2
 focus_mode = 2
@@ -48,7 +48,7 @@ text = "[b]Welcome to Librerama![/b] This tutorial will show you the basics on h
 [b]Use the buttons below to navigate between pages[/b], and let's get started!"
 metadata/_tab_index = 0
 
-[node name="PlayModes" type="RichTextLabel" parent="Contents/Pages"]
+[node name="PlayModes" type="RichTextLabel" parent="Contents/Pages" unique_id=1273537675]
 auto_translate_mode = 1
 visible = false
 layout_mode = 2
@@ -64,7 +64,7 @@ text = "On the arcade menu, you have two ways to start playing:
 [b]It's recommended to go with \"Quickplay\" at first[/b], but whichever option you prefer, will later take you to the game screen..."
 metadata/_tab_index = 1
 
-[node name="Kickoff" type="RichTextLabel" parent="Contents/Pages"]
+[node name="Kickoff" type="RichTextLabel" parent="Contents/Pages" unique_id=146098210]
 auto_translate_mode = 1
 visible = false
 layout_mode = 2
@@ -75,7 +75,7 @@ text = "...And now the game truly begins! Each time [b]you will be shown what na
 [center][img]res://places/arcade_machine/tutorial/_assets/kickoff.png[/img][/center]"
 metadata/_tab_index = 2
 
-[node name="StatusIndicators" type="RichTextLabel" parent="Contents/Pages"]
+[node name="StatusIndicators" type="RichTextLabel" parent="Contents/Pages" unique_id=825565285]
 auto_translate_mode = 1
 visible = false
 layout_mode = 2
@@ -88,7 +88,7 @@ Difficulty and speed increase as you win nanogames, and that means higher scores
 [center][img]res://places/arcade_machine/tutorial/_assets/status_indicators.png[/img][/center]"
 metadata/_tab_index = 3
 
-[node name="Ending" type="RichTextLabel" parent="Contents/Pages"]
+[node name="Ending" type="RichTextLabel" parent="Contents/Pages" unique_id=1971255124]
 auto_translate_mode = 1
 visible = false
 layout_mode = 2
@@ -101,20 +101,20 @@ So what are you waiting for? [b]Go play some nanogames![/b]
 [center][img]res://places/arcade_machine/tutorial/_assets/ending.png[/img][/center]"
 metadata/_tab_index = 4
 
-[node name="PageButtons" type="HBoxContainer" parent="Contents"]
+[node name="PageButtons" type="HBoxContainer" parent="Contents" unique_id=1577511751]
 layout_mode = 2
 
-[node name="Previous" type="Button" parent="Contents/PageButtons"]
+[node name="Previous" type="Button" parent="Contents/PageButtons" unique_id=1225050134]
 layout_mode = 2
 shortcut = SubResource("Shortcut_v6ke3")
 shortcut_in_tooltip = false
 icon = ExtResource("2")
 
-[node name="Pages" type="Label" parent="Contents/PageButtons"]
+[node name="Pages" type="Label" parent="Contents/PageButtons" unique_id=1048436541]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Next" type="Button" parent="Contents/PageButtons"]
+[node name="Next" type="Button" parent="Contents/PageButtons" unique_id=773555411]
 layout_mode = 2
 shortcut = SubResource("Shortcut_u3txf")
 shortcut_in_tooltip = false

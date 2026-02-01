@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://4kmw1pa5r8sj"]
+[gd_scene format=3 uid="uid://4kmw1pa5r8sj"]
 
 [ext_resource type="Script" uid="uid://dco1dhx7ebv1" path="res://nanogames/countin_candy/main.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://ct6f1ev03hf58" path="res://nanogames/countin_candy/_assets/jar.png" id="2"]
@@ -190,16 +190,16 @@ _data = {
 &"show_answers": SubResource("6")
 }
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" unique_id=1135742800]
 script = ExtResource("1")
 metadata/_edit_lock_ = true
 
-[node name="Jar" type="Sprite2D" parent="."]
+[node name="Jar" type="Sprite2D" parent="." unique_id=398208219]
 z_index = 1
 position = Vector2(480, 56)
 texture = ExtResource("2")
 
-[node name="Lid" type="TextureRect" parent="Jar"]
+[node name="Lid" type="TextureRect" parent="Jar" unique_id=2014856365]
 material = SubResource("1")
 offset_left = -404.0
 offset_top = -32.0
@@ -208,32 +208,32 @@ offset_bottom = 80.0003
 texture = ExtResource("4")
 stretch_mode = 1
 
-[node name="ShadowLeft" type="Sprite2D" parent="Jar/Lid"]
+[node name="ShadowLeft" type="Sprite2D" parent="Jar/Lid" unique_id=1106463383]
 position = Vector2(-4, 56)
 texture = ExtResource("8")
 
-[node name="ShadowRight" type="Sprite2D" parent="Jar/Lid"]
+[node name="ShadowRight" type="Sprite2D" parent="Jar/Lid" unique_id=1513459369]
 position = Vector2(813, 56)
 texture = ExtResource("8")
 flip_h = true
 
-[node name="Noises" type="AudioStreamPlayer2D" parent="Jar"]
+[node name="Noises" type="AudioStreamPlayer2D" parent="Jar" unique_id=906782000]
 bus = &"Effects"
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=10547095]
 position = Vector2(480, 360)
 
-[node name="Music" type="AudioStreamPlayer" parent="."]
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=645767036]
 stream = ExtResource("6")
 autoplay = true
 bus = &"Music"
 
-[node name="Result" type="AudioStreamPlayer" parent="."]
+[node name="Result" type="AudioStreamPlayer" parent="." unique_id=932894921]
 bus = &"Effects"
 
-[node name="GUI" type="CanvasLayer" parent="."]
+[node name="GUI" type="CanvasLayer" parent="." unique_id=1679538850]
 
-[node name="Fade" type="ColorRect" parent="GUI"]
+[node name="Fade" type="ColorRect" parent="GUI" unique_id=1403432725]
 visible = false
 modulate = Color(1, 1, 1, 0)
 anchors_preset = 15
@@ -246,7 +246,7 @@ color = Color(0.294118, 0.294118, 0.294118, 0.588235)
 metadata/_edit_group_ = true
 metadata/_edit_lock_ = true
 
-[node name="CandyCounter" type="VBoxContainer" parent="GUI/Fade"]
+[node name="CandyCounter" type="VBoxContainer" parent="GUI/Fade" unique_id=1747512369]
 layout_mode = 0
 anchor_left = 0.5
 anchor_right = 0.5
@@ -257,35 +257,35 @@ offset_bottom = 6.10352e-05
 mouse_filter = 2
 alignment = 1
 
-[node name="Result" type="HBoxContainer" parent="GUI/Fade/CandyCounter"]
+[node name="Result" type="HBoxContainer" parent="GUI/Fade/CandyCounter" unique_id=797838001]
 layout_mode = 2
 alignment = 1
 
-[node name="Type" type="TextureRect" parent="GUI/Fade/CandyCounter/Result"]
+[node name="Type" type="TextureRect" parent="GUI/Fade/CandyCounter/Result" unique_id=2045149180]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Quantity" type="Label" parent="GUI/Fade/CandyCounter/Result"]
+[node name="Quantity" type="Label" parent="GUI/Fade/CandyCounter/Result" unique_id=1323698426]
 custom_minimum_size = Vector2(130, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("7_l83wx")
 theme_override_font_sizes/font_size = 64
 text = "× ??"
 
-[node name="Answers" type="HBoxContainer" parent="GUI/Fade/CandyCounter"]
+[node name="Answers" type="HBoxContainer" parent="GUI/Fade/CandyCounter" unique_id=724999059]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="Label" type="Label" parent="GUI/Fade/CandyCounter/Answers"]
+[node name="Label" type="Label" parent="GUI/Fade/CandyCounter/Answers" unique_id=205660903]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/normal = SubResource("2")
 label_settings = SubResource("LabelSettings_mvo46")
 horizontal_alignment = 1
 
-[node name="Anchor" type="Control" parent="GUI/Fade/CandyCounter/Answers/Label"]
+[node name="Anchor" type="Control" parent="GUI/Fade/CandyCounter/Answers/Label" unique_id=22220268]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -295,21 +295,21 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Answer" type="Area2D" parent="GUI/Fade/CandyCounter/Answers/Label/Anchor"]
+[node name="Answer" type="Area2D" parent="GUI/Fade/CandyCounter/Answers/Label/Anchor" unique_id=644206325]
 monitoring = false
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GUI/Fade/CandyCounter/Answers/Label/Anchor/Answer"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GUI/Fade/CandyCounter/Answers/Label/Anchor/Answer" unique_id=1646147860]
 shape = SubResource("3")
 
-[node name="Label2" type="Label" parent="GUI/Fade/CandyCounter/Answers"]
+[node name="Label2" type="Label" parent="GUI/Fade/CandyCounter/Answers" unique_id=1681614230]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/normal = SubResource("2")
 label_settings = SubResource("LabelSettings_mvo46")
 horizontal_alignment = 1
 
-[node name="Anchor" type="Control" parent="GUI/Fade/CandyCounter/Answers/Label2"]
+[node name="Anchor" type="Control" parent="GUI/Fade/CandyCounter/Answers/Label2" unique_id=1732639922]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -319,21 +319,21 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Answer" type="Area2D" parent="GUI/Fade/CandyCounter/Answers/Label2/Anchor"]
+[node name="Answer" type="Area2D" parent="GUI/Fade/CandyCounter/Answers/Label2/Anchor" unique_id=2009711605]
 monitoring = false
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GUI/Fade/CandyCounter/Answers/Label2/Anchor/Answer"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GUI/Fade/CandyCounter/Answers/Label2/Anchor/Answer" unique_id=396590683]
 shape = SubResource("3")
 
-[node name="Label3" type="Label" parent="GUI/Fade/CandyCounter/Answers"]
+[node name="Label3" type="Label" parent="GUI/Fade/CandyCounter/Answers" unique_id=638003132]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/normal = SubResource("2")
 label_settings = SubResource("LabelSettings_mvo46")
 horizontal_alignment = 1
 
-[node name="Anchor" type="Control" parent="GUI/Fade/CandyCounter/Answers/Label3"]
+[node name="Anchor" type="Control" parent="GUI/Fade/CandyCounter/Answers/Label3" unique_id=2143098965]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -343,17 +343,17 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Answer" type="Area2D" parent="GUI/Fade/CandyCounter/Answers/Label3/Anchor"]
+[node name="Answer" type="Area2D" parent="GUI/Fade/CandyCounter/Answers/Label3/Anchor" unique_id=1912824618]
 monitoring = false
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GUI/Fade/CandyCounter/Answers/Label3/Anchor/Answer"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GUI/Fade/CandyCounter/Answers/Label3/Anchor/Answer" unique_id=1319000499]
 shape = SubResource("3")
 
-[node name="Background" type="CanvasLayer" parent="."]
+[node name="Background" type="CanvasLayer" parent="." unique_id=1692581582]
 layer = -1
 
-[node name="TextureRect" type="TextureRect" parent="Background"]
+[node name="TextureRect" type="TextureRect" parent="Background" unique_id=568615813]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -363,11 +363,9 @@ texture = ExtResource("9")
 stretch_mode = 1
 metadata/_edit_lock_ = true
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_seupr")
-}
-autoplay = "lid_open"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=755211266]
+libraries/ = SubResource("AnimationLibrary_seupr")
+autoplay = &"lid_open"
 
 [connection signal="input_event" from="GUI/Fade/CandyCounter/Answers/Label/Anchor/Answer" to="." method="_on_answer_input_event" unbinds=1]
 [connection signal="mouse_entered" from="GUI/Fade/CandyCounter/Answers/Label/Anchor/Answer" to="." method="_on_answer_mouse_entered" binds= [0]]

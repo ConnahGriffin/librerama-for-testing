@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://d3vkg7nbn0ru6"]
+[gd_scene format=3 uid="uid://d3vkg7nbn0ru6"]
 
 [ext_resource type="Script" uid="uid://8ahgo1j86wb1" path="res://nanogames/hop_for_love/main.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://dvv4n4cxc8ek1" path="res://nanogames/hop_for_love/hopper/hopper.tscn" id="2"]
@@ -25,54 +25,54 @@ shader_parameter/direction_speed = Vector2(-0.1, 0)
 shader_parameter/offset_x = 0.0
 shader_parameter/offset_y = 0.0
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" unique_id=1097505825]
 script = ExtResource("1")
 metadata/_edit_lock_ = true
 
-[node name="Hopper" parent="." instance=ExtResource("2")]
+[node name="Hopper" parent="." unique_id=756242712 instance=ExtResource("2")]
 position = Vector2(0, 500)
 
-[node name="Bunbun" parent="." instance=ExtResource("3")]
+[node name="Bunbun" parent="." unique_id=173675426 instance=ExtResource("3")]
 position = Vector2(960, 500)
 
-[node name="HopperLimit" type="Marker2D" parent="Bunbun"]
+[node name="HopperLimit" type="Marker2D" parent="Bunbun" unique_id=2026894345]
 position = Vector2(-125, 0)
 
-[node name="PlatformPosition" type="Marker2D" parent="."]
+[node name="PlatformPosition" type="Marker2D" parent="." unique_id=750185083]
 position = Vector2(280, 500)
 
-[node name="Platform" type="Area2D" parent="PlatformPosition"]
+[node name="Platform" type="Area2D" parent="PlatformPosition" unique_id=888214674]
 input_pickable = false
 monitoring = false
 
-[node name="Sprite2D" type="Sprite2D" parent="PlatformPosition/Platform"]
+[node name="Sprite2D" type="Sprite2D" parent="PlatformPosition/Platform" unique_id=1130211857]
 position = Vector2(0, 32)
 texture = ExtResource("5")
 hframes = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformPosition/Platform"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformPosition/Platform" unique_id=1694282358]
 shape = ExtResource("4")
 
-[node name="MovingPlatform" parent="PlatformPosition" instance_placeholder="res://nanogames/hop_for_love/moving_platform/moving_platform.tscn"]
+[node name="MovingPlatform" parent="PlatformPosition" unique_id=399531874 instance_placeholder="res://nanogames/hop_for_love/moving_platform/moving_platform.tscn"]
 
-[node name="PlatformPosition2" type="Marker2D" parent="."]
+[node name="PlatformPosition2" type="Marker2D" parent="." unique_id=881483808]
 position = Vector2(580, 500)
 
-[node name="Platform" type="Area2D" parent="PlatformPosition2"]
+[node name="Platform" type="Area2D" parent="PlatformPosition2" unique_id=585782364]
 input_pickable = false
 monitoring = false
 
-[node name="Sprite2D" type="Sprite2D" parent="PlatformPosition2/Platform"]
+[node name="Sprite2D" type="Sprite2D" parent="PlatformPosition2/Platform" unique_id=906816039]
 position = Vector2(0, 32)
 texture = ExtResource("5")
 hframes = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformPosition2/Platform"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformPosition2/Platform" unique_id=1842212860]
 shape = ExtResource("4")
 
-[node name="MovingPlatform" parent="PlatformPosition2" instance_placeholder="res://nanogames/hop_for_love/moving_platform/moving_platform.tscn"]
+[node name="MovingPlatform" parent="PlatformPosition2" unique_id=807645424 instance_placeholder="res://nanogames/hop_for_love/moving_platform/moving_platform.tscn"]
 
-[node name="Lake" type="NinePatchRect" parent="."]
+[node name="Lake" type="NinePatchRect" parent="." unique_id=2139353888]
 material = SubResource("1")
 offset_left = 20.0
 offset_top = 530.0
@@ -82,11 +82,11 @@ texture = ExtResource("6")
 patch_margin_top = 24
 axis_stretch_horizontal = 1
 
-[node name="Cliff" type="Sprite2D" parent="."]
+[node name="Cliff" type="Sprite2D" parent="." unique_id=1474462699]
 position = Vector2(-120, 614)
 texture = ExtResource("8")
 
-[node name="Cliff2" type="NinePatchRect" parent="."]
+[node name="Cliff2" type="NinePatchRect" parent="." unique_id=539501438]
 offset_left = 1276.0
 offset_top = 482.0
 offset_right = 1774.0
@@ -97,25 +97,25 @@ patch_margin_left = 168
 patch_margin_right = 176
 axis_stretch_horizontal = 1
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=213375999]
 position = Vector2(480, 360)
 
-[node name="Music" type="AudioStreamPlayer" parent="."]
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=350269670]
 stream = ExtResource("11")
 autoplay = true
 bus = &"Music"
 
-[node name="Background" type="CanvasLayer" parent="."]
+[node name="Background" type="CanvasLayer" parent="." unique_id=862603730]
 layer = -1
 
-[node name="Sky" type="ColorRect" parent="Background"]
+[node name="Sky" type="ColorRect" parent="Background" unique_id=1487924682]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 color = Color(0.447059, 0.592157, 0.662745, 1)
 metadata/_edit_lock_ = true
 
-[node name="Clouds" type="TextureRect" parent="Background"]
+[node name="Clouds" type="TextureRect" parent="Background" unique_id=1763862935]
 material = SubResource("2")
 anchors_preset = 10
 anchor_right = 1.0

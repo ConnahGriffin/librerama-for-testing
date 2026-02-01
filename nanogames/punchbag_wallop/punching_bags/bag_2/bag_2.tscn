@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://cetucgee0tors"]
+[gd_scene format=3 uid="uid://cetucgee0tors"]
 
 [ext_resource type="Script" uid="uid://cltevx17oe772" path="res://nanogames/punchbag_wallop/punching_bags/punching_bag.gd" id="1_kj7pw"]
 [ext_resource type="AudioStream" uid="uid://dmx5tw2vikvoh" path="res://nanogames/punchbag_wallop/punching_bags/_assets/hit.wav" id="2"]
@@ -291,11 +291,11 @@ _data = {
 &"flinch_away": SubResource("3")
 }
 
-[node name="Bag2" type="Node2D"]
+[node name="Bag2" type="Node2D" unique_id=881102211]
 script = ExtResource("1_kj7pw")
 hit_sways = 3
 
-[node name="PunchingBag" type="Sprite2D" parent="."]
+[node name="PunchingBag" type="Sprite2D" parent="." unique_id=594447238]
 show_behind_parent = true
 texture = ExtResource("5")
 offset = Vector2(0, 355)
@@ -303,26 +303,24 @@ region_enabled = true
 region_rect = Rect2(8, 8, 248, 756)
 region_filter_clip_enabled = true
 
-[node name="BrokenHalf" type="Sprite2D" parent="."]
+[node name="BrokenHalf" type="Sprite2D" parent="." unique_id=1142720565]
 position = Vector2(0, 1020)
 texture = ExtResource("5")
 region_enabled = true
 region_rect = Rect2(504, 604, 268, 348)
 region_filter_clip_enabled = true
 
-[node name="RipEffect" type="Sprite2D" parent="."]
+[node name="RipEffect" type="Sprite2D" parent="." unique_id=922418725]
 visible = false
 z_index = 10
 texture = ExtResource("4")
 offset = Vector2(0, 515)
 
-[node name="Effects" type="AudioStreamPlayer2D" parent="."]
+[node name="Effects" type="AudioStreamPlayer2D" parent="." unique_id=684970138]
 position = Vector2(0, 470)
 bus = &"Effects"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_bdt1j")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1714108765]
+libraries/ = SubResource("AnimationLibrary_bdt1j")
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

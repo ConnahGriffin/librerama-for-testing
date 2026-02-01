@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://dcemrtgwt5l3i"]
+[gd_scene format=3 uid="uid://dcemrtgwt5l3i"]
 
 [ext_resource type="PackedScene" uid="uid://b5frslx0xhpxc" path="res://modals/modal/modal.tscn" id="1_hdklq"]
 [ext_resource type="Script" uid="uid://cr1fadmfe8we6" path="res://places/lobby/buy_menu/submenus/nanogames/specific_modal/specific_modal.gd" id="2_fratf"]
@@ -31,16 +31,16 @@ action = &"menu_page_last"
 [sub_resource type="Shortcut" id="Shortcut_i61fi"]
 events = [SubResource("InputEventAction_xpgoq")]
 
-[node name="SpecificModal" instance=ExtResource("1_hdklq")]
+[node name="SpecificModal" unique_id=1973950176 instance=ExtResource("1_hdklq")]
 script = ExtResource("2_fratf")
 
-[node name="Contents" type="VBoxContainer" parent="." index="2"]
+[node name="Contents" type="VBoxContainer" parent="." index="2" unique_id=1548950024]
 offset_left = 4.0
 offset_top = 4.0
 offset_right = 844.0
 offset_bottom = 569.0
 
-[node name="Search" type="LineEdit" parent="Contents" index="0"]
+[node name="Search" type="LineEdit" parent="Contents" index="0" unique_id=535535575]
 unique_name_in_owner = true
 layout_mode = 2
 placeholder_text = "Search"
@@ -48,11 +48,11 @@ context_menu_enabled = false
 clear_button_enabled = true
 caret_blink = true
 
-[node name="Panel" type="Panel" parent="Contents" index="1"]
+[node name="Panel" type="Panel" parent="Contents" index="1" unique_id=113377096]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="NanogameList" type="VBoxContainer" parent="Contents/Panel" index="0"]
+[node name="NanogameList" type="VBoxContainer" parent="Contents/Panel" index="0" unique_id=1720463534]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
@@ -65,7 +65,7 @@ offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="EmptyMessage" type="Label" parent="Contents/Panel" index="1"]
+[node name="EmptyMessage" type="Label" parent="Contents/Panel" index="1" unique_id=1464104208]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -76,37 +76,37 @@ text = "No nanogames found."
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PageButtons" type="HBoxContainer" parent="Contents" index="2"]
+[node name="PageButtons" type="HBoxContainer" parent="Contents" index="2" unique_id=172355870]
 layout_mode = 2
 alignment = 1
 
-[node name="First" type="Button" parent="Contents/PageButtons" index="0"]
+[node name="First" type="Button" parent="Contents/PageButtons" index="0" unique_id=1522475767]
 layout_mode = 2
 tooltip_text = "Go to first page."
 shortcut = SubResource("Shortcut_u4lqh")
 shortcut_in_tooltip = false
 icon = ExtResource("3_a163h")
 
-[node name="Previous" type="Button" parent="Contents/PageButtons" index="1"]
+[node name="Previous" type="Button" parent="Contents/PageButtons" index="1" unique_id=1987947681]
 layout_mode = 2
 tooltip_text = "Go to previous page."
 shortcut = SubResource("Shortcut_8iwtu")
 shortcut_in_tooltip = false
 icon = ExtResource("4_v3bwy")
 
-[node name="Pages" type="Label" parent="Contents/PageButtons" index="2"]
+[node name="Pages" type="Label" parent="Contents/PageButtons" index="2" unique_id=46598138]
 layout_mode = 2
 size_flags_horizontal = 3
 horizontal_alignment = 1
 
-[node name="Next" type="Button" parent="Contents/PageButtons" index="3"]
+[node name="Next" type="Button" parent="Contents/PageButtons" index="3" unique_id=1992022816]
 layout_mode = 2
 tooltip_text = "Go to next page."
 shortcut = SubResource("Shortcut_lcwx0")
 shortcut_in_tooltip = false
 icon = ExtResource("5_3e5hn")
 
-[node name="Last" type="Button" parent="Contents/PageButtons" index="4"]
+[node name="Last" type="Button" parent="Contents/PageButtons" index="4" unique_id=1617442986]
 layout_mode = 2
 tooltip_text = "Go to last page."
 shortcut = SubResource("Shortcut_i61fi")
