@@ -17,8 +17,8 @@ run/main_scene="res://places/intro/intro.tscn"
 config/features=PackedStringArray("4.6")
 boot_splash/bg_color=Color(0.101961, 0.101961, 0.101961, 1)
 config/icon="res://icon.svg"
-config/macos_native_icon="res://export/icons/icon.icns"
-config/windows_native_icon="res://export/icons/icon.ico"
+config/macos_native_icon="res://distribution/icons/icon.icns"
+config/windows_native_icon="res://distribution/icons/icon.ico"
 
 [autoload]
 
