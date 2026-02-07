@@ -139,7 +139,7 @@ func popup_nanogame(nanogame: Nanogame) -> void:
 			community_mode or TranslationServer.get_locale() != "en_US")
 	var tags_formated := ""
 	if tags.is_empty():
-		about.append_text("[color=silver]%s[/color]" % tr(&"[None]"))
+		tags_formated = "[color=silver]%s[/color]" % tr(&"[None]")
 	else:
 		var tag_quantity: int = tags.size()
 		for i: int in tag_quantity:
