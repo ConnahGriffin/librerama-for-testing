@@ -17,11 +17,11 @@ msgstr ""
 msgid "Cancel"
 msgstr "Nuligi"
 
-#: modals/modal/modal.tscn modals/modal/modal.gd
+#: modals/modal/modal.tscn modals/modal/modal.gd:181
 msgid "Close"
 msgstr "Malfermi"
 
-#: modals/modal/modal.gd places/intro/intro.tscn
+#: modals/modal/modal.gd:181 places/intro/intro.tscn
 #: places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
 msgid "OK"
 msgstr "Bone"
@@ -124,37 +124,33 @@ msgstr "Muziko:"
 msgid "Effects:"
 msgstr "Efektoj:"
 
-#: modals/settings_modal/settings_modal.gd
-#: modals/settings_modal/input_modal/input_modal.gd
+#: modals/settings_modal/settings_modal.gd:196
+#: modals/settings_modal/input_modal/input_modal.gd:115
 msgctxt "Keyboard"
 msgid "Space"
 msgstr "Kosmo"
 
-#: nanogames/void_avoider/nanogame.json
-msgid "Space"
-msgstr "Kosmo"
-
-#: modals/settings_modal/input_modal/input_modal.gd
+#: modals/settings_modal/input_modal/input_modal.gd:94
 msgid "Invalid input, try another."
 msgstr "Nevalida enigo, provu alian."
 
-#: modals/settings_modal/input_modal/input_modal.gd
+#: modals/settings_modal/input_modal/input_modal.gd:96
 msgid "Press the desired new input in your joypad."
 msgstr "Premu la deziratan novan enigon en via ludregilo."
 
-#: modals/settings_modal/input_modal/input_modal.gd
+#: modals/settings_modal/input_modal/input_modal.gd:98
 msgid "Press the desired new input in your keyboard."
 msgstr "Premu la deziratan novan enigon en via klavaro."
 
-#: modals/settings_modal/input_modal/input_modal.gd
+#: modals/settings_modal/input_modal/input_modal.gd:100
 msgid "Is this the new desired input?"
 msgstr "Ĉu ĉi tio estas la nova dezirita enigo?"
 
-#: modals/settings_modal/input_modal/input_modal.gd
+#: modals/settings_modal/input_modal/input_modal.gd:105
 msgid "[Invalid Input]"
 msgstr "[Nevalida enigo]"
 
-#: modals/settings_modal/input_modal/input_modal.gd
+#: modals/settings_modal/input_modal/input_modal.gd:107
 msgid "[None Selected]"
 msgstr "[Neniu elektita]"
 
@@ -358,7 +354,7 @@ msgid ""
 msgstr ""
 
 #: nanogames/fliperama/nanogame.json places/lobby/lobby.tscn
-#: places/lobby/lobby.gd
+#: places/lobby/lobby.gd:430
 msgid "Arcade"
 msgstr "Ludmaŝino"
 
@@ -746,6 +742,10 @@ msgstr "Nigra truo"
 msgid "Dodge"
 msgstr "Eviti"
 
+#: nanogames/void_avoider/nanogame.json
+msgid "Space"
+msgstr "Kosmo"
+
 #: nanogames/woozy_chomper/nanogame.json
 msgid "Woozy Chomper"
 msgstr "Konfuzita manĝemulo"
@@ -863,12 +863,12 @@ msgstr ""
 "lernilon[/b] unue. Vi povas aliri ĝin iam ajn alklakante la [b]\"?\"[/b]-"
 "butonon en la malsupra maldekstro."
 
-#: places/arcade_machine/arcade_machine.gd places/lobby/lobby.gd
-#: places/lobby/buy_menu/buy_menu.gd
+#: places/arcade_machine/arcade_machine.gd:87 places/lobby/lobby.gd:75
+#: places/lobby/buy_menu/buy_menu.gd:46 places/lobby/buy_menu/buy_menu.gd:54
 msgid "Coming Soon"
 msgstr "Venonta"
 
-#: places/arcade_machine/arcade_machine.gd
+#: places/arcade_machine/arcade_machine.gd:488
 msgid ""
 "An error occured while attempting to load the nanogame \"%s\", likely caused "
 "by it not being properly configured."
@@ -876,7 +876,7 @@ msgstr ""
 "Eraro okazis dum la klopodo ŝarĝi la ludeteto «%s», probable kaŭzita de ĝia "
 "malĝusta agordado."
 
-#: places/arcade_machine/arcade_machine.gd
+#: places/arcade_machine/arcade_machine.gd:493
 msgid ""
 "\n"
 "\n"
@@ -886,7 +886,7 @@ msgstr ""
 "\n"
 "Bonvolu malfermi erarraporton en la [url=%s]erarregistrilo[/url]."
 
-#: places/arcade_machine/arcade_machine.gd
+#: places/arcade_machine/arcade_machine.gd:496
 msgid ""
 "\n"
 "\n"
@@ -932,51 +932,55 @@ msgstr "Daŭrigi"
 msgid "Stop"
 msgstr "Halti"
 
-#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
-#: places/arcade_machine/nanogame_collection/nanogame_collection.gd
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
-#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd:98
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd:569
+#: places/arcade_machine/nanogame_collection/nanogame_collection.gd:305
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:86
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:188
+#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd:65
 msgid "[No Name]"
 msgstr "[Neniu nomo]"
 
-#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
-#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd:107
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd:593
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:95
+#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd:72
 msgid "[No Kickoff]"
 msgstr "[Neniu komenca frazo]"
 
-#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
-#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd:134
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd:155
+#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd:105
 msgid "Input: %s"
 msgstr "Enigo: %s"
 
-#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd:140
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:124
 msgid "[No Description]"
 msgstr "[Sen priskribo]"
 
-#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd:178
 msgid "Starting"
 msgstr "Komencante"
 
-#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd:208
 msgid "Victory!"
 msgstr "Venko!"
 
-#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd:244
 msgid "Failure!"
 msgstr "Fiasko!"
 
-#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd:565
 msgid "Up Next:"
 msgstr "Sekvas:"
 
-#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd:610
 #: places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
 msgid "Timer:"
 msgstr "Kronometro:"
 
-#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd:637
 msgid "Game Over"
 msgstr "Ludo finita"
 
@@ -1049,24 +1053,24 @@ msgstr ""
 "[b]•[/b] Meti «[b]*[/b]» en la komenco de serĉvorto igos, ke ĉiuj rezultoj "
 "devu enhavi ĝin por validi."
 
-#: places/arcade_machine/nanogame_collection/nanogame_collection.gd
+#: places/arcade_machine/nanogame_collection/nanogame_collection.gd:53
 msgid "Inputs"
 msgstr "Enigoj"
 
-#: places/arcade_machine/nanogame_collection/nanogame_collection.gd
+#: places/arcade_machine/nanogame_collection/nanogame_collection.gd:58
 msgid "Timers"
 msgstr "Kronometroj"
 
-#: places/arcade_machine/nanogame_collection/nanogame_collection.gd
+#: places/arcade_machine/nanogame_collection/nanogame_collection.gd:243
 #: places/lobby/buy_menu/submenus/nanogames/specific_modal/specific_modal.tscn
 msgid "No nanogames found."
 msgstr "Neniu ludeteto trovita."
 
-#: places/arcade_machine/nanogame_collection/nanogame_collection.gd
+#: places/arcade_machine/nanogame_collection/nanogame_collection.gd:245
 msgid "No nanogames available."
 msgstr "Neniu ludeteto disponebla."
 
-#: places/arcade_machine/nanogame_collection/nanogame_collection.gd
+#: places/arcade_machine/nanogame_collection/nanogame_collection.gd:249
 msgid ""
 "Place them in the \"[url=%s]%s[/url]\" directory,\n"
 "then restart the game."
@@ -1102,66 +1106,70 @@ msgstr "Facileco 2"
 msgid "Difficulty 3"
 msgstr "Facileco 3"
 
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:33
 msgid "Practice Mode"
 msgstr "Praktika reĝimo"
 
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
-#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:94
+#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd:70
 msgid "\"%s\""
 msgstr "«%s»"
 
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
-#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd
-#: places/lobby/about_modal/about_modal.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:102
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:194
+#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd:77
+#: places/lobby/about_modal/about_modal.gd:283
 msgid "By %s"
 msgstr "De %s"
 
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
-#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:103
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:195
+#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd:78
 msgid "[No Author]"
 msgstr "[Sen aŭtoro]"
 
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
-#: places/lobby/about_modal/about_modal.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:109
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:208
+#: places/lobby/about_modal/about_modal.gd:290
 msgid "Source"
 msgstr "Fonto"
 
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:113
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:211
 msgid "[No Source]"
 msgstr "[Sen fonto]"
 
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:130
 msgid "[b]Input:[/b] %s"
 msgstr "[b]Enigo:[/b] %s"
 
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:134
 msgid "[b]Timer:[/b] %s"
 msgstr "[b]Kronometro:[/b] %s"
 
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:142
 msgid "[None]"
 msgstr "[Neniu]"
 
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:152
 #, fuzzy
 #| msgid "[b]Tags:[/b] %s"
 msgid "[b]Tags:[/b] %s"
 msgstr "[b]Etikedoj:[/b] %s"
 
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:155
 msgid "[b]Code License:[/b] %s"
 msgstr "[b]Koda permesilo:[/b] %s"
 
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:163
 msgid "[b]Assets License:[/b] %s"
 msgstr "[b]Permesilo de havaĵoj:[/b] %s"
 
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:222
 msgid "No third-party resources used."
 msgstr "Neniu havaĵo de eksteraj liverantoj uzita."
 
-#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd
+#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd:120
 msgid "Timer: %s"
 msgstr "Kronometro: %s"
 
@@ -1328,14 +1336,14 @@ msgstr ""
 "...\n"
 "Vi ignoros ĉion, kion mi skribis, ĉu ne?"
 
-#: places/intro/intro.gd
+#: places/intro/intro.gd:68
 msgid ""
 "There is a translation available for your language ({0}), but it is "
 "incomplete, at {1}%. Do you want to choose it anyways, or fallback to "
 "English?"
 msgstr ""
 
-#: places/intro/intro.gd
+#: places/intro/intro.gd:76
 msgid ""
 "[center][b]Can't Access User Data Directory![/b][/center]\n"
 "\n"
@@ -1347,7 +1355,7 @@ msgstr ""
 "La uzula dosierujo de datenoj estas nepersista. Tio signifas, ke [b]ne eblos "
 "konservi datenojn[/b]."
 
-#: places/intro/intro.gd
+#: places/intro/intro.gd:82
 msgid ""
 "Make sure that you have third-party cookies enabled and that you're not in "
 "privacy mode."
@@ -1375,15 +1383,15 @@ msgstr "Foriri"
 msgid "About"
 msgstr "Pri"
 
-#: places/lobby/lobby.gd
+#: places/lobby/lobby.gd:63
 msgid "Locked"
 msgstr "Blokita"
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:124
 msgid "A free/libre fast-paced arcade collection of mini-games."
 msgstr "Libera rapida ludmaŝina kolekto de ludetetoj."
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:132
 msgid ""
 "This program is [url=%s]free software[/url]: you can redistribute it and/or "
 "modify it under the terms of the [url=%s]GNU General Public License[/url] as "
@@ -1395,12 +1403,12 @@ msgstr ""
 "kiel ĝi estis eldonita de la Free Software Foundation, aŭ la 3-a versio de "
 "la Licenco, aŭ (laŭ via elekto) iu ajn posta versio."
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:143
 msgid ""
 "The source code and assets can be found in its [url=%s]repository[/url]."
 msgstr "La fontkodo kaj havaĵoj troveblas en ĝia [url=%s]deponejo[/url]."
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:151
 msgid ""
 "Librerama is not just free as in [i]freedom[/i], but also free as in [i]free "
 "of charge[/i], so donations are very much welcomed!"
@@ -1408,7 +1416,7 @@ msgstr ""
 "Librerama ne nur [i]liberas[/i], sed ankaŭ [i]senkostas[/i], do donacoj "
 "estas tre bonvenaj!"
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:158
 msgid ""
 "You can donate to me via [url=%s]Liberapay[/url]. The money will be used to "
 "help me put more work not just into this game, but also my general work in "
@@ -1418,7 +1426,7 @@ msgstr ""
 "helpi al mi dediĉi pli da laboro ne nur al ĉi tiu ludo, sed ankaŭ al mia "
 "ĝenerala laboro pri liberaj ludoj."
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:169
 msgid ""
 "The wonderful people listed below offered sizable contributions to the game. "
 "Make sure to check them out."
@@ -1426,63 +1434,63 @@ msgstr ""
 "La bonega homoj listigitaj malsupre oferis konsiderindajn kontribuojn al la "
 "ludo. Rigardu ilin."
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:178
 msgid "Music"
 msgstr "Muziko"
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:187
 msgid "Arcade Menu Theme and Jingles"
 msgstr "Etoso de la ludmaŝina menuo kaj ĵingloj"
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:199
 msgid "Translation"
 msgstr "Tradukado"
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:205
 msgid "Dutch"
 msgstr "Nederlanda"
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:211
 msgid "Esperanto"
 msgstr "Esperanto"
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:217
 msgid "French"
 msgstr ""
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:223
 msgid "German"
 msgstr "Germana"
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:229
 #, fuzzy
 #| msgid "English"
 msgid "Polish"
 msgstr "Angla"
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:235
 #, fuzzy
 #| msgid "Portuguese, Brazil"
 msgid "Portuguese"
 msgstr "Portugala, Brazilo"
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:241
 msgid "Portuguese, Brazil"
 msgstr "Portugala, Brazilo"
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:247
 msgid "Russian"
 msgstr ""
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:253
 msgid "Spanish"
 msgstr "Hispana"
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:259
 msgid "Turkish"
 msgstr ""
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:297
 msgid ""
 "For the licenses of the third-party components used by the nanogames "
 "themselves, check their respective \"About\" information."
@@ -1802,7 +1810,7 @@ msgstr "Premioj"
 msgid "Themes"
 msgstr "Etosoj"
 
-#: places/lobby/buy_menu/buy_menu.gd
+#: places/lobby/buy_menu/buy_menu.gd:72
 msgid ""
 "[center][b]Confirm Purchase[/b][/center]\n"
 "\n"
@@ -1814,39 +1822,41 @@ msgstr ""
 "Ĉu vi volas aĉeti [b]«%»[/b] per la prezo de [b]%d[/b] biletoj? Post fari "
 "tion, vi havos [b]%s[/b] biletojn."
 
-#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd
+#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd:122
 msgid "Buy a Random Nanogame"
 msgstr "Aĉeti hazardan ludeteton"
 
-#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd
+#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd:125
 msgid "For those who aren't picky."
 msgstr "Por tiuj, kiuj ne estas elektemaj."
 
-#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd
+#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd:128
+#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd:139
+#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd:151
 msgid "Cost: [b]%d[/b]"
 msgstr "Prezo: [b]%d[/b]"
 
-#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd
+#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd:133
 msgid "Buy a Type of Nanogame"
 msgstr "Aĉeti specon de ludeteto"
 
-#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd
+#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd:136
 msgid "Everybody has a type, you know?"
 msgstr "Ĉiu havas sian specon, vi scias."
 
-#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd
+#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd:145
 msgid "Buy a Specific Nanogame"
 msgstr "Aĉeti specifan ludeteton"
 
-#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd
+#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd:148
 msgid "But I want THAT one!"
 msgstr "Sed mi volas TIUN!"
 
-#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd
+#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd:158
 msgid "A Random Nanogame"
 msgstr "Hazarda ludeteto"
 
-#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd
+#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd:171
 msgid "A Type of Nanogame"
 msgstr "Speco de ludeteto"
 
@@ -1973,6 +1983,9 @@ msgstr "Kontribuintoj"
 #| msgid "Third-party"
 msgid "Thirdparty"
 msgstr "De eksteraj liverantoj"
+
+msgid "Librerama"
+msgstr ""
 
 #~ msgid "• %s: "
 #~ msgstr "• %s: "

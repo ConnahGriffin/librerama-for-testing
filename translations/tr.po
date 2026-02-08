@@ -72,11 +72,11 @@ msgstr ""
 msgid "Cancel"
 msgstr "İptal"
 
-#: modals/modal/modal.tscn modals/modal/modal.gd
+#: modals/modal/modal.tscn modals/modal/modal.gd:181
 msgid "Close"
 msgstr "Kapat"
 
-#: modals/modal/modal.gd places/intro/intro.tscn
+#: modals/modal/modal.gd:181 places/intro/intro.tscn
 #: places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
 msgid "OK"
 msgstr "Tamam"
@@ -179,37 +179,33 @@ msgstr "Müzik:"
 msgid "Effects:"
 msgstr "Efektler:"
 
-#: modals/settings_modal/settings_modal.gd
-#: modals/settings_modal/input_modal/input_modal.gd
+#: modals/settings_modal/settings_modal.gd:196
+#: modals/settings_modal/input_modal/input_modal.gd:115
 msgctxt "Keyboard"
 msgid "Space"
 msgstr "Boşluk"
 
-#: nanogames/void_avoider/nanogame.json
-msgid "Space"
-msgstr "Uzay"
-
-#: modals/settings_modal/input_modal/input_modal.gd
+#: modals/settings_modal/input_modal/input_modal.gd:94
 msgid "Invalid input, try another."
 msgstr "Geçersiz girdi, başka bir tane deneyin."
 
-#: modals/settings_modal/input_modal/input_modal.gd
+#: modals/settings_modal/input_modal/input_modal.gd:96
 msgid "Press the desired new input in your joypad."
 msgstr "Oyun kumandanızdan istediğiniz yeni girdiye basın."
 
-#: modals/settings_modal/input_modal/input_modal.gd
+#: modals/settings_modal/input_modal/input_modal.gd:98
 msgid "Press the desired new input in your keyboard."
 msgstr "Klavyenizden istediğiniz yeni girdiye basın."
 
-#: modals/settings_modal/input_modal/input_modal.gd
+#: modals/settings_modal/input_modal/input_modal.gd:100
 msgid "Is this the new desired input?"
 msgstr "Bu istediğiniz yeni girdi mi?"
 
-#: modals/settings_modal/input_modal/input_modal.gd
+#: modals/settings_modal/input_modal/input_modal.gd:105
 msgid "[Invalid Input]"
 msgstr "[Geçersiz Girdi]"
 
-#: modals/settings_modal/input_modal/input_modal.gd
+#: modals/settings_modal/input_modal/input_modal.gd:107
 msgid "[None Selected]"
 msgstr "[Hiçbiri Seçilmedi]"
 
@@ -413,7 +409,7 @@ msgid ""
 msgstr ""
 
 #: nanogames/fliperama/nanogame.json places/lobby/lobby.tscn
-#: places/lobby/lobby.gd
+#: places/lobby/lobby.gd:430
 msgid "Arcade"
 msgstr "Oyun Salonu"
 
@@ -808,6 +804,10 @@ msgstr "Kara Delik"
 msgid "Dodge"
 msgstr "Savuşturmak"
 
+#: nanogames/void_avoider/nanogame.json
+msgid "Space"
+msgstr "Uzay"
+
 #: nanogames/woozy_chomper/nanogame.json
 msgid "Woozy Chomper"
 msgstr "Sersemlemiş Dişli"
@@ -925,12 +925,12 @@ msgstr ""
 "atmalısınız[/b]. Eğitime, sol alt köşedeki [b]”?”[/b] butonuna tıklayarak "
 "istediğiniz zaman erişebilirsiniz."
 
-#: places/arcade_machine/arcade_machine.gd places/lobby/lobby.gd
-#: places/lobby/buy_menu/buy_menu.gd
+#: places/arcade_machine/arcade_machine.gd:87 places/lobby/lobby.gd:75
+#: places/lobby/buy_menu/buy_menu.gd:46 places/lobby/buy_menu/buy_menu.gd:54
 msgid "Coming Soon"
 msgstr "Yakında"
 
-#: places/arcade_machine/arcade_machine.gd
+#: places/arcade_machine/arcade_machine.gd:488
 msgid ""
 "An error occured while attempting to load the nanogame \"%s\", likely caused "
 "by it not being properly configured."
@@ -938,7 +938,7 @@ msgstr ""
 "“%s” nano oyun'u yüklenirken bir hata oluştu, muhtemelen düzgün bir şekilde "
 "yapılandırılmadığı için."
 
-#: places/arcade_machine/arcade_machine.gd
+#: places/arcade_machine/arcade_machine.gd:493
 msgid ""
 "\n"
 "\n"
@@ -948,7 +948,7 @@ msgstr ""
 "\n"
 "Lütfen [url=%s]hata izleyicisinden[/url] bir hata raporu açın."
 
-#: places/arcade_machine/arcade_machine.gd
+#: places/arcade_machine/arcade_machine.gd:496
 msgid ""
 "\n"
 "\n"
@@ -994,51 +994,55 @@ msgstr "Devam"
 msgid "Stop"
 msgstr "Durdur"
 
-#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
-#: places/arcade_machine/nanogame_collection/nanogame_collection.gd
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
-#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd:98
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd:569
+#: places/arcade_machine/nanogame_collection/nanogame_collection.gd:305
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:86
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:188
+#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd:65
 msgid "[No Name]"
 msgstr "[İsim Yok]"
 
-#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
-#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd:107
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd:593
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:95
+#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd:72
 msgid "[No Kickoff]"
 msgstr "[Başlama Yok]"
 
-#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
-#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd:134
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd:155
+#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd:105
 msgid "Input: %s"
 msgstr "Girdi: %s"
 
-#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd:140
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:124
 msgid "[No Description]"
 msgstr "[Açıklama Yok]"
 
-#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd:178
 msgid "Starting"
 msgstr "Başlıyor"
 
-#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd:208
 msgid "Victory!"
 msgstr "Zafer!"
 
-#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd:244
 msgid "Failure!"
 msgstr "Başarısızlık!"
 
-#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd:565
 msgid "Up Next:"
 msgstr "Sıradaki:"
 
-#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd:610
 #: places/lobby/buy_menu/submenus/nanogames/type_modal/type_modal.tscn
 msgid "Timer:"
 msgstr "Zamanlayıcı:"
 
-#: places/arcade_machine/nanogame_hud/nanogame_hud.gd
+#: places/arcade_machine/nanogame_hud/nanogame_hud.gd:637
 msgid "Game Over"
 msgstr "Oyun Bitti"
 
@@ -1113,24 +1117,24 @@ msgstr ""
 "[b]•[/b] Bir anahtar kelimenin başına “[b]*[/b]” koymak, tüm sonuçların "
 "geçerli olması için o anahtar kelimeyi içermesi gerektiği anlamına gelir."
 
-#: places/arcade_machine/nanogame_collection/nanogame_collection.gd
+#: places/arcade_machine/nanogame_collection/nanogame_collection.gd:53
 msgid "Inputs"
 msgstr "Girdiler"
 
-#: places/arcade_machine/nanogame_collection/nanogame_collection.gd
+#: places/arcade_machine/nanogame_collection/nanogame_collection.gd:58
 msgid "Timers"
 msgstr "Zamanlayıcılar"
 
-#: places/arcade_machine/nanogame_collection/nanogame_collection.gd
+#: places/arcade_machine/nanogame_collection/nanogame_collection.gd:243
 #: places/lobby/buy_menu/submenus/nanogames/specific_modal/specific_modal.tscn
 msgid "No nanogames found."
 msgstr "Hiç Nano Oyun bulunamadı."
 
-#: places/arcade_machine/nanogame_collection/nanogame_collection.gd
+#: places/arcade_machine/nanogame_collection/nanogame_collection.gd:245
 msgid "No nanogames available."
 msgstr "Mevcut nano oyun yok."
 
-#: places/arcade_machine/nanogame_collection/nanogame_collection.gd
+#: places/arcade_machine/nanogame_collection/nanogame_collection.gd:249
 msgid ""
 "Place them in the \"[url=%s]%s[/url]\" directory,\n"
 "then restart the game."
@@ -1166,66 +1170,70 @@ msgstr "2. Zorluk"
 msgid "Difficulty 3"
 msgstr "3. Zorluk"
 
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:33
 msgid "Practice Mode"
 msgstr "Pratik Modu"
 
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
-#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:94
+#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd:70
 msgid "\"%s\""
 msgstr "\"%s\""
 
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
-#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd
-#: places/lobby/about_modal/about_modal.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:102
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:194
+#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd:77
+#: places/lobby/about_modal/about_modal.gd:283
 msgid "By %s"
 msgstr "%s tarafından"
 
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
-#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:103
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:195
+#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd:78
 msgid "[No Author]"
 msgstr "[Yazar Yok]"
 
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
-#: places/lobby/about_modal/about_modal.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:109
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:208
+#: places/lobby/about_modal/about_modal.gd:290
 msgid "Source"
 msgstr "Kaynak"
 
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:113
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:211
 msgid "[No Source]"
 msgstr "[Kaynak Yok]"
 
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:130
 msgid "[b]Input:[/b] %s"
 msgstr "[b]Giriş:[/b] %s"
 
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:134
 msgid "[b]Timer:[/b] %s"
 msgstr "[b]Zamanlayıcı:[/b] %s"
 
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:142
 msgid "[None]"
 msgstr "[Hiçbiri]"
 
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:152
 #, fuzzy
 #| msgid "[b]Tags:[/b] %s"
 msgid "[b]Tags:[/b] %s"
 msgstr "[b]Etiketler:[/b] %s"
 
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:155
 msgid "[b]Code License:[/b] %s"
 msgstr "[b]Kod Lisansı:[/b] %s"
 
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:163
 msgid "[b]Assets License:[/b] %s"
 msgstr "[b]Varlık Lisansı:[/b] %s"
 
-#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd
+#: places/arcade_machine/nanogame_collection/about_nanogame_modal/about_nanogame_modal.gd:222
 msgid "No third-party resources used."
 msgstr "Üçüncü taraf kaynak kullanılmadı."
 
-#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd
+#: places/arcade_machine/nanogame_collection/nanogame_button/nanogame_button.gd:120
 msgid "Timer: %s"
 msgstr "Zamanlayıcı: %s"
 
@@ -1394,14 +1402,14 @@ msgstr ""
 "…\n"
 "Şimdi, yazdıklarımı tamamen göz ardı edeceksiniz, değil mi?"
 
-#: places/intro/intro.gd
+#: places/intro/intro.gd:68
 msgid ""
 "There is a translation available for your language ({0}), but it is "
 "incomplete, at {1}%. Do you want to choose it anyways, or fallback to "
 "English?"
 msgstr ""
 
-#: places/intro/intro.gd
+#: places/intro/intro.gd:76
 msgid ""
 "[center][b]Can't Access User Data Directory![/b][/center]\n"
 "\n"
@@ -1413,7 +1421,7 @@ msgstr ""
 "Kullanıcı veri dizini kalıcı değildir; bu, [b]veri kaydetmenin mümkün "
 "olmayacağı[/b] anlamına gelir."
 
-#: places/intro/intro.gd
+#: places/intro/intro.gd:82
 msgid ""
 "Make sure that you have third-party cookies enabled and that you're not in "
 "privacy mode."
@@ -1441,15 +1449,15 @@ msgstr "Çıkış Yap"
 msgid "About"
 msgstr "Hakkında"
 
-#: places/lobby/lobby.gd
+#: places/lobby/lobby.gd:63
 msgid "Locked"
 msgstr "Kilitli"
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:124
 msgid "A free/libre fast-paced arcade collection of mini-games."
 msgstr "Ücretsiz/özgür, hızlı tempolu bir mini oyunlar koleksiyonu."
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:132
 msgid ""
 "This program is [url=%s]free software[/url]: you can redistribute it and/or "
 "modify it under the terms of the [url=%s]GNU General Public License[/url] as "
@@ -1461,12 +1469,12 @@ msgstr ""
 "yeniden dağıtabilir ve/veya değiştirebilirsiniz; lisansın 3. sürümü veya "
 "(seçiminize bağlı olarak) herhangi bir sonraki sürüm."
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:143
 msgid ""
 "The source code and assets can be found in its [url=%s]repository[/url]."
 msgstr "Kaynak kodu ve varlıklar [url=%s]depo[/url] içinde bulunabilir."
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:151
 msgid ""
 "Librerama is not just free as in [i]freedom[/i], but also free as in [i]free "
 "of charge[/i], so donations are very much welcomed!"
@@ -1475,7 +1483,7 @@ msgstr ""
 "talep etmeyen[/i] anlamında da ücretsizdir, bu yüzden bağışlarınız çok "
 "memnuniyetle karşılanır!"
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:158
 msgid ""
 "You can donate to me via [url=%s]Liberapay[/url]. The money will be used to "
 "help me put more work not just into this game, but also my general work in "
@@ -1485,7 +1493,7 @@ msgstr ""
 "yalnızca bu oyuna değil, aynı zamanda ücretsiz/özgür oyun alanındaki genel "
 "çalışmalarımı desteklemek için kullanılacaktır."
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:169
 msgid ""
 "The wonderful people listed below offered sizable contributions to the game. "
 "Make sure to check them out."
@@ -1493,61 +1501,61 @@ msgstr ""
 "Aşağıda listelenen harika insanlar, oyuna önemli katkılarda bulundular. "
 "Onları kontrol etmeyi unutmayın."
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:178
 msgid "Music"
 msgstr "Müzik"
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:187
 msgid "Arcade Menu Theme and Jingles"
 msgstr "Oyun Salonu Menü Teması ve Melodiler"
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:199
 msgid "Translation"
 msgstr "Çeviri"
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:205
 msgid "Dutch"
 msgstr "Hollandalı"
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:211
 msgid "Esperanto"
 msgstr "Esperanto"
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:217
 msgid "French"
 msgstr ""
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:223
 msgid "German"
 msgstr "Alman"
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:229
 msgid "Polish"
 msgstr ""
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:235
 #, fuzzy
 #| msgid "Portuguese, Brazil"
 msgid "Portuguese"
 msgstr "Portekiz, Brezilya"
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:241
 msgid "Portuguese, Brazil"
 msgstr "Portekiz, Brezilya"
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:247
 msgid "Russian"
 msgstr ""
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:253
 msgid "Spanish"
 msgstr "İspanyolca"
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:259
 msgid "Turkish"
 msgstr ""
 
-#: places/lobby/about_modal/about_modal.gd
+#: places/lobby/about_modal/about_modal.gd:297
 msgid ""
 "For the licenses of the third-party components used by the nanogames "
 "themselves, check their respective \"About\" information."
@@ -1870,7 +1878,7 @@ msgstr "Ödüller"
 msgid "Themes"
 msgstr "Temalar"
 
-#: places/lobby/buy_menu/buy_menu.gd
+#: places/lobby/buy_menu/buy_menu.gd:72
 msgid ""
 "[center][b]Confirm Purchase[/b][/center]\n"
 "\n"
@@ -1882,39 +1890,41 @@ msgstr ""
 "[b]”%s”[/b]Ürününü [b]%d[/b] bilet karşılığında satın almak istiyor musunuz? "
 "Bu, size [b]%s[/b] bilet bırakacak."
 
-#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd
+#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd:122
 msgid "Buy a Random Nanogame"
 msgstr "Rastgele bir nano oyun satın al"
 
-#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd
+#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd:125
 msgid "For those who aren't picky."
 msgstr "Seçici olmayanlar için."
 
-#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd
+#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd:128
+#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd:139
+#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd:151
 msgid "Cost: [b]%d[/b]"
 msgstr "Maliyet: [b]%d[/b]"
 
-#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd
+#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd:133
 msgid "Buy a Type of Nanogame"
 msgstr "Bir tür nano oyun satın al"
 
-#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd
+#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd:136
 msgid "Everybody has a type, you know?"
 msgstr "Herkesin bir türü vardır, değil mi?"
 
-#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd
+#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd:145
 msgid "Buy a Specific Nanogame"
 msgstr "Spesifik bir nano oyun satın al"
 
-#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd
+#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd:148
 msgid "But I want THAT one!"
 msgstr "Ama ben ONU istiyorum!"
 
-#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd
+#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd:158
 msgid "A Random Nanogame"
 msgstr "Rastgele Bir Nano Oyun"
 
-#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd
+#: places/lobby/buy_menu/submenus/nanogames/nanogames.gd:171
 msgid "A Type of Nanogame"
 msgstr "Bir Tür Nano Oyun"
 
@@ -2042,6 +2052,9 @@ msgstr "Devam"
 
 #: places/lobby/about_modal/translation_extract.json
 msgid "Thirdparty"
+msgstr ""
+
+msgid "Librerama"
 msgstr ""
 
 #~ msgid "• %s: "
