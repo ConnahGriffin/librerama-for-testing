@@ -289,8 +289,8 @@ func fade_in() -> void:
 
 	# Avoid UI interaction while the player is being blinded.
 	fade.mouse_filter = Control.MOUSE_FILTER_STOP
-	if fade.get_viewport().gui_get_focus_owner() != null:
-		fade.get_viewport().gui_get_focus_owner().release_focus();
+	if get_viewport().gui_get_focus_owner() != null:
+		get_viewport().gui_get_focus_owner().release_focus();
 
 	var tween: Tween = create_tween().set_parallel()
 	tween.tween_property(fade, ^"color:a", 1, FADE_SPEED)
@@ -315,31 +315,6 @@ func fade_out() -> void:
 	tween.chain().tween_callback(emit_signal.bind(&"faded_out"))
 
 
-func update_theme_focus_style(theme: Theme) -> void:
-	if GameManager.is_using_joypad():
-		var focus_joypad: StyleBox =\
-				theme.get_stylebox(&"focus_joypad", &"Focus")
-		theme.set_stylebox(&"focus", &"Button", focus_joypad)
-		theme.set_stylebox(&"focus", &"LineEdit", focus_joypad)
-		theme.set_stylebox(&"focus", &"RichTextLabel", focus_joypad)
-
-		return
-
-	var style_empty := StyleBoxEmpty.new()
-
-	if not OS.has_feature("mobile"):
-		theme.set_stylebox(
-				&"focus", &"Button", theme.get_stylebox(&"focus", &"Focus"))
-	else:
-		theme.set_stylebox(&"focus", &"Button", style_empty)
-
-	# Use the empty style, as the blinking caret is enough to indicate that
-	# it's focused.
-	theme.set_stylebox(&"focus", &"LineEdit", style_empty)
-
-	theme.set_stylebox(&"focus", &"RichTextLabel", style_empty)
-
-
 func pass_focused_control_node(node: Control) -> void:
 	_rtl_focused = node as RichTextLabel if node is RichTextLabel else null
 	if _rtl_focused != null:
@@ -354,8 +329,16 @@ func set_main_control(control: int) -> void:
 		return
 
 	var control_type: int = get_control_type()
-
 	main_control = control
+
+	# Always show focus if a joypad is being used, otherwise only with elements
+	# that handle text input.
+	ProjectSettings.set_setting("gui/common/show_focus_state_on_pointer_event",
+			2 if is_using_joypad() else 1)
+
+	if get_viewport().gui_get_focus_owner() != null:
+		# Update the visual state of the focused element.
+		get_viewport().gui_get_focus_owner().grab_focus(true);
 
 	if control_type != get_control_type():
 		control_type_changed.emit()

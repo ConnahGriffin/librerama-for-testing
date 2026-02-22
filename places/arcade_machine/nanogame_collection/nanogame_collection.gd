@@ -99,7 +99,7 @@ func _input(event: InputEvent) -> void:
 		# Delay focus grab to avoid entering the typed key into the search box.
 		await get_tree().process_frame
 		($HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Search as
-				LineEdit).grab_focus()
+				LineEdit).grab_focus(true)
 	elif event.is_action_pressed(&"menu_page_first"):
 		# Program the shortcut manually, as the `shortcut` property isn't
 		# working for this.
@@ -329,10 +329,10 @@ func _add_nanogame_selected(nanogame: Nanogame) -> void:
 
 func _focus_correct_ui_element() -> void:
 	if GameManager.get_control_type() == GameManager.ControlTypes.KEYBOARD:
-		($HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Search\
-					as LineEdit).grab_focus()
+		($HBoxContainer/NanogameSelector/VBoxContainer/TopBar/Search
+				as LineEdit).grab_focus(true)
 	elif (%NanogamesAvailable as GridContainer).get_child_count() > 0:
-		(%NanogamesAvailable as GridContainer).get_child(0).grab_focus()
+		(%NanogamesAvailable as GridContainer).get_child(0).grab_focus(true)
 
 
 func _update_nanogame_available_buttons() -> void:
@@ -563,10 +563,10 @@ func _on_nanogame_selected_button_pressed(button: TextureButton) -> void:
 
 	if nanogame_index <= _nanogames_selected.size() - 1:
 		(%NanogamesActive as VBoxContainer).\
-				get_child(nanogame_index).grab_focus()
+				get_child(nanogame_index).grab_focus(true)
 	elif nanogame_index > 0:
 		(%NanogamesActive as VBoxContainer).\
-				get_child(nanogame_index - 1).grab_focus()
+				get_child(nanogame_index - 1).grab_focus(true)
 	else:
 		_focus_correct_ui_element()
 

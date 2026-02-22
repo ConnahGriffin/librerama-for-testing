@@ -82,10 +82,6 @@ func _ready() -> void:
 	if GameManager.get_previous_scene_name() == "Intro":
 		($Door as AudioStreamPlayer).play()
 
-	GameManager.control_type_changed.connect(
-			func() -> void: GameManager.update_theme_focus_style(theme))
-	GameManager.update_theme_focus_style(theme)
-
 	GameManager.dim_changed.connect(($MenuNoise as AudioStreamPlayer).play)
 	GameManager.faded_out.connect(_on_game_manager_faded_out)
 
@@ -264,7 +260,7 @@ func _start_dialog(topic: String, is_leaving:=false) -> void:
 
 		if i < dialog_size - 1:
 			skip.show()
-			skip.grab_focus()
+			skip.grab_focus(true)
 
 			await _speak_dialog_text(text)
 			if not _is_dialog_happening:
@@ -272,7 +268,7 @@ func _start_dialog(topic: String, is_leaving:=false) -> void:
 
 			next.show()
 			if skip.has_focus():
-				next.grab_focus()
+				next.grab_focus(true)
 			skip.hide()
 
 			await next.pressed
@@ -349,7 +345,7 @@ func _on_talk_pressed() -> void:
 	await _start_dialog("talkGeneric")
 
 	(%Buy as Button).show()
-	(%Buy as Button).grab_focus()
+	(%Buy as Button).grab_focus(true)
 
 
 func _on_arcade_pressed() -> void:
@@ -407,7 +403,7 @@ func _on_buy_menu_hidden() -> void:
 	($MenuNoise as AudioStreamPlayer).play()
 
 	await get_tree().process_frame
-	(%Buy as Button).grab_focus()
+	(%Buy as Button).grab_focus(true)
 
 
 func _on_assistant_noise_finished() -> void:
@@ -430,7 +426,7 @@ func _on_game_manager_faded_out() -> void:
 			arcade.text = "Arcade"
 			arcade.disabled = false
 			arcade.theme_type_variation = &"ButtonPositive"
-			arcade.grab_focus()
+			arcade.grab_focus(true)
 
 			return
 
@@ -443,4 +439,4 @@ func _on_game_manager_faded_out() -> void:
 	($Speech/Buy as Button).show()
 	(%Talk as Button).show()
 
-	arcade.grab_focus()
+	arcade.grab_focus(true)

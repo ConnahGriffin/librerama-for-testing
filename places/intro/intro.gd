@@ -47,10 +47,6 @@ func _ready() -> void:
 	_messages.current_tab = Messages.TRANSLATION_INCOMPLETE\
 			if is_translation_incomplete else Messages.WORK_IN_PROGRESS
 
-	GameManager.control_type_changed.connect(
-			_on_game_manager_control_type_changed)
-	_on_game_manager_control_type_changed()
-
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED:
@@ -95,13 +91,13 @@ func _on_messages_tab_selected(tab: int) -> void:
 	match tab:
 		Messages.TRANSLATION_INCOMPLETE:
 			($Messages/TranslationIncomplete as VBoxContainer).show()
-			($Messages/TranslationIncomplete/Continue as Button).grab_focus()
+			($Messages/TranslationIncomplete/Continue as Button).grab_focus(true)
 		Messages.WORK_IN_PROGRESS:
 			($Messages/WorkInProgress as VBoxContainer).show()
-			($Messages/WorkInProgress/OK as Button).grab_focus()
+			($Messages/WorkInProgress/OK as Button).grab_focus(true)
 		Messages.NO_USER_DATA:
 			($Messages/NoUserData as VBoxContainer).show()
-			($Messages/NoUserData/OK as Button).grab_focus()
+			($Messages/NoUserData/OK as Button).grab_focus(true)
 
 
 func _on_use_english_pressed() -> void:
@@ -120,21 +116,3 @@ func _on_work_in_progress_ok_pressed() -> void:
 
 func _on_no_user_data_ok_pressed() -> void:
 	GameManager.switch_main_scene(LOBBY_PATH)
-
-
-func _on_game_manager_control_type_changed() -> void:
-	if GameManager.is_using_joypad():
-		var focus_joypad: StyleBox =\
-				theme.get_stylebox(&"focus_joypad", &"Focus")
-		theme.set_stylebox(&"focus", &"Button", focus_joypad)
-		theme.set_stylebox(&"focus", &"RichTextLabel", focus_joypad)
-	else:
-		var style_empty := StyleBoxEmpty.new()
-
-		if not OS.has_feature(&"mobile"):
-			theme.set_stylebox(&"focus", &"Button",
-					theme.get_stylebox(&"focus", &"Focus"))
-		else:
-			theme.set_stylebox(&"focus", &"Button", style_empty)
-
-		theme.set_stylebox(&"focus", &"RichTextLabel", style_empty)

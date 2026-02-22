@@ -47,6 +47,8 @@ func _ready() -> void:
 
 		get_viewport().gui_focus_changed.connect(
 				GameManager.pass_focused_control_node)
+		GameManager.control_type_changed.connect(
+				_on_game_manager_control_type_changed)
 
 
 func _notification(what: int) -> void:
@@ -123,7 +125,7 @@ func _input(event: InputEvent) -> void:
 			var next_focus: Control =\
 					focused.find_valid_focus_neighbor(SIDE_BOTTOM)
 			if next_focus != null:
-				next_focus.grab_focus()
+				next_focus.grab_focus(true)
 				return
 
 		give_close_focus()
@@ -136,7 +138,7 @@ func _input(event: InputEvent) -> void:
 
 		var previous_focus: Control = focused.find_prev_valid_focus()
 		if previous_focus != null:
-			previous_focus.grab_focus()
+			previous_focus.grab_focus(true)
 	elif event.is_action_pressed(&"menu_back"):
 		hide()
 
@@ -148,7 +150,7 @@ func update_focused_control() -> void:
 
 	var control: Control = (%CloseOK as Button).find_next_valid_focus()
 	if control != null:
-		control.grab_focus()
+		control.grab_focus(true)
 	else:
 		give_close_focus()
 
@@ -167,9 +169,9 @@ func give_close_focus() -> void:
 		await ready
 
 	if confirmation_mode:
-		(%Cancel as Button).grab_focus()
+		(%Cancel as Button).grab_focus(true)
 	else:
-		(%CloseOK as Button).grab_focus()
+		(%CloseOK as Button).grab_focus(true)
 
 
 func set_confirmation_mode(is_enabled: bool) -> void:
@@ -263,3 +265,9 @@ func _on_root_size_changed() -> void:
 		# Keep the modal centered on the screen.
 		position =\
 				(get_tree().root.get_visible_rect().size - Vector2(size)) / 2
+
+
+func _on_game_manager_control_type_changed() -> void:
+	if visible and get_viewport().gui_get_focus_owner() != null:
+		# Update the visual state of the focused element.
+		get_viewport().gui_get_focus_owner().grab_focus(true);

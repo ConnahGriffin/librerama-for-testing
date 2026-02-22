@@ -151,7 +151,7 @@ func _sort_children_custom(children: Array[Node], control_rect: Rect2) -> void:
 				i.show()
 
 	if focused != null:
-		focused.grab_focus()
+		focused.grab_focus(true)
 
 
 func _on_child_exiting_tree(node: Node) -> void:

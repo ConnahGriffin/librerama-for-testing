@@ -77,7 +77,7 @@ func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_VISIBILITY_CHANGED:
 			if visible and is_node_ready():
-				(%BuyRandom as Button).grab_focus()
+				(%BuyRandom as Button).grab_focus(true)
 		NOTIFICATION_TRANSLATION_CHANGED:
 			# Defer it, so the result doesn't get wiped out.
 			_update_text.call_deferred()

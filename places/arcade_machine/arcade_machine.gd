@@ -128,9 +128,10 @@ func _ready() -> void:
 
 	if _is_user_new:
 		($TutorialOffer as Modal).closed.connect(
-				(%Quickplay as Button).grab_focus, CONNECT_ONE_SHOT)
+				(%Quickplay as Button).grab_focus.bind(true), CONNECT_ONE_SHOT)
 	else:
-		GameManager.faded_out.connect((%Quickplay as Button).grab_focus)
+		GameManager.faded_out.connect(
+				(%Quickplay as Button).grab_focus.bind(true))
 
 
 func _notification(what: int) -> void:
@@ -176,7 +177,7 @@ func _show_submenu(index: int, title: String, is_showing_start:=false) -> void:
 	($Tutorial as Button).hide()
 	($CommunityMode as CheckButton).hide()
 
-	($SubmenuContext/TopBar/Back as Button).grab_focus()
+	($SubmenuContext/TopBar/Back as Button).grab_focus(true)
 	($SubmenuContext/TopBar/Title as Label).text = title
 	(%Start as Button).self_modulate.a = float(is_showing_start)
 	# Make it ignore the mouse so the tooltip doesn't appear on hover.
@@ -196,7 +197,7 @@ func _hide_submenu(is_hiding_main_menu := false) -> void:
 
 	if not is_hiding_main_menu and ($SubmenuContext as VBoxContainer).visible:
 		if _button_focus_last != null:
-			_button_focus_last.grab_focus()
+			_button_focus_last.grab_focus(true)
 
 		($MenuNoise as AudioStreamPlayer).play()
 
@@ -343,7 +344,7 @@ func _on_nanogame_player_stopped() -> void:
 	($CommunityMode as CheckButton).show()
 
 	if _button_focus_last != null:
-		_button_focus_last.grab_focus()
+		_button_focus_last.grab_focus(true)
 
 	($Music as AudioStreamPlayer).play()
 
@@ -613,8 +614,6 @@ func _on_game_manager_faded_out() -> void:
 
 
 func _on_game_manager_control_type_changed() -> void:
-	GameManager.update_theme_focus_style(theme)
-
 	# Enable the joycursor only if the control type is joypad-only (without a
 	# touchscreen available).
 	_nanogame_player.joycursor_enabled =\

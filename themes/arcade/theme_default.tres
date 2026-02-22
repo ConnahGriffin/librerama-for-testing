@@ -19,9 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://cns508de5gebq" path="res://themes/_assets/checkbox.svg" id="15"]
 [ext_resource type="StyleBox" uid="uid://dxrf8wya22jbr" path="res://themes/_resources/slider_grabber_area.tres" id="15_0p1qh"]
 [ext_resource type="StyleBox" uid="uid://clcm36y4pv0pm" path="res://themes/_resources/slider_grabber_area_highlight.tres" id="16_2h1mm"]
-[ext_resource type="StyleBox" path="res://themes/_resources/focus/style_focus_square.tres" id="18"]
 [ext_resource type="FontFile" uid="uid://c73a056a482s3" path="res://fonts/noto_sans_italic.ttf" id="18_hbm1c"]
-[ext_resource type="StyleBox" path="res://themes/_resources/focus/style_focus_square_joypad.tres" id="19"]
 [ext_resource type="FontFile" uid="uid://c3ok5jf8a42y0" path="res://fonts/noto_sans_regular.ttf" id="22_sojgt"]
 
 [sub_resource type="StyleBoxFlat" id="1"]
@@ -33,6 +31,13 @@ bg_color = Color(0.431373, 0.545098, 0.592157, 1)
 border_width_bottom = 2
 border_color = Color(0.278431, 0.337255, 0.360784, 1)
 shadow_size = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vbais"]
+draw_center = false
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
 
 [sub_resource type="StyleBoxFlat" id="2"]
 content_margin_left = 8.0
@@ -382,6 +387,7 @@ default_font_size = 32
 Button/colors/font_outline_color = Color(0.0588235, 0.0588235, 0.0588235, 0.490196)
 Button/constants/outline_size = 4
 Button/styles/disabled = SubResource("1")
+Button/styles/focus = SubResource("StyleBoxFlat_vbais")
 Button/styles/hover = SubResource("2")
 Button/styles/normal = SubResource("3")
 Button/styles/pressed = SubResource("4")
@@ -420,8 +426,6 @@ CheckButton/styles/hover = SubResource("18")
 CheckButton/styles/hover_pressed = SubResource("StyleBoxEmpty_hxo62")
 CheckButton/styles/normal = SubResource("18")
 CheckButton/styles/pressed = SubResource("18")
-Focus/styles/focus = ExtResource("18")
-Focus/styles/focus_joypad = ExtResource("19")
 GridContainer/constants/h_separation = 8
 GridContainer/constants/v_separation = 8
 HBoxContainer/constants/separation = 8
@@ -441,6 +445,7 @@ LabelTitle/base_type = &"Label"
 LabelTitle/font_sizes/font_size = 42
 LabelTitle/fonts/font = ExtResource("1_rw73u")
 LineEdit/icons/clear = ExtResource("11")
+LineEdit/styles/focus = SubResource("StyleBoxFlat_vbais")
 LineEdit/styles/normal = SubResource("23")
 LineEdit/styles/read_only = SubResource("24")
 Modal/base_type = &"Panel"
@@ -467,6 +472,7 @@ RichTextLabel/colors/font_outline_color = Color(0.0588235, 0.0588235, 0.0588235,
 RichTextLabel/constants/outline_size = 4
 RichTextLabel/fonts/bold_font = ExtResource("1_rw73u")
 RichTextLabel/fonts/italics_font = ExtResource("18_hbm1c")
+RichTextLabel/styles/focus = SubResource("StyleBoxFlat_vbais")
 ScrollContainer/styles/bg = SubResource("33")
 TabBar/colors/font_outline_color = Color(0.0588235, 0.0588235, 0.0588235, 0.490196)
 TabBar/constants/outline_size = 4

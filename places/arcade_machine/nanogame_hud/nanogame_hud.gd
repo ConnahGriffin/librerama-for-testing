@@ -80,7 +80,7 @@ func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_PAUSED:
 			($PauseScreen as ColorRect).show()
-			($PauseScreen/VBoxContainer/Menu/Continue as Button).grab_focus()
+			($PauseScreen/VBoxContainer/Menu/Continue as Button).grab_focus(true)
 
 			if _nanogame == null:
 				return

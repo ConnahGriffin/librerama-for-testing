@@ -31,9 +31,9 @@ func _notification(what: int) -> void:
 
 	if is_visible_in_tree():
 		if not ($Contents/PageButtons/Next as Button).disabled:
-			($Contents/PageButtons/Next as Button).grab_focus()
+			($Contents/PageButtons/Next as Button).grab_focus(true)
 		else:
-			($Contents/PageButtons/Previous as Button).grab_focus()
+			($Contents/PageButtons/Previous as Button).grab_focus(true)
 
 
 func _update_page_buttons() -> void:

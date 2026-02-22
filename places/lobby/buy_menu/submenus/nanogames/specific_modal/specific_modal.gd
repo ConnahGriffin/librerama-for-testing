@@ -52,7 +52,7 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"menu_search"):
 		# Delay focus grab to avoid entering the typed key into the search box.
 		await get_tree().process_frame
-		(%Search as LineEdit).grab_focus()
+		(%Search as LineEdit).grab_focus(true)
 	elif event.is_action_pressed(&"menu_page_first"):
 		# Program the shortcut manually, as the `shortcut` property isn't
 		# working for this.
@@ -81,7 +81,7 @@ func remove_nanogame(nanogame: Nanogame) -> void:
 func override_focused_control() -> bool:
 	if GameManager.get_control_type() != GameManager.ControlTypes.KEYBOARD and\
 			(%NanogameList as VBoxContainer).get_child_count() > 0:
-		((%NanogameList as VBoxContainer).get_child(0) as Button).grab_focus()
+		((%NanogameList as VBoxContainer).get_child(0) as Button).grab_focus(true)
 
 		return true
 
